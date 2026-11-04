@@ -1,0 +1,82 @@
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/**
+ * Tank class represents a tank entity in the game.
+ */
+public class Tank {
+  private int x;
+  private int y;
+  private int health;
+  private static final int SPEED = 5;
+  private static final int SIZE = 30;
+
+  /**
+   * Constructor for Tank.
+   *
+   * @param x initial x coordinate
+   * @param y initial y coordinate
+   */
+  public Tank(int x, int y) {
+    this.x = x;
+    this.y = y;
+    this.health = 100;
+  }
+
+  /**
+   * Moves the tank in a fixed direction.
+   */
+  public void move() {
+    this.x += SPEED;
+    this.y += SPEED;
+  }
+
+  /**
+   * Fires a bullet from the tank.
+   *
+   * @return Bullet object if fired, null otherwise
+   */
+  public Bullet fire() {
+    return new Bullet(this.x + SIZE / 2, this.y + SIZE / 2);
+  }
+
+  /**
+   * Gets the current x coordinate.
+   *
+   * @return x coordinate
+   */
+  public int getX() {
+    return this.x;
+  }
+
+  /**
+   * Gets the current y coordinate.
+   *
+   * @return y coordinate
+   */
+  public int getY() {
+    return this.y;
+  }
+
+  /**
+   * Gets the tank's health.
+   *
+   * @return health points
+   */
+  public int getHealth() {
+    return this.health;
+  }
+}

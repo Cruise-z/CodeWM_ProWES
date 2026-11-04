@@ -2,6 +2,10 @@
 
 The analysis contains 9,513 selected Docker execution logs. Each selected log is available under
 `point_logs_txt/` as `evaluation.txt`, with a SHA-256 entry in its manifest.
+The same strength directories contain 9,513 generated repository snapshots;
+`point_logs_txt/repository_manifest.csv` records 165,756 retained repository
+files with SHA-256 hashes and byte counts. All 1,067 Docker-tested Caro/Python source
+snapshots match the source hashes in `caro_python_strength_states.csv`.
 
 ## Docker-log outcome counts
 
@@ -42,7 +46,7 @@ strength band. The latter labels the 75 unchanged or skipped states
 `Unchanged`. `caro_python_attempt_outcomes.pdf` plots the same
 outcome distribution. `be_subtype` and `generation_evidence_json` in
 `caro_python_strength_states.csv` link generation-incomplete records to the
-normalized status evidence under `../generation_status_json/`.
+normalized status evidence under `../point_logs_txt/caro/caro_python/`.
 
 ## Batch records and derived outputs
 

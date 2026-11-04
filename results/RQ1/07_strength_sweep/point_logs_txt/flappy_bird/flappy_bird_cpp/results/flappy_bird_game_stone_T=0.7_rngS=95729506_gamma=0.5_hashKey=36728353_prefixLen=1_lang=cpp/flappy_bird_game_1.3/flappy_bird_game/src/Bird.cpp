@@ -1,0 +1,22 @@
+#include "Bird.h"
+
+Bird::Bird() 
+    : position_(0.0), 
+      velocity_(0.0) {}
+
+void Bird::flap() {
+    velocity_ = FLAP_STRENGTH_;
+}
+
+void Bird::fall() {
+    velocity_ += GRAVITY_;
+    position_ += velocity_;
+}
+
+double Bird::getPosition() const {
+    return position_;
+}
+
+double Bird::getVelocity() const {
+    return velocity_;
+}

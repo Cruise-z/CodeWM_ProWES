@@ -122,7 +122,11 @@ def write() -> None:
         writer.writeheader()
         writer.writerows(rows)
     (ROOT / "ARTIFACT_MANIFEST.json").write_text(
-        json.dumps({"schema_version": 1, "files": rows}, indent=2) + "\n",
+        json.dumps(
+            {"schema_version": 1, "files": rows},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        ) + "\n",
         encoding="utf-8",
     )
     checksum_rows = []

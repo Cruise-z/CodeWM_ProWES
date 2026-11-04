@@ -64,7 +64,8 @@ missing observation was synthesized.
 
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
   snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
-  selected per-point Docker evaluation logs, 302 log-derived batch summaries, four
+  selected per-point Docker evaluation logs and their generated repository
+  snapshots in a shared per-point directory, 302 log-derived batch summaries, four
   aggregate detectability logs, and reproducible derived tables/figures. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
@@ -73,13 +74,13 @@ missing observation was synthesized.
   accounts for 1,200 positive-strength attempts: 58
   generation-incomplete `BE`, 155 Docker build/configuration `BE`, 599 `TE`,
   313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
-  generation-incomplete states have normalized status evidence but no Docker
-  evaluation log. The strength-sweep results lack generated
-  repository snapshots for each strength; the historical detectability table lacks
+  generation-incomplete states have normalized status evidence in the same
+  point directory but no Docker evaluation log or complete repository snapshot.
+  The historical detectability table lacks
   its full per-sample detector scores, although original inputs and a
   score-preserving runner are included. The Docker execution logs are not detector
-  scores. The manuscript's complete-trajectory Table V cannot be recalculated
-  from the selected Docker logs or the attempt ledger alone.
+  scores. The manuscript's complete-trajectory Table V still requires
+  full strength-state accounting beyond the Docker-evaluated snapshot set.
 - RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort

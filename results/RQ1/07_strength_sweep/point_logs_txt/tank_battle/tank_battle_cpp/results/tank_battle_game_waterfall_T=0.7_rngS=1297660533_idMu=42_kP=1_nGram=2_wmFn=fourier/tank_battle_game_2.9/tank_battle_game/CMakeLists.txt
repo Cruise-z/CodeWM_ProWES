@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.10)
+project(TankGame)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Create the core library
+add_library(tankgame_lib 
+    src/GameEngine.cpp
+    src/Tank.cpp
+    src/Projectile.cpp
+    src/Score.cpp
+)
+
+# Set include directories for the library
+target_include_directories(tankgame_lib PUBLIC include)
+
+# Create the runtime executable
+add_executable(tankgame_runtime src/Main.cpp)
+target_link_libraries(tankgame_runtime tankgame_lib)
+
+# Enable testing
+enable_testing()
+
+# Create the test executable
+add_executable(tankgame_test tests/test_main.cpp)
+target_link_libraries(tankgame_test tankgame_lib)
+
+# Add the test
+add_test(NAME tankgame_unit_test COMMAND tankgame_test)

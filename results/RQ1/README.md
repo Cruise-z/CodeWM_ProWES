@@ -28,8 +28,9 @@ epochs, interrupted migrations, and recovery utilities are not included.
 ## Strength sweep
 
 `07_strength_sweep/` contains 9,513 point rows, 302 log-derived batch summaries, and
-9,513 selected per-point Docker execution logs as `evaluation.txt`, with a
-path/hash manifest. All rows have a direct-log outcome (1,848
+9,513 selected per-point Docker execution logs as `evaluation.txt`, each
+beside its generated repository snapshot, with separate log and repository
+file/hash manifests. All rows have a direct-log outcome (1,848
 `Pass`, 4,980 `BE`, 2,526 `TE`, and 159 `RE`). The logs include 1,067 Caro/Python points. The package includes
 classification auditing, validation, statistics, and plotting scripts. Batch
 outcome counts derive from all classifiable point logs under the paper's stage rules.
@@ -40,7 +41,7 @@ generation-incomplete states without a Docker evaluation and 155 Docker
 build/configuration failures. Another 599 states are `TE`, 313 are `Pass`,
 and 75 are unchanged or skipped.
 The attempt-level summaries are in `07_strength_sweep/audit/`; normalized
-status JSON and a hash manifest are in `07_strength_sweep/generation_status_json/`.
+status JSON and a hash manifest are in `07_strength_sweep/point_logs_txt/`.
 These counts have a different denominator from the Docker-log tables and
 figures.
 
@@ -65,8 +66,9 @@ superseded calculation packages are intentionally omitted.
 ## Scope boundary
 
 The baseline qualification chain is complete. The strength-sweep evidence
-contains selected per-point Docker logs but not the generated repository
-snapshots at each strength. The historical detectability table contains only
+contains generated repository snapshots for all 9,513 Docker-evaluated
+positive-strength points. It does not supply a complete repository-and-Docker
+pair for every other strength state. The historical detectability table contains only
 aggregate logs; the complete cross-seed score dataset remains pending. The Docker logs
 cannot be used as detector scores. These boundaries are not filled with
 inferred data.

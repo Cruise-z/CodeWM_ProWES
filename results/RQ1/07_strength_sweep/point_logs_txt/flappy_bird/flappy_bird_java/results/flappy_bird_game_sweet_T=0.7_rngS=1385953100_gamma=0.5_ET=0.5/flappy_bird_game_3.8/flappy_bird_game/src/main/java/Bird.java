@@ -1,0 +1,87 @@
+/**
+ * Represents the bird in the Flappy Bird game.
+ * This class handles the bird's movement and position.
+ */
+public class Bird {
+    
+    /** The current y-coordinate of the bird */
+    private double yPosition;
+    
+    /** The current velocity of the bird */
+    private double velocity;
+    
+    /** The gravity applied to the bird */
+    private static final double GRAVITY = 0.5;
+    
+    /** The upward force when the bird flaps */
+    private static final double FLAP_FORCE = -8.0;
+    
+    /** The bird's width */
+    private static final int WIDTH = 30;
+    
+    /** The bird's height */
+    private static final int HEIGHT = 30;
+    
+    /**
+     * Constructs a new Bird object at the specified initial position.
+     * 
+     * @param initialY the initial y-coordinate of the bird
+     */
+    public Bird(double initialY) {
+        this.yPosition = initialY;
+        this.velocity = 0.0;
+    }
+    
+    /**
+     * Updates the bird's position based on physics.
+     * Applies gravity and updates the y-position.
+     */
+    public void move() {
+        velocity += GRAVITY;
+        yPosition += velocity;
+    }
+    
+    /**
+     * Makes the bird flap upward.
+     * Resets the vertical velocity to create upward movement.
+     */
+    public void flap() {
+        velocity = FLAP_FORCE;
+    }
+    
+    /**
+     * Gets the current y-coordinate of the bird.
+     * 
+     * @return the y-coordinate
+     */
+    public double getYPosition() {
+        return yPosition;
+    }
+    
+    /**
+     * Gets the current velocity of the bird.
+     * 
+     * @return the velocity
+     */
+    public double getVelocity() {
+        return velocity;
+    }
+    
+    /**
+     * Gets the width of the bird.
+     * 
+     * @return the width
+     */
+    public int getWidth() {
+        return WIDTH;
+    }
+    
+    /**
+     * Gets the height of the bird.
+     * 
+     * @return the height
+     */
+    public int getHeight() {
+        return HEIGHT;
+    }
+}

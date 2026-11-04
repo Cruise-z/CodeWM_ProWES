@@ -1,0 +1,22 @@
+#ifndef PIPE_H
+#define PIPE_H
+
+class Pipe {
+private:
+    float x_;
+    float y_;
+    float width_;
+    float gap_;
+    static constexpr float kMoveSpeed_ = 2.0f;
+
+public:
+    Pipe(float x, float y);
+    void move();
+    void generate(float x, float y);
+    float getX() const;
+    float getY() const;
+    float getWidth() const;
+    float getGap() const;
+};
+
+#endif // PIPE_H

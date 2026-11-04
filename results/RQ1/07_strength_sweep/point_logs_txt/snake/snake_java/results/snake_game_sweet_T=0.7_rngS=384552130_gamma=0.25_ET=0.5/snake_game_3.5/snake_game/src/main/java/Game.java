@@ -1,0 +1,70 @@
+/**
+ * Game class orchestrates the main game loop and manages game entities.
+ * This class handles the game lifecycle including starting, updating, and managing
+ * the snake, food, map, and score.
+ */
+public class Game {
+    /** The snake entity in the game */
+    private Snake snake;
+    
+    /** The food entity in the game */
+    private Food food;
+    
+    /** The game map where snake moves and collisions are detected */
+    private Map map;
+    
+    /** The score tracking system */
+    private Score score;
+    
+    /** Flag to control the game loop */
+    private boolean running;
+    
+    /**
+     * Default constructor initializes game components.
+     * Sets up the snake, food, map, and score with default values.
+     */
+    public Game() {
+        this.snake = new Snake();
+        this.food = new Food();
+        this.map = new Map();
+        this.score = new Score();
+        this.running = false;
+    }
+    
+    /**
+     * Starts the game by initializing the game state and beginning the game loop.
+     * This method sets the game as running and generates initial food.
+     */
+    public void start() {
+        this.running = true;
+        this.food.generate(map);
+    }
+    
+    /**
+     * Updates the game state for each frame.
+     * This method handles snake movement, collision detection, food consumption,
+     * and score updates.
+     */
+    public void update() {
+        if (!running) {
+            return;
+        }
+        
+        // Move the snake
+        snake.move();
+        
+        // Check for collisions
+        if (map.checkCollision(snake)) {
+            running = false;
+            return;
+        }
+        
+        // Check if snake ate food
+        if (snake.getHead().equals(food.getPosition())) {
+            snake.grow();
+            food.consume();
+            score.update();
+            food.generate(map);
+        }
+    }
+}

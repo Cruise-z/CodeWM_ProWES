@@ -1,7 +1,8 @@
 # Project-Level Watermark Applicability Evidence
 
 This package contains point-level applicability observations, their Docker
-evaluation logs, batch summaries, and scripts for validation and analysis.
+evaluation logs, generated repository snapshots, batch summaries, and scripts
+for validation and analysis.
 The five evaluated tasks are all games: `brick_breaker`, `caro`,
 `flappy_bird`, `snake`, and `tank_battle`. Results across C++, Java, and Python
 should be interpreted within this exploratory, game-domain sample.
@@ -11,10 +12,13 @@ should be interpreted within this exploratory, game-domain sample.
 ```text
 data/watermark_points.csv          Point table used for analysis
 data/<project>/<language>/         Log-derived per-configuration batch summaries
-point_logs_txt/                    9,513 selected Docker evaluation logs as .txt
+point_logs_txt/                    Point-level Docker logs, generated repository
+                                   snapshots, and normalized status evidence
 point_logs_txt/manifest.csv        Point-to-log paths, provenance, sizes, hashes
-generation_status_json/           Normalized status evidence for 58
-                                   generation-incomplete Caro/Python attempts
+point_logs_txt/repository_manifest.csv
+                                   Point-to-repository-file paths and hashes
+point_logs_txt/generation_status_manifest.csv
+                                   Hashes for 58 generation-incomplete Caro/Python states
 audit/                             Direct-log input, classifier evidence,
                                    Caro strength states and all-attempt summaries
 scripts/build_log_based_master.py  Rebuild the master from all log labels
@@ -24,6 +28,8 @@ scripts/validate_dataset.py        Table integrity and schema checks
 scripts/compute_statistics.py      Derived applicability tables
 scripts/plot_results.py            Eighteen Docker-log method-by-language figures
 scripts/extract_point_logs_txt.py  Rebuild or verify the standalone log folder
+scripts/import_repository_snapshots.py
+                                   Import or verify paired repository snapshots
 metadata.json                      Counts, schema, and provenance
 SHA256SUMS                         File-integrity checksums
 ```
@@ -96,8 +102,11 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 `point_logs_txt/` mirrors each selected log's directory hierarchy, changing
 only `evaluation.log` to `evaluation.txt`. Its manifest records the selected
 log path, byte count, and SHA-256 for all 9,513 files. These are **Docker execution
-logs**, not per-sample watermark detector scores. The package does not include
-the generated repository snapshot for each strength point.
+logs**, not per-sample watermark detector scores. The same strength directory
+contains its generated repository snapshot; `repository_manifest.csv` maps
+all 165,756 retained repository files to the 9,513 Docker-evaluated points.
+The 58 generation-incomplete Caro/Python states have normalized status evidence
+but no complete repository snapshot or Docker log.
 Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
 their LFS objects.
 
@@ -143,7 +152,7 @@ log hashes. `audit/caro_python_strength_states.csv` records all 1,220
 Caro/Python states, including states without Docker logs. Its `be_subtype`
 and `generation_evidence_json` fields identify the failure stage and the
 supporting normalized status record. The 58 normalized JSON files and
-`generation_status_json/manifest.csv` provide packaged and raw-source hashes;
+`point_logs_txt/generation_status_manifest.csv` provide packaged and raw-source hashes;
 environment-specific absolute source paths are omitted from the packaged
 JSON. `audit/caro_python_attempt_summary.csv` and
 `audit/caro_python_strength_band_summary.csv` aggregate the all-attempt
@@ -152,4 +161,8 @@ distribution. The summary CSVs use `Unchanged` for the 75 state-ledger rows
 whose category is `NotEvaluated` because they were unchanged or skipped.
 `scripts/extract_point_logs_txt.py --refresh-manifest` checks
 already extracted logs against the packaged classification audit.
+`scripts/import_repository_snapshots.py verify` checks the repository files,
+their hashes, and point coverage. The Caro/Python source hashes for all 1,067
+Docker-evaluated strengths are also checked against the state ledger by
+`scripts/validate_dataset.py`.
 `scripts/audit_paper_outcomes.py --help` describes the read-only log audit.

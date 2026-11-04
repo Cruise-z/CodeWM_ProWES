@@ -1,0 +1,68 @@
+"""Collision detection functions for the Flappy Bird game."""
+
+from typing import Tuple
+from .bird import Bird
+from .pipe import Pipe
+
+
+def bird_hits_boundary(bird: Bird, world_height: int) -> bool:
+    """
+    Check if the bird hits the top or bottom boundary of the world.
+    
+    Args:
+        bird: The bird object to check
+        world_height: Height of the game world
+        
+    Returns:
+        True if bird hits boundary, False otherwise
+    """
+    left, top, right, bottom = bird.bounds()
+    return top <= 0 or bottom >= world_height
+
+
+def bird_hits_pipe(bird: Bird, pipe: Pipe, world_height: int) -> bool:
+    """
+    Check if the bird collides with the pipe.
+    
+    Args:
+        bird: The bird object to check
+        pipe: The pipe object to check against
+        world_height: Height of the game world
+        
+    Returns:
+        True if bird collides with pipe, False otherwise
+    """
+    # Get bird bounding box
+    bird_left, bird_top, bird_right, bird_bottom = bird.bounds()
+    
+    # Get pipe body regions (upper and lower pipes)
+    upper_pipe, lower_pipe = pipe.body_regions(world_height)
+    
+    # Check collision with either pipe region
+    return (rects_intersect((bird_left, bird_top, bird_right, bird_bottom), upper_pipe) or
+            rects_intersect((bird_left, bird_top, bird_right, bird_bottom), lower_pipe))
+
+
+def rects_intersect(a: Tuple[float, float, float, float], 
+                   b: Tuple[float, float, float, float]) -> bool:
+    """
+    Check if two rectangles intersect.
+    
+    Args:
+        a: First rectangle as (left, top, right, bottom)
+        b: Second rectangle as (left, top, right, bottom)
+        
+    Returns:
+        True if rectangles intersect, False otherwise
+    """
+    a_left, a_top, a_right, a_bottom = a
+    b_left, b_top, b_right, b_bottom = b
+    
+    # Check if rectangles don't overlap
+    if (a_right <= b_left or  # a is left of b
+        a_left >= b_right or  # a is right of b
+        a_bottom <= b_top or  # a is above b
+        a_top >= b_bottom):   # a is below b
+        return False
+    
+    return True

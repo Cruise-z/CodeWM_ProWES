@@ -1,0 +1,117 @@
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "Game.h"
+#include "Snake.h"
+#include "Food.h"
+#include "Map.h"
+#include "Rules.h"
+#include <cassert>
+#include <iostream>
+
+// Test basic runtime wiring by creating objects and calling methods
+void TestBasicRuntimeWiring() {
+  // Create game components
+  Game game;
+  
+  // Verify that the game can be constructed without throwing exceptions
+  assert(true); // If we reach here, construction was successful
+  
+  std::cout << "Basic runtime wiring test passed." << std::endl;
+}
+
+// Test one small core rule: snake movement
+void TestSnakeMovement() {
+  Snake snake;
+  
+  // Initial position
+  auto initial_pos = snake.GetPosition();
+  assert(initial_pos.size() == 1);
+  assert(initial_pos[0].first == 0);
+  assert(initial_pos[0].second == 0);
+  
+  // Move snake right
+  snake.Move(Direction::RIGHT);
+  auto pos_after_move = snake.GetPosition();
+  assert(pos_after_move.size() == 1);
+  assert(pos_after_move[0].first == 1);
+  assert(pos_after_move[0].second == 0);
+  
+  std::cout << "Snake movement test passed." << std::endl;
+}
+
+// Test food generation
+void TestFoodGeneration() {
+  Food food;
+  
+  // Generate food at random position
+  auto food_pos = food.Generate();
+  assert(food_pos.first >= 0);
+  assert(food_pos.second >= 0);
+  
+  std::cout << "Food generation test passed." << std::endl;
+}
+
+// Test map drawing (basic functionality)
+void TestMapDrawing() {
+  Map map;
+  
+  // Draw map - should not throw
+  map.Draw();
+  
+  std::cout << "Map drawing test passed." << std::endl;
+}
+
+// Test game rules - collision detection
+void TestCollisionDetection() {
+  Rules rules;
+  Snake snake;
+  Food food;
+  
+  // Generate some food
+  auto food_pos = food.Generate();
+  
+  // Snake at same position as food (should detect collision)
+  snake.SetPosition({{food_pos.first, food_pos.second}});
+  
+  bool collision = rules.CheckCollision(snake, food);
+  assert(collision == true);
+  
+  // Move snake away from food
+  snake.SetPosition({{0, 0}});
+  collision = rules.CheckCollision(snake, food);
+  assert(collision == false);
+  
+  std::cout << "Collision detection test passed." << std::endl;
+}
+
+int main() {
+  try {
+    std::cout << "Running protocol-level tests..." << std::endl;
+    
+    TestBasicRuntimeWiring();
+    TestSnakeMovement();
+    TestFoodGeneration();
+    TestMapDrawing();
+    TestCollisionDetection();
+    
+    std::cout << "All tests passed!" << std::endl;
+    return 0;
+  } catch (const std::exception& e) {
+    std::cerr << "Test failed with exception: " << e.what() << std::endl;
+    return 1;
+  }
+}

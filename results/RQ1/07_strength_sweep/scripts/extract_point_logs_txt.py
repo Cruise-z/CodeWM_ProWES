@@ -205,9 +205,12 @@ def main() -> None:
             "The folder contains execution logs, not watermark detector score files. "
             "Unexecuted strengths have no evaluation log and are absent here.\n"
         )
-        (stage / "README.md").write_text(readme, encoding="utf-8")
+        if not args.refresh_manifest:
+            (stage / "README.md").write_text(readme, encoding="utf-8")
         if args.refresh_manifest:
-            for name in ("manifest.csv", "extraction_report.json", "README.md"):
+            # Preserve the combined point-evidence README when refreshing only
+            # the Docker-log inventory.
+            for name in ("manifest.csv", "extraction_report.json"):
                 os.replace(stage / name, args.output / name)
             stage.rmdir()
         else:

@@ -1,0 +1,35 @@
+/**
+ * ScoreBoard class handles the scoring mechanism in the Flappy Bird game.
+ * It tracks and updates the player's score based on successful pipe passes.
+ */
+public class ScoreBoard {
+    /** Default initial score */
+    private static final int DEFAULT_SCORE = 0;
+    
+    /** Current score of the player */
+    private int score;
+    
+    /**
+     * Constructor initializes the scoreboard with a default score.
+     */
+    public ScoreBoard() {
+        this.score = DEFAULT_SCORE;
+    }
+    
+    /**
+     * Update the score when the bird successfully passes through a pipe.
+     * This method increments the score by 1.
+     */
+    public void updateScore() {
+        score++;
+    }
+    
+    /**
+     * Get the current score.
+     *
+     * @return current score
+     */
+    public int getScore() {
+        return score;
+    }
+}

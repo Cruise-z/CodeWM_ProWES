@@ -1,0 +1,139 @@
+/**
+ * Rules class encapsulates the core game rules for the Caro game.
+ * It provides methods to validate moves and check win conditions.
+ */
+public class Rules {
+    
+    /** Default board size for the Caro game. */
+    private static final int BOARD_SIZE = 19;
+    
+    /** Game board represented as a 2D array of characters. */
+    private final char[][] board;
+    
+    /**
+     * Constructor initializes an empty game board.
+     */
+    public Rules() {
+        this.board = new char[BOARD_SIZE][BOARD_SIZE];
+        initializeBoard();
+    }
+    
+    /**
+     * Initializes the game board with empty spaces.
+     */
+    private void initializeBoard() {
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                board[i][j] = ' ';
+            }
+        }
+    }
+    
+    /**
+     * Checks if a move is valid according to the Caro game rules.
+     * A move is valid if:
+     * 1. The position is within the board boundaries
+     * 2. The position is not already occupied
+     *
+     * @param row The row index of the move
+     * @param col The column index of the move
+     * @return true if the move is valid, false otherwise
+     */
+    public boolean isValidMove(int row, int col) {
+        // Check if position is within board boundaries
+        if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+            return false;
+        }
+        
+        // Check if position is already occupied
+        return board[row][col] == ' ';
+    }
+    
+    /**
+     * Places a player's symbol on the board at the specified position.
+     * This method assumes the move is valid (checked by isValidMove).
+     *
+     * @param row The row index where the symbol will be placed
+     * @param col The column index where the symbol will be placed
+     * @param symbol The symbol ('X' or 'O') to place on the board
+     */
+    public void makeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+    
+    /**
+     * Checks if the specified player has won the game.
+     * A player wins by getting five of their symbols in a row horizontally,
+     * vertically, or diagonally.
+     *
+     * @param symbol The symbol ('X' or 'O') of the player to check for win
+     * @return true if the player with the specified symbol has won, false otherwise
+     */
+    public boolean checkWinCondition(char symbol) {
+        // Check horizontal lines
+        for (int i = 0; i < BOARD_SIZE; i++) {
+            for (int j = 0; j <= BOARD_SIZE - 5; j++) {
+                if (checkConsecutive(i, j, 0, 1, symbol)) {
+                    return true;
+                }
+            }
+        }
+        
+        // Check vertical lines
+        for (int i = 0; i <= BOARD_SIZE - 5; i++) {
+            for (int j = 0; j < BOARD_SIZE; j++) {
+                if (checkConsecutive(i, j, 1, 0, symbol)) {
+                    return true;
+                }
+            }
+        }
+        
+        // Check diagonal lines (top-left to bottom-right)
+        for (int i = 0; i <= BOARD_SIZE - 5; i++) {
+            for (int j = 0; j <= BOARD_SIZE - 5; j++) {
+                if (checkConsecutive(i, j, 1, 1, symbol)) {
+                    return true;
+                }
+            }
+        }
+        
+        // Check diagonal lines (top-right to bottom-left)
+        for (int i = 0; i <= BOARD_SIZE - 5; i++) {
+            for (int j = 4; j < BOARD_SIZE; j++) {
+                if (checkConsecutive(i, j, 1, -1, symbol)) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Helper method to check if there are five consecutive symbols in a given direction.
+     *
+     * @param startRow Starting row index
+     * @param startCol Starting column index
+     * @param deltaRow Row increment for each step
+     * @param deltaCol Column increment for each step
+     * @param symbol Symbol to check for
+     * @return true if there are five consecutive symbols, false otherwise
+     */
+    private boolean checkConsecutive(int startRow, int startCol, int deltaRow, int deltaCol, char symbol) {
+        for (int i = 0; i < 5; i++) {
+            int row = startRow + i * deltaRow;
+            int col = startCol + i * deltaCol;
+            
+            // Check bounds
+            if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+                return false;
+            }
+            
+            // Check if symbol matches
+            if (board[row][col] != symbol) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

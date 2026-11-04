@@ -1,0 +1,20 @@
+#ifndef BALL_H
+#define BALL_H
+
+class Ball {
+private:
+    int x_;
+    int y_;
+    int dx_;
+    int dy_;
+
+public:
+    Ball(int x, int y, int dx, int dy);
+    
+    void move();
+    
+    int getX() const;
+    int getY() const;
+};
+
+#endif // BALL_H

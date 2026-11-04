@@ -1,0 +1,37 @@
+#include "Score.h"
+
+/**
+ * @brief Construct a new Score object
+ * 
+ * Initializes the score to zero.
+ */
+Score::Score() : score_(0) {
+}
+
+/**
+ * @brief Destroy the Score object
+ * 
+ * Cleans up any resources held by the score manager.
+ */
+Score::~Score() {
+}
+
+/**
+ * @brief Update the score
+ * 
+ * Adds points to the current score.
+ * 
+ * @param points The number of points to add
+ */
+void Score::update(int points) {
+    score_ += points;
+}
+
+/**
+ * @brief Get the current score
+ * 
+ * @return int The current score
+ */
+int Score::get_score() const {
+    return score_;
+}

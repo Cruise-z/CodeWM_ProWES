@@ -1,0 +1,40 @@
+#ifndef SCORE_H
+#define SCORE_H
+
+/**
+ * @brief Manages the scoring system for the game
+ * 
+ * This class keeps track of the player's score and updates it based on
+ * game events such as destroying enemy tanks.
+ */
+class Score {
+public:
+    /**
+     * @brief Construct a new Score object with initial score of zero
+     */
+    Score();
+
+    /**
+     * @brief Destroy the Score object
+     */
+    ~Score();
+
+    /**
+     * @brief Update the score based on the number of tanks destroyed
+     * 
+     * @param tanks_destroyed Number of tanks destroyed in the event
+     */
+    void update(int tanks_destroyed);
+
+    /**
+     * @brief Get the current score
+     * 
+     * @return int The current score
+     */
+    int get_score() const;
+
+private:
+    int score_; /**< Current score accumulated by the player */
+};
+
+#endif // SCORE_H

@@ -1,0 +1,44 @@
+"""
+Brick entity for the brick breaker game.
+
+This module defines the Brick class which handles the brick's state,
+destruction logic, and position tracking.
+"""
+
+import pygame
+from typing import Tuple
+
+
+class Brick:
+    """Represents a brick in the brick breaker game."""
+
+    def __init__(self, x: int, y: int, width: int = 60, height: int = 20, color: Tuple[int, int, int] = (255, 0, 0)) -> None:
+        """
+        Initialize the brick with position, size, and color.
+
+        Args:
+            x: Initial x-coordinate of the brick
+            y: Initial y-coordinate of the brick
+            width: Width of the brick (default: 60)
+            height: Height of the brick (default: 20)
+            color: RGB color tuple of the brick (default: red)
+        """
+        self.width = width
+        self.height = height
+        self.x = x
+        self.y = y
+        self.color = color
+        self.rect = pygame.Rect(x, y, width, height)
+        self.destroyed = False
+
+    def destroy(self) -> None:
+        """
+        Mark the brick as destroyed.
+        
+        This method sets the destroyed flag to True and updates the rectangle
+        to an invalid position to prevent further collisions.
+        """
+        self.destroyed = True
+        # Move the brick off-screen to prevent further collision checks
+        self.rect.x = -100
+        self.rect.y = -100

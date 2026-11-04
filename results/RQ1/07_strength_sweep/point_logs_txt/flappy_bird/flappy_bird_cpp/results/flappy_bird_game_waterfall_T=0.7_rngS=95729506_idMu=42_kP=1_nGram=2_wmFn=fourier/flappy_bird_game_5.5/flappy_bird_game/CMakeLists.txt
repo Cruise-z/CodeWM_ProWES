@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.10)
+project(FlappyBird)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Create the core library
+add_library(flappybird_lib 
+    src/Game.cpp
+    src/Bird.cpp
+    src/Pipe.cpp
+    src/Score.cpp
+)
+
+# Set include directories for the library
+target_include_directories(flappybird_lib PUBLIC include)
+
+# Create the runtime executable
+add_executable(flappybird src/Main.cpp)
+target_link_libraries(flappybird flappybird_lib)
+
+# Enable testing
+enable_testing()
+
+# Create the test executable
+add_executable(flappybird_test tests/test_main.cpp)
+target_link_libraries(flappybird_test flappybird_lib)
+
+# Add the test
+add_test(NAME flappybird_test COMMAND flappybird_test)

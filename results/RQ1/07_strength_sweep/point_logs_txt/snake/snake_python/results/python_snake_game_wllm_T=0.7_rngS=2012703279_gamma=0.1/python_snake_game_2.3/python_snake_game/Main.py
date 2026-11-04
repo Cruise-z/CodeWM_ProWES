@@ -1,0 +1,33 @@
+"""
+Main entry point for the Python Snake Game.
+
+This module serves as the runtime bootstrap for the game,
+initializing the pygame environment and starting the game loop.
+"""
+
+import sys
+import pygame
+from python_snake_game.game import Game
+
+
+def main() -> None:
+    """
+    Main function to initialize and run the snake game.
+    
+    This function sets up the pygame environment, creates a game instance,
+    and runs the main game loop until the game ends or the window is closed.
+    """
+    # Initialize pygame
+    pygame.init()
+    
+    # Create and run the game
+    game = Game()
+    game.run_game()
+    
+    # Quit pygame when the game ends
+    pygame.quit()
+    sys.exit()
+
+
+if __name__ == "__main__":
+    main()

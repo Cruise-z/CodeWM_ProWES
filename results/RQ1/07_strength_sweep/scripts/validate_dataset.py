@@ -45,6 +45,24 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def code_snapshot_hash(repository):
+    """Rebuild the campaign's source-file hash for a generated repository."""
+    files = sorted(
+        path for path in repository.rglob("*.py")
+        if path.is_file() and not path.is_symlink()
+        and "DTResults" not in path.relative_to(repository).parts
+    )
+    if not files:
+        return None
+    digest = hashlib.sha256(b"codewm-source-snapshot-v1\0")
+    for path in files:
+        relative = path.relative_to(repository).as_posix().encode("utf-8")
+        digest.update(len(relative).to_bytes(8, byteorder="big"))
+        digest.update(relative)
+        digest.update(bytes.fromhex(sha256(path)))
+    return digest.hexdigest()
+
+
 def main():
     package_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="Validate the released master watermark table.")
@@ -152,6 +170,39 @@ def main():
         elif args.verify_log_sha256 and sha256(path) != entry["sha256"]:
             errors.append(f"standalone log hash differs at CSV line {line_number}")
 
+    snapshot_meta = metadata["repository_snapshots"]
+    snapshot_manifest_path = package_root / snapshot_meta["manifest"]
+    if sha256(snapshot_manifest_path) != snapshot_meta["manifest_sha256"]:
+        errors.append("Repository-snapshot manifest SHA-256 differs from metadata")
+    with snapshot_manifest_path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if tuple(reader.fieldnames or ()) != ("point_id", "repository_file", "sha256", "bytes"):
+            errors.append("Repository-snapshot manifest columns differ")
+        snapshot_rows = list(reader)
+    if len(snapshot_rows) != snapshot_meta["repository_file_count"]:
+        errors.append("Repository-snapshot file count differs from metadata")
+    expected_snapshot_ids = {
+        hashlib.sha256(row["evaluation_log"].split("/DTResults/", 1)[0].encode()).hexdigest()[:20]
+        for row in rows
+    }
+    observed_snapshot_ids = {row["point_id"] for row in snapshot_rows}
+    if (len(expected_snapshot_ids) != snapshot_meta["docker_point_count"]
+            or observed_snapshot_ids != expected_snapshot_ids):
+        errors.append("Repository-snapshot point coverage differs from Docker master")
+    seen_snapshot_files = set()
+    for snapshot in snapshot_rows:
+        relative = PurePosixPath(snapshot["repository_file"])
+        if (relative.is_absolute() or ".." in relative.parts
+                or relative.as_posix() in seen_snapshot_files):
+            errors.append(f"Unsafe or duplicate repository snapshot: {relative}")
+            continue
+        seen_snapshot_files.add(relative.as_posix())
+        digest = snapshot["sha256"]
+        if len(digest) != 64 or any(character not in "0123456789abcdef" for character in digest):
+            errors.append(f"Invalid repository snapshot digest: {relative}")
+        if not (package_root / snapshot_meta["directory"] / relative).is_file():
+            errors.append(f"Repository snapshot file missing: {relative}")
+
     state_meta = metadata["caro_python_strength_states"]
     with (package_root / state_meta["table"]).open(encoding="utf-8", newline="") as handle:
         states = list(csv.DictReader(handle))
@@ -210,6 +261,11 @@ def main():
         expected_subtype = "docker_build_or_configuration" if state["category"] == "BE" else ""
         if state["be_subtype"] != expected_subtype:
             errors.append(f"Invalid tested BE subtype: {state['method_config']} {state['strength']}")
+        if state["evaluation_log"]:
+            point_directory = state["evaluation_log"].split("/DTResults/", 1)[0]
+            repository = package_root / "point_logs_txt" / point_directory / "caro_game"
+            if code_snapshot_hash(repository) != state["source_snapshot_hash"]:
+                errors.append(f"Caro/Python generated-source hash differs: {state['method_config']} {state['strength']}")
 
     generation_states = [state for state in positive_states if state["be_subtype"] == "generation_incomplete"]
     skipped_states = [state for state in positive_states if state["category"] == "NotEvaluated"]
@@ -237,7 +293,7 @@ def main():
         errors.append("Generation-incomplete states do not match evidence manifest")
     actual_evidence_paths = {
         path.relative_to(package_root).as_posix()
-        for path in (package_root / "generation_status_json").rglob("generation_status.json")
+        for path in (package_root / "point_logs_txt").rglob("generation_status.json")
     }
     if actual_evidence_paths != set(evidence_by_path):
         errors.append("Packaged generation-status files do not match evidence manifest")

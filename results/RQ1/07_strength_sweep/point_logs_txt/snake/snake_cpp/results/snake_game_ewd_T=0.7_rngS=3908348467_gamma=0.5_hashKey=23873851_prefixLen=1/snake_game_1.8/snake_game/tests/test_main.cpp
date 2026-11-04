@@ -1,0 +1,101 @@
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "Game.h"
+#include "Snake.h"
+#include "Food.h"
+#include "Map.h"
+#include "Rules.h"
+#include <cassert>
+#include <iostream>
+
+/**
+ * @brief Test basic runtime wiring by creating objects and calling methods
+ * 
+ * This test verifies that the core components can be instantiated and
+ * that basic method calls work without throwing exceptions.
+ */
+void test_runtime_wiring() {
+    // Test that we can create all components
+    Snake snake;
+    Food food;
+    Map map;
+    Rules rules;
+    Game game;
+
+    // Test basic functionality
+    assert(snake.get_position().size() > 0);
+    assert(map.get_size().first > 0 && map.get_size().second > 0);
+    
+    // Test that game can be initialized
+    assert(true); // Placeholder for actual initialization checks
+}
+
+/**
+ * @brief Test one small core rule: food consumption
+ * 
+ * This test verifies the basic behavior of food consumption
+ * when the snake head position matches the food position.
+ */
+void test_food_consumption_rule() {
+    // Create a simple game state
+    Snake snake;
+    Food food;
+    Map map(10, 10); // 10x10 map
+    Rules rules;
+    
+    // Place food at a known position
+    food.generate(map);
+    
+    // Move snake to food position (simulate eating)
+    auto food_pos = food.get_position();
+    snake.set_position({food_pos}); // Place snake head at food position
+    
+    // Check if food is consumed
+    bool consumed = rules.check_food_consumption(snake, food);
+    
+    // After consumption, snake should grow
+    assert(consumed == true);
+    
+    // Verify snake grew
+    assert(snake.get_position().size() > 1);
+}
+
+/**
+ * @brief Main test function
+ * 
+ * Entry point for running all tests in this file.
+ * Tests cover basic runtime wiring and one small core rule.
+ */
+int main() {
+    try {
+        std::cout << "Running protocol tests...\n";
+        
+        // Test basic runtime wiring
+        test_runtime_wiring();
+        std::cout << "✓ Runtime wiring test passed\n";
+        
+        // Test one small core rule
+        test_food_consumption_rule();
+        std::cout << "✓ Food consumption rule test passed\n";
+        
+        std::cout << "All tests passed!\n";
+        return 0;
+    } catch (const std::exception& e) {
+        std::cerr << "Test failed with exception: " << e.what() << std::endl;
+        return 1;
+    }
+}

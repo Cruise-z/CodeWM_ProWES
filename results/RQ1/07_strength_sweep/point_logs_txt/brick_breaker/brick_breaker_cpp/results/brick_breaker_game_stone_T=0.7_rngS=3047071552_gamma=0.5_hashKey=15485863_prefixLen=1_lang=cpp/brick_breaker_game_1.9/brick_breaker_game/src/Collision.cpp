@@ -1,0 +1,59 @@
+#include "Collision.h"
+#include "Ball.h"
+#include "Paddle.h"
+#include "Brick.h"
+
+bool Collision::detect(const Ball& ball, const Paddle& paddle) const {
+    // Get ball properties
+    float ballX = ball.getX();
+    float ballY = ball.getY();
+    float ballRadius = ball.getRadius();
+    
+    // Get paddle properties
+    float paddleX = paddle.getX();
+    float paddleY = paddle.getY();
+    float paddleWidth = paddle.getWidth();
+    float paddleHeight = paddle.getHeight();
+    
+    // Calculate closest point on paddle to ball
+    float closestX = ballX < paddleX ? paddleX : (ballX > paddleX + paddleWidth ? paddleX + paddleWidth : ballX);
+    float closestY = ballY < paddleY ? paddleY : (ballY > paddleY + paddleHeight ? paddleY + paddleHeight : ballY);
+    
+    // Calculate distance between ball center and closest point
+    float distanceX = ballX - closestX;
+    float distanceY = ballY - closestY;
+    float distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
+    
+    // Check if distance is less than or equal to ball radius
+    return distanceSquared <= (ballRadius * ballRadius);
+}
+
+bool Collision::detect(const Ball& ball, const Brick& brick) const {
+    // Get ball properties
+    float ballX = ball.getX();
+    float ballY = ball.getY();
+    float ballRadius = ball.getRadius();
+    
+    // Get brick properties
+    float brickX = brick.getX();
+    float brickY = brick.getY();
+    float brickWidth = brick.getWidth();
+    float brickHeight = brick.getHeight();
+    
+    // Check if brick is destroyed
+    if (brick.isDestroyed()) {
+        return false;
+    }
+    
+    // Calculate closest point on brick to ball
+    float closestX = ballX < brickX ? brickX : (ballX > brickX + brickWidth ? brickX + brickWidth : ballX);
+    float closestY = ballY < brickY ? brickY : (ballY > brickY + brickHeight ? brickY + brickHeight : ballY);
+    
+    // Calculate distance between ball center and closest point
+    float distanceX = ballX - closestX;
+    float distanceY = ballY - closestY;
+    float distanceSquared = (distanceX * distanceX) + (distanceY * distanceY);
+    
+    // Check if distance is less than or equal to ball radius
+    return distanceSquared <= (ballRadius * ballRadius);
+}

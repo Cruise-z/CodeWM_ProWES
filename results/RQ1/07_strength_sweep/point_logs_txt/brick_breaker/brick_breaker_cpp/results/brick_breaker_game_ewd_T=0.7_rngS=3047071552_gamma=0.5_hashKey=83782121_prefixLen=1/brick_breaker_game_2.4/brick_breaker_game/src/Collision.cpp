@@ -1,0 +1,32 @@
+#include "Collision.h"
+#include "Ball.h"
+#include "Paddle.h"
+#include "Brick.h"
+
+// Detects collision between ball and paddle
+bool Collision::detect(const Ball& ball, const Paddle& paddle) {
+    // Check if ball's x position is within paddle's x range
+    bool x_collision = (ball.getX() >= paddle.getX() && 
+                        ball.getX() <= paddle.getX() + paddle.getWidth());
+    
+    // Check if ball's y position is within paddle's y range
+    bool y_collision = (ball.getY() >= paddle.getY() && 
+                        ball.getY() <= paddle.getY() + paddle.getHeight());
+    
+    // Return true if both x and y collisions occur
+    return x_collision && y_collision;
+}
+
+// Detects collision between ball and brick
+bool Collision::detect(const Ball& ball, const Brick& brick) {
+    // Check if ball's x position is within brick's x range
+    bool x_collision = (ball.getX() >= brick.getX() && 
+                        ball.getX() <= brick.getX() + brick.getWidth());
+    
+    // Check if ball's y position is within brick's y range
+    bool y_collision = (ball.getY() >= brick.getY() && 
+                        ball.getY() <= brick.getY() + brick.getHeight());
+    
+    // Return true if both x and y collisions occur
+    return x_collision && y_collision;
+}

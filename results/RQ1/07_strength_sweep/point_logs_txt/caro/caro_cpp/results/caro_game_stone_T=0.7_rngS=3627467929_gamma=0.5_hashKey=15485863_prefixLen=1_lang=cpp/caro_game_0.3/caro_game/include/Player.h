@@ -1,0 +1,10 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
+class Player {
+public:
+    // Place a mark at the specified position
+    void place_mark(int position);
+};
+
+#endif // PLAYER_H

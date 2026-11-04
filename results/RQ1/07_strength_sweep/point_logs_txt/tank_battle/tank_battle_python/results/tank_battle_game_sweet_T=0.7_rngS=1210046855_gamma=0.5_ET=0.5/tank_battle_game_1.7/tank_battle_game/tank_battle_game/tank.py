@@ -1,0 +1,41 @@
+"""
+Tank entity module for the tank battle game.
+
+This module defines the Tank class which handles tank movement and firing logic.
+"""
+
+from typing import Tuple
+
+
+class Tank:
+    """Represents a tank in the battle game."""
+
+    def __init__(self, position: Tuple[float, float] = (0.0, 0.0)) -> None:
+        """
+        Initialize the tank with a position.
+        
+        Args:
+            position: Initial position of the tank as (x, y) tuple.
+        """
+        self._position = position
+        self._direction = 0.0  # Angle in degrees
+
+    def move(self) -> None:
+        """
+        Move the tank forward.
+        
+        This method updates the tank's position based on its direction.
+        """
+        # In a real implementation, this would calculate new position
+        # based on current position, direction, and speed
+        pass
+
+    def fire(self) -> None:
+        """
+        Fire a projectile from the tank.
+        
+        This method would typically create a new projectile at the tank's
+        position and direction.
+        """
+        # In a real implementation, this would create a projectile object
+        pass

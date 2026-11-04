@@ -1,0 +1,55 @@
+#ifndef COLLISION_H
+#define COLLISION_H
+
+class Ball;
+class Paddle;
+class Brick;
+
+/**
+ * @brief Handles collision detection and response logic
+ * 
+ * This class provides methods to detect collisions between game entities
+ * and determine appropriate responses. It encapsulates the core physics
+ * rules for the Pong game.
+ */
+class Collision {
+public:
+    /**
+     * @brief Detect collision between ball and paddle
+     * 
+     * Checks if the ball has collided with the paddle based on their
+     * positions and dimensions.
+     * 
+     * @param ball Reference to the game ball
+     * @param paddle Reference to the game paddle
+     * @return bool True if collision occurred, false otherwise
+     */
+    bool detect(const Ball& ball, const Paddle& paddle) const;
+
+    /**
+     * @brief Detect collision between ball and brick
+     * 
+     * Checks if the ball has collided with a brick based on their
+     * positions and dimensions.
+     * 
+     * @param ball Reference to the game ball
+     * @param brick Reference to the game brick
+     * @return bool True if collision occurred, false otherwise
+     */
+    bool detect(const Ball& ball, const Brick& brick) const;
+
+    /**
+     * @brief Detect collision between ball and walls
+     * 
+     * Checks if the ball has collided with the game boundaries
+     * (top, bottom, left, right walls).
+     * 
+     * @param ball Reference to the game ball
+     * @param screenWidth Width of the game screen
+     * @param screenHeight Height of the game screen
+     * @return bool True if collision with wall occurred, false otherwise
+     */
+    bool detectWallCollision(const Ball& ball, float screenWidth, float screenHeight) const;
+};
+
+#endif // COLLISION_H

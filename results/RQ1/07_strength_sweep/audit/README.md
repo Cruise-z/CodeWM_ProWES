@@ -23,7 +23,7 @@ including the evaluator's documented timeout-success policy.
 The standalone `.txt` logs and their path/hash manifest are under
 `../point_logs_txt/`. The analysis table is `../data/watermark_points.csv`.
 The 58 normalized generation status JSON files and their packaged/raw-source
-hash manifest are under `../generation_status_json/`. Environment-specific
+hash manifest are under `../point_logs_txt/`. Environment-specific
 absolute source paths are omitted from the packaged JSON; these files are
 normalized status evidence, not byte-identical raw logs.
 For all 9,513 rows, the analysis `category` equals the directly classified

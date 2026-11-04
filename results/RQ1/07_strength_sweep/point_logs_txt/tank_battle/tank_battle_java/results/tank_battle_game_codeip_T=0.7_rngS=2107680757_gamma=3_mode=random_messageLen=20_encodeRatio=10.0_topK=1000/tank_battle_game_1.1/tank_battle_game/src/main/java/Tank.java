@@ -1,0 +1,73 @@
+/**
+ * Tank class represents a tank entity in the game.
+ * It handles tank movement and firing behavior.
+ */
+public class Tank {
+    // Tank properties
+    private int x;
+    private int y;
+    private int health;
+    
+    // Constants for tank movement
+    private static final int MOVE_DISTANCE = 10;
+    private static final int MAX_HEALTH = 100;
+
+    /**
+     * Constructor to create a new tank at specified position.
+     *
+     * @param x initial x coordinate
+     * @param y initial y coordinate
+     */
+    public Tank(int x, int y) {
+        this.x = x;
+        this.y = y;
+        this.health = MAX_HEALTH;
+    }
+
+    /**
+     * Moves the tank one step in its current direction.
+     * In a real implementation, this would consider direction and map boundaries.
+     */
+    public void move() {
+        // Simple movement - move right by default
+        this.x += MOVE_DISTANCE;
+    }
+
+    /**
+     * Fires a bullet from the tank.
+     * Returns a new bullet object if successful, null otherwise.
+     *
+     * @return Bullet object or null if no bullet can be fired
+     */
+    public Bullet fire() {
+        // Simple firing - create a bullet moving right from tank's position
+        return new Bullet(this.x, this.y);
+    }
+
+    /**
+     * Gets the current x coordinate of the tank.
+     *
+     * @return x coordinate
+     */
+    public int getX() {
+        return this.x;
+    }
+
+    /**
+     * Gets the current y coordinate of the tank.
+     *
+     * @return y coordinate
+     */
+    public int getY() {
+        return this.y;
+    }
+
+    /**
+     * Gets the current health of the tank.
+     *
+     * @return health value
+     */
+    public int getHealth() {
+        return this.health;
+    }
+}

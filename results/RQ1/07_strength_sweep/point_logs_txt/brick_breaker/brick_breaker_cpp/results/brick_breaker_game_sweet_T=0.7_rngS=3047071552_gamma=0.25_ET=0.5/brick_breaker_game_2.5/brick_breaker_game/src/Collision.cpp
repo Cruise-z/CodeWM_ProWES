@@ -1,0 +1,46 @@
+#include "Collision.h"
+#include "Ball.h"
+#include "Paddle.h"
+#include "Brick.h"
+
+// Detects collision between ball and paddle
+bool Collision::detect(const Ball& ball, const Paddle& paddle) const {
+    float ball_x = ball.getX();
+    float ball_y = ball.getY();
+    float ball_radius = ball.getRadius();
+    
+    float paddle_x = paddle.getX();
+    float paddle_y = paddle.getY();
+    float paddle_width = paddle.getWidth();
+    float paddle_height = paddle.getHeight();
+    
+    // Check if ball's center is within paddle's boundaries
+    bool x_collision = (ball_x + ball_radius >= paddle_x) && 
+                       (ball_x - ball_radius <= paddle_x + paddle_width);
+    
+    bool y_collision = (ball_y + ball_radius >= paddle_y) && 
+                       (ball_y - ball_radius <= paddle_y + paddle_height);
+    
+    return x_collision && y_collision;
+}
+
+// Detects collision between ball and brick
+bool Collision::detect(const Ball& ball, const Brick& brick) const {
+    float ball_x = ball.getX();
+    float ball_y = ball.getY();
+    float ball_radius = ball.getRadius();
+    
+    float brick_x = brick.getX();
+    float brick_y = brick.getY();
+    float brick_width = brick.getWidth();
+    float brick_height = brick.getHeight();
+    
+    // Check if ball's center is within brick's boundaries
+    bool x_collision = (ball_x + ball_radius >= brick_x) && 
+                       (ball_x - ball_radius <= brick_x + brick_width);
+    
+    bool y_collision = (ball_y + ball_radius >= brick_y) && 
+                       (ball_y - ball_radius <= brick_y + brick_height);
+    
+    return x_collision && y_collision;
+}

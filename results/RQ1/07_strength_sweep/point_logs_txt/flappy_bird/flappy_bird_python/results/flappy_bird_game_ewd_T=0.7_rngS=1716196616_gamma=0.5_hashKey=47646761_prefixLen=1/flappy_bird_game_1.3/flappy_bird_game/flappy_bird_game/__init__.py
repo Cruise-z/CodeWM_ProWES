@@ -1,0 +1,17 @@
+"""
+Public API for the Flappy Bird game implementation.
+This module exposes the core classes and functions for game usage and testing.
+"""
+
+from .bird import Bird
+from .pipe import Pipe
+from .game import Game
+from .collision import bird_hits_boundary, bird_hits_pipe
+
+__all__ = [
+    'Bird',
+    'Pipe',
+    'Game',
+    'bird_hits_boundary',
+    'bird_hits_pipe'
+]

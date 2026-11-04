@@ -72,7 +72,7 @@
     "manifest": "point_logs_txt/manifest.csv",
     "manifest_sha256": "16576e55d739df7ace0093e583160cdc46896ce7bb30798150dfd82d6ac6323d",
     "file_count": 9513,
-    "content": "Docker execution logs, not detector scores"
+    "content": "9,513 selected Docker evaluation logs; the shared directory also holds their generated repository snapshots and 58 Caro/Python generation-status records. Docker logs are not detector scores."
   },
   "caro_python_strength_states": {
     "table": "audit/caro_python_strength_states.csv",
@@ -92,8 +92,8 @@
       "generation_incomplete": 58,
       "docker_build_or_configuration": 155
     },
-    "generation_status_manifest": "generation_status_json/manifest.csv",
-    "generation_status_manifest_sha256": "0c08fc578d3f17b1d2c4ad55dd7725cb596715279a3206324c6dbd362c794124",
+    "generation_status_manifest": "point_logs_txt/generation_status_manifest.csv",
+    "generation_status_manifest_sha256": "924e03a294b9dcc1c1b0a234b389c038cdc529fa47fb0898926bbaa11a265759",
     "attempt_summary": "audit/caro_python_attempt_summary.csv",
     "strength_band_summary": "audit/caro_python_strength_band_summary.csv",
     "attempt_plot": "audit/caro_python_attempt_outcomes.pdf",
@@ -108,5 +108,15 @@
     "count": 302,
     "source": "all_classifiable_docker_logs_paper_outcome_rules",
     "master_table_sha256": "8a4de0b4afb5625389ca84078af4d25b58bc94169ea4a82ca9fabc0604a41b7c"
+  },
+  "repository_snapshots": {
+    "directory": "point_logs_txt",
+    "manifest": "point_logs_txt/repository_manifest.csv",
+    "manifest_sha256": "e66cc4cd8025838dbe8bfb9f940f8428e0e53691248f3e3b5833d21ee484bdea",
+    "docker_point_count": 9513,
+    "repository_file_count": 165756,
+    "source_archive_name": "project_level_completed.zip",
+    "source_archive_sha256": "0518941a51597c54dff697774f80180017a00c16e774932147e970f9cefee725",
+    "scope": "Only Docker-evaluated positive-strength points in the master; duplicate nested DTResults trees are omitted because selected evaluation.txt logs are packaged separately."
   }
 }

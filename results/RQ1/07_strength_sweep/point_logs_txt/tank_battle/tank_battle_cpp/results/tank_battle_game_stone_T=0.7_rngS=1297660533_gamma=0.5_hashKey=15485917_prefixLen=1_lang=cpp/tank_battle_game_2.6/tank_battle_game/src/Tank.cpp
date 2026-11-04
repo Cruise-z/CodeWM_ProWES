@@ -1,0 +1,44 @@
+/*
+ * Tank.cpp
+ * 
+ * This file implements the Tank class which represents a tank entity in the game.
+ */
+
+#include "Tank.h"
+#include "Projectile.h"
+#include <memory>
+
+/**
+ * @brief Construct a new Tank object
+ */
+Tank::Tank() {
+    // Constructor implementation
+}
+
+/**
+ * @brief Destroy the Tank object
+ */
+Tank::~Tank() {
+    // Destructor implementation
+}
+
+/**
+ * @brief Move the tank
+ * 
+ * This method moves the tank according to game rules.
+ */
+void Tank::move() {
+    // Tank movement logic would go here
+    // For now, keeping it simple as per the interface design
+}
+
+/**
+ * @brief Fire a projectile from the tank
+ * 
+ * This method creates and returns a new projectile.
+ * @return std::unique_ptr<Projectile> Pointer to the newly created projectile
+ */
+std::unique_ptr<Projectile> Tank::fire() {
+    // Create and return a new projectile
+    return std::make_unique<Projectile>();
+}

@@ -1,0 +1,71 @@
+"""
+A minimal headless demonstration of the Flappy Bird game mechanics.
+This file serves as the runtime entry point and provides a basic
+demonstration of the deterministic game behavior without GUI or real-time input.
+"""
+
+from flappy_bird_game.game import Game
+
+
+def main():
+    """Run a simple demonstration of the Flappy Bird game mechanics."""
+    # Initialize game with standard parameters
+    game = Game(
+        world_width=400,
+        world_height=600,
+        gravity=0.5,
+        pipe_speed=2.0
+    )
+    
+    # Add some pipes deterministically
+    game.add_pipe(x=300, width=50, gap_y=250, gap_size=150)
+    game.add_pipe(x=500, width=50, gap_y=200, gap_size=150)
+    game.add_pipe(x=700, width=50, gap_y=300, gap_size=150)
+    
+    print("Starting Flappy Bird demonstration...")
+    print(f"Initial state: {game.get_state()}")
+    
+    # Run a few steps to show the game mechanics
+    for step in range(10):
+        print(f"\nStep {step + 1}:")
+        
+        # Occasionally flap to demonstrate vertical movement
+        if step % 3 == 0:
+            game.flap()
+            print("  Bird flapped!")
+        
+        # Step the game forward
+        game.step()
+        
+        # Print current state
+        state = game.get_state()
+        print(f"  Bird position: ({game.bird.x:.1f}, {game.bird.y:.1f})")
+        print(f"  Bird velocity: {game.bird.vy:.1f}")
+        print(f"  Score: {state['score']}")
+        print(f"  Game state: {state['state']}")
+        
+        # Check if game is over
+        if state['state'] == 'game_over':
+            print("  Game Over!")
+            break
+    
+    # Reset and run another sequence
+    print("\nResetting game...")
+    game.reset()
+    print(f"After reset: {game.get_state()}")
+    
+    # Continue stepping until game completion
+    while game.get_state()['state'] == 'running':
+        game.step()
+        state = game.get_state()
+        print(f"  Position: ({game.bird.x:.1f}, {game.bird.y:.1f}), Score: {state['score']}")
+        
+        # Stop after a few more steps
+        if state['score'] >= 3:
+            break
+    
+    print(f"\nFinal state: {game.get_state()}")
+
+
+if __name__ == "__main__":
+    main()
