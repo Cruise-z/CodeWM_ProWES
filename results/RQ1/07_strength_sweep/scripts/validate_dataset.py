@@ -25,13 +25,16 @@ REQUIRED_COLUMNS = (
     "evaluation_log",
 )
 OUTCOMES = {"Pass", "BE", "TE", "RE"}
-VALID_CATEGORIES = OUTCOMES | {"Excluded"}
-VALID_SOURCES = {
-    "direct_log",
-    "excluded_by_batch_summary",
-    "no_batch_summary",
-}
+VALID_CATEGORIES = OUTCOMES
+VALID_SOURCES = {"direct_log"}
 RNG_SEED_RE = re.compile(r"(?:^|_)rngS=([^_]+)")
+PROJECT_NAME_RE = re.compile(r"^(.+)_(?:codeip|ewd|stone|sweet|waterfall|wllm)_T=")
+BATCH_LABELS = {
+    "BE": "[Build Error]",
+    "TE": "[Test Error]",
+    "RE": "[Runtime Error]",
+    "Pass": "[Pass]",
+}
 
 
 def sha256(path):
@@ -81,7 +84,7 @@ def main():
 
     category_counts = Counter(row["category"] for row in rows)
     source_counts = Counter(row["classification_source"] for row in rows)
-    if dict(category_counts) != metadata["category_counts"]:
+    if {**dict(category_counts), "Excluded": 0} != metadata["category_counts"]:
         errors.append(f"category counts differ: {dict(category_counts)}")
     if dict(source_counts) != metadata["classification_source_counts"]:
         errors.append(f"classification source counts differ: {dict(source_counts)}")
@@ -115,12 +118,8 @@ def main():
         if not RNG_SEED_RE.search(row["method_config"]):
             errors.append(f"missing rngS in method_config at CSV line {line_number}")
         source = row["classification_source"]
-        if source == "direct_log" and row["category"] != row["log_category"]:
+        if row["category"] != row["log_category"]:
             errors.append(f"direct log/category mismatch at CSV line {line_number}")
-        if source in {"excluded_by_batch_summary", "no_batch_summary"} and row["category"] != "Excluded":
-            errors.append(f"invalid excluded source at CSV line {line_number}")
-        if row["category"] == "Excluded" and source not in {"excluded_by_batch_summary", "no_batch_summary"}:
-            errors.append(f"invalid Excluded provenance at CSV line {line_number}")
         if source not in VALID_SOURCES:
             errors.append(f"invalid classification source at CSV line {line_number}: {source}")
 
@@ -272,9 +271,47 @@ def main():
                 or not any(file.get("truncated") is True for file in report["files"])):
             errors.append(f"Generation status disagrees with state: {label}")
 
+    grouped = {}
+    for row in rows:
+        key = (row["project"], row["language"], row["method_config"])
+        grouped.setdefault(key, Counter())[row["category"]] += 1
+    batch_meta = metadata["batch_summary_records"]
+    batch_paths = list((package_root / "data").rglob("*batch_summary_rngS=*.json"))
+    if len(batch_paths) != batch_meta["count"] or len(grouped) != batch_meta["count"]:
+        errors.append("Batch-summary count differs from classified parameter runs")
+    batch_keys = set()
+    for path in batch_paths:
+        relative = path.relative_to(package_root / "data")
+        if len(relative.parts) != 4:
+            errors.append(f"Unexpected batch-summary path: {relative}")
+            continue
+        project, language, config = relative.parts[:3]
+        key = (project, language, config)
+        if key in batch_keys or key not in grouped:
+            errors.append(f"Duplicated or unknown batch-summary group: {relative}")
+            continue
+        batch_keys.add(key)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        project_name = PROJECT_NAME_RE.match(config)
+        seed = RNG_SEED_RE.search(config)
+        if (project_name is None or seed is None or payload.get("project_name") != project_name.group(1)
+                or str(payload.get("rng_seed")) != seed.group(1) or payload.get("language") != language
+                or path.name != f"{project_name.group(1)}_batch_summary_rngS={seed.group(1)}.json"):
+            errors.append(f"Batch-summary identity differs from point group: {relative}")
+        expected_counts = {label: grouped[key][category] for category, label in BATCH_LABELS.items()}
+        if payload.get("counts") != expected_counts:
+            errors.append(f"Batch-summary outcomes differ from point logs: {relative}")
+        if (payload.get("source") != batch_meta["source"]
+                or payload.get("master_table_sha256") != metadata["master_table_sha256"]):
+            errors.append(f"Batch-summary provenance differs from master: {relative}")
+    if batch_keys != set(grouped):
+        errors.append("Some classified parameter runs have no batch summary")
+
     evaluated = sum(category_counts[category] for category in OUTCOMES)
     if evaluated != metadata["evaluated_row_count"]:
         errors.append(f"evaluated row count {evaluated} != {metadata['evaluated_row_count']}")
+    if metadata["excluded_row_count"] != 0 or evaluated != len(rows):
+        errors.append("The analysis must include every classified Docker log")
     if errors:
         print("Dataset validation failed:")
         for error in errors[:50]:
@@ -284,7 +321,7 @@ def main():
         raise SystemExit(1)
     print(
         f"Validation passed: {len(rows)} rows, {evaluated} evaluated outcomes, "
-        f"{category_counts['Excluded']} excluded points."
+        "all classified Docker logs included."
     )
 
 

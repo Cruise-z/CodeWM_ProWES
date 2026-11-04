@@ -16,10 +16,9 @@ point_logs_txt/manifest.csv        Point-to-log paths, provenance, sizes, hashes
 generation_status_json/           Normalized status evidence for 58
                                    generation-incomplete Caro/Python attempts
 audit/                             Direct-log input, classifier evidence,
-                                   exclusion keys, Caro strength states,
-                                   and all-attempt summaries
-scripts/build_log_based_master.py  Rebuild the master from log labels and exclusions
-scripts/rebuild_batch_summaries.py Rebuild 300 summaries from the master
+                                   Caro strength states and all-attempt summaries
+scripts/build_log_based_master.py  Rebuild the master from all log labels
+scripts/rebuild_batch_summaries.py Rebuild 302 summaries from the master
 scripts/audit_paper_outcomes.py    Inspect paper-defined terminal-stage evidence
 scripts/validate_dataset.py        Table integrity and schema checks
 scripts/compute_statistics.py      Derived applicability tables
@@ -31,11 +30,10 @@ SHA256SUMS                         File-integrity checksums
 
 ## Dataset scope and denominator
 
-The table has 9,513 selected positive-strength points from 302 parameter runs.
-Of these, 9,440 have an analysis outcome: 1,834 `Pass`, 4,955 `BE`, 2,495
-`TE`, and 156 `RE`. The other 73 rows are retained as `Excluded` and are absent
-from outcome denominators and figures. Their point keys and exclusion reason
-codes are in `audit/excluded_point_keys.csv`.
+The table has 9,513 positive-strength Docker evaluations from 302 parameter
+runs. All 9,513 enter the Docker-log outcome denominator and figures:
+1,848 `Pass`, 4,980 `BE`, 2,526 `TE`, and 159 `RE`. The presence or absence
+of an earlier batch aggregate does not determine point inclusion.
 
 For 20 Caro/Python batch configurations, the table contains 1,067 Docker-evaluated
 Caro/Python
@@ -53,11 +51,10 @@ Across all 1,200 Caro/Python positive-strength attempts, the ledger records
 differ from those of the Docker-log master, six tables, and 18 figures. Two
 additional all-attempt tables and one figure display the separate ledger.
 
-Use `category` for reported statistics and figures. For evaluated points it
-equals the outcome classified from the selected Docker log, retained in
-`log_category`. `Excluded` is an accounting status; its `log_category` still
-records what the selected log says. A changed generated response does not by
-itself establish successful or detectable watermark embedding.
+Use `category` for reported statistics and figures. It equals the outcome
+classified from the Docker log, retained in `log_category`, for every point.
+A changed generated response does not by itself establish successful or
+detectable watermark embedding.
 
 ## Outcome definitions
 
@@ -78,9 +75,6 @@ itself establish successful or detectable watermark embedding.
   because of timeout or process termination.
 - `RE` (Runtime Error): the project passes build and tests but fails during the
   short post-build execution check.
-- `Excluded`: a selected log omitted from the formal analysis cohort according
-  to `audit/excluded_point_keys.csv`. It is not an experimental outcome.
-
 The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 
 ## Master-table columns
@@ -94,8 +88,8 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 | `method_config` | Parameter-run directory name, including `rngS`. |
 | `strength` | Watermark strength for this point. |
 | `log_category` | Outcome classified directly from the selected `evaluation.log`. |
-| `category` | Outcome used in analysis, or `Excluded`. |
-| `classification_source` | `direct_log`, `excluded_by_batch_summary`, or `no_batch_summary`. |
+| `category` | Outcome used in analysis; equals `log_category`. |
+| `classification_source` | `direct_log` for every point. |
 | `embedded` | Table marker for a point with `DTResults`; not detector evidence. |
 | `evaluation_log` | Original path to the selected Docker log, relative to `project_level`. |
 
@@ -109,7 +103,7 @@ their LFS objects.
 
 ## Batch summaries
 
-The 300 packaged batch JSON files aggregate the eligible point outcomes under
+The 302 packaged batch JSON files aggregate all classified point outcomes under
 the paper's stage-based classification rules. Each JSON records its source and
 the SHA-256 digest of the master table used to rebuild it. Run
 `scripts/rebuild_batch_summaries.py` to reproduce their counts from the master.
@@ -136,8 +130,8 @@ Docker-log applicability tables and 18 Docker-log figures, plus two
 all-attempt tables and one all-attempt figure, into the
 `paper_reproduction/` tree.
 
-The `audit/direct_log_points.csv` and `audit/excluded_point_keys.csv` inputs
-are included in this package, so the master table can be reconstructed locally:
+The `audit/direct_log_points.csv` input is included in this package, so the
+master table can be reconstructed locally:
 
 ```bash
 python3 scripts/build_log_based_master.py --output /tmp/watermark_points.csv

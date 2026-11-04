@@ -14,7 +14,6 @@ including the evaluator's documented timeout-success policy.
 | --- | --- |
 | `direct_log_points.csv` | 9,513 point keys and outcomes read from the selected logs. |
 | `classification_audit.csv` | Per-log category, classifier evidence, size, and SHA-256. |
-| `excluded_point_keys.csv` | The 73 selected logs outside the formal analysis denominator, with reason codes. |
 | `caro_python_strength_states.csv` | All 1,220 Caro/Python strength states, including generation-incomplete attempts without a Docker log; `be_subtype` distinguishes the two `BE` stages. |
 | `caro_python_attempt_summary.csv` | Outcome and `BE` subtype totals across the 1,200 positive-strength Caro/Python attempts. |
 | `caro_python_strength_band_summary.csv` | All-attempt outcome and subtype totals by strength band. |
@@ -27,9 +26,8 @@ The 58 normalized generation status JSON files and their packaged/raw-source
 hash manifest are under `../generation_status_json/`. Environment-specific
 absolute source paths are omitted from the packaged JSON; these files are
 normalized status evidence, not byte-identical raw logs.
-For its 9,440 eligible rows, `category` equals the directly classified
-`log_category`; the other 73 rows have `category=Excluded` while retaining
-their log classification for inspection.
+For all 9,513 rows, the analysis `category` equals the directly classified
+`log_category`. Every classifiable Docker log enters the outcome denominator.
 
 From `results/RQ1/07_strength_sweep/`, reproduce the point table and batch
 summaries with:
@@ -41,7 +39,7 @@ python3 scripts/rebuild_batch_summaries.py
 python3 scripts/validate_dataset.py
 ```
 
-The 300 packaged batch JSON files derive their `counts` from the eligible
+The 302 packaged batch JSON files derive their `counts` from all classified
 rows of the Docker-log point table. Each records the master-table digest.
 The 20 Caro/Python batch JSON files also include `attempt_counts` and
 `be_subtype_counts` from the separate positive-strength state ledger. There,

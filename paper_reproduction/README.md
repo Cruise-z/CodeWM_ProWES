@@ -29,7 +29,7 @@ paper_reproduction/
 All committed files in these output directories are generated from the final
 released observations.
 
-The RQ1 applicability tables and figures use 9,440 eligible points with
+The RQ1 applicability tables and figures use all 9,513 points with
 selected Docker execution logs, classified by the paper's outcome rules.
 Caro/Python all-attempt summaries use a separate denominator of 1,200
 positive-strength attempts. The RQ1 applicability output therefore has eight

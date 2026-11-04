@@ -64,13 +64,12 @@ missing observation was synthesized.
 
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
   snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
-  selected per-point Docker evaluation logs, 300 log-derived batch summaries, four
+  selected per-point Docker evaluation logs, 302 log-derived batch summaries, four
   aggregate detectability logs, and reproducible derived tables/figures. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
-  for Caro/Python. Of
-  the applicability rows, 9,440 have a direct-log outcome and 73 are excluded
-  from the Docker-log analysis denominator. The separate Caro/Python ledger
+  for Caro/Python. All 9,513 applicability rows have a directly classified
+  Docker-log outcome and enter the Docker-log analysis denominator. The separate Caro/Python ledger
   accounts for 1,200 positive-strength attempts: 58
   generation-incomplete `BE`, 155 Docker build/configuration `BE`, 599 `TE`,
   313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
@@ -113,10 +112,10 @@ RQ1:
   accepted-run Stage-1 file-generation prompts with checkpoint/source hashes.
 - 88 baseline generation attempts: 42 accepted and 46 failed attempts.
 - 42 accepted canonical repositories and 42 successful same-seed/hash replays.
-- 9,513 selected applicability logs: 9,440 evaluated (1,834 `Pass`, 4,955
-  `BE`, 2,495 `TE`, 156 `RE`) and 73 explicitly excluded, across 302
+- 9,513 selected applicability logs: all evaluated (1,848 `Pass`, 4,980
+  `BE`, 2,526 `TE`, 159 `RE`), across 302
   parameter runs, including 1,067 Caro/Python logs.
-- 300 batch summaries derived from the paper-classified, eligible point logs;
+- 302 batch summaries derived from all classifiable point logs;
   each records the master-table digest used to calculate its Docker outcome
   counts. The 20 Caro/Python batch records also provide separate all-attempt
   `attempt_counts` and `be_subtype_counts`.

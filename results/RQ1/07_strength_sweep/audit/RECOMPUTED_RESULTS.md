@@ -5,15 +5,13 @@ The analysis contains 9,513 selected Docker execution logs. Each selected log is
 
 ## Docker-log outcome counts
 
-| Cohort | Selected logs | Evaluated | Pass | BE | TE | RE | Excluded | Pass / evaluated |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Other project/language combinations | 8,446 | 8,373 | 1,521 | 4,800 | 1,896 | 156 | 73 | 18.17% |
-| Caro/Python | 1,067 | 1,067 | 313 | 155 | 599 | 0 | 0 | 29.33% |
-| **All points** | **9,513** | **9,440** | **1,834** | **4,955** | **2,495** | **156** | **73** | **19.43%** |
+| Cohort | Docker logs | Pass | BE | TE | RE | Pass / Docker logs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Other project/language combinations | 8,446 | 1,535 | 4,825 | 1,927 | 159 | 18.17% |
+| Caro/Python | 1,067 | 313 | 155 | 599 | 0 | 29.33% |
+| **All points** | **9,513** | **1,848** | **4,980** | **2,526** | **159** | **19.43%** |
 
-The denominator is the 9,440 eligible points with Docker outcomes. The 73
-excluded points retain their logs and direct classifications but are outside
-the analysis denominator. These percentages describe Docker outcomes, not
+The denominator is all 9,513 classified Docker logs. These percentages describe Docker outcomes, not
 watermark detection or embedding success. A code change alone does not
 establish detectable watermark embedding.
 
@@ -48,7 +46,7 @@ normalized status evidence under `../generation_status_json/`.
 
 ## Batch records and derived outputs
 
-The 300 packaged batch JSON files contain `counts` aggregated from eligible
+The 302 packaged batch JSON files contain `counts` aggregated from all classified
 Docker-log points using the paper's outcome definitions. Each records the
 master-table SHA-256 digest. The 20 Caro/Python records additionally contain
 `attempt_counts` and `be_subtype_counts` from the 60 positive-strength states
@@ -63,11 +61,11 @@ method-by-language PDF figures and one Caro/Python all-attempt figure.
 | Method | Evaluated | Pass | Point-pooled pass rate |
 | --- | ---: | ---: | ---: |
 | CodeIP | 396 | 75 | 18.94% |
-| EWD | 3,109 | 559 | 17.98% |
-| STONE | 2,797 | 599 | 21.42% |
-| SWEET | 916 | 202 | 22.05% |
-| Waterfall | 913 | 173 | 18.95% |
-| WLLM | 1,309 | 226 | 17.27% |
+| EWD | 3,115 | 559 | 17.95% |
+| STONE | 2,830 | 600 | 21.20% |
+| SWEET | 927 | 202 | 21.79% |
+| Waterfall | 914 | 173 | 18.93% |
+| WLLM | 1,331 | 239 | 17.96% |
 
 Exact unrounded values and run-balanced summaries are in
 `paper_reproduction/tables/RQ1/applicability/summary_method.csv`.

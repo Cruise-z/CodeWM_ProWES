@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild Docker outcomes and available full-attempt batch summaries."""
+"""Rebuild one log-derived batch summary for every classified parameter run."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ LABELS = {
     "Pass": "[Pass]",
 }
 SEED = re.compile(r"(?:^|_)rngS=(\d+)")
+PROJECT_NAME = re.compile(r"^(?P<name>.+)_(?:codeip|ewd|stone|sweet|waterfall|wllm)_T=")
 
 
 def sha256(path: Path) -> str:
@@ -41,8 +42,6 @@ def main() -> None:
         rows = list(csv.DictReader(stream))
     grouped: dict[tuple[str, str, str], Counter[str]] = defaultdict(Counter)
     for row in rows:
-        if row["category"] == "Excluded":
-            continue
         if row["category"] not in LABELS:
             raise ValueError(f"Unexpected point outcome: {row['category']}")
         grouped[row["project"], row["language"], row["method_config"]][row["category"]] += 1
@@ -77,28 +76,39 @@ def main() -> None:
         raise ValueError("Expected 20 Caro/Python configurations with 60 positive strengths each")
 
     batch_paths = sorted(args.data.rglob("*batch_summary_rngS=*.json"))
-    if len(batch_paths) != 300 or len(grouped) != 300:
-        raise ValueError(f"Expected 300 batch records and groups; found {len(batch_paths)}, {len(grouped)}")
-    seen = set()
-    master_hash = sha256(args.master)
-    states_hash = sha256(args.states)
+    if len(grouped) != 302:
+        raise ValueError(f"Expected 302 classified parameter runs; found {len(grouped)}")
+    existing: set[tuple[str, str, str]] = set()
     for path in batch_paths:
         relative = path.relative_to(args.data)
         if len(relative.parts) != 4:
             raise ValueError(f"Unexpected batch path: {relative}")
         project, language, config = relative.parts[:3]
         key = (project, language, config)
-        if key not in grouped or key in seen:
+        if key not in grouped or key in existing:
             raise ValueError(f"Missing or duplicated point group for {relative}")
-        seen.add(key)
-        current = json.loads(path.read_text(encoding="utf-8"))
+        existing.add(key)
         seed = SEED.search(config)
-        if seed is None or int(seed.group(1)) != current["rng_seed"] or language != current["language"]:
-            raise ValueError(f"Batch metadata does not match path: {relative}")
+        name = PROJECT_NAME.match(config)
+        if seed is None or name is None or relative.name != f"{name.group('name')}_batch_summary_rngS={seed.group(1)}.json":
+            raise ValueError(f"Batch path does not match the point configuration: {relative}")
+
+    master_hash = sha256(args.master)
+    states_hash = sha256(args.states)
+    for key in sorted(grouped):
+        project, language, config = key
+        seed = SEED.search(config)
+        if seed is None:
+            raise ValueError(f"Batch configuration has no rngS seed: {config}")
+        name = PROJECT_NAME.match(config)
+        if name is None:
+            raise ValueError(f"Batch configuration has no project name: {config}")
+        project_name = name.group("name")
+        path = args.data / project / language / config / f"{project_name}_batch_summary_rngS={seed.group(1)}.json"
         counts = grouped[key]
         payload = {
-            "project_name": current["project_name"],
-            "rng_seed": current["rng_seed"],
+            "project_name": project_name,
+            "rng_seed": int(seed.group(1)),
             "language": language,
             "counts": {
                 "[Build Error]": counts["BE"],
@@ -106,7 +116,7 @@ def main() -> None:
                 "[Runtime Error]": counts["RE"],
                 "[Pass]": counts["Pass"],
             },
-            "source": "selected_execution_logs_classified_by_paper_outcome_rules",
+            "source": "all_classifiable_docker_logs_paper_outcome_rules",
             "master_table_sha256": master_hash,
         }
         if project == "caro" and language == "python":
@@ -130,12 +140,11 @@ def main() -> None:
             }
             payload["attempt_source"] = "positive_strength_state_ledger"
             payload["attempt_ledger_sha256"] = states_hash
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if seen != set(grouped):
-        raise ValueError("Some final point groups have no batch record")
-    if {key[2] for key in seen if key[:2] == ("caro", "python")} != set(attempts):
+    if {key[2] for key in grouped if key[:2] == ("caro", "python")} != set(attempts):
         raise ValueError("Caro/Python attempt states do not match packaged batches")
-    print(f"Rebuilt {len(seen)} log-derived batch summaries from {len(rows)} selected points")
+    print(f"Rebuilt {len(grouped)} log-derived batch summaries from {len(rows)} classified Docker logs")
 
 
 if __name__ == "__main__":

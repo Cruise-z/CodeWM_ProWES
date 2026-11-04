@@ -200,9 +200,8 @@ def main() -> None:
             "Its directory path identifies the project, language, method configuration, "
             "strength, and evaluation run. `manifest.csv` maps every text file to its "
             "source log, point labels, byte count, and SHA-256 hash. `log_category` is the "
-            "direct outcome from the execution log; `category` is the analysis label, "
-            "which can be `Excluded` for a logged point that is omitted from the analysis "
-            "aggregates.\n\n"
+            "direct outcome from the execution log; `category` is the analysis label. "
+            "Every classified Docker log is included in the aggregates.\n\n"
             "The folder contains execution logs, not watermark detector score files. "
             "Unexecuted strengths have no evaluation log and are absent here.\n"
         )

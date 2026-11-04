@@ -27,14 +27,12 @@ epochs, interrupted migrations, and recovery utilities are not included.
 
 ## Strength sweep
 
-`07_strength_sweep/` contains 9,513 point rows, 300 log-derived batch summaries, and
+`07_strength_sweep/` contains 9,513 point rows, 302 log-derived batch summaries, and
 9,513 selected per-point Docker execution logs as `evaluation.txt`, with a
-path/hash manifest. Of the rows, 9,440 have a direct-log outcome (1,834
-`Pass`, 4,955 `BE`, 2,495 `TE`, and 156 `RE`); 73 remain explicitly
-`Excluded`. The logs include 1,067 Caro/Python points. The package includes
+path/hash manifest. All rows have a direct-log outcome (1,848
+`Pass`, 4,980 `BE`, 2,526 `TE`, and 159 `RE`). The logs include 1,067 Caro/Python points. The package includes
 classification auditing, validation, statistics, and plotting scripts. Batch
-outcome counts derive from the
-paper-classified eligible point logs.
+outcome counts derive from all classifiable point logs under the paper's stage rules.
 
 A separate Caro/Python ledger records all 1,200 positive-strength attempts
 at `δ=0.1,0.2,…,6.0`. Its end-to-end `BE` category includes 58

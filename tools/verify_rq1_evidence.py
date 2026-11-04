@@ -429,22 +429,28 @@ def verify_applicability() -> dict[str, object]:
     assert len(rows) == metadata["row_count"] == 9513
     assert categories == Counter(metadata["category_counts"])
     assert len(runs) == metadata["parameter_run_count"] == 302
-    assert sum(value for key, value in categories.items() if key != "Excluded") == 9440
-    assert categories["Excluded"] == 73
+    assert categories == Counter({"Pass": 1848, "BE": 4980, "TE": 2526, "RE": 159})
+    assert categories["Excluded"] == 0
+    assert metadata["evaluated_row_count"] == len(rows)
+    assert metadata["excluded_row_count"] == 0
+    assert metadata["classification_source_counts"] == {"direct_log": len(rows)}
+    assert all(
+        row["category"] == row["log_category"]
+        and row["classification_source"] == "direct_log"
+        for row in rows
+    )
     assert all(
         float(row["strength"]) <= 6.0
         for row in rows
         if row["project"] == "caro" and row["language"] == "python"
     )
     batch_summaries = list((package / "data").rglob("*batch_summary*.json"))
-    assert len(batch_summaries) == 300
+    assert len(batch_summaries) == 302
     grouped = {}
     for row in rows:
-        if row["category"] == "Excluded":
-            continue
         key = (row["project"], row["language"], row["method_config"])
         grouped.setdefault(key, Counter())[row["category"]] += 1
-    assert len(grouped) == 300
+    assert len(grouped) == 302
     state_ledger = package / "audit" / "caro_python_strength_states.csv"
     states = csv_rows(state_ledger)
     assert len(states) == 1220
@@ -497,7 +503,7 @@ def verify_applicability() -> dict[str, object]:
         assert len(relative) == 4
         key = tuple(relative[:3])
         summary = json.loads(path.read_text(encoding="utf-8"))
-        assert summary["source"] == "selected_execution_logs_classified_by_paper_outcome_rules"
+        assert summary["source"] == "all_classifiable_docker_logs_paper_outcome_rules"
         assert summary["master_table_sha256"] == metadata["master_table_sha256"]
         expected = grouped[key]
         assert summary["counts"] == {

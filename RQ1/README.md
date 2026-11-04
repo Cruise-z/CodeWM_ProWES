@@ -29,8 +29,8 @@ architectures without duplicating them.
 
 The result evidence under `../results/RQ1/` includes 88 baseline attempts, 42
 accepted repository snapshots, 42 verified replays, 9,513 point-level
-applicability rows (9,440 evaluated and 73 excluded), 9,513 selected Docker
-evaluation logs, 300 log-derived batch summaries, a separate Caro/Python
+applicability rows (all evaluated), 9,513 selected Docker
+evaluation logs, 302 log-derived batch summaries, a separate Caro/Python
 ledger for 1,200 Caro/Python positive-strength attempts, four aggregate detectability
 logs, and the corresponding audit/analysis scripts. The attempt ledger
 distinguishes 58 generation-incomplete `BE` states from 155 Docker
