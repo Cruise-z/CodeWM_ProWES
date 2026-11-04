@@ -18,7 +18,7 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parents[1]
 METHODS = ("codeip", "ewd", "stone", "sweet", "waterfall", "wllm")
-BANDS = tuple((start, start + 29) for start in (1, 31, 61, 91, 121))
+BANDS = tuple((start, start + 29) for start in (1, 31))
 COUNT_COLUMNS = (
     "total_attempts", "generation_complete", "docker_tested", "Pass", "BE",
     "BE_generation_incomplete", "BE_docker_build_or_configuration", "TE",
@@ -50,7 +50,7 @@ def tenth(value: str) -> int:
     if scaled != scaled.to_integral_value():
         raise ValueError(f"Strength is not on the 0.1 grid: {value}")
     index = int(scaled)
-    if not 1 <= index <= 150:
+    if not 1 <= index <= 60:
         raise ValueError(f"Not a positive study strength: {value}")
     return index
 

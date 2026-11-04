@@ -63,21 +63,22 @@ missing observation was synthesized.
 ## Scope and important boundaries
 
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
-  snapshots, 42 verified replays, 9,777 point-level applicability rows, 9,777
+  snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
   selected per-point Docker evaluation logs, 300 log-derived batch summaries, four
   aggregate detectability logs, and reproducible derived tables/figures. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
   for Caro/Python. Of
-  the applicability rows, 9,704 have a direct-log outcome and 73 are excluded
-  from the Docker-log analysis denominator. A separate Caro/Python ledger
-  accounts for all 3,000 positive-strength attempts: 1,486 generation-incomplete
-  `BE`, 328 Docker build/configuration `BE`, 674 `TE`, 329 `Pass`, and 183
-  unchanged or skipped states without an evaluated outcome. The 1,486
+  the applicability rows, 9,440 have a direct-log outcome and 73 are excluded
+  from the Docker-log analysis denominator. The separate Caro/Python ledger
+  accounts for 1,200 positive-strength attempts: 58
+  generation-incomplete `BE`, 155 Docker build/configuration `BE`, 599 `TE`,
+  313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
   generation-incomplete states have normalized status evidence but no Docker
   evaluation log. The strength-sweep results lack generated
-  repository snapshots for each strength; the detectability bundle lacks
-  per-sample detector scores. The Docker execution logs are not detector
+  repository snapshots for each strength; the historical detectability table lacks
+  its full per-sample detector scores, although original inputs and a
+  score-preserving runner are included. The Docker execution logs are not detector
   scores. The manuscript's complete-trajectory Table V cannot be recalculated
   from the selected Docker logs or the attempt ledger alone.
 - RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
@@ -99,7 +100,7 @@ missing observation was synthesized.
 
 Eight `models_best.pt` files are tracked with Git LFS. Together they are about
 4.3 GB and are the exact checkpoints used for final RQ2 detection. Eight large
-RQ1 point evaluation logs also use Git LFS; the other 9,769 point logs are
+RQ1 point evaluation logs also use Git LFS; the other 9,505 point logs are
 ordinary Git files. Reviewers who only need the reported tables can skip LFS
 checkout and use the already released statistics. Checkpoint verification,
 detector reruns, and complete point-log inspection require the LFS objects.
@@ -112,15 +113,15 @@ RQ1:
   accepted-run Stage-1 file-generation prompts with checkpoint/source hashes.
 - 88 baseline generation attempts: 42 accepted and 46 failed attempts.
 - 42 accepted canonical repositories and 42 successful same-seed/hash replays.
-- 9,777 selected applicability logs: 9,704 evaluated (1,850 `Pass`, 5,128
-  `BE`, 2,570 `TE`, 156 `RE`) and 73 explicitly excluded, across 302
-  parameter runs, including 1,331 Caro/Python logs.
+- 9,513 selected applicability logs: 9,440 evaluated (1,834 `Pass`, 4,955
+  `BE`, 2,495 `TE`, 156 `RE`) and 73 explicitly excluded, across 302
+  parameter runs, including 1,067 Caro/Python logs.
 - 300 batch summaries derived from the paper-classified, eligible point logs;
   each records the master-table digest used to calculate its Docker outcome
   counts. The 20 Caro/Python batch records also provide separate all-attempt
   `attempt_counts` and `be_subtype_counts`.
-- The Caro/Python state ledger covers 20 baselines and 3,000 positive-strength
-  attempts; normalized status JSON and a hash manifest support the 1,486
+- The Caro/Python state ledger covers 20 baselines and 1,200 positive-strength
+  attempts; normalized status JSON and a hash manifest support the 58
   generation-incomplete records.
 - Four detectability repositories, five methods, 20 positive/20 negative
   samples at each of four strengths, and 120 audited numeric table cells with

@@ -31,13 +31,13 @@ def main() -> None:
 
     with args.input.open(newline="", encoding="utf-8") as handle:
         rows = [row for row in csv.DictReader(handle) if row["method"] == "All"]
-    if len(rows) != 5:
-        raise ValueError(f"Expected five aggregate strength bands, found {len(rows)}")
+    if len(rows) != 2:
+        raise ValueError(f"Expected two aggregate strength bands, found {len(rows)}")
     labels = [row["strength_band"] for row in rows]
-    if len(set(labels)) != 5:
+    if len(set(labels)) != 2:
         raise ValueError("Strength-band labels are duplicated")
     totals = [int(row["total_attempts"]) for row in rows]
-    if sum(totals) != 3000 or any(total != 600 for total in totals):
+    if sum(totals) != 1200 or any(total != 600 for total in totals):
         raise ValueError(f"Unexpected strength-band coverage: {totals}")
     if any(int(row["RE"]) for row in rows):
         raise ValueError("RE is nonzero; update this figure's segment specification")

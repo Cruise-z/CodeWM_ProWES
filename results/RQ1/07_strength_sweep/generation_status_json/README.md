@@ -1,6 +1,6 @@
 # Caro/Python generation status evidence
 
-This directory contains one normalized status JSON file for each of the 1,486
+This directory contains one normalized status JSON file for each of the 58
 positive-strength Caro/Python attempts that ended before a complete project
 was available for Docker evaluation. The matching rows in
 `../audit/caro_python_strength_states.csv` have `category=BE`,

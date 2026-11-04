@@ -95,7 +95,7 @@ def main() -> None:
         help="Complete source ZIP containing project_level/<selected evaluation.log>",
     )
     parser.add_argument("--output", type=Path, default=SWEEP / "point_logs_txt")
-    parser.add_argument("--expected-count", type=int, default=9777)
+    parser.add_argument("--expected-count", type=int, default=9513)
     parser.add_argument(
         "--refresh-manifest", action="store_true",
         help="Verify existing evaluation.txt files and update metadata without copying logs",

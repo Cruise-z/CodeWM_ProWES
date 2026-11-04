@@ -6,6 +6,7 @@ import json
 import math
 import re
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 from pathlib import PurePosixPath
 
@@ -161,8 +162,13 @@ def main():
     if len(state_keys) != len(set(state_keys)):
         errors.append("Duplicate Caro/Python strength state")
     state_configs = Counter(state["method_config"] for state in states)
-    if len(state_configs) != 20 or set(state_configs.values()) != {151}:
-        errors.append("Caro/Python state grid is not 20 configurations by 151 strengths")
+    if len(state_configs) != 20 or set(state_configs.values()) != {61}:
+        errors.append("Caro/Python state grid is not 20 configurations by 61 strengths")
+    expected_grid = {Decimal(index) / 10 for index in range(61)}
+    for config in state_configs:
+        actual_grid = {Decimal(state["strength"]) for state in states if state["method_config"] == config}
+        if actual_grid != expected_grid:
+            errors.append(f"Caro/Python strength grid differs from 0.0–6.0: {config}")
     positive_states = [state for state in states if state["positive"] == "True"]
     if len(positive_states) != state_meta["positive_strength_states"]:
         errors.append("Caro/Python positive strength-state count differs from metadata")
@@ -185,6 +191,8 @@ def main():
         row["evaluation_log"]: row for row in rows
         if row["project"] == "caro" and row["language"] == "python"
     }
+    if any(Decimal(row["strength"]) > 6 for row in caro_points.values()):
+        errors.append("Caro/Python point table contains strength above 6.0")
     tested_states = [
         state for state in states
         if state["positive"] == "True" and state["tested"] == "True"
@@ -228,6 +236,12 @@ def main():
         errors.append("Duplicate generation-status evidence path")
     if set(evidence_by_path) != {state["generation_evidence_json"] for state in generation_states}:
         errors.append("Generation-incomplete states do not match evidence manifest")
+    actual_evidence_paths = {
+        path.relative_to(package_root).as_posix()
+        for path in (package_root / "generation_status_json").rglob("generation_status.json")
+    }
+    if actual_evidence_paths != set(evidence_by_path):
+        errors.append("Packaged generation-status files do not match evidence manifest")
     for state in generation_states:
         label = f"{state['method_config']} {state['strength']}"
         if (state["category"] != "BE" or state["tested"] != "False"

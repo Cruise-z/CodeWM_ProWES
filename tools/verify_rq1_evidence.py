@@ -426,11 +426,16 @@ def verify_applicability() -> dict[str, object]:
         )
         for row in rows
     }
-    assert len(rows) == metadata["row_count"] == 9777
+    assert len(rows) == metadata["row_count"] == 9513
     assert categories == Counter(metadata["category_counts"])
     assert len(runs) == metadata["parameter_run_count"] == 302
-    assert sum(value for key, value in categories.items() if key != "Excluded") == 9704
+    assert sum(value for key, value in categories.items() if key != "Excluded") == 9440
     assert categories["Excluded"] == 73
+    assert all(
+        float(row["strength"]) <= 6.0
+        for row in rows
+        if row["project"] == "caro" and row["language"] == "python"
+    )
     batch_summaries = list((package / "data").rglob("*batch_summary*.json"))
     assert len(batch_summaries) == 300
     grouped = {}
@@ -442,9 +447,10 @@ def verify_applicability() -> dict[str, object]:
     assert len(grouped) == 300
     state_ledger = package / "audit" / "caro_python_strength_states.csv"
     states = csv_rows(state_ledger)
-    assert len(states) == 3020
+    assert len(states) == 1220
     positive_states = [state for state in states if state["positive"] == "True"]
-    assert len(positive_states) == 3000
+    assert len(positive_states) == 1200
+    assert all(float(state["strength"]) <= 6.0 for state in states)
     attempt_groups: dict[str, Counter[str]] = {}
     be_subtype_groups: dict[str, Counter[str]] = {}
     tested_counts: Counter[str] = Counter()
@@ -478,12 +484,12 @@ def verify_applicability() -> dict[str, object]:
             assert not state["be_subtype"]
         counts[category] += 1
     assert len(attempt_groups) == 20
-    assert all(sum(counts.values()) == 150 for counts in attempt_groups.values())
-    assert tested_counts == Counter({"BE": 328, "TE": 674, "Pass": 329})
-    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == 1486
-    assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == 328
-    assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == 183
-    assert sum(group["BE"] for group in attempt_groups.values()) == 1814
+    assert all(sum(counts.values()) == 60 for counts in attempt_groups.values())
+    assert tested_counts == Counter({"BE": 155, "TE": 599, "Pass": 313})
+    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == 58
+    assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == 155
+    assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == 75
+    assert sum(group["BE"] for group in attempt_groups.values()) == 213
     state_ledger_hash = sha256(state_ledger)
     attempt_batches = 0
     for path in batch_summaries:
@@ -546,7 +552,7 @@ def verify_applicability() -> dict[str, object]:
         "parameter_runs": len(runs),
         "batch_summaries": len(batch_summaries),
         "positive_attempt_states": len(positive_states),
-        "generation_stage_BE": 1486,
+        "generation_stage_BE": 58,
         "attempt_batches": attempt_batches,
         "checksums": verify_ledger(package, "SHA256SUMS"),
         "validator": completed.stdout.strip(),

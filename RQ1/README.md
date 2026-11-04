@@ -28,12 +28,12 @@ tree, so `python RQ1/source/reproduct/campaign.py status` recognizes all 42
 architectures without duplicating them.
 
 The result evidence under `../results/RQ1/` includes 88 baseline attempts, 42
-accepted repository snapshots, 42 verified replays, 9,777 point-level
-applicability rows (9,704 evaluated and 73 excluded), 9,777 selected Docker
+accepted repository snapshots, 42 verified replays, 9,513 point-level
+applicability rows (9,440 evaluated and 73 excluded), 9,513 selected Docker
 evaluation logs, 300 log-derived batch summaries, a separate Caro/Python
-ledger for 3,000 positive-strength attempts, four aggregate detectability
+ledger for 1,200 Caro/Python positive-strength attempts, four aggregate detectability
 logs, and the corresponding audit/analysis scripts. The attempt ledger
-distinguishes 1,486 generation-incomplete `BE` states from 328 Docker
+distinguishes 58 generation-incomplete `BE` states from 155 Docker
 build/configuration `BE` outcomes. Run
 `../paper_reproduction/reproduce_rq1.sh` to verify and regenerate the released
 outputs.

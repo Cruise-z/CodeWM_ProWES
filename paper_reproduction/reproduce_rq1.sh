@@ -56,7 +56,9 @@ cmp "$WORK/applicability_figures/caro_python_attempt_outcomes.pdf" \
 cp "$WORK/applicability_tables"/*.csv "$TABLES/applicability/"
 cp "$WORK/applicability_figures"/*.pdf "$FIGURES/applicability/"
 
-cp -a "$DET" "$WORK/Detectability"
+mkdir -p "$WORK/Detectability/scripts" "$WORK/Detectability/raw_logs"
+cp "$DET/scripts/build_detectability_table.py" "$WORK/Detectability/scripts/"
+cp "$DET/raw_logs/"*.txt "$WORK/Detectability/raw_logs/"
 python3 "$WORK/Detectability/scripts/build_detectability_table.py" >/dev/null
 cmp "$WORK/Detectability/derived/detectability_values.csv" \
   "$DET/derived/detectability_values.csv"

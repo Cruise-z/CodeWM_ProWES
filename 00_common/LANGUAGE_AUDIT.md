@@ -18,6 +18,9 @@ The check deliberately excludes these immutable evidence classes:
   its experiment-time patched copy under `RQ1/source/DT/codeGen/MetaGPT/`;
 - frozen auxiliary RAG/sweet-watermark snapshots under
   `RQ1/source/DT/codeGen/modelDeploy/RAG/`.
+- the source-frozen historical detector server under
+  `RQ1/08_detectability/historical_runtime/modelDeployer/`; its adjacent
+  launcher, provenance manifest, and reviewer instructions remain checked.
 
 Those files are provenance-bearing inputs or third-party/upstream snapshots.
 Some contain Chinese comments, strings, or original sample text. Translating
