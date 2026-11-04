@@ -582,11 +582,52 @@ def verify_detectability() -> dict[str, object]:
     assert table_check["checked_numeric_cells"] == 120
     assert table_check["mismatches"] == []
     assert len(list((package / "raw_logs").glob("*.txt"))) == 4
+    archive = package / "original_auroc" / "source" / "AUROC.zip"
+    imported = subprocess.run(
+        [
+            sys.executable,
+            str(package / "scripts" / "import_original_auroc.py"),
+            "--source",
+            str(archive),
+            "--verify",
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    recovered = json.loads(imported.stdout)
+    assert recovered["verified"] is True
+    assert recovered["complete_groups"] == 19
+    assert recovered["complete_rows"] == 1900
+    assert recovered["partial_snake_wllm_rows"] == 70
+    analysis = json.loads(
+        (package / "original_auroc" / "analysis" / "analysis_report.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert analysis["groups_complete"] == 19
+    assert analysis["sample_scores"] == 1900
+    assert analysis["scored_java_files_per_complete_sample"] == 1
+    assert analysis["artifact_auroc_cells_reconciled"] == 95
+    assert analysis["artifact_pooled_fnr5_cells_reconciled"] == 19
+    assert analysis["missing_groups"] == [
+        {
+            "project": "tiny_snake_game",
+            "method": "wllm",
+            "reason": "CSV and summary JSON unavailable; 70 partial sidecars disagree with aggregate log",
+        }
+    ]
     return {
         "runs": summary["n_runs"],
         "repositories": len(summary["repositories"]),
         "methods": len(summary["methods"]),
         "checked_table_cells": table_check["checked_numeric_cells"],
+        "raw_score_groups": recovered["complete_groups"],
+        "raw_score_rows": recovered["complete_rows"],
+        "raw_score_auroc_cells_reconciled": analysis["artifact_auroc_cells_reconciled"],
+        "raw_score_pooled_fnr5_cells_reconciled": analysis["artifact_pooled_fnr5_cells_reconciled"],
+        "partial_snake_wllm_rows_not_used": recovered["partial_snake_wllm_rows"],
         "checksums": verify_ledger(package, "SHA256SUMS.txt"),
     }
 

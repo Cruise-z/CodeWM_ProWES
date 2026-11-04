@@ -1,9 +1,20 @@
 {
   "artifact_name": "Detectability",
-  "artifact_version": "1.0",
+  "artifact_version": "1.1",
   "created_utc": "2026-09-15T17:19:36.236713+00:00",
-  "purpose": "Reproduce the requested per-strength detectability LaTeX table from four supplied execution logs.",
+  "purpose": "Reproduce the per-strength detectability table from four aggregate logs and preserve recovered original AUROC score evidence.",
   "source_log_count": 4,
+  "recovered_original_auroc": {
+    "source_archive": "original_auroc/source/AUROC.zip",
+    "source_archive_sha256": "fb5f82e54805af74333941d861bf685fa558b2ec18498959c9b19562a4b935f0",
+    "complete_project_method_groups": 19,
+    "complete_per_sample_scores": 1900,
+    "partial_group": "tiny_snake_game/wllm",
+    "partial_group_saved_points": 70,
+    "partial_group_missing_points": 30,
+    "coverage_report": "original_auroc/derived/coverage.json",
+    "raw_score_reconciliation": "original_auroc/derived/per_sample_file_scores.csv"
+  },
   "expected_runs": 20,
   "expected_repositories": [
     "Brick Breaker",

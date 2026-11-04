@@ -68,4 +68,12 @@ cp "$WORK/Detectability/derived/all_metrics_long.csv" "$TABLES/detectability/"
 cp "$WORK/Detectability/derived/detectability_values.csv" "$TABLES/detectability/"
 cp "$WORK/Detectability/tables/table_per_strength_auroc.tex" "$TABLES/detectability/"
 
-printf 'RQ1 reproduction complete: 42 Stage-0 prompts, 480 Stage-1 prompts, 3 baseline ledgers, 8 applicability tables, 19 applicability figures, and 3 detectability outputs.\n'
+python3 "$DET/original_auroc/scripts/analyze_historical_auroc.py" \
+  --out "$WORK/original_auroc" >/dev/null
+for name in score_distribution.csv metrics_with_uncertainty.csv \
+  macro_metrics_with_uncertainty.csv per_file_vs_repository.csv \
+  analysis_report.json; do
+  cmp "$WORK/original_auroc/$name" "$DET/original_auroc/analysis/$name"
+done
+
+printf 'RQ1 reproduction complete: 42 Stage-0 prompts, 480 Stage-1 prompts, 3 baseline ledgers, 8 applicability tables, 19 applicability figures, 3 aggregate detectability outputs, and 19 raw-score AUROC groups.\n'

@@ -3,11 +3,15 @@
 Detector implementations are under
 `../source/DT/codeGen/modelDeploy/modelDeployer/libWM/`. Four aggregate source
 logs and their historical AUROC/FNR table are under
-`../../results/RQ1/08_detectability/`. Those historical logs lack per-sample
-and per-file scores. The new evidence runner and analysis scripts are
+`../../results/RQ1/08_detectability/`. The recovered
+[`original_auroc` evidence](../../results/RQ1/08_detectability/original_auroc/README.md)
+adds original per-sample scores and detector payloads for 19 of 20
+project-method groups. The Snake Game/WLLM CSV is missing, and its remaining
+70 snapshots do not reproduce its historical aggregate log. The high-resolution
+RDSC scores were not recovered. The separate evidence runner and analysis scripts are
 `../../tools/run_rq1_detection_evidence.py` and
-`../../tools/analyze_rq1_detection.py`. New experimental values must be
-computed from the saved scores; the historical table is not a substitute.
+`../../tools/analyze_rq1_detection.py`. The original-score analysis is at
+`../../results/RQ1/08_detectability/original_auroc/analysis/`.
 
 ## Input and model identity
 
@@ -94,6 +98,7 @@ this runner because its generation dependency writes to a hard-coded shared
 MetaGPT workspace. This runner uses the artifact's configurable generation
 entry point with a dedicated project path and architecture snapshot.
 
-The complete 2,755-state AUROC/RDSC grid and two-worker resume procedure are
-documented in [CAMPAIGN.md](CAMPAIGN.md). The full campaign stages outside the
-artifact until its evidence and summary statistics are complete.
+The optional 2,755-state AUROC/RDSC rerun grid and resume procedure are
+documented in [CAMPAIGN.md](CAMPAIGN.md). That rerun is paused. Its outputs
+remain outside the artifact; the recovered original AUROC evidence above is
+the source for the currently released score distributions and intervals.

@@ -66,7 +66,8 @@ missing observation was synthesized.
   snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
   selected per-point Docker evaluation logs and their generated repository
   snapshots in a shared per-point directory, 302 log-derived batch summaries, four
-  aggregate detectability logs, and reproducible derived tables/figures. The
+  aggregate detectability logs, and 19 recovered complete AUROC score groups
+  with their original detector payloads and repository snapshots. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
   for Caro/Python. All 9,513 applicability rows have a directly classified
@@ -76,10 +77,14 @@ missing observation was synthesized.
   313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
   generation-incomplete states have normalized status evidence in the same
   point directory but no Docker evaluation log or complete repository snapshot.
-  The historical detectability table lacks
-  its full per-sample detector scores, although original inputs and a
-  score-preserving runner are included. The Docker execution logs are not detector
-  scores. The manuscript's complete-trajectory Table V still requires
+  The historical detectability table is independently verifiable from recovered
+  per-sample scores for 19 of its 20 project-method groups. The original
+  Snake Game/WLLM score CSV and 30 point snapshots are missing, and its
+  remaining 70 detector payloads disagree with the historical aggregate log;
+  RDSC high-resolution scores are also absent from this archive. The recovered
+  small-project snapshots follow the historical two-file generation protocol,
+  which differs from the manuscript's three-file Java testing interface. The
+  Docker execution logs are not detector scores. The manuscript's complete-trajectory Table V still requires
   full strength-state accounting beyond the Docker-evaluated snapshot set.
 - RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
@@ -125,7 +130,10 @@ RQ1:
   generation-incomplete records.
 - Four detectability repositories, five methods, 20 positive/20 negative
   samples at each of four strengths, and 120 audited numeric table cells with
-  zero mismatches.
+  zero mismatches against the historical aggregate logs. Separately, 1,900
+  original per-sample scores and detector payloads verify 95 AUROC cells and
+  19 pooled FNR5 cells across 19 complete groups; Snake Game/WLLM remains
+  aggregate-only.
 
 RQ2:
 

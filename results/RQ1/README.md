@@ -47,9 +47,17 @@ figures.
 
 ## Detectability
 
-`08_detectability/` contains the four released execution logs and the final
-per-strength AUROC, pooled AUROC, and FNR@5% FPR derivation. Its verification
-checks 120 numeric table cells with zero mismatches.
+`08_detectability/` contains the four released aggregate logs and the final
+per-strength AUROC, pooled AUROC, and FNR@5% FPR derivation. The recovered
+original AUROC archive adds 1,900 per-sample scores across 19 complete
+project-method groups, their original detector payloads and repository
+snapshots, score-distribution plots, and paired-seed uncertainty intervals.
+All 1,900 recovered scores agree with the corresponding payloads. Snake
+Game/WLLM lacks its original score CSV and 30 snapshots; its remaining 70
+payloads disagree with the old aggregate log, so its historical metrics and
+the four-project WLLM macro-average cannot be fully verified from raw scores.
+The archive does not contain RDSC per-strength scores or three-file Java
+protocol tests.
 
 ## Reproduce and verify
 
@@ -68,7 +76,8 @@ superseded calculation packages are intentionally omitted.
 The baseline qualification chain is complete. The strength-sweep evidence
 contains generated repository snapshots for all 9,513 Docker-evaluated
 positive-strength points. It does not supply a complete repository-and-Docker
-pair for every other strength state. The historical detectability table contains only
-aggregate logs; the complete cross-seed score dataset remains pending. The Docker logs
+pair for every other strength state. Nineteen of 20 historical detectability
+groups now have original per-sample scores and matching detector payloads; the
+Snake Game/WLLM group and RDSC raw trajectories remain incomplete. The Docker logs
 cannot be used as detector scores. These boundaries are not filled with
 inferred data.

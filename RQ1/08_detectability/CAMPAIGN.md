@@ -1,12 +1,16 @@
 # Small-project detector-score campaign
 
+This is an optional rerun procedure; its execution is currently paused. The
+recovered original AUROC archive under
+`../../results/RQ1/08_detectability/original_auroc/` supplies per-sample
+scores for 19 of 20 project-method groups. Its original CSVs confirm seeds
+`100..119` for those 19 groups; Snake Game/WLLM remains unverified.
+
 `campaign_design.json` fixes the four original Java inputs, five continuous
-detector methods, their parameters and score fields, the newly disclosed
-seeds, both strength grids, and the Qwen2.5 model identity. The AUROC grid has
-2,000 planned states (4 projects × 5 methods × 20 seeds × 5 strengths). The
-Flappy Bird RDSC grid has 755 states (5 methods × 151 strengths). The earlier
-aggregate logs do not prove the historical 20 seeds; `100..119` are the fixed
-seeds for this newly recorded campaign.
+detector methods, their parameters and score fields, the seeds, both strength
+grids, and the Qwen2.5 model identity. A full new AUROC grid would have 2,000
+states (4 projects × 5 methods × 20 seeds × 5 strengths). The Flappy Bird
+RDSC grid would have 755 states (5 methods × 151 strengths).
 
 The scheduler lives at `../../tools/run_rq1_detection_campaign.py`. By
 default it stages full campaign outputs in

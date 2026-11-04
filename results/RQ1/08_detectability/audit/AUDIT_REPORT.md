@@ -36,11 +36,12 @@ This identity is checked automatically by the reproduction script.
    points. Therefore FPR=5% corresponds to one false positive and is directly
    interpretable. Targets below 5% are necessarily coarse/discrete; they are not
    used in the requested table.
-5. This artifact reproduces reported point estimates from logs. It does not
-   reconstruct detector scores because the original per-sample CSV files referenced
-   in the logs were not supplied here. Consequently, score-level re-estimation or
-   bootstrap confidence intervals cannot be independently recomputed from these
-   four text logs alone.
+5. The four aggregate text logs alone reproduce point estimates but do not
+   expose detector scores. The recovered `original_auroc/` archive now supplies
+   original per-sample CSVs and detector payloads for 19 of 20 groups. Its
+   `analysis/` directory independently recomputes those groups and supplies
+   score distributions and paired-seed intervals. Snake Game/WLLM lacks its
+   original CSV, and its remaining raw payloads disagree with the old log.
 
 ## Reproduction
 
