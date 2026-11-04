@@ -1,0 +1,111 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_212422/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+In file included from /workspace/proj_20260611_212422/src/Rules.cpp:17:
+/workspace/proj_20260611_212422/include/Rules.h:59:55: error: ‘Food’ does not name a type
+   59 |   bool CheckFoodConsumption(const Snake& snake, const Food& food) const;
+      |                                                       ^~~~
+/workspace/proj_20260611_212422/include/Rules.h:75:50: error: ‘Food’ does not name a type
+   75 |   bool UpdateGameState(const Snake& snake, const Food& food, const Map& map, bool& game_over) const;
+      |                                                  ^~~~
+/workspace/proj_20260611_212422/src/Map.cpp: In member function ‘bool Map::IsValidPoint(const Point&) const’:
+/workspace/proj_20260611_212422/src/Map.cpp:37:11: error: invalid use of incomplete type ‘const struct Point’
+   37 |   return (point.x >= 0 && point.x < static_cast<int32_t>(width_) &&
+      |           ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Map.cpp:17:
+/workspace/proj_20260611_212422/include/Map.h:23:8: note: forward declaration of ‘struct Point’
+   23 | struct Point;
+      |        ^~~~~
+/workspace/proj_20260611_212422/src/Map.cpp:37:27: error: invalid use of incomplete type ‘const struct Point’
+   37 |   return (point.x >= 0 && point.x < static_cast<int32_t>(width_) &&
+      |                           ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Map.cpp:17:
+/workspace/proj_20260611_212422/include/Map.h:23:8: note: forward declaration of ‘struct Point’
+   23 | struct Point;
+      |        ^~~~~
+/workspace/proj_20260611_212422/src/Map.cpp:38:11: error: invalid use of incomplete type ‘const struct Point’
+   38 |           point.y >= 0 && point.y < static_cast<int32_t>(height_));
+      |           ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Map.cpp:17:
+/workspace/proj_20260611_212422/include/Map.h:23:8: note: forward declaration of ‘struct Point’
+   23 | struct Point;
+      |        ^~~~~
+/workspace/proj_20260611_212422/src/Map.cpp:38:27: error: invalid use of incomplete type ‘const struct Point’
+   38 |           point.y >= 0 && point.y < static_cast<int32_t>(height_));
+      |                           ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Map.cpp:17:
+/workspace/proj_20260611_212422/include/Map.h:23:8: note: forward declaration of ‘struct Point’
+   23 | struct Point;
+      |        ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260611_212422/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260611_212422/src/Rules.cpp:35:15: error: ‘const class Snake’ has no member named ‘GetBody’
+   35 |     if (snake.GetBody()[i] == head) {
+      |               ^~~~~~~
+/workspace/proj_20260611_212422/src/Rules.cpp: At global scope:
+/workspace/proj_20260611_212422/src/Rules.cpp:43:6: error: no declaration matches ‘bool Rules::CheckFoodConsumption(const Snake&, const Food&) const’
+   43 | bool Rules::CheckFoodConsumption(const Snake& snake, const Food& food) const {
+      |      ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Rules.cpp:17:
+/workspace/proj_20260611_212422/include/Rules.h:59:8: note: candidate is: ‘bool Rules::CheckFoodConsumption(const Snake&, const int&) const’
+   59 |   bool CheckFoodConsumption(const Snake& snake, const Food& food) const;
+      |        ^~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260611_212422/include/Rules.h:36:7: note: ‘class Rules’ defined here
+   36 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260611_212422/src/Rules.cpp:48:6: error: no declaration matches ‘bool Rules::UpdateGameState(const Snake&, const Food&, const Map&, bool&) const’
+   48 | bool Rules::UpdateGameState(const Snake& snake, const Food& food, const Map& map, bool& game_over) const {
+      |      ^~~~~
+In file included from /workspace/proj_20260611_212422/src/Rules.cpp:17:
+/workspace/proj_20260611_212422/include/Rules.h:75:8: note: candidate is: ‘bool Rules::UpdateGameState(const Snake&, const int&, const Map&, bool&) const’
+   75 |   bool UpdateGameState(const Snake& snake, const Food& food, const Map& map, bool& game_over) const;
+      |        ^~~~~~~~~~~~~~~
+/workspace/proj_20260611_212422/include/Rules.h:36:7: note: ‘class Rules’ defined here
+   36 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260611_212422/src/Food.cpp: In member function ‘Point Food::Generate(const Point&, const Point&, const Snake&)’:
+/workspace/proj_20260611_212422/src/Food.cpp:40:40: error: ‘const class Snake’ has no member named ‘GetBody’
+   40 |       for (const auto& segment : snake.GetBody()) {
+      |                                        ^~~~~~~
+/workspace/proj_20260611_212422/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260611_212422/src/Game.cpp:27:53: warning: narrowing conversion of ‘(((Game*)this)->Game::map_.Map::GetWidth() - 1)’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   27 |   food_.Generate(Point{0, 0}, Point{map_.GetWidth() - 1, map_.GetHeight() - 1}, snake_);
+      |                                     ~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260611_212422/src/Game.cpp:27:75: warning: narrowing conversion of ‘(((Game*)this)->Game::map_.Map::GetHeight() - 1)’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   27 |   food_.Generate(Point{0, 0}, Point{map_.GetWidth() - 1, map_.GetHeight() - 1}, snake_);
+      |                                                          ~~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260611_212422/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260611_212422/src/Game.cpp:50:57: warning: narrowing conversion of ‘(((Game*)this)->Game::map_.Map::GetWidth() - 1)’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   50 |       food_.Generate(Point{0, 0}, Point{map_.GetWidth() - 1, map_.GetHeight() - 1}, snake_);
+      |                                         ~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260611_212422/src/Game.cpp:50:79: warning: narrowing conversion of ‘(((Game*)this)->Game::map_.Map::GetHeight() - 1)’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   50 |       food_.Generate(Point{0, 0}, Point{map_.GetWidth() - 1, map_.GetHeight() - 1}, snake_);
+      |                                                              ~~~~~~~~~~~~~~~~~^~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

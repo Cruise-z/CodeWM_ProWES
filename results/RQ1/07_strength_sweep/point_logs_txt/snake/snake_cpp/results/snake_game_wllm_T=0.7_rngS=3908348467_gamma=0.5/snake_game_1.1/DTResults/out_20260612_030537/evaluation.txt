@@ -1,0 +1,169 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_030537/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260612_030537/src/Map.cpp:17:
+/workspace/proj_20260612_030537/include/Map.h:58:32: error: ‘Position’ does not name a type
+   58 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+/workspace/proj_20260612_030537/src/Map.cpp:53:33: error: ‘Position’ does not name a type
+   53 | bool Map::IsValidPosition(const Position& position) const {
+      |                                 ^~~~~~~~
+/workspace/proj_20260612_030537/src/Map.cpp: In member function ‘bool Map::IsValidPosition(const int&) const’:
+/workspace/proj_20260612_030537/src/Map.cpp:54:22: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   54 |     return (position.x >= 0 && position.x < static_cast<int16_t>(width_) &&
+      |                      ^
+/workspace/proj_20260612_030537/src/Map.cpp:54:41: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   54 |     return (position.x >= 0 && position.x < static_cast<int16_t>(width_) &&
+      |                                         ^
+/workspace/proj_20260612_030537/src/Map.cpp:55:22: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   55 |             position.y >= 0 && position.y < static_cast<int16_t>(height_));
+      |                      ^
+/workspace/proj_20260612_030537/src/Map.cpp:55:41: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   55 |             position.y >= 0 && position.y < static_cast<int16_t>(height_));
+      |                                         ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260612_030537/include/Rules.h:21,
+                 from /workspace/proj_20260612_030537/src/Rules.cpp:17:
+/workspace/proj_20260612_030537/include/Food.h:47:45: error: ‘Map’ does not name a type
+   47 |     void Generate(const Snake& snake, const Map& map);
+      |                                             ^~~
+In file included from /workspace/proj_20260612_030537/include/Game.h:21,
+                 from /workspace/proj_20260612_030537/src/Game.cpp:17:
+/workspace/proj_20260612_030537/include/Food.h:47:45: error: ‘Map’ does not name a type
+   47 |     void Generate(const Snake& snake, const Map& map);
+      |                                             ^~~
+In file included from /workspace/proj_20260612_030537/src/Food.cpp:17:
+/workspace/proj_20260612_030537/include/Food.h:47:45: error: ‘Map’ does not name a type
+   47 |     void Generate(const Snake& snake, const Map& map);
+      |                                             ^~~
+/workspace/proj_20260612_030537/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260612_030537/src/Rules.cpp:35:33: error: ‘const class Snake’ has no member named ‘GetBodyPositions’; did you mean ‘GetPosition’?
+   35 |     auto body_positions = snake.GetBodyPositions();
+      |                                 ^~~~~~~~~~~~~~~~
+      |                                 GetPosition
+/workspace/proj_20260612_030537/src/Rules.cpp: In member function ‘bool Rules::UpdateGameState(Snake&, Food&, const Map&) const’:
+/workspace/proj_20260612_030537/src/Rules.cpp:93:30: error: cannot convert ‘const Map’ to ‘const int&’
+   93 |         food.Generate(snake, map);
+      |                              ^~~
+      |                              |
+      |                              const Map
+In file included from /workspace/proj_20260612_030537/include/Rules.h:21,
+                 from /workspace/proj_20260612_030537/src/Rules.cpp:17:
+/workspace/proj_20260612_030537/include/Food.h:47:50: note:   initializing argument 2 of ‘void Food::Generate(const Snake&, const int&)’
+   47 |     void Generate(const Snake& snake, const Map& map);
+      |                                       ~~~~~~~~~~~^~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260612_030537/src/Food.cpp:38:47: error: ‘Map’ does not name a type
+   38 | void Food::Generate(const Snake& snake, const Map& map) {
+      |                                               ^~~
+/workspace/proj_20260612_030537/src/Food.cpp: In member function ‘void Food::Generate(const Snake&, const int&)’:
+/workspace/proj_20260612_030537/src/Food.cpp:44:51: error: request for member ‘GetWidth’ in ‘map’, which is of non-class type ‘const int’
+   44 |     std::uniform_int_distribution<> x_dist(0, map.GetWidth() - 1);
+      |                                                   ^~~~~~~~
+/workspace/proj_20260612_030537/src/Food.cpp:45:51: error: request for member ‘GetHeight’ in ‘map’, which is of non-class type ‘const int’
+   45 |     std::uniform_int_distribution<> y_dist(0, map.GetHeight() - 1);
+      |                                                   ^~~~~~~~~
+/workspace/proj_20260612_030537/src/Food.cpp:47:14: error: no matching function for call to ‘Position::Position()’
+   47 |     Position new_position;
+      |              ^~~~~~~~~~~~
+In file included from /workspace/proj_20260612_030537/include/Food.h:20,
+                 from /workspace/proj_20260612_030537/src/Food.cpp:17:
+/workspace/proj_20260612_030537/include/Snake.h:46:5: note: candidate: ‘Position::Position(int16_t, int16_t)’
+   46 |     Position(int16_t x, int16_t y) : x(x), y(y) {}
+      |     ^~~~~~~~
+/workspace/proj_20260612_030537/include/Snake.h:46:5: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260612_030537/include/Snake.h:36:8: note: candidate: ‘constexpr Position::Position(const Position&)’
+   36 | struct Position {
+      |        ^~~~~~~~
+/workspace/proj_20260612_030537/include/Snake.h:36:8: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260612_030537/include/Snake.h:36:8: note: candidate: ‘constexpr Position::Position(Position&&)’
+/workspace/proj_20260612_030537/include/Snake.h:36:8: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260612_030537/src/Food.cpp:55:17: error: request for member ‘IsValidPosition’ in ‘map’, which is of non-class type ‘const int’
+   55 |         if (map.IsValidPosition(new_position)) {
+      |                 ^~~~~~~~~~~~~~~
+/workspace/proj_20260612_030537/src/Food.cpp:58:46: error: ‘const class Snake’ has no member named ‘GetBodyPositions’; did you mean ‘GetPosition’?
+   58 |             for (const auto& segment : snake.GetBodyPositions()) {
+      |                                              ^~~~~~~~~~~~~~~~
+      |                                              GetPosition
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_030537/include/Snake.h:20,
+                 from /workspace/proj_20260612_030537/src/Snake.cpp:17:
+/usr/include/c++/11/bits/predefined_ops.h: In instantiation of ‘bool __gnu_cxx::__ops::_Iter_equals_val<_Value>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Value = const Position]’:
+/usr/include/c++/11/bits/stl_algobase.h:2069:14:   required from ‘_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, std::random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algobase.h:2114:23:   required from ‘_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algo.h:3884:28:   required from ‘_IIter std::find(_IIter, _IIter, const _Tp&) [with _IIter = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Tp = Position]’
+/workspace/proj_20260612_030537/src/Snake.cpp:113:29:   required from here
+/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for ‘operator==’ (operand types are ‘const Position’ and ‘const Position’)
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_030537/include/Snake.h:20,
+                 from /workspace/proj_20260612_030537/src/Snake.cpp:17:
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note: candidate: ‘template<class _IteratorL, class _IteratorR, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_IteratorL, _Container>&, const __gnu_cxx::__normal_iterator<_IteratorR, _Container>&)’
+ 1155 |     operator==(const __normal_iterator<_IteratorL, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_030537/include/Snake.h:20,
+                 from /workspace/proj_20260612_030537/src/Snake.cpp:17:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘const Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_IteratorL, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_030537/include/Snake.h:20,
+                 from /workspace/proj_20260612_030537/src/Snake.cpp:17:
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note: candidate: ‘template<class _Iterator, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_Iterator, _Container>&, const __gnu_cxx::__normal_iterator<_Iterator, _Container>&)’
+ 1163 |     operator==(const __normal_iterator<_Iterator, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_030537/include/Snake.h:20,
+                 from /workspace/proj_20260612_030537/src/Snake.cpp:17:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘const Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_Iterator, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260612_030537/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260612_030537/src/Game.cpp:63:36: error: cannot convert ‘Map’ to ‘const int&’
+   63 |             food_.Generate(snake_, map_);
+      |                                    ^~~~
+      |                                    |
+      |                                    Map
+In file included from /workspace/proj_20260612_030537/include/Game.h:21,
+                 from /workspace/proj_20260612_030537/src/Game.cpp:17:
+/workspace/proj_20260612_030537/include/Food.h:47:50: note:   initializing argument 2 of ‘void Food::Generate(const Snake&, const int&)’
+   47 |     void Generate(const Snake& snake, const Map& map);
+      |                                       ~~~~~~~~~~~^~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

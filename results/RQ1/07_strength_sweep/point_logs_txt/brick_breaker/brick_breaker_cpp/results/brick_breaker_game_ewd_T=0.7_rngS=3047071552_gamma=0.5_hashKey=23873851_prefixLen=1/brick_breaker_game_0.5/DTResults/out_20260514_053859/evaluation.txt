@@ -1,0 +1,95 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260514_053859/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+/workspace/proj_20260514_053859/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260514_053859/src/Collision.cpp:14:14: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   14 |         ball.kRadius_,
+      |              ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Brick&) const’:
+/workspace/proj_20260514_053859/src/Collision.cpp:26:14: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   26 |         ball.kRadius_,
+      |              ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp: In member function ‘bool Collision::detectWallCollision(const Ball&, float, float) const’:
+/workspace/proj_20260514_053859/src/Collision.cpp:36:28: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   36 |     if (ball.getX() - ball.kRadius_ <= 0 || ball.getX() + ball.kRadius_ >= screenWidth) {
+      |                            ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp:36:64: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   36 |     if (ball.getX() - ball.kRadius_ <= 0 || ball.getX() + ball.kRadius_ >= screenWidth) {
+      |                                                                ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp:40:28: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   40 |     if (ball.getY() - ball.kRadius_ <= 0 || ball.getY() + ball.kRadius_ >= screenHeight) {
+      |                            ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp:40:64: error: ‘constexpr const float Ball::kRadius_’ is private within this context
+   40 |     if (ball.getY() - ball.kRadius_ <= 0 || ball.getY() + ball.kRadius_ >= screenHeight) {
+      |                                                                ^~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:95:28: note: declared private here
+   95 |     static constexpr float kRadius_ = 10.0f;       ///< Ball radius for collision detection
+      |                            ^~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp: In member function ‘void Collision::handlePaddleCollision(Ball&, const Paddle&) const’:
+/workspace/proj_20260514_053859/src/Collision.cpp:56:36: error: ‘constexpr const float Ball::kDefaultSpeed_’ is private within this context
+   56 |     ball.setVelocity(offset * ball.kDefaultSpeed_, -ball.getVelocityY());
+      |                                    ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260514_053859/src/Collision.cpp:2:
+/workspace/proj_20260514_053859/include/Ball.h:94:28: note: declared private here
+   94 |     static constexpr float kDefaultSpeed_ = 2.0f;  ///< Default ball speed
+      |                            ^~~~~~~~~~~~~~
+/workspace/proj_20260514_053859/src/Collision.cpp: In member function ‘bool Collision::isCircleCollidingWithRect(float, float, float, float, float, float, float) const’:
+/workspace/proj_20260514_053859/src/Collision.cpp:75:27: error: ‘max’ is not a member of ‘std’
+   75 |     float closestX = std::max(rectX, std::min(circleX, rectX + rectWidth));
+      |                           ^~~
+/workspace/proj_20260514_053859/src/Collision.cpp:75:43: error: ‘min’ is not a member of ‘std’
+   75 |     float closestX = std::max(rectX, std::min(circleX, rectX + rectWidth));
+      |                                           ^~~
+/workspace/proj_20260514_053859/src/Collision.cpp:76:27: error: ‘max’ is not a member of ‘std’
+   76 |     float closestY = std::max(rectY, std::min(circleY, rectY + rectHeight));
+      |                           ^~~
+/workspace/proj_20260514_053859/src/Collision.cpp:76:43: error: ‘min’ is not a member of ‘std’
+   76 |     float closestY = std::max(rectY, std::min(circleY, rectY + rectHeight));
+      |                                           ^~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

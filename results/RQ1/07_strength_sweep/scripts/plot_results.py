@@ -33,7 +33,6 @@ STYLES = {
     "BE": {"marker": "^", "color": "#D36B5F", "label": "BE (Build Error)"},
     "TE": {"marker": "x", "color": "#6F7782", "label": "TE (Test Error)"},
     "RE": {"marker": "s", "color": "#8C78B8", "label": "RE (Runtime Error)"},
-    "Unknown": {"marker": "D", "color": "#333333", "label": "Unknown"},
 }
 AVERAGE_COLOR = "#1F5F57"
 
@@ -118,9 +117,9 @@ def plot_method_language(method, language, method_rows, output_dir, output_forma
         else:
             offsets = [-0.28 + index * 0.56 / (len(run_keys) - 1) for index in range(len(run_keys))]
         run_offsets = dict(zip(run_keys, offsets))
-        trajectory_word = "trajectory" if len(run_keys) == 1 else "trajectories"
+        run_word = "run" if len(run_keys) == 1 else "runs"
         project_labels.append(
-            f"{PROJECT_LABELS.get(project, project)}\n({len(run_keys)} {trajectory_word})"
+            f"{PROJECT_LABELS.get(project, project)}\n({len(run_keys)} {run_word})"
         )
 
         for offset in offsets:
@@ -177,12 +176,12 @@ def plot_method_language(method, language, method_rows, output_dir, output_forma
     method_label = METHOD_LABELS.get(method, method.upper())
     language_label = LANGUAGES.get(language, language.upper())
     axis.set_title(
-        f"{method_label} Results for {language_label} - Pooled Across Evaluated Trajectories",
+        f"{method_label} Results for {language_label} - Docker-Evaluated Strength Points",
         fontsize=16.5,
         fontweight="bold",
         pad=14,
     )
-    axis.set_xlabel("Project (evaluated trajectories separated horizontally)", labelpad=10)
+    axis.set_xlabel("Project (parameter runs separated horizontally)", labelpad=10)
     axis.set_ylabel("Watermark Strength (δ)", labelpad=9)
     axis.set_xticks(range(len(PROJECTS)), project_labels, rotation=17, ha="right", rotation_mode="anchor")
     axis.set_xlim(-0.5, len(PROJECTS) - 0.5)

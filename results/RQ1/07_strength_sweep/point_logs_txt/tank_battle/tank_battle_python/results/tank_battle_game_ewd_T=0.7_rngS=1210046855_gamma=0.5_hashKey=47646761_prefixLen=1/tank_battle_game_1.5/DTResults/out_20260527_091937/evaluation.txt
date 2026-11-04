@@ -1,0 +1,131 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+..F.F.F                                                                  [100%]
+=================================== FAILURES ===================================
+______________________________ test_tank_movement ______________________________
+
+    def test_tank_movement():
+        """Test basic tank movement functionality."""
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+    
+        # Store initial position
+>       initial_pos = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tests/test_main.py:44: AttributeError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection between tank and projectile."""
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+        projectile = Projectile(position=(20.0, 0.0), direction=0.0)
+    
+        collision_detector = Collision()
+    
+        # Should detect collision since distance is exactly 20 units (sum of radii)
+>       result = collision_detector.detect(tank, projectile)
+
+tests/test_main.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7fa3ce08fa60>
+tank = <tank_battle_game.tank.Tank object at 0x7fa3ce08f9d0>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7fa3ce08fa90>
+
+    def detect(self, tank: Tank, projectile: Projectile) -> bool:
+        """
+        Detect collision between tank and projectile.
+    
+        Args:
+            tank: The tank entity to check collision with
+            projectile: The projectile entity to check collision with
+    
+        Returns:
+            True if collision is detected, False otherwise
+        """
+        # Simple distance-based collision detection
+        # Calculate distance between tank and projectile
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:36: AttributeError
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test that all components work together in the game loop structure."""
+        # This test ensures that our core modules can be imported and instantiated
+        # as expected by the runtime bootstrap (Main.py)
+    
+        # Import all the modules that Main.py uses
+        from tank_battle_game.game import Game
+        from tank_battle_game.tank import Tank
+        from tank_battle_game.projectile import Projectile
+        from tank_battle_game.collision import Collision
+        from tank_battle_game.state import State
+    
+        # Create instances of all components
+        game = Game()
+        tank = Tank()
+        projectile = Projectile()
+        collision = Collision()
+        state = State()
+    
+        # Verify that all components exist and are of correct type
+        assert isinstance(game, Game)
+        assert isinstance(tank, Tank)
+        assert isinstance(projectile, Projectile)
+        assert isinstance(collision, Collision)
+        assert isinstance(state, State)
+    
+        # Verify that we can call methods on these components without errors
+        # This simulates what happens during the game loop
+        tank.move()
+        projectile.move()
+        projectile.activate((0.0, 0.0), 0.0)
+        projectile.move()
+        projectile.interact()
+    
+        # Verify that we can perform state updates
+        state.update()
+    
+        # Verify that we can perform collision detection
+>       collision.detect(tank, projectile)
+
+tests/test_main.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7fa3cdfc1a80>
+tank = <tank_battle_game.tank.Tank object at 0x7fa3cdfc17b0>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7fa3cdfc1cf0>
+
+    def detect(self, tank: Tank, projectile: Projectile) -> bool:
+        """
+        Detect collision between tank and projectile.
+    
+        Args:
+            tank: The tank entity to check collision with
+            projectile: The projectile entity to check collision with
+    
+        Returns:
+            True if collision is detected, False otherwise
+        """
+        # Simple distance-based collision detection
+        # Calculate distance between tank and projectile
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:36: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_tank_movement - AttributeError: 'Tank' object...
+FAILED tests/test_main.py::test_collision_detection - AttributeError: 'Tank' ...
+FAILED tests/test_main.py::test_runtime_wiring - AttributeError: 'Tank' objec...
+3 failed, 4 passed in 0.05s

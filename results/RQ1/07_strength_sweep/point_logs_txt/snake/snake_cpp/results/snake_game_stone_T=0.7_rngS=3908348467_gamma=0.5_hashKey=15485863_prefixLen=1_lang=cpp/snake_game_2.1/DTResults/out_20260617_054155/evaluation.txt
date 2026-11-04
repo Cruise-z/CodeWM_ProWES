@@ -1,0 +1,160 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260617_054155/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260617_054155/include/Map.h:6,
+                 from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Rules.h:4,
+                 from /workspace/proj_20260617_054155/src/Rules.cpp:1:
+/workspace/proj_20260617_054155/include/Food.h:8:5: error: ‘Position’ does not name a type
+    8 |     Position position_;
+      |     ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:18:5: error: ‘Position’ does not name a type
+   18 |     Position GetPosition() const;
+      |     ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:21:28: error: ‘Position’ does not name a type
+   21 |     void SetPosition(const Position& pos);
+      |                            ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Rules.h:4,
+                 from /workspace/proj_20260617_054155/src/Rules.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:19:21: error: ‘Snake’ does not name a type
+   19 |     void Draw(const Snake& snake, const Food& food) const;
+      |                     ^~~~~
+/workspace/proj_20260617_054155/include/Map.h:22:31: error: ‘Position’ does not name a type
+   22 |     bool IsWithinBounds(const Position& pos) const;
+      |                               ^~~~~~~~
+/workspace/proj_20260617_054155/include/Map.h:23:36: error: ‘Position’ does not name a type
+   23 |     bool IsCollisionWithWall(const Position& pos) const;
+      |                                    ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Map.h:6,
+                 from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Game.h:4,
+                 from /workspace/proj_20260617_054155/src/Game.cpp:1:
+/workspace/proj_20260617_054155/include/Food.h:8:5: error: ‘Position’ does not name a type
+    8 |     Position position_;
+      |     ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:18:5: error: ‘Position’ does not name a type
+   18 |     Position GetPosition() const;
+      |     ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:21:28: error: ‘Position’ does not name a type
+   21 |     void SetPosition(const Position& pos);
+      |                            ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Map.h:6,
+                 from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/src/Snake.cpp:1:
+/workspace/proj_20260617_054155/include/Food.h:8:5: error: ‘Position’ does not name a type
+    8 |     Position position_;
+      |     ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Game.h:4,
+                 from /workspace/proj_20260617_054155/src/Game.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:19:21: error: ‘Snake’ does not name a type
+   19 |     void Draw(const Snake& snake, const Food& food) const;
+      |                     ^~~~~
+/workspace/proj_20260617_054155/include/Map.h:22:31: error: ‘Position’ does not name a type
+   22 |     bool IsWithinBounds(const Position& pos) const;
+      |                               ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:18:5: error: ‘Position’ does not name a type
+   18 |     Position GetPosition() const;
+      |     ^~~~~~~~
+/workspace/proj_20260617_054155/include/Map.h:23:36: error: ‘Position’ does not name a type
+   23 |     bool IsCollisionWithWall(const Position& pos) const;
+      |                                    ^~~~~~~~
+/workspace/proj_20260617_054155/include/Food.h:21:28: error: ‘Position’ does not name a type
+   21 |     void SetPosition(const Position& pos);
+      |                            ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/src/Snake.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:19:21: error: ‘Snake’ does not name a type
+   19 |     void Draw(const Snake& snake, const Food& food) const;
+      |                     ^~~~~
+/workspace/proj_20260617_054155/include/Map.h:22:31: error: ‘Position’ does not name a type
+   22 |     bool IsWithinBounds(const Position& pos) const;
+      |                               ^~~~~~~~
+/workspace/proj_20260617_054155/include/Map.h:23:36: error: ‘Position’ does not name a type
+   23 |     bool IsCollisionWithWall(const Position& pos) const;
+      |                                    ^~~~~~~~
+In file included from /workspace/proj_20260617_054155/include/Food.h:4,
+                 from /workspace/proj_20260617_054155/src/Food.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:19:41: error: ‘Food’ does not name a type
+   19 |     void Draw(const Snake& snake, const Food& food) const;
+      |                                         ^~~~
+/workspace/proj_20260617_054155/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Food&) const’:
+/workspace/proj_20260617_054155/src/Rules.cpp:8:30: error: ‘const class Food’ has no member named ‘GetPosition’; did you mean ‘SetPosition’?
+    8 |     Position food_pos = food.GetPosition();
+      |                              ^~~~~~~~~~~
+      |                              SetPosition
+/workspace/proj_20260617_054155/src/Rules.cpp: In member function ‘bool Rules::CheckWallCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260617_054155/src/Rules.cpp:27:36: error: cannot convert ‘Position’ to ‘const int&’
+   27 |     return map.IsCollisionWithWall(head);
+      |                                    ^~~~
+      |                                    |
+      |                                    Position
+In file included from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Rules.h:4,
+                 from /workspace/proj_20260617_054155/src/Rules.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:23:46: note:   initializing argument 1 of ‘bool Map::IsCollisionWithWall(const int&) const’
+   23 |     bool IsCollisionWithWall(const Position& pos) const;
+      |                              ~~~~~~~~~~~~~~~~^~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260617_054155/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260617_054155/src/Game.cpp:20:19: error: cannot convert ‘Snake’ to ‘const int&’
+   20 |         map_.Draw(snake_, food_);
+      |                   ^~~~~~
+      |                   |
+      |                   Snake
+In file included from /workspace/proj_20260617_054155/include/Snake.h:5,
+                 from /workspace/proj_20260617_054155/include/Game.h:4,
+                 from /workspace/proj_20260617_054155/src/Game.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:19:28: note:   initializing argument 1 of ‘void Map::Draw(const int&, const Food&) const’
+   19 |     void Draw(const Snake& snake, const Food& food) const;
+      |               ~~~~~~~~~~~~~^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260617_054155/src/Game.cpp:16:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+/workspace/proj_20260617_054155/src/Food.cpp: In member function ‘void Food::Generate()’:
+/workspace/proj_20260617_054155/src/Food.cpp:13:58: error: ‘const int Map::WIDTH’ is private within this context
+   13 |     static std::uniform_int_distribution<> dis_x(0, Map::WIDTH - 1);
+      |                                                          ^~~~~
+In file included from /workspace/proj_20260617_054155/include/Food.h:4,
+                 from /workspace/proj_20260617_054155/src/Food.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:10:22: note: declared private here
+   10 |     static const int WIDTH = 20;
+      |                      ^~~~~
+/workspace/proj_20260617_054155/src/Food.cpp:14:58: error: ‘const int Map::HEIGHT’ is private within this context
+   14 |     static std::uniform_int_distribution<> dis_y(0, Map::HEIGHT - 1);
+      |                                                          ^~~~~~
+In file included from /workspace/proj_20260617_054155/include/Food.h:4,
+                 from /workspace/proj_20260617_054155/src/Food.cpp:1:
+/workspace/proj_20260617_054155/include/Map.h:11:22: note: declared private here
+   11 |     static const int HEIGHT = 20;
+      |                      ^~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

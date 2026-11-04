@@ -1,0 +1,109 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.F.F..                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_game_run_method_executes_without_error __________________
+
+    def test_game_run_method_executes_without_error():
+        """
+        Test that the Game.run() method executes without throwing exceptions.
+    
+        This is a basic smoke test to ensure the main game loop doesn't crash
+        on simple execution.
+        """
+        # Create a game instance
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+>           game.run()
+
+tests/test_main.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f75152b10f0>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the game flow by calling
+        the appropriate methods on game components in the correct order.
+        """
+        # Move the tank
+        self._tank.move()
+    
+        # Fire projectile from tank
+        self._tank.fire()
+    
+        # Move the projectile
+        self._projectile.move()
+    
+        # Interact with environment (e.g., hit targets)
+        self._projectile.interact()
+    
+        # Detect collisions
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank_position' and 'projectile_position'
+
+tank_battle_game/game.py:50: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run_method_executes_without_error():
+        """
+        Test that the Game.run() method executes without throwing exceptions.
+    
+        This is a basic smoke test to ensure the main game loop doesn't crash
+        on simple execution.
+        """
+        # Create a game instance
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: Collision.detect() missing 2 required positional arguments: 'tank_position' and 'projectile_position'
+
+tests/test_main.py:60: Failed
+___________________ test_projectile_movement_and_interaction ___________________
+
+    def test_projectile_movement_and_interaction():
+        """
+        Test that Projectile movement and interaction functionality works as expected.
+    
+        This test validates one small core rule: projectile movement and interaction behavior.
+        """
+        # Create a projectile at position (0, 0) moving in direction 0 at speed 2.0
+        projectile = Projectile(x=0.0, y=0.0, direction=0.0, speed=2.0)
+    
+        # Verify initial position and speed
+        assert projectile._x == 0.0
+        assert projectile._y == 0.0
+        assert projectile._speed == 2.0
+    
+        # Move the projectile
+        projectile.move(distance=3.0)
+    
+        # Verify updated position (should be moved by 0.6 in both directions due to speed 2.0)
+>       assert projectile._x == 0.6
+E       assert 0.6000000000000001 == 0.6
+E        +  where 0.6000000000000001 = <tank_battle_game.projectile.Projectile object at 0x7f751538c250>._x
+
+tests/test_main.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_method_executes_without_error - Fail...
+FAILED tests/test_main.py::test_projectile_movement_and_interaction - assert ...
+2 failed, 4 passed in 0.05s

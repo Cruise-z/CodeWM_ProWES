@@ -1,0 +1,316 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_175839/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/src/Food.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:32: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                ^~~~~~
+      |                                std::size_t
+In file included from /usr/include/c++/11/utility:68,
+                 from /workspace/proj_20260612_175839/include/Map.h:20,
+                 from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/src/Food.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/src/Food.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:40: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                        ^~~~~~
+      |                                        std::size_t
+In file included from /usr/include/c++/11/utility:68,
+                 from /workspace/proj_20260612_175839/include/Map.h:20,
+                 from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/src/Food.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/src/Food.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 1 is invalid
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                              ^
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 2 is invalid
+/workspace/proj_20260612_175839/include/Map.h:50:13: error: expected ‘)’ before ‘width’
+   50 |   Map(size_t width, size_t height);
+      |      ~      ^~~~~~
+      |             )
+/workspace/proj_20260612_175839/include/Map.h:66:3: error: ‘Dimensions’ does not name a type
+   66 |   Dimensions get_dimensions() const;
+      |   ^~~~~~~~~~
+/workspace/proj_20260612_175839/include/Map.h:78:3: error: ‘size_t’ does not name a type
+   78 |   size_t width_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <utility>
+  +++ |+#include <cstddef>
+   21 | 
+/workspace/proj_20260612_175839/include/Map.h:81:3: error: ‘size_t’ does not name a type
+   81 |   size_t height_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:81:3: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+In file included from /workspace/proj_20260612_175839/include/Rules.h:20,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/workspace/proj_20260612_175839/include/Snake.h:69:3: error: ‘size_t’ does not name a type
+   69 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:32: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                ^~~~~~
+      |                                std::size_t
+In file included from /usr/include/c++/11/utility:68,
+                 from /workspace/proj_20260612_175839/include/Map.h:20,
+                 from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:40: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                        ^~~~~~
+      |                                        std::size_t
+In file included from /usr/include/c++/11/utility:68,
+                 from /workspace/proj_20260612_175839/include/Map.h:20,
+                 from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 1 is invalid
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                              ^
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 2 is invalid
+/workspace/proj_20260612_175839/include/Map.h:50:13: error: expected ‘)’ before ‘width’
+   50 |   Map(size_t width, size_t height);
+      |      ~      ^~~~~~
+      |             )
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Rules.h:21,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:32: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                ^~~~~~
+      |                                std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_175839/include/Snake.h:20,
+                 from /workspace/proj_20260612_175839/include/Rules.h:20,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Rules.h:21,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:40: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                        ^~~~~~
+      |                                        std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_175839/include/Snake.h:20,
+                 from /workspace/proj_20260612_175839/include/Rules.h:20,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Rules.h:21,
+                 from /workspace/proj_20260612_175839/src/Rules.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 1 is invalid
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                              ^
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 2 is invalid
+/workspace/proj_20260612_175839/include/Map.h:50:13: error: expected ‘)’ before ‘width’
+   50 |   Map(size_t width, size_t height);
+      |      ~      ^~~~~~
+      |             )
+/workspace/proj_20260612_175839/include/Map.h:66:3: error: ‘Dimensions’ does not name a type
+   66 |   Dimensions get_dimensions() const;
+      |   ^~~~~~~~~~
+/workspace/proj_20260612_175839/include/Map.h:78:3: error: ‘size_t’ does not name a type
+   78 |   size_t width_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <utility>
+  +++ |+#include <cstddef>
+   21 | 
+/workspace/proj_20260612_175839/include/Map.h:81:3: error: ‘size_t’ does not name a type
+   81 |   size_t height_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:81:3: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+/workspace/proj_20260612_175839/include/Map.h:66:3: error: ‘Dimensions’ does not name a type
+   66 |   Dimensions get_dimensions() const;
+      |   ^~~~~~~~~~
+/workspace/proj_20260612_175839/include/Map.h:78:3: error: ‘size_t’ does not name a type
+   78 |   size_t width_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:1:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+  +++ |+#include <cstddef>
+    1 | /*
+/workspace/proj_20260612_175839/include/Map.h:81:3: error: ‘size_t’ does not name a type
+   81 |   size_t height_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:81:3: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+In file included from /workspace/proj_20260612_175839/src/Snake.cpp:17:
+/workspace/proj_20260612_175839/include/Snake.h:69:3: error: ‘size_t’ does not name a type
+   69 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260612_175839/include/Game.h:20,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/workspace/proj_20260612_175839/include/Snake.h:69:3: error: ‘size_t’ does not name a type
+   69 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Game.h:21,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:32: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                ^~~~~~
+      |                                std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_175839/include/Snake.h:20,
+                 from /workspace/proj_20260612_175839/include/Game.h:20,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Game.h:21,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:40: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                        ^~~~~~
+      |                                        std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260612_175839/include/Snake.h:20,
+                 from /workspace/proj_20260612_175839/include/Game.h:20,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+In file included from /workspace/proj_20260612_175839/include/Food.h:20,
+                 from /workspace/proj_20260612_175839/include/Game.h:21,
+                 from /workspace/proj_20260612_175839/src/Game.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 1 is invalid
+   35 |   using Dimensions = std::pair<size_t, size_t>;
+      |                                              ^
+/workspace/proj_20260612_175839/include/Map.h:35:46: error: template argument 2 is invalid
+/workspace/proj_20260612_175839/include/Map.h:50:13: error: expected ‘)’ before ‘width’
+   50 |   Map(size_t width, size_t height);
+      |      ~      ^~~~~~
+      |             )
+/workspace/proj_20260612_175839/include/Map.h:66:3: error: ‘Dimensions’ does not name a type
+   66 |   Dimensions get_dimensions() const;
+      |   ^~~~~~~~~~
+/workspace/proj_20260612_175839/include/Map.h:78:3: error: ‘size_t’ does not name a type
+   78 |   size_t width_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:1:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+  +++ |+#include <cstddef>
+    1 | /*
+/workspace/proj_20260612_175839/include/Map.h:81:3: error: ‘size_t’ does not name a type
+   81 |   size_t height_;
+      |   ^~~~~~
+/workspace/proj_20260612_175839/include/Map.h:81:3: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+/workspace/proj_20260612_175839/src/Snake.cpp:104:8: error: no declaration matches ‘size_t Snake::get_length() const’
+  104 | size_t Snake::get_length() const {
+      |        ^~~~~
+/workspace/proj_20260612_175839/src/Snake.cpp:104:8: note: no functions named ‘size_t Snake::get_length() const’
+In file included from /workspace/proj_20260612_175839/src/Snake.cpp:17:
+/workspace/proj_20260612_175839/include/Snake.h:29:7: note: ‘class Snake’ defined here
+   29 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260612_175839/src/Rules.cpp: In member function ‘bool Rules::check_collision(const Snake&, const Map&) const’:
+/workspace/proj_20260612_175839/src/Rules.cpp:48:23: error: ‘const class Snake’ has no member named ‘get_body’
+   48 |     auto body = snake.get_body();  // Assuming get_body() exists in Snake class
+      |                       ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260612_175839/src/Map.cpp: In constructor ‘Map::Map()’:
+/workspace/proj_20260612_175839/src/Map.cpp:25:14: error: class ‘Map’ does not have any field named ‘width_’
+   25 | Map::Map() : width_(20), height_(20) {}
+      |              ^~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp:25:26: error: class ‘Map’ does not have any field named ‘height_’
+   25 | Map::Map() : width_(20), height_(20) {}
+      |                          ^~~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp: At global scope:
+/workspace/proj_20260612_175839/src/Map.cpp:33:1: error: no declaration matches ‘Map::Map(size_t, size_t)’
+   33 | Map::Map(size_t width, size_t height) : width_(width), height_(height) {}
+      | ^~~
+In file included from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:29:7: note: candidates are: ‘constexpr Map::Map(Map&&)’
+   29 | class Map {
+      |       ^~~
+/workspace/proj_20260612_175839/include/Map.h:29:7: note:                 ‘constexpr Map::Map(const Map&)’
+/workspace/proj_20260612_175839/src/Map.cpp:25:1: note:                 ‘Map::Map()’
+   25 | Map::Map() : width_(20), height_(20) {}
+      | ^~~
+In file included from /workspace/proj_20260612_175839/src/Map.cpp:17:
+/workspace/proj_20260612_175839/include/Map.h:29:7: note: ‘class Map’ defined here
+   29 | class Map {
+      |       ^~~
+/workspace/proj_20260612_175839/src/Map.cpp: In member function ‘bool Map::is_within_bounds(const Position&) const’:
+/workspace/proj_20260612_175839/src/Map.cpp:44:43: error: ‘width_’ was not declared in this scope
+   44 |     return x >= 0 && x < static_cast<int>(width_) &&
+      |                                           ^~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp:45:43: error: ‘height_’ was not declared in this scope
+   45 |            y >= 0 && y < static_cast<int>(height_);
+      |                                           ^~~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp: At global scope:
+/workspace/proj_20260612_175839/src/Map.cpp:53:6: error: ‘Dimensions’ in ‘class Map’ does not name a type
+   53 | Map::Dimensions Map::get_dimensions() const {
+      |      ^~~~~~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp: In member function ‘void Map::draw() const’:
+/workspace/proj_20260612_175839/src/Map.cpp:65:40: error: ‘width_’ was not declared in this scope
+   65 |     std::cout << "Map dimensions: " << width_ << "x" << height_ << std::endl;
+      |                                        ^~~~~~
+/workspace/proj_20260612_175839/src/Map.cpp:65:57: error: ‘height_’ was not declared in this scope
+   65 |     std::cout << "Map dimensions: " << width_ << "x" << height_ << std::endl;
+      |                                                         ^~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

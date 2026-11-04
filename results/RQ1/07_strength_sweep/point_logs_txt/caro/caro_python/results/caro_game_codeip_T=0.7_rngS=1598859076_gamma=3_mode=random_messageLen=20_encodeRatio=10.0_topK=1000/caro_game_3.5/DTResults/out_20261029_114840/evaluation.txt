@@ -1,0 +1,144 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Verify that the canonical demo runs correctly and ends with X_WON."""
+        # The run_demo function is imported and executed
+        # We capture the result by checking the final game status
+        # Since the game is constructed with X as first player, and the canonical
+        # sequence results in an X win, we verify this
+        game = CaroGame(size=15, first_player=Player.X)
+    
+        # The moves from the canonical sequence
+        moves = [
+            (7, 3),  # X
+            (7, 4),  # O
+            (7, 5),  # X
+            (7, 6),  # O
+            (7, 7),  # X
+            (7, 8),  # O
+            (7, 9),  # X
+            (7, 10), # O
+            (7, 11)  # X (wins)
+        ]
+    
+        # Apply all moves
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Verify final game status is X_WON
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff31ffb5540>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff31ffb5540>> = <caro.game.CaroGame object at 0x7ff31ffb5540>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:40: AssertionError
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Verify validation precedence: GameOverError before any other checks."""
+        # First, create a game and make moves until it's over (X wins)
+        game = CaroGame(size=15, first_player=Player.X)
+    
+        # Make 8 moves to get close to victory
+        moves = [
+            (7, 3),
+            (7, 4),
+            (7, 5),
+            (7, 6),
+            (7, 7),
+            (7, 8),
+            (7, 9),
+            (7, 10)
+        ]
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Now try moving again - should raise GameOverError
+>       with pytest.raises(GameOverError):
+E       Failed: DID NOT RAISE <class 'caro.errors.GameOverError'>
+
+tests/test_main.py:63: Failed
+_________________________ test_canonical_nine_move_win _________________________
+
+    def test_canonical_nine_move_win():
+        """Verify that the canonical nine-move sequence results in an X win only on the 9th move."""
+        # Create a game and follow the exact canonical sequence step by step
+        game = CaroGame(size=15, first_player=Player.X)
+    
+        # The moves that constitute the canonical horizontal win setup:
+        # (7,3)-(7,4)-(7,5)-(7,6)-(7,7)-(7,8)-(7,9)-(7,10)-(7,11)
+        moves = [
+            (7, 3),  # X
+            (7, 4),  # O
+            (7, 5),  # X
+            (7, 6),  # O
+            (7, 7),  # X
+            (7, 8),  # O
+            (7, 9),  # X
+            (7, 10), # O
+            (7, 11)  # X (wins)
+        ]
+    
+        # Step through the sequence manually
+        # After 1st move: (7,3)
+        game.move(*moves[0])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 2nd move: (7,4)
+        game.move(*moves[1])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 3rd move: (7,5)
+        game.move(*moves[2])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 4th move: (7,6)
+        game.move(*moves[3])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 5th move: (7,7)
+        game.move(*moves[4])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 6th move: (7,8)
+        game.move(*moves[5])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 7th move: (7,9)
+        game.move(*moves[6])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 8th move: (7,10)
+        game.move(*moves[7])
+        assert game.status() == Status.IN_PROGRESS
+    
+        # After 9th move: (7,11) -- This should win!
+        game.move(*moves[8])
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff31ffb65f0>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff31ffb65f0>> = <caro.game.CaroGame object at 0x7ff31ffb65f0>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:149: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - AssertionError: assert <Stat...
+FAILED tests/test_main.py::test_validation_precedence - Failed: DID NOT RAISE...
+FAILED tests/test_main.py::test_canonical_nine_move_win - AssertionError: ass...
+3 failed, 2 passed in 0.05s

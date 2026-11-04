@@ -1,0 +1,128 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF..                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_snake_movement_and_growth ________________________
+
+    def test_snake_movement_and_growth():
+        """Test the core rule: snake moves and grows when eating food."""
+        # Initialize pygame for this test
+        pygame.init()
+    
+        try:
+            # Create a simple game for testing
+            game = Game(screen_width=400, screen_height=400, cell_size=20)
+    
+            # Get initial snake state
+            initial_segments = game._snake.segments
+            initial_length = len(initial_segments)
+    
+            # Simulate the snake eating food
+            # First, we need to move the snake so that it can potentially eat food
+            # We'll set up a scenario where the snake can eat food
+            original_head = game._snake.head
+            original_direction = game._snake._direction
+    
+            # Change direction to move toward the food
+            game._snake.change_direction((0, 1))  # Move down
+            game._snake.move()
+    
+            # Now simulate eating food
+            # We'll directly manipulate the game state to test the core rule
+            # Set food to the snake's new head position (this would normally happen in update_game_state)
+            old_head = game._snake.head
+            game._food._position = old_head
+    
+            # Check if collision detection recognizes food
+            collision_result = game._collision.check_collision(
+                snake_head=old_head,
+                food_position=game._food.position,
+                screen_width=game._screen_width,
+                screen_height=game._screen_height,
+                cell_size=game._cell_size,
+                snake_segments=game._snake.segments
+            )
+    
+            # Verify that the collision is detected as food
+            assert collision_result == "food"
+    
+            # Now test the actual game update when eating food
+            # Save current state
+            old_score = game._score
+            old_segments = game._snake.segments[:]
+    
+            # Perform the update (this simulates what happens when snake eats food)
+            game._update_game_state()
+    
+            # Check that score increased
+>           assert game._score == old_score + 1
+E           assert 0 == (0 + 1)
+E            +  where 0 = <python_snake_game.game.Game object at 0x7f64cb3bab60>._score
+
+tests/test_main.py:103: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test the core collision detection logic."""
+        # Initialize pygame for this test
+        pygame.init()
+    
+        try:
+            # Create a simple game for testing
+            game = Game(screen_width=400, screen_height=400, cell_size=20)
+    
+            # Test wall collision
+            # Set snake head to a position that would hit wall
+            game._snake._segments = [(0, 0)]  # Snake head at origin
+            game._snake._direction = (-1, 0)  # Moving left (should hit wall)
+    
+            collision_result = game._collision.check_collision(
+                snake_head=(0, 0),
+                food_position=(5, 5),
+                screen_width=game._screen_width,
+                screen_height=game._screen_height,
+                cell_size=game._cell_size,
+                snake_segments=[(0, 0)]
+            )
+    
+            # Should detect wall collision
+>           assert collision_result == "wall"
+E           AssertionError: assert 'none' == 'wall'
+E             - wall
+E             + none
+
+tests/test_main.py:142: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement_and_growth - assert 0 == (0 + 1)
+FAILED tests/test_main.py::test_collision_detection - AssertionError: assert ...
+2 failed, 3 passed in 1.69s

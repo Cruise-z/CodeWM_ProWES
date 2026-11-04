@@ -1,0 +1,88 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Collecting pytest==7.4.0 (from -r requirements.txt (line 2))
+  Downloading pytest-7.4.0-py3-none-any.whl.metadata (8.0 kB)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+Downloading pytest-7.4.0-py3-none-any.whl (323 kB)
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 7.4.3
+    Uninstalling pytest-7.4.3:
+      Successfully uninstalled pytest-7.4.3
+Successfully installed pytest-7.4.0
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_game_state_update ____________________________
+
+    def test_game_state_update():
+        """Test game state updates including collision handling."""
+        game = Game(10, 10)
+    
+        # Mock the pygame methods to avoid actual rendering
+        with patch('pygame.init'), \
+             patch('pygame.display.set_mode'), \
+             patch('pygame.time.Clock') as mock_clock, \
+             patch('pygame.event.get') as mock_events:
+    
+            # Setup mocks for events
+            mock_event = MagicMock()
+            mock_event.type = 256  # pygame.QUIT
+            mock_events.return_value = [mock_event]
+    
+            # Mock clock tick to avoid delays
+            mock_clock_instance = MagicMock()
+            mock_clock.return_value = mock_clock_instance
+    
+            # Run game for one iteration
+>           game.run_game()
+
+tests/test_main.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_snake_game/game.py:82: in run_game
+    self._draw(screen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f1853395f30>
+screen = <MagicMock name='set_mode()' id='139742452373376'>
+
+    def _draw(self, screen: pygame.Surface) -> None:
+        """
+        Draw the current game state to the screen.
+    
+        Args:
+            screen: Pygame surface to draw on.
+        """
+        # Fill the screen with black
+        screen.fill((0, 0, 0))
+    
+        # Draw the snake
+        snake_color = (0, 255, 0)  # Green
+        segment_size = (
+            self._screen_width // self._grid_width,
+            self._screen_height // self._grid_height
+        )
+    
+        for segment in self._snake.segments:
+            rect = pygame.Rect(
+                segment[0] * segment_size[0],
+                segment[1] * segment_size[1],
+                segment_size[0],
+                segment_size[1]
+            )
+>           pygame.draw.rect(screen, snake_color, rect)
+E           TypeError: argument 1 must be pygame.surface.Surface, not MagicMock
+
+python_snake_game/game.py:138: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_state_update - TypeError: argument 1 mus...
+1 failed, 5 passed in 0.11s

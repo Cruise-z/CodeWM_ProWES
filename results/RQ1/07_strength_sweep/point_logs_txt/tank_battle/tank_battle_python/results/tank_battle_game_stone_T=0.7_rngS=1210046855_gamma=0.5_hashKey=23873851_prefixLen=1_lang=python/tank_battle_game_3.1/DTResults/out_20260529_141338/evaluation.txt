@@ -1,0 +1,70 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.0.0->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.F                                                                  [100%]
+=================================== FAILURES ===================================
+____________________________ test_state_management _____________________________
+
+    def test_state_management() -> None:
+        """Test basic game state management functionality."""
+        state = State()
+    
+        # Test initial state
+        assert state.is_game_over() == False
+        assert state.get_score() == 0
+        assert state.get_tank_position() == (0.0, 0.0)
+        assert state.get_projectile_position() == (0.0, 0.0)
+    
+        # Test state update
+        state.update((1.0, 1.0), (2.0, 2.0))
+        assert state.get_tank_position() == (1.0, 1.0)
+        assert state.get_projectile_position() == (2.0, 2.0)
+        assert state.get_score() == 1
+    
+        # Test game over condition
+        state.initialize()  # Reset state
+        state.update((101.0, 0.0), (0.0, 0.0))  # Projectile x > 100.0
+>       assert state.is_game_over() == True
+E       assert False == True
+E        +  where False = is_game_over()
+E        +    where is_game_over = <tank_battle_game.state.State object at 0x7fb991d58d00>.is_game_over
+
+tests/test_main.py:117: AssertionError
+_____________________ test_main_function_handles_exception _____________________
+
+    def test_main_function_handles_exception() -> None:
+        """Test that main function handles exceptions properly."""
+        with patch('tank_battle_game.game.Game') as mock_game_class:
+            # Setup mock to raise an exception
+            mock_game_class.side_effect = Exception("Test exception")
+    
+            # Import and test main function
+            from Main import main
+            import io
+            import contextlib
+    
+            # Capture stderr output
+            stderr_capture = io.StringIO()
+            with contextlib.redirect_stderr(stderr_capture):
+                exit_code = main()
+    
+            # Verify expected behavior
+>           assert exit_code == 1
+E           assert 0 == 1
+
+tests/test_main.py:156: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_state_management - assert False == True
+FAILED tests/test_main.py::test_main_function_handles_exception - assert 0 == 1
+2 failed, 5 passed in 0.07s

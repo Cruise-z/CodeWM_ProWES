@@ -1,0 +1,41 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+......FF                                                                 [100%]
+=================================== FAILURES ===================================
+__________________________ test_main_function_success __________________________
+
+    def test_main_function_success():
+        """Test that the main function runs successfully."""
+        with patch('tank_battle_game.game.Game') as mock_game_class:
+            # Setup mock to return a successful game
+            mock_game_instance = mock_game_class.return_value
+            mock_game_instance.run.return_value = "success"
+    
+            # Call main function
+>           result = sys.modules[__name__].main()
+E           AttributeError: module 'test_main' has no attribute 'main'
+
+tests/test_main.py:131: AttributeError
+______________________ test_main_function_error_handling _______________________
+
+    def test_main_function_error_handling():
+        """Test that the main function handles exceptions correctly."""
+        with patch('tank_battle_game.game.Game', side_effect=Exception("Test error")):
+            # Call main function
+>           result = sys.modules[__name__].main()
+E           AttributeError: module 'test_main' has no attribute 'main'
+
+tests/test_main.py:142: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_success - AttributeError: modul...
+FAILED tests/test_main.py::test_main_function_error_handling - AttributeError...
+2 failed, 6 passed in 0.06s

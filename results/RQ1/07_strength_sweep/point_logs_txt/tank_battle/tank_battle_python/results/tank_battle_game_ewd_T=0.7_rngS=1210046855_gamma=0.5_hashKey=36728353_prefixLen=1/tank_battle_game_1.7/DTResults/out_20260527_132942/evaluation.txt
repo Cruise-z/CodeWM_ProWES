@@ -1,0 +1,65 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by running the game's run method."""
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+>           game.run()
+
+tests/test_main.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f8aac81e470>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the sequence of operations in each game tick,
+        including tank movement, firing, projectile movement, collision detection,
+        and state updates.
+        """
+        # In a real implementation, this would contain the actual game loop
+        # with timing control and event handling
+        self._tank.move()
+        self._tank.fire()
+        self._projectile.move()
+        self._projectile.interact()
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tank_battle_game/game.py:42: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by running the game's run method."""
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tests/test_main.py:96: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - Failed: Game.run() raised an...
+1 failed, 6 passed in 0.04s

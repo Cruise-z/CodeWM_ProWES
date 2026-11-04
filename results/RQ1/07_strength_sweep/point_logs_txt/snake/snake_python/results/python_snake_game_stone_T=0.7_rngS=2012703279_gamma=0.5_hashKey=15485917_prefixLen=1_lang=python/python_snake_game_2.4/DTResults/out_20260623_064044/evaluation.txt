@@ -1,0 +1,87 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F.F                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test that the snake can move in different directions."""
+        # Initialize pygame
+        pygame.init()
+    
+        try:
+            # Create a snake at position (100, 100)
+            snake = Snake(initial_position=(100, 100), initial_length=1)
+    
+            # Store initial head position
+            initial_head = snake.head
+    
+            # Move snake up
+            snake.change_direction((0, -1))
+            snake.move()
+    
+            # Check that head moved up
+>           assert snake.head[1] == initial_head[1] - 20  # Cell size is 20
+E           assert 99 == (100 - 20)
+
+tests/test_main.py:101: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+_____________________________ test_self_collision ______________________________
+
+    def test_self_collision():
+        """Test that self collision detection works correctly."""
+        # Initialize pygame
+        pygame.init()
+    
+        try:
+            # Create a snake that will collide with itself
+            snake = Snake(initial_position=(100, 100), initial_length=3)
+    
+            # Move the snake so that head touches middle segment
+            snake.change_direction((1, 0))  # Move right
+            snake.move()
+            snake.change_direction((0, 1))  # Move down
+            snake.move()
+    
+            # Check that self collision occurs
+            collision = Collision()
+            self_collision = collision.check_self_collision(snake)
+    
+            # Verify self collision is detected
+>           assert self_collision is True
+E           assert False is True
+
+tests/test_main.py:176: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement - assert 99 == (100 - 20)
+FAILED tests/test_main.py::test_self_collision - assert False is True
+2 failed, 3 passed in 1.58s

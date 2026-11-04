@@ -1,0 +1,49 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Ensure canonical moves result in horizontal win only on the ninth move."""
+        game = CaroGame(first_player=Player.X)
+        sequence = [
+            (7, 7),  # Move 1: X center
+            (7, 6),  # Move 2: O left of center
+            (7, 8),  # Move 3: X right of center
+            (7, 5),  # Move 4: O further left
+            (7, 9),  # Move 5: X further right
+            (7, 4),  # Move 6: O even more left
+            (7, 10), # Move 7: X even more right
+            (7, 3),  # Move 8: O even more left
+            # Move 9 will be the winning one
+            (7, 11)  # Move 9: X wins horizontally (8 consecutive)
+        ]
+    
+        for i, (row, col) in enumerate(sequence):
+            game.move(row, col)
+            # All previous moves before the ninth should keep the status IN_PROGRESS
+            # unless we are at the very last position which should result in X_WIN
+            current_status = game.status()
+            # The status should be IN_PROGRESS after first 8 moves, and X_WON after last
+            # So check that it's NOT X_WIN after first 8, and IS X_WIN after last
+>           assert current_status != Status.X_WON, f"After move {i+1} we shouldn't have a WIN state yet"
+E           AssertionError: After move 9 we shouldn't have a WIN state yet
+E           assert <Status.X_WON: 'X_WON'> != <Status.X_WON: 'X_WON'>
+E            +  where <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+1 failed, 5 passed in 0.05s

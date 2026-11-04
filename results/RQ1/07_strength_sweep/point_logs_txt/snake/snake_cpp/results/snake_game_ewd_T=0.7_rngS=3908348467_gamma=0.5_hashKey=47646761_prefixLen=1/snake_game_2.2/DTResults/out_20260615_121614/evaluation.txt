@@ -1,0 +1,58 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_121614/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+/workspace/proj_20260615_121614/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260615_121614/src/Game.cpp:39:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   39 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_game.dir/src/Main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260615_121614/tests/test_main.cpp: In function ‘void TestSnakeGrowthRule()’:
+/workspace/proj_20260615_121614/tests/test_main.cpp:45:23: error: no matching function for call to ‘Snake::Snake(<brace-enclosed initializer list>)’
+   45 |     Snake snake({5, 5});
+      |                       ^
+In file included from /workspace/proj_20260615_121614/include/Game.h:21,
+                 from /workspace/proj_20260615_121614/tests/test_main.cpp:17:
+/workspace/proj_20260615_121614/include/Snake.h:39:12: note: candidate: ‘Snake::Snake(const std::vector<std::pair<int, int> >&)’
+   39 |   explicit Snake(const std::vector<Point>& initial_body = {{0, 0}});
+      |            ^~~~~
+/workspace/proj_20260615_121614/include/Snake.h:39:44: note:   no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const std::vector<std::pair<int, int> >&’
+   39 |   explicit Snake(const std::vector<Point>& initial_body = {{0, 0}});
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260615_121614/include/Snake.h:35:7: note: candidate: ‘Snake::Snake(const Snake&)’
+   35 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260615_121614/include/Snake.h:35:7: note:   no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘const Snake&’
+/workspace/proj_20260615_121614/include/Snake.h:35:7: note: candidate: ‘Snake::Snake(Snake&&)’
+/workspace/proj_20260615_121614/include/Snake.h:35:7: note:   no known conversion for argument 1 from ‘<brace-enclosed initializer list>’ to ‘Snake&&’
+gmake[2]: *** [CMakeFiles/snake_test.dir/build.make:76: CMakeFiles/snake_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/snake_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 90%] Linking CXX executable snake_game
+[ 90%] Built target snake_game
+gmake: *** [Makefile:101: all] Error 2

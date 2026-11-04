@@ -1,0 +1,39 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260713_221610/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/flappybird_core.dir/src/Game.cpp.o
+[ 22%] Building CXX object CMakeFiles/flappybird_core.dir/src/Bird.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_core.dir/src/Pipe.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_core.dir/src/Score.cpp.o
+/workspace/proj_20260713_221610/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260713_221610/src/Game.cpp:7:22: error: invalid initialization of non-const reference of type ‘Bird&’ from an rvalue of type ‘Bird*’
+    7 | Game::Game() : bird_(new Bird()), pipe_(new Pipe()), score_(new Score()) {}
+      |                      ^~~~~~~~~~
+/workspace/proj_20260713_221610/src/Game.cpp:7:41: error: invalid initialization of non-const reference of type ‘Pipe&’ from an rvalue of type ‘Pipe*’
+    7 | Game::Game() : bird_(new Bird()), pipe_(new Pipe()), score_(new Score()) {}
+      |                                         ^~~~~~~~~~
+/workspace/proj_20260713_221610/src/Game.cpp:7:61: error: invalid initialization of non-const reference of type ‘Score&’ from an rvalue of type ‘Score*’
+    7 | Game::Game() : bird_(new Bird()), pipe_(new Pipe()), score_(new Score()) {}
+      |                                                             ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_core.dir/build.make:118: CMakeFiles/flappybird_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

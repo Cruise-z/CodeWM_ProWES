@@ -1,0 +1,94 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Collecting pytest<7.0.0,>=6.0.0 (from -r requirements.txt (line 1))
+  Downloading pytest-6.2.5-py3-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+Downloading pytest-6.2.5-py3-none-any.whl (280 kB)
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 8.4.2
+    Uninstalling pytest-8.4.2:
+      Successfully uninstalled pytest-8.4.2
+Successfully installed pytest-6.2.5
+>>> Running pytest
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+__________________________ test_basic_runtime_wiring ___________________________
+
+    def test_basic_runtime_wiring():
+        """Test basic runtime wiring by running the game's orchestration."""
+        # This test ensures that the modules can be imported and wired together
+        # as expected by the game's orchestration logic
+    
+        game = Game()
+    
+        # Verify that all components are properly instantiated
+        assert game._tank is not None
+        assert game._projectile is not None
+        assert game._collision is not None
+        assert game._state is not None
+    
+        # Verify that the game's run method doesn't raise an exception
+        try:
+>           game.run()
+
+tests/test_main.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fb8e97f2680>
+
+    def run(self) -> None:
+        """Run the main game loop.
+    
+        This method coordinates the game's execution flow:
+        - Update tank movement
+        - Handle tank firing
+        - Move projectiles
+        - Detect collisions
+        - Update game state
+        """
+        # In a real implementation, this would contain a proper game loop
+        # with continuous updates and rendering
+    
+        # Example of orchestrated calls based on the design
+        self._tank.move()
+        self._tank.fire()
+        self._projectile.move()
+        self._projectile.interact()
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectiles'
+
+tank_battle_game/game.py:42: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_basic_runtime_wiring():
+        """Test basic runtime wiring by running the game's orchestration."""
+        # This test ensures that the modules can be imported and wired together
+        # as expected by the game's orchestration logic
+    
+        game = Game()
+    
+        # Verify that all components are properly instantiated
+        assert game._tank is not None
+        assert game._projectile is not None
+        assert game._collision is not None
+        assert game._state is not None
+    
+        # Verify that the game's run method doesn't raise an exception
+        try:
+            game.run()
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectiles'
+
+tests/test_main.py:82: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_basic_runtime_wiring - Failed: Game.run() rai...
+1 failed, 6 passed in 0.03s

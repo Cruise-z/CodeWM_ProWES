@@ -1,0 +1,102 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+F..F.                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring() -> None:
+        """Test that the runtime demo executes correctly and produces expected result."""
+        # Run the canonical demo
+        final_game = run_demo()
+    
+        # Verify final status is X_WON
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f4c2951c310>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f4c2951c310>> = <caro.game.CaroGame object at 0x7f4c2951c310>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:21: AssertionError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Test the specific canonical nine-move horizontal win sequence."""
+        # Create a new game
+        game = CaroGame(first_player=Player.X)
+    
+        # Define the canonical moves for horizontal win
+        # These are the exact moves from the demo
+        x_moves = [
+            (7, 5), (7, 6), (7, 7), (7, 8), (7, 9),  # 5 in a row
+            (6, 5), (8, 5), (6, 6), (8, 6)           # Extend to 9 total
+        ]
+    
+        # Make first four moves - should not result in a win
+        for i, (row, col) in enumerate(x_moves[:4]):
+            game.move(row, col)
+            assert game.status() == Status.IN_PROGRESS
+            assert game.winner() is None
+            # Ensure history grows correctly
+            assert len(game.history()) == i + 1
+    
+        # Make fifth move - should not yet result in a win (need 5 in a row)
+        game.move(*x_moves[4])
+        assert game.status() == Status.IN_PROGRESS
+        assert game.winner() is None
+        assert len(game.history()) == 5
+    
+        # Make sixth through ninth moves - should not result in win until ninth
+        for i, (row, col) in enumerate(x_moves[5:], 6):
+            game.move(row, col)
+            assert game.status() == Status.IN_PROGRESS
+            assert game.winner() is None
+            assert len(game.history()) == i
+    
+        # Ninth move - this should create the win
+>       game.move(*x_moves[8])
+
+tests/test_main.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f4c29637ca0>, row = 8, col = 6
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move at the specified position.
+    
+        Args:
+            row: The row index where the move is made.
+            col: The column index where the move is made.
+    
+        Raises:
+            GameOverError: If the game has already ended (win or draw).
+            InvalidMoveError: If the move is invalid (out-of-bounds or occupied).
+        """
+        # Check if game is over before any other validations
+        if self._status != Status.IN_PROGRESS:
+            raise GameOverError()
+    
+        # Validate bounds
+        if not self._board.in_bounds(row, col):
+            raise InvalidMoveError()
+    
+        # Validate cell is empty
+        if not self._board.is_empty(row, col):
+>           raise InvalidMoveError()
+E           caro.errors.InvalidMoveError: Invalid move
+
+caro/game.py:50: InvalidMoveError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - AssertionError: assert <Stat...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - caro.err...
+2 failed, 3 passed in 0.05s

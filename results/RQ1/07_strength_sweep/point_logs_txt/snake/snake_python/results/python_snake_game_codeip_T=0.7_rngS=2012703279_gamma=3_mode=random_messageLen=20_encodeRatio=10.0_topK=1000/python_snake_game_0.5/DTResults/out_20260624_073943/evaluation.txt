@@ -1,0 +1,110 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F..FF..F.                                                              [100%]
+=================================== FAILURES ===================================
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test that the snake moves correctly in different directions."""
+        # Create a snake at the center of the grid
+        initial_position = [(10, 7)]
+        snake = Snake(initial_position)
+    
+        # Test moving right (default direction)
+        snake.move()
+        assert snake.head == (11, 7)
+        assert snake.body == [(11, 7)]
+    
+        # Change direction to up and move
+        snake.change_direction(Direction.UP)
+        snake.move()
+        assert snake.head == (11, 6)
+>       assert snake.body == [(11, 6), (11, 7)]
+E       assert [(11, 6)] == [(11, 6), (11, 7)]
+E         Right contains one more item: (11, 7)
+E         Use -v to get more diff
+
+tests/test_main.py:57: AssertionError
+______________________ test_collision_detection_boundary _______________________
+
+    def test_collision_detection_boundary():
+        """Test that collisions are detected when the snake hits the boundary."""
+        # Create a snake at the edge of the grid
+        snake = Snake([(0, 7)])  # Head at left edge
+        collision = Collision(20, 15)
+    
+        # Try to move left - this should cause a boundary collision
+        snake.change_direction(Direction.LEFT)
+        snake.move()
+    
+>       assert collision.check_collision(snake, Food(20, 15)) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_collision of <python_snake_game.collision.Collision object at 0x7f20119cbbe0>>(<python_snake_game.snake.Snake object at 0x7f20119cbc70>, <python_snake_game.food.Food object at 0x7f20119cbbb0>)
+E        +    where <bound method Collision.check_collision of <python_snake_game.collision.Collision object at 0x7f20119cbbe0>> = <python_snake_game.collision.Collision object at 0x7f20119cbbe0>.check_collision
+E        +    and   <python_snake_game.food.Food object at 0x7f20119cbbb0> = Food(20, 15)
+
+tests/test_main.py:108: AssertionError
+________________________ test_collision_detection_self _________________________
+
+    def test_collision_detection_self():
+        """Test that collisions are detected when the snake hits itself."""
+        # Create a snake that will collide with itself
+        snake = Snake([(5, 5), (6, 5), (7, 5)])
+        snake.change_direction(Direction.UP)
+        snake.move()  # This will make the head move to (6, 4)
+        snake.change_direction(Direction.LEFT)
+        snake.move()  # This will make the head move to (5, 4)
+        snake.change_direction(Direction.DOWN)
+        snake.move()  # This will make the head move to (5, 5) - same as second segment
+    
+        collision = Collision(20, 15)
+    
+>       assert collision.check_collision(snake, Food(20, 15)) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_collision of <python_snake_game.collision.Collision object at 0x7f20119cfac0>>(<python_snake_game.snake.Snake object at 0x7f20119cfb80>, <python_snake_game.food.Food object at 0x7f20119cfa90>)
+E        +    where <bound method Collision.check_collision of <python_snake_game.collision.Collision object at 0x7f20119cfac0>> = <python_snake_game.collision.Collision object at 0x7f20119cfac0>.check_collision
+E        +    and   <python_snake_game.food.Food object at 0x7f20119cfa90> = Food(20, 15)
+
+tests/test_main.py:124: AssertionError
+____________________________ test_game_state_update ____________________________
+
+    def test_game_state_update():
+        """Test that the game state updates correctly including score and food generation."""
+        game = Game()
+    
+        # Move snake to eat food
+        game._snake._body = [(10, 7)]
+        game._food._position = (10, 7)
+    
+        # Mock the collision checker to avoid actual collision
+        with patch.object(game._collision, 'check_collision', return_value=False):
+            # Mock the food generation to return a known position
+            with patch.object(game._food, 'generate_food', return_value=(15, 15)):
+                game._update_game_state()
+    
+                # Verify snake grew
+>               assert len(game._snake.body) == 2
+E               assert 1 == 2
+E                +  where 1 = len([(11, 7)])
+E                +    where [(11, 7)] = <python_snake_game.snake.Snake object at 0x7f20119cadd0>.body
+E                +      where <python_snake_game.snake.Snake object at 0x7f20119cadd0> = <python_snake_game.game.Game object at 0x7f20119caef0>._snake
+
+tests/test_main.py:164: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement - assert [(11, 6)] == [(11, 6)...
+FAILED tests/test_main.py::test_collision_detection_boundary - assert False i...
+FAILED tests/test_main.py::test_collision_detection_self - assert False is True
+FAILED tests/test_main.py::test_game_state_update - assert 1 == 2
+4 failed, 7 passed in 0.17s

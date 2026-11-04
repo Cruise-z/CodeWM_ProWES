@@ -1,0 +1,128 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+F......FFF                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_game_initialization ___________________________
+
+    def test_game_initialization():
+        """Test that the Game class can be initialized without errors."""
+        # Arrange & Act
+>       game = Game()
+
+tests/test_main.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f89f21d6290>
+screen_width = 800, screen_height = 600, segment_size = 20
+
+    def __init__(self, screen_width: int = 800, screen_height: int = 600,
+                 segment_size: int = 20) -> None:
+        """
+        Initialize a new Game instance.
+    
+        Args:
+            screen_width: Width of the game screen in pixels
+            screen_height: Height of the game screen in pixels
+            segment_size: Size of each snake segment in pixels
+        """
+        self._screen_width = screen_width
+        self._screen_height = screen_height
+        self._segment_size = segment_size
+    
+        # Initialize game objects
+        self._snake = Snake(
+            initial_position=(screen_width // 2, screen_height // 2),
+            segment_size=segment_size
+        )
+        self._food = Food(segment_size=segment_size)
+        self._collision = Collision()
+    
+        # Game state
+        self._game_over = False
+        self._score = 0
+    
+        # Initialize Pygame display
+        pygame.display.set_caption("Python Snake Game")
+        self._screen = pygame.display.set_mode((screen_width, screen_height))
+        self._clock = pygame.time.Clock()
+    
+        # Font for score display
+>       self._font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+python_snake_game/game.py:55: error
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that collision detection works correctly."""
+        # Arrange
+        snake = Snake(initial_position=(100, 100))
+        food = Food()
+        collision = Collision()
+    
+        # Act & Assert
+        # Test snake-food collision (should be false initially)
+        assert not collision.check_snake_food_collision(snake, food)
+    
+        # Generate food at snake head position
+        food.generate_food((800, 600), snake.segments)
+        snake.change_direction((1, 0))
+        snake.move()
+    
+        # Now they should collide
+>       assert collision.check_snake_food_collision(snake, food)
+E       assert False
+E        +  where False = <function Collision.check_snake_food_collision at 0x7f89f21f5480>(<python_snake_game.snake.Snake object at 0x7f89f1d66530>, <python_snake_game.food.Food object at 0x7f89f1d66470>)
+E        +    where <function Collision.check_snake_food_collision at 0x7f89f21f5480> = <python_snake_game.collision.Collision object at 0x7f89f1d663e0>.check_snake_food_collision
+
+tests/test_main.py:122: AssertionError
+___________________________ test_boundary_collision ____________________________
+
+    def test_boundary_collision():
+        """Test that boundary collision detection works."""
+        # Arrange
+        snake = Snake(initial_position=(0, 0))
+        collision = Collision()
+    
+        # Act & Assert
+        # Test boundary collision (should be true when snake hits boundary)
+>       assert collision.check_snake_boundary_collision(snake, (800, 600))
+E       assert False
+E        +  where False = <function Collision.check_snake_boundary_collision at 0x7f89f21f5510>(<python_snake_game.snake.Snake object at 0x7f89f21d7dc0>, (800, 600))
+E        +    where <function Collision.check_snake_boundary_collision at 0x7f89f21f5510> = <python_snake_game.collision.Collision object at 0x7f89f21d7e50>.check_snake_boundary_collision
+
+tests/test_main.py:133: AssertionError
+_____________________________ test_self_collision ______________________________
+
+    def test_self_collision():
+        """Test that self collision detection works."""
+        # Arrange
+        snake = Snake(initial_position=(100, 100))
+        collision = Collision()
+    
+        # Act & Assert
+        # Test self collision (should be false initially)
+>       assert not collision.check_snake_self_collision(snake)
+E       assert not True
+E        +  where True = <function Collision.check_snake_self_collision at 0x7f89f21f55a0>(<python_snake_game.snake.Snake object at 0x7f89f1d0a200>)
+E        +    where <function Collision.check_snake_self_collision at 0x7f89f21f55a0> = <python_snake_game.collision.Collision object at 0x7f89f1d09660>.check_snake_self_collision
+
+tests/test_main.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_initialization - pygame.error: font not ...
+FAILED tests/test_main.py::test_collision_detection - assert False
+FAILED tests/test_main.py::test_boundary_collision - assert False
+FAILED tests/test_main.py::test_self_collision - assert not True
+4 failed, 6 passed in 0.19s

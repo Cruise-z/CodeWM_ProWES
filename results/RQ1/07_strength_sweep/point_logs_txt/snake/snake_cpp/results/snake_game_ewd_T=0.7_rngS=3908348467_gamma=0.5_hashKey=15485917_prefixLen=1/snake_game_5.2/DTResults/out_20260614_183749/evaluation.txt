@@ -1,0 +1,57 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260614_183749/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+In file included from /workspace/proj_20260614_183749/src/Food.cpp:17:
+/workspace/proj_20260614_183749/include/Food.h:49:30: error: ‘vector’ in namespace ‘std’ does not name a template type
+   49 |                   const std::vector<std::pair<int, int>>& snake_positions);
+      |                              ^~~~~~
+/workspace/proj_20260614_183749/include/Food.h:21:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+   20 | #include <utility>
+  +++ |+#include <vector>
+   21 | 
+/workspace/proj_20260614_183749/include/Food.h:49:36: error: expected ‘,’ or ‘...’ before ‘<’ token
+   49 |                   const std::vector<std::pair<int, int>>& snake_positions);
+      |                                    ^
+/workspace/proj_20260614_183749/src/Game.cpp: In member function ‘int Game::run()’:
+/workspace/proj_20260614_183749/src/Game.cpp:54:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   54 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+/workspace/proj_20260614_183749/src/Game.cpp:94:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   94 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+/workspace/proj_20260614_183749/src/Food.cpp:38:6: error: no declaration matches ‘void Food::generate(int, int, const std::vector<std::pair<int, int> >&)’
+   38 | void Food::generate(int map_width, int map_height,
+      |      ^~~~
+In file included from /workspace/proj_20260614_183749/src/Food.cpp:17:
+/workspace/proj_20260614_183749/include/Food.h:48:10: note: candidate is: ‘void Food::generate(int, int, int)’
+   48 |     void generate(int map_width, int map_height,
+      |          ^~~~~~~~
+/workspace/proj_20260614_183749/include/Food.h:28:7: note: ‘class Food’ defined here
+   28 | class Food {
+      |       ^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

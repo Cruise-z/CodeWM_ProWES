@@ -1,0 +1,56 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260602_172143/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Projectile.cpp.o
+[ 22%] Building CXX object CMakeFiles/tankgame_lib.dir/src/GameEngine.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Tank.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Score.cpp.o
+[ 55%] Linking CXX static library libtankgame_lib.a
+[ 55%] Built target tankgame_lib
+[ 66%] Building CXX object CMakeFiles/tankgame_runtime.dir/src/Main.cpp.o
+[ 77%] Building CXX object CMakeFiles/tankgame_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260602_172143/tests/test_main.cpp: In function ‘void test_projectile_collision()’:
+/workspace/proj_20260602_172143/tests/test_main.cpp:26:21: error: no matching function for call to ‘Projectile::move()’
+   26 |     projectile->move();
+      |     ~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260602_172143/include/Tank.h:4,
+                 from /workspace/proj_20260602_172143/include/GameEngine.h:4,
+                 from /workspace/proj_20260602_172143/tests/test_main.cpp:1:
+/workspace/proj_20260602_172143/include/Projectile.h:16:10: note: candidate: ‘void Projectile::move(int, int)’
+   16 |     void move(int new_x, int new_y);
+      |          ^~~~
+/workspace/proj_20260602_172143/include/Projectile.h:16:10: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260602_172143/tests/test_main.cpp:30:27: error: no matching function for call to ‘Projectile::move()’
+   30 |     target_projectile.move();  // Move to position (11, 11) for testing
+      |     ~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260602_172143/include/Tank.h:4,
+                 from /workspace/proj_20260602_172143/include/GameEngine.h:4,
+                 from /workspace/proj_20260602_172143/tests/test_main.cpp:1:
+/workspace/proj_20260602_172143/include/Projectile.h:16:10: note: candidate: ‘void Projectile::move(int, int)’
+   16 |     void move(int new_x, int new_y);
+      |          ^~~~
+/workspace/proj_20260602_172143/include/Projectile.h:16:10: note:   candidate expects 2 arguments, 0 provided
+gmake[2]: *** [CMakeFiles/tankgame_test.dir/build.make:76: CMakeFiles/tankgame_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/tankgame_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 88%] Linking CXX executable tankgame_runtime
+[ 88%] Built target tankgame_runtime
+gmake: *** [Makefile:101: all] Error 2

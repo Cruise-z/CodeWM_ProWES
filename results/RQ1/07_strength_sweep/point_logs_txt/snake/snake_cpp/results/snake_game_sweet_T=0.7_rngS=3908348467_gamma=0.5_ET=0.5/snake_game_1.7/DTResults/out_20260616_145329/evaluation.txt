@@ -1,0 +1,87 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260616_145329/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260616_145329/src/Food.cpp:17:
+/workspace/proj_20260616_145329/include/Food.h:31:3: error: ‘Position’ does not name a type
+   31 |   Position Generate(const Map& map);
+      |   ^~~~~~~~
+/workspace/proj_20260616_145329/include/Food.h:35:3: error: ‘Position’ does not name a type
+   35 |   Position Consume();
+      |   ^~~~~~~~
+/workspace/proj_20260616_145329/include/Food.h:39:3: error: ‘Position’ does not name a type
+   39 |   Position GetPosition() const;
+      |   ^~~~~~~~
+/workspace/proj_20260616_145329/include/Food.h:43:3: error: ‘Position’ does not name a type
+   43 |   Position position_;
+      |   ^~~~~~~~
+/workspace/proj_20260616_145329/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260616_145329/src/Game.cpp:22:7: error: no matching function for call to ‘Food::Food(Snake&)’
+   22 |       food_(snake_),
+      |       ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260616_145329/include/Game.h:21,
+                 from /workspace/proj_20260616_145329/src/Game.cpp:17:
+/workspace/proj_20260616_145329/include/Food.h:27:3: note: candidate: ‘Food::Food()’
+   27 |   Food();
+      |   ^~~~
+/workspace/proj_20260616_145329/include/Food.h:27:3: note:   candidate expects 0 arguments, 1 provided
+/workspace/proj_20260616_145329/include/Food.h:24:7: note: candidate: ‘constexpr Food::Food(const Food&)’
+   24 | class Food {
+      |       ^~~~
+/workspace/proj_20260616_145329/include/Food.h:24:7: note:   no known conversion for argument 1 from ‘Snake’ to ‘const Food&’
+/workspace/proj_20260616_145329/include/Food.h:24:7: note: candidate: ‘constexpr Food::Food(Food&&)’
+/workspace/proj_20260616_145329/include/Food.h:24:7: note:   no known conversion for argument 1 from ‘Snake’ to ‘Food&&’
+/workspace/proj_20260616_145329/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260616_145329/src/Game.cpp:41:12: error: ‘class Snake’ has no member named ‘Draw’
+   41 |     snake_.Draw(); // Assuming Snake has a Draw method
+      |            ^~~~
+/workspace/proj_20260616_145329/src/Game.cpp:42:11: error: ‘class Food’ has no member named ‘Draw’
+   42 |     food_.Draw();  // Assuming Food has a Draw method
+      |           ^~~~
+/workspace/proj_20260616_145329/src/Game.cpp:63:5: error: ‘usleep’ was not declared in this scope
+   63 |     usleep(500000); // 0.5 seconds
+      |     ^~~~~~
+/workspace/proj_20260616_145329/src/Food.cpp: In constructor ‘Food::Food()’:
+/workspace/proj_20260616_145329/src/Food.cpp:21:16: error: class ‘Food’ does not have any field named ‘position_’
+   21 | Food::Food() : position_(0, 0), rng_(std::random_device{}()) {}
+      |                ^~~~~~~~~
+/workspace/proj_20260616_145329/src/Food.cpp: At global scope:
+/workspace/proj_20260616_145329/src/Food.cpp:23:1: error: ‘Position’ does not name a type
+   23 | Position Food::Generate(const Map& map) {
+      | ^~~~~~~~
+/workspace/proj_20260616_145329/src/Food.cpp:32:1: error: ‘Position’ does not name a type
+   32 | Position Food::Consume() {
+      | ^~~~~~~~
+/workspace/proj_20260616_145329/src/Food.cpp:37:1: error: ‘Position’ does not name a type
+   37 | Position Food::GetPosition() const {
+      | ^~~~~~~~
+/workspace/proj_20260616_145329/src/Game.cpp:36:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   36 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

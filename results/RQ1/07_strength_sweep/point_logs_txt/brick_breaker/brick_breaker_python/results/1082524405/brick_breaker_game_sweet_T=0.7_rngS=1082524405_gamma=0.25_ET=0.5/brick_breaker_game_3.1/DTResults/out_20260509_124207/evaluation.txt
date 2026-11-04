@@ -1,0 +1,43 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_ball_paddle_collision __________________________
+
+    def test_ball_paddle_collision():
+        """Test ball-paddle collision handling."""
+        # Setup
+        ball = Ball(100, 300)
+        paddle = Paddle(90, 300)
+    
+        # Simulate collision
+        ball.dx = 5
+        ball.dy = 5
+    
+        # Check that collision changes ball direction
+        original_dx, original_dy = ball.dx, ball.dy
+        collision_result = check_collision(ball, paddle)
+    
+        # Verify collision was detected
+        assert collision_result is True
+    
+        # Verify ball direction changed (simple check)
+>       assert ball.dy < 0  # Should bounce upward
+E       assert 5 < 0
+E        +  where 5 = <brick_breaker.ball.Ball object at 0x7fb6c0dfb490>.dy
+
+tests/test_main.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_ball_paddle_collision - assert 5 < 0
+1 failed, 5 passed in 0.05s

@@ -1,0 +1,252 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_112003/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+In file included from /usr/include/c++/11/bits/move.h:57,
+                 from /usr/include/c++/11/bits/stl_pair.h:59,
+                 from /usr/include/c++/11/utility:70,
+                 from /usr/include/c++/11/optional:36,
+                 from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::__is_trivially_copy_constructible_impl<Position, true>’:
+/usr/include/c++/11/type_traits:1254:12:   required from ‘struct std::is_trivially_copy_constructible<Position>’
+/usr/include/c++/11/type_traits:3200:43:   required from ‘constexpr const bool std::is_trivially_copy_constructible_v<Position>’
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:1249:25: error: invalid use of incomplete type ‘struct Position’
+ 1249 |                         __is_trivially_constructible(_Tp, const _Tp&)>>
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:4,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+In file included from /usr/include/c++/11/bits/move.h:57,
+                 from /usr/include/c++/11/bits/stl_pair.h:59,
+                 from /usr/include/c++/11/utility:70,
+                 from /usr/include/c++/11/optional:36,
+                 from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::is_trivially_copy_constructible<Position>’:
+/usr/include/c++/11/type_traits:3200:43:   required from ‘constexpr const bool std::is_trivially_copy_constructible_v<Position>’
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:1257:52: error: static assertion failed: template argument must be a complete class or an unbounded array
+ 1257 |       static_assert(std::__is_complete_or_unbounded(__type_identity<_Tp>{}),
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/type_traits:1257:52: note: ‘std::__is_complete_or_unbounded<std::__type_identity<Position> >((std::__type_identity<Position>{}, std::__type_identity<Position>()))’ evaluates to false
+/usr/include/c++/11/type_traits: In instantiation of ‘constexpr const bool std::is_trivially_copy_constructible_v<Position>’:
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:3200:43: error: ‘value’ is not a member of ‘std::is_trivially_copy_constructible<Position>’
+ 3200 |     is_trivially_copy_constructible<_Tp>::value;
+      |                                           ^~~~~
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::__is_trivially_move_constructible_impl<Position, true>’:
+/usr/include/c++/11/type_traits:1277:12:   required from ‘struct std::is_trivially_move_constructible<Position>’
+/usr/include/c++/11/type_traits:3203:43:   required from ‘constexpr const bool std::is_trivially_move_constructible_v<Position>’
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:1272:25: error: invalid use of incomplete type ‘struct Position’
+ 1272 |                         __is_trivially_constructible(_Tp, _Tp&&)>>
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:4,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+In file included from /usr/include/c++/11/bits/move.h:57,
+                 from /usr/include/c++/11/bits/stl_pair.h:59,
+                 from /usr/include/c++/11/utility:70,
+                 from /usr/include/c++/11/optional:36,
+                 from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::is_trivially_move_constructible<Position>’:
+/usr/include/c++/11/type_traits:3203:43:   required from ‘constexpr const bool std::is_trivially_move_constructible_v<Position>’
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:1280:52: error: static assertion failed: template argument must be a complete class or an unbounded array
+ 1280 |       static_assert(std::__is_complete_or_unbounded(__type_identity<_Tp>{}),
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/type_traits:1280:52: note: ‘std::__is_complete_or_unbounded<std::__type_identity<Position> >((std::__type_identity<Position>{}, std::__type_identity<Position>()))’ evaluates to false
+/usr/include/c++/11/type_traits: In instantiation of ‘constexpr const bool std::is_trivially_move_constructible_v<Position>’:
+/usr/include/c++/11/optional:662:11:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:3203:43: error: ‘value’ is not a member of ‘std::is_trivially_move_constructible<Position>’
+ 3203 |     is_trivially_move_constructible<_Tp>::value;
+      |                                           ^~~~~
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::is_copy_constructible<Position>’:
+/usr/include/c++/11/type_traits:3180:33:   required from ‘constexpr const bool std::is_copy_constructible_v<Position>’
+/usr/include/c++/11/optional:666:2:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:987:52: error: static assertion failed: template argument must be a complete class or an unbounded array
+  987 |       static_assert(std::__is_complete_or_unbounded(__type_identity<_Tp>{}),
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/type_traits:987:52: note: ‘std::__is_complete_or_unbounded<std::__type_identity<Position> >((std::__type_identity<Position>{}, std::__type_identity<Position>()))’ evaluates to false
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::is_move_constructible<Position>’:
+/usr/include/c++/11/type_traits:3183:33:   required from ‘constexpr const bool std::is_move_constructible_v<Position>’
+/usr/include/c++/11/optional:670:2:   required from ‘class std::optional<Position>’
+/workspace/proj_20260618_112003/include/Food.h:33:29:   required from here
+/usr/include/c++/11/type_traits:1010:52: error: static assertion failed: template argument must be a complete class or an unbounded array
+ 1010 |       static_assert(std::__is_complete_or_unbounded(__type_identity<_Tp>{}),
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/type_traits:1010:52: note: ‘std::__is_complete_or_unbounded<std::__type_identity<Position> >((std::__type_identity<Position>{}, std::__type_identity<Position>()))’ evaluates to false
+/usr/include/c++/11/type_traits: In instantiation of ‘struct std::is_constructible<Position, const Position&>’:
+/usr/include/c++/11/type_traits:157:12:   recursively required from ‘struct std::__and_<std::__not_<std::is_same<std::in_place_t, Position> >, std::is_constructible<Position, const Position&>, std::is_convertible<const Position&, Position> >’
+/usr/include/c++/11/type_traits:157:12:   required from ‘struct std::__and_<std::__not_<std::is_same<std::optional<Position>, Position> >, std::__not_<std::is_same<std::in_place_t, Position> >, std::is_constructible<Position, const Position&>, std::is_convertible<const Position&, Position> >’
+/usr/include/c++/11/type_traits:173:53:   required from ‘constexpr const bool std::__and_v<std::__not_<std::is_same<std::optional<Position>, Position> >, std::__not_<std::is_same<std::in_place_t, Position> >, std::is_constructible<Position, const Position&>, std::is_convertible<const Position&, Position> >’
+/usr/include/c++/11/optional:702:33:   required by substitution of ‘template<class _Up, typename std::enable_if<__and_v<std::__not_<std::is_same<std::optional<Position>, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type> >, std::__not_<std::is_same<std::in_place_t, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type> >, std::is_constructible<Position, _Up>, std::is_convertible<_Up, Position> >, bool>::type <anonymous> > constexpr std::optional<Position>::optional(_Up&&) [with _Up = const Position&; typename std::enable_if<__and_v<std::__not_<std::is_same<std::optional<Position>, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type> >, std::__not_<std::is_same<std::in_place_t, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type> >, std::is_constructible<Position, _Up>, std::is_convertible<_Up, Position> >, bool>::type <anonymous> = <missing>]’
+/workspace/proj_20260618_112003/src/Food.cpp:12:17:   required from here
+/usr/include/c++/11/type_traits:955:52: error: static assertion failed: template argument must be a complete class or an unbounded array
+  955 |       static_assert(std::__is_complete_or_unbounded(__type_identity<_Tp>{}),
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/type_traits:955:52: note: ‘std::__is_complete_or_unbounded<std::__type_identity<Position> >((std::__type_identity<Position>{}, std::__type_identity<Position>()))’ evaluates to false
+/workspace/proj_20260618_112003/src/Food.cpp: In member function ‘void Food::generate(const Position&)’:
+/workspace/proj_20260618_112003/src/Food.cpp:12:17: error: no match for ‘operator=’ (operand types are ‘std::optional<Position>’ and ‘const Position’)
+   12 |     position_ = position;
+      |                 ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional:803:9: note: candidate: ‘template<class _Up> std::enable_if_t<__and_v<std::__not_<std::is_same<std::optional<_Tp>, typename std::remove_cv<typename std::remove_reference<_Up>::type>::type> >, std::__not_<std::__and_<std::is_scalar<_Tp>, std::is_same<_Tp, typename std::decay<_Up>::type> > >, std::is_constructible<_Tp, _Up>, std::is_assignable<_Tp&, _Up> >, std::optional<_Tp>&> std::optional<_Tp>::operator=(_Up&&) [with _Up = _Up; _Tp = Position]’
+  803 |         operator=(_Up&& __u)
+      |         ^~~~~~~~
+/usr/include/c++/11/optional:803:9: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/move.h:57,
+                 from /usr/include/c++/11/bits/stl_pair.h:59,
+                 from /usr/include/c++/11/utility:70,
+                 from /usr/include/c++/11/optional:36,
+                 from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/type_traits: In substitution of ‘template<bool _Cond, class _Tp> using enable_if_t = typename std::enable_if::type [with bool _Cond = false; _Tp = std::optional<Position>&]’:
+/usr/include/c++/11/optional:803:2:   required by substitution of ‘template<class _Up> std::enable_if_t<__and_v<std::__not_<std::is_same<std::optional<Position>, typename std::remove_cv<typename std::remove_reference<_Tp>::type>::type> >, std::__not_<std::__and_<std::is_scalar<Position>, std::is_same<Position, typename std::decay<_Tp>::type> > >, std::is_constructible<Position, _Up>, std::is_assignable<Position&, _Up> >, std::optional<Position>&> std::optional<Position>::operator=<_Up>(_Up&&) [with _Up = const Position&]’
+/workspace/proj_20260618_112003/src/Food.cpp:12:17:   required from here
+/usr/include/c++/11/type_traits:2579:11: error: no type named ‘type’ in ‘struct std::enable_if<false, std::optional<Position>&>’
+ 2579 |     using enable_if_t = typename enable_if<_Cond, _Tp>::type;
+      |           ^~~~~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional:823:9: note: candidate: ‘template<class _Up> std::enable_if_t<__and_v<std::__not_<std::is_same<_T1, _U1> >, std::is_constructible<_Tp, const _Up&>, std::is_assignable<_T1&, const _U1&>, std::__not_<std::__or_<std::is_constructible<_Tp, const std::optional<_Up>&>, std::is_constructible<_Tp, std::optional<_Up>&>, std::is_constructible<_Tp, const std::optional<_Up>&&>, std::is_constructible<_Tp, std::optional<_Up>&&>, std::is_convertible<const std::optional<_Up>&, _Tp>, std::is_convertible<std::optional<_Up>&, _Tp>, std::is_convertible<const std::optional<_Up>&&, _Tp>, std::is_convertible<std::optional<_Up>&&, _Tp> > >, std::__not_<std::__or_<std::is_assignable<_Tp&, const std::optional<_Up>&>, std::is_assignable<_Tp&, std::optional<_Up>&>, std::is_assignable<_Tp&, const std::optional<_Up>&&>, std::is_assignable<_Tp&, std::optional<_Up>&&> > > >, std::optional<_Tp>&> std::optional<_Tp>::operator=(const std::optional<_Up>&) [with _Up = _Up; _Tp = Position]’
+  823 |         operator=(const optional<_Up>& __u)
+      |         ^~~~~~~~
+/usr/include/c++/11/optional:823:9: note:   template argument deduction/substitution failed:
+/workspace/proj_20260618_112003/src/Food.cpp:12:17: note:   ‘const Position’ is not derived from ‘const std::optional<_Tp>’
+   12 |     position_ = position;
+      |                 ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional:849:9: note: candidate: ‘template<class _Up> std::enable_if_t<__and_v<std::__not_<std::is_same<_T1, _U1> >, std::is_constructible<_Tp, _Up>, std::is_assignable<_Tp&, _Up>, std::__not_<std::__or_<std::is_constructible<_Tp, const std::optional<_Up>&>, std::is_constructible<_Tp, std::optional<_Up>&>, std::is_constructible<_Tp, const std::optional<_Up>&&>, std::is_constructible<_Tp, std::optional<_Up>&&>, std::is_convertible<const std::optional<_Up>&, _Tp>, std::is_convertible<std::optional<_Up>&, _Tp>, std::is_convertible<const std::optional<_Up>&&, _Tp>, std::is_convertible<std::optional<_Up>&&, _Tp> > >, std::__not_<std::__or_<std::is_assignable<_Tp&, const std::optional<_Up>&>, std::is_assignable<_Tp&, std::optional<_Up>&>, std::is_assignable<_Tp&, const std::optional<_Up>&&>, std::is_assignable<_Tp&, std::optional<_Up>&&> > > >, std::optional<_Tp>&> std::optional<_Tp>::operator=(std::optional<_Up>&&) [with _Up = _Up; _Tp = Position]’
+  849 |         operator=(optional<_Up>&& __u)
+      |         ^~~~~~~~
+/usr/include/c++/11/optional:849:9: note:   template argument deduction/substitution failed:
+/workspace/proj_20260618_112003/src/Food.cpp:12:17: note:   types ‘std::optional<_Tp>’ and ‘const Position’ have incompatible cv-qualifiers
+   12 |     position_ = position;
+      |                 ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional:789:7: note: candidate: ‘std::optional<_Tp>& std::optional<_Tp>::operator=(std::nullopt_t) [with _Tp = Position]’
+  789 |       operator=(nullopt_t) noexcept
+      |       ^~~~~~~~
+/usr/include/c++/11/optional:789:17: note:   no known conversion for argument 1 from ‘const Position’ to ‘std::nullopt_t’
+  789 |       operator=(nullopt_t) noexcept
+      |                 ^~~~~~~~~
+/workspace/proj_20260618_112003/src/Food.cpp: In member function ‘std::optional<Position> Food::getPosition() const’:
+/workspace/proj_20260618_112003/src/Food.cpp:24:12: error: use of deleted function ‘std::optional<Position>::optional(const std::optional<Position>&)’
+   24 |     return position_;
+      |            ^~~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional:662:11: note: ‘std::optional<Position>::optional(const std::optional<Position>&)’ is implicitly deleted because the default definition would be ill-formed:
+  662 |     class optional
+      |           ^~~~~~~~
+/usr/include/c++/11/optional:662:11: error: use of deleted function ‘constexpr std::_Enable_copy_move<false, false, false, false, _Tag>::_Enable_copy_move(const std::_Enable_copy_move<false, false, false, false, _Tag>&) [with _Tag = std::optional<Position>]’
+In file included from /usr/include/c++/11/optional:41,
+                 from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/bits/enable_special_members.h:304:15: note: declared here
+  304 |     constexpr _Enable_copy_move(_Enable_copy_move const&) noexcept  = delete;
+      |               ^~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260618_112003/include/Food.h:5,
+                 from /workspace/proj_20260618_112003/src/Food.cpp:1:
+/usr/include/c++/11/optional: In instantiation of ‘std::optional<_Tp>& std::optional<_Tp>::operator=(std::nullopt_t) [with _Tp = Position]’:
+/workspace/proj_20260618_112003/src/Food.cpp:16:22:   required from here
+/usr/include/c++/11/optional:791:15: error: ‘class std::optional<Position>’ has no member named ‘_M_reset’; did you mean ‘reset’?
+  791 |         this->_M_reset();
+      |         ~~~~~~^~~~~~~~
+      |         reset
+/usr/include/c++/11/optional: In instantiation of ‘constexpr bool std::optional<_Tp>::has_value() const [with _Tp = Position]’:
+/workspace/proj_20260618_112003/src/Food.cpp:20:31:   required from here
+/usr/include/c++/11/optional:945:22: error: ‘const class std::optional<Position>’ has no member named ‘_M_is_engaged’
+  945 |       { return this->_M_is_engaged(); }
+      |                ~~~~~~^~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_112003/src/Map.cpp: In member function ‘bool Map::isValidPosition(const Position&) const’:
+/workspace/proj_20260618_112003/src/Map.cpp:18:13: error: invalid use of incomplete type ‘const struct Position’
+   18 |     return (position.x >= 0 && position.x < width_ &&
+      |             ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/src/Map.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_112003/src/Map.cpp:18:32: error: invalid use of incomplete type ‘const struct Position’
+   18 |     return (position.x >= 0 && position.x < width_ &&
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/src/Map.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_112003/src/Map.cpp:19:13: error: invalid use of incomplete type ‘const struct Position’
+   19 |             position.y >= 0 && position.y < height_);
+      |             ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/src/Map.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_112003/src/Map.cpp:19:32: error: invalid use of incomplete type ‘const struct Position’
+   19 |             position.y >= 0 && position.y < height_);
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260618_112003/src/Map.cpp:1:
+/workspace/proj_20260618_112003/include/Map.h:7:8: note: forward declaration of ‘struct Position’
+    7 | struct Position;
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+/workspace/proj_20260618_112003/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_112003/src/Game.cpp:26:14: error: ‘class Map’ has no member named ‘draw’
+   26 |         map_.draw();
+      |              ^~~~
+/workspace/proj_20260618_112003/src/Game.cpp:27:16: error: ‘class Snake’ has no member named ‘draw’
+   27 |         snake_.draw();
+      |                ^~~~
+/workspace/proj_20260618_112003/src/Game.cpp:28:15: error: ‘class Food’ has no member named ‘draw’
+   28 |         food_.draw();
+      |               ^~~~
+/workspace/proj_20260618_112003/src/Game.cpp:59:13: error: ‘usleep’ was not declared in this scope
+   59 |             usleep(500000);  // Linux sleep in microseconds
+      |             ^~~~~~
+/workspace/proj_20260618_112003/src/Game.cpp:22:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   22 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

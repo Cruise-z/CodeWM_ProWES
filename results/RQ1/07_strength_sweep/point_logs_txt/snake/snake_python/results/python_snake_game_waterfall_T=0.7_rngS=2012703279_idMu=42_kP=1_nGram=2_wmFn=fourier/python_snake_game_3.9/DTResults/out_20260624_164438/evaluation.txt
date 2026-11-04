@@ -1,0 +1,49 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_score_and_growing ____________________________
+
+    def test_score_and_growing() -> None:
+        """
+        Test that snake grows and score increases when eating food.
+        """
+        # Create game
+        game = Game(grid_size=(20, 20), initial_snake_position=(10, 10))
+    
+        # Check initial state
+        assert game.score == 0
+        initial_length = len(game._snake.segments)
+    
+        # Simulate food collision (manually)
+        # Make food appear at snake head position
+        game._food._position = game._snake.head
+    
+        # Check if collision occurs
+        food_collision = game._collision.check_food_collision(game._snake, game._food)
+        assert food_collision
+    
+        # Grow snake
+        game._snake.grow()
+    
+        # Score should increase
+>       assert game._score == 1
+E       assert 0 == 1
+E        +  where 0 = <python_snake_game.game.Game object at 0x7f45b258e0e0>._score
+
+tests/test_main.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_score_and_growing - assert 0 == 1
+1 failed, 5 passed in 0.11s

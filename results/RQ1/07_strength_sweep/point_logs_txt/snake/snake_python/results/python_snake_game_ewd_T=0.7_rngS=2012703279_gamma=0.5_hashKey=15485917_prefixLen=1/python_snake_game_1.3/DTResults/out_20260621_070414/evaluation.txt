@@ -1,0 +1,127 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F.F                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """
+        Test the basic collision detection functionality.
+    
+        This test focuses on one small core rule: collision detection logic.
+        It verifies that collisions between snake and boundaries are detected correctly.
+        """
+        # Create a snake near the boundary
+        snake = Snake((0, 0), 20)
+    
+        # Test boundary collision when snake is at top-left corner
+        boundaries = (800, 600)
+        collision_result = Collision.check_snake_boundary_collision(snake, boundaries)
+>       assert collision_result is True
+E       assert False is True
+
+tests/test_main.py:124: AssertionError
+____________________________ test_headless_game_run ____________________________
+
+    def test_headless_game_run():
+        """
+        Test that the game can be run in headless mode.
+    
+        This test simulates running the game without a display, verifying
+        that the core game logic works without GUI dependencies.
+        """
+        # Mock pygame to avoid actual display initialization
+        with patch('pygame.init') as mock_init, \
+             patch('pygame.quit') as mock_quit, \
+             patch('pygame.display.set_mode') as mock_display, \
+             patch('pygame.time.Clock') as mock_clock, \
+             patch('pygame.event.get') as mock_events, \
+             patch('pygame.display.flip') as mock_flip:
+    
+            # Setup mocks
+            mock_events.return_value = [
+                pygame.event.Event(pygame.QUIT)
+            ]
+            mock_display.return_value = None
+            mock_clock.return_value = None
+    
+            # Create a game instance
+            game = Game(800, 600, 40, 30)
+    
+            # Mock the update and render methods to avoid actual drawing
+            original_update = game._update
+            original_render = game._render
+    
+            def mock_update():
+                # Just call the original method but don't actually process anything
+                pass
+    
+            def mock_render():
+                # Just call the original method but don't actually draw anything
+                pass
+    
+            game._update = mock_update
+            game._render = mock_render
+    
+            # Try to run the game (this would normally block, but our mocks prevent it)
+            try:
+                # This should not raise an exception
+>               game.run_game()
+
+tests/test_main.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f71ea9a75b0>
+
+    def run_game(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method initializes the Pygame environment, sets up the game
+        window, and runs the main game loop until the game is exited.
+        """
+        # Initialize Pygame
+        pygame.init()
+    
+        # Set up the display
+        self.screen = pygame.display.set_mode((self.screen_width, self.screen_height))
+        pygame.display.set_caption("Python Snake Game")
+    
+        # Set up the clock
+        self.clock = pygame.time.Clock()
+    
+        # Set running flag
+        self.running = True
+    
+        # Main game loop
+        while self.running:
+            # Handle events
+            self._handle_events()
+    
+            # Update game state
+            self._update()
+    
+            # Render the game
+            self._render()
+    
+            # Control game speed
+>           self.clock.tick(10)  # 10 FPS
+E           AttributeError: 'NoneType' object has no attribute 'tick'
+
+python_snake_game/game.py:95: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert False ...
+FAILED tests/test_main.py::test_headless_game_run - AttributeError: 'NoneType...
+2 failed, 4 passed in 0.12s

@@ -1,0 +1,51 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_070141/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+In file included from /workspace/proj_20260615_070141/src/Map.cpp:17:
+/workspace/proj_20260615_070141/include/Map.h:52:18: error: ‘vector’ in namespace ‘std’ does not name a template type
+   52 |       const std::vector<std::pair<int, int>>& snake_segments) const;
+      |                  ^~~~~~
+/workspace/proj_20260615_070141/include/Map.h:21:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+   20 | #include <utility>
+  +++ |+#include <vector>
+   21 | 
+/workspace/proj_20260615_070141/include/Map.h:52:24: error: expected ‘,’ or ‘...’ before ‘<’ token
+   52 |       const std::vector<std::pair<int, int>>& snake_segments) const;
+      |                        ^
+/workspace/proj_20260615_070141/src/Map.cpp:55:6: error: no declaration matches ‘bool snake_game::Map::IsValidFoodPosition(const std::pair<int, int>&, const std::vector<std::pair<int, int> >&) const’
+   55 | bool Map::IsValidFoodPosition(
+      |      ^~~
+In file included from /workspace/proj_20260615_070141/src/Map.cpp:17:
+/workspace/proj_20260615_070141/include/Map.h:50:8: note: candidate is: ‘bool snake_game::Map::IsValidFoodPosition(const std::pair<int, int>&, int) const’
+   50 |   bool IsValidFoodPosition(
+      |        ^~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260615_070141/include/Map.h:25:7: note: ‘class snake_game::Map’ defined here
+   25 | class Map {
+      |       ^~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,91 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260514_191332/build
+>>> Building C++ project
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Brick.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_lib.dir/src/Paddle.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Score.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_lib.dir/src/Ball.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Collision.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Game.cpp.o
+/workspace/proj_20260514_191332/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260514_191332/src/Game.cpp:10:12: error: invalid initialization of non-const reference of type ‘Ball&’ from an rvalue of type ‘Ball*’
+   10 |     : ball(new Ball()),
+      |            ^~~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:11:14: error: invalid initialization of non-const reference of type ‘Paddle&’ from an rvalue of type ‘Paddle*’
+   11 |       paddle(new Paddle()),
+      |              ^~~~~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:12:13: error: invalid initialization of non-const reference of type ‘Brick&’ from an rvalue of type ‘Brick*’
+   12 |       brick(new Brick()),
+      |             ^~~~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:13:17: error: invalid initialization of non-const reference of type ‘Collision&’ from an rvalue of type ‘Collision*’
+   13 |       collision(new Collision()),
+      |                 ^~~~~~~~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:14:13: error: invalid initialization of non-const reference of type ‘Score&’ from an rvalue of type ‘Score*’
+   14 |       score(new Score()) {}
+      |             ^~~~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp: In destructor ‘Game::~Game()’:
+/workspace/proj_20260514_191332/src/Game.cpp:17:12: error: type ‘class Ball’ argument given to ‘delete’, expected pointer
+   17 |     delete ball;
+      |            ^~~~
+/workspace/proj_20260514_191332/src/Game.cpp:18:12: error: type ‘class Paddle’ argument given to ‘delete’, expected pointer
+   18 |     delete paddle;
+      |            ^~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:19:12: error: type ‘class Brick’ argument given to ‘delete’, expected pointer
+   19 |     delete brick;
+      |            ^~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:20:12: error: type ‘class Collision’ argument given to ‘delete’, expected pointer
+   20 |     delete collision;
+      |            ^~~~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:21:12: error: type ‘class Score’ argument given to ‘delete’, expected pointer
+   21 |     delete score;
+      |            ^~~~~
+/workspace/proj_20260514_191332/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260514_191332/src/Game.cpp:28:13: error: base operand of ‘->’ has non-pointer type ‘Ball’
+   28 |         ball->move();
+      |             ^~
+/workspace/proj_20260514_191332/src/Game.cpp:31:15: error: base operand of ‘->’ has non-pointer type ‘Paddle’
+   31 |         paddle->move();
+      |               ^~
+/workspace/proj_20260514_191332/src/Game.cpp:34:22: error: base operand of ‘->’ has non-pointer type ‘Collision’
+   34 |         if (collision->detect(*ball, *paddle)) {
+      |                      ^~
+/workspace/proj_20260514_191332/src/Game.cpp:34:31: error: no match for ‘operator*’ (operand type is ‘Ball’)
+   34 |         if (collision->detect(*ball, *paddle)) {
+      |                               ^~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:34:38: error: no match for ‘operator*’ (operand type is ‘Paddle’)
+   34 |         if (collision->detect(*ball, *paddle)) {
+      |                                      ^~~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:39:22: error: base operand of ‘->’ has non-pointer type ‘Collision’
+   39 |         if (collision->detect(*ball, *brick)) {
+      |                      ^~
+/workspace/proj_20260514_191332/src/Game.cpp:39:31: error: no match for ‘operator*’ (operand type is ‘Ball’)
+   39 |         if (collision->detect(*ball, *brick)) {
+      |                               ^~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:39:38: error: no match for ‘operator*’ (operand type is ‘Brick’)
+   39 |         if (collision->detect(*ball, *brick)) {
+      |                                      ^~~~~~
+/workspace/proj_20260514_191332/src/Game.cpp:41:18: error: base operand of ‘->’ has non-pointer type ‘Brick’
+   41 |             brick->destroy();
+      |                  ^~
+/workspace/proj_20260514_191332/src/Game.cpp:42:18: error: base operand of ‘->’ has non-pointer type ‘Score’
+   42 |             score->update(10);
+      |                  ^~
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:76: CMakeFiles/pong_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

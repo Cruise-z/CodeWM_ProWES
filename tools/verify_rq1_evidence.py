@@ -426,12 +426,111 @@ def verify_applicability() -> dict[str, object]:
         )
         for row in rows
     }
-    assert len(rows) == metadata["row_count"] == 9141
+    assert len(rows) == metadata["row_count"] == 9777
     assert categories == Counter(metadata["category_counts"])
     assert len(runs) == metadata["parameter_run_count"] == 302
-    assert sum(value for key, value in categories.items() if key != "Excluded") == 9068
+    assert sum(value for key, value in categories.items() if key != "Excluded") == 9704
     assert categories["Excluded"] == 73
-    assert len(list((package / "data").rglob("*batch_summary*.json"))) == 298
+    batch_summaries = list((package / "data").rglob("*batch_summary*.json"))
+    assert len(batch_summaries) == 300
+    grouped = {}
+    for row in rows:
+        if row["category"] == "Excluded":
+            continue
+        key = (row["project"], row["language"], row["method_config"])
+        grouped.setdefault(key, Counter())[row["category"]] += 1
+    assert len(grouped) == 300
+    state_ledger = package / "audit" / "caro_python_strength_states.csv"
+    states = csv_rows(state_ledger)
+    assert len(states) == 3020
+    positive_states = [state for state in states if state["positive"] == "True"]
+    assert len(positive_states) == 3000
+    attempt_groups: dict[str, Counter[str]] = {}
+    be_subtype_groups: dict[str, Counter[str]] = {}
+    tested_counts: Counter[str] = Counter()
+    for state in states:
+        if state["positive"] != "True":
+            assert state["strength"] == "0.0"
+            assert state["category"] == "NotEvaluated"
+            continue
+        config = state["method_config"]
+        category = state["category"]
+        counts = attempt_groups.setdefault(config, Counter())
+        subtype_counts = be_subtype_groups.setdefault(config, Counter())
+        if state["tested"] == "True":
+            assert state["generation_complete"] == "True"
+            assert category in {"BE", "TE", "RE", "Pass"}
+            tested_counts[category] += 1
+            if category == "BE":
+                assert state["be_subtype"] == "docker_build_or_configuration"
+                subtype_counts["docker_build_or_configuration"] += 1
+            else:
+                assert not state["be_subtype"]
+        elif state["generation_complete"] == "False":
+            assert state["runner_status"] == "generation_truncated"
+            assert category == "BE"
+            assert state["be_subtype"] == "generation_incomplete"
+            assert state["generation_evidence_json"]
+            subtype_counts["generation_incomplete"] += 1
+        else:
+            assert state["skipped"] == "True"
+            assert category == "NotEvaluated"
+            assert not state["be_subtype"]
+        counts[category] += 1
+    assert len(attempt_groups) == 20
+    assert all(sum(counts.values()) == 150 for counts in attempt_groups.values())
+    assert tested_counts == Counter({"BE": 328, "TE": 674, "Pass": 329})
+    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == 1486
+    assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == 328
+    assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == 183
+    assert sum(group["BE"] for group in attempt_groups.values()) == 1814
+    state_ledger_hash = sha256(state_ledger)
+    attempt_batches = 0
+    for path in batch_summaries:
+        relative = path.relative_to(package / "data").parts
+        assert len(relative) == 4
+        key = tuple(relative[:3])
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        assert summary["source"] == "selected_execution_logs_classified_by_paper_outcome_rules"
+        assert summary["master_table_sha256"] == metadata["master_table_sha256"]
+        expected = grouped[key]
+        assert summary["counts"] == {
+            "[Build Error]": expected["BE"],
+            "[Test Error]": expected["TE"],
+            "[Runtime Error]": expected["RE"],
+            "[Pass]": expected["Pass"],
+        }
+        if key[:2] == ("caro", "python"):
+            config = key[2]
+            attempt = attempt_groups[config]
+            subtypes = be_subtype_groups[config]
+            assert summary["attempt_counts"] == {
+                "[Build Error]": attempt["BE"],
+                "[Test Error]": attempt["TE"],
+                "[Runtime Error]": attempt["RE"],
+                "[Pass]": attempt["Pass"],
+                "[Unchanged]": attempt["NotEvaluated"],
+            }
+            assert summary["be_subtype_counts"] == {
+                "generation_incomplete": subtypes["generation_incomplete"],
+                "docker_build_or_configuration": subtypes["docker_build_or_configuration"],
+            }
+            assert summary["attempt_source"] == "positive_strength_state_ledger"
+            assert summary["attempt_ledger_sha256"] == state_ledger_hash
+            assert attempt["BE"] == sum(subtypes.values())
+            assert attempt["TE"] == expected["TE"]
+            assert attempt["RE"] == expected["RE"]
+            assert attempt["Pass"] == expected["Pass"]
+            assert subtypes["docker_build_or_configuration"] == expected["BE"]
+            attempt_batches += 1
+        else:
+            assert not any(
+                field in summary for field in (
+                    "attempt_counts", "be_subtype_counts", "attempt_source",
+                    "attempt_ledger_sha256",
+                )
+            )
+    assert attempt_batches == 20
 
     completed = subprocess.run(
         [sys.executable, str(package / "scripts" / "validate_dataset.py")],
@@ -445,7 +544,10 @@ def verify_applicability() -> dict[str, object]:
         "evaluated_rows": len(rows) - categories["Excluded"],
         "excluded_rows": categories["Excluded"],
         "parameter_runs": len(runs),
-        "batch_summaries": 298,
+        "batch_summaries": len(batch_summaries),
+        "positive_attempt_states": len(positive_states),
+        "generation_stage_BE": 1486,
+        "attempt_batches": attempt_batches,
         "checksums": verify_ledger(package, "SHA256SUMS"),
         "validator": completed.stdout.strip(),
     }

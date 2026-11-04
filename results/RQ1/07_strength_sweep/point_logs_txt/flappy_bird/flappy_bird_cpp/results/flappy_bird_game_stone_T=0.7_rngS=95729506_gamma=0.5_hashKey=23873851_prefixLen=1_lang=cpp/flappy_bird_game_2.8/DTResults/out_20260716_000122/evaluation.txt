@@ -1,0 +1,63 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260716_000122/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/flappybird_core.dir/src/Pipe.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_core.dir/src/Score.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_core.dir/src/Bird.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_core.dir/src/Game.cpp.o
+/workspace/proj_20260716_000122/src/Bird.cpp: In constructor ‘Bird::Bird()’:
+/workspace/proj_20260716_000122/src/Bird.cpp:19:16: error: class ‘Bird’ does not have any field named ‘velocity_’
+   19 | Bird::Bird() : velocity_(0.0f) {}
+      |                ^~~~~~~~~
+/workspace/proj_20260716_000122/src/Bird.cpp: In member function ‘void Bird::flap()’:
+/workspace/proj_20260716_000122/src/Bird.cpp:23:3: error: ‘velocity_’ was not declared in this scope
+   23 |   velocity_ = -8.0f;  // Adjust this value to control flapping strength
+      |   ^~~~~~~~~
+/workspace/proj_20260716_000122/src/Bird.cpp: In member function ‘void Bird::fall()’:
+/workspace/proj_20260716_000122/src/Bird.cpp:28:3: error: ‘velocity_’ was not declared in this scope
+   28 |   velocity_ += 0.5f;  // Adjust this value to control gravity strength
+      |   ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_core.dir/build.make:76: CMakeFiles/flappybird_core.dir/src/Bird.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260716_000122/src/Pipe.cpp: In constructor ‘Pipe::Pipe()’:
+/workspace/proj_20260716_000122/src/Pipe.cpp:21:16: error: class ‘Pipe’ does not have any field named ‘x_position_’
+   21 | Pipe::Pipe() : x_position_(800.0f), y_position_(0.0f), width_(50.0f), gap_size_(150.0f) {
+      |                ^~~~~~~~~~~
+/workspace/proj_20260716_000122/src/Pipe.cpp:21:37: error: class ‘Pipe’ does not have any field named ‘y_position_’
+   21 | Pipe::Pipe() : x_position_(800.0f), y_position_(0.0f), width_(50.0f), gap_size_(150.0f) {
+      |                                     ^~~~~~~~~~~
+/workspace/proj_20260716_000122/src/Pipe.cpp:21:56: error: class ‘Pipe’ does not have any field named ‘width_’
+   21 | Pipe::Pipe() : x_position_(800.0f), y_position_(0.0f), width_(50.0f), gap_size_(150.0f) {
+      |                                                        ^~~~~~
+/workspace/proj_20260716_000122/src/Pipe.cpp:21:71: error: class ‘Pipe’ does not have any field named ‘gap_size_’
+   21 | Pipe::Pipe() : x_position_(800.0f), y_position_(0.0f), width_(50.0f), gap_size_(150.0f) {
+      |                                                                       ^~~~~~~~~
+/workspace/proj_20260716_000122/src/Pipe.cpp: In member function ‘void Pipe::move()’:
+/workspace/proj_20260716_000122/src/Pipe.cpp:34:3: error: ‘x_position_’ was not declared in this scope
+   34 |   x_position_ -= 2.0f;  // Adjust speed as needed
+      |   ^~~~~~~~~~~
+/workspace/proj_20260716_000122/src/Pipe.cpp: In member function ‘void Pipe::generate()’:
+/workspace/proj_20260716_000122/src/Pipe.cpp:42:3: error: ‘y_position_’ was not declared in this scope
+   42 |   y_position_ = static_cast<float>(std::rand() % static_cast<int>(max_gap_y - min_gap_y)) + min_gap_y;
+      |   ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_core.dir/build.make:90: CMakeFiles/flappybird_core.dir/src/Pipe.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

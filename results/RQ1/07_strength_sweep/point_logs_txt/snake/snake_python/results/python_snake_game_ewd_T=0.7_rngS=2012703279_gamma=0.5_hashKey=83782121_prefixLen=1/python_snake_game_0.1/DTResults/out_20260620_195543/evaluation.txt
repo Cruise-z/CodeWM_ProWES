@@ -1,0 +1,73 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Collecting pytest==7.4.3 (from -r requirements.txt (line 2))
+  Downloading pytest-7.4.3-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+Downloading pytest-7.4.3-py3-none-any.whl (325 kB)
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 7.4.0
+    Uninstalling pytest-7.4.0:
+      Successfully uninstalled pytest-7.4.0
+Successfully installed pytest-7.4.3
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F.F.                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test that the snake can move in different directions."""
+        # Arrange
+        snake = Snake(initial_position=(100, 100), segment_size=20)
+    
+        # Act & Assert
+        # Test initial direction
+        assert snake.direction == (1, 0)
+    
+        # Test changing direction
+        snake.change_direction((0, -1))
+        assert snake.direction == (0, -1)
+    
+        # Test moving
+        initial_head = snake.head
+        snake.move()
+        assert snake.head != initial_head
+    
+        # Test that segments are updated
+>       assert len(snake.segments) == 1
+E       assert 2 == 1
+E        +  where 2 = len([(100, 80), (100, 100)])
+E        +    where [(100, 80), (100, 100)] = <python_snake_game.snake.Snake object at 0x7fd4b9b676d0>.segments
+
+tests/test_main.py:56: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        # Arrange
+        collision = Collision(screen_width=800, screen_height=600, grid_size=20)
+        snake = Snake(initial_position=(100, 100), segment_size=20)
+        food = Food(grid_size=20, screen_width=800, screen_height=600)
+    
+        # Act & Assert
+        # Test wall collision (snake at boundary)
+        snake_test = Snake(initial_position=(0, 100), segment_size=20)
+>       assert collision.check_wall_collision(snake_test)
+E       assert False
+E        +  where False = <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7fd4b9bd31f0>>(<python_snake_game.snake.Snake object at 0x7fd4b9bd2a70>)
+E        +    where <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7fd4b9bd31f0>> = <python_snake_game.collision.Collision object at 0x7fd4b9bd31f0>.check_wall_collision
+
+tests/test_main.py:86: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement - assert 2 == 1
+FAILED tests/test_main.py::test_collision_detection - assert False
+2 failed, 3 passed in 0.23s

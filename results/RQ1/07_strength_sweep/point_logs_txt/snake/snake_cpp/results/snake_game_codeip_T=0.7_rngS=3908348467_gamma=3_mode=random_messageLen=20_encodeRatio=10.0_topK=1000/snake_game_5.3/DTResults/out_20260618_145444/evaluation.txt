@@ -1,0 +1,159 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_145444/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260618_145444/include/Rules.h:4,
+                 from /workspace/proj_20260618_145444/src/Rules.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/include/Rules.h:4,
+                 from /workspace/proj_20260618_145444/src/Rules.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Rules.h:4,
+                 from /workspace/proj_20260618_145444/src/Rules.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:36:5: error: ‘size_t’ does not name a type
+   36 |     size_t get_length() const;
+      |     ^~~~~~
+/workspace/proj_20260618_145444/include/Snake.h:6:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+    5 | #include "Map.h"
+  +++ |+#include <cstddef>
+    6 | 
+In file included from /workspace/proj_20260618_145444/include/Rules.h:5,
+                 from /workspace/proj_20260618_145444/src/Rules.cpp:1:
+/workspace/proj_20260618_145444/include/Food.h:7:8: error: redefinition of ‘struct Position’
+    7 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/include/Rules.h:4,
+                 from /workspace/proj_20260618_145444/src/Rules.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/src/Food.cpp:1:
+/workspace/proj_20260618_145444/include/Food.h:7:8: error: redefinition of ‘struct Position’
+    7 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Food.h:4,
+                 from /workspace/proj_20260618_145444/src/Food.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/src/Snake.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/src/Snake.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/src/Snake.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:36:5: error: ‘size_t’ does not name a type
+   36 |     size_t get_length() const;
+      |     ^~~~~~
+/workspace/proj_20260618_145444/include/Snake.h:6:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+    5 | #include "Map.h"
+  +++ |+#include <cstddef>
+    6 | 
+/workspace/proj_20260618_145444/src/Rules.cpp: In static member function ‘static bool Rules::check_self_collision(const Snake&, const Map&)’:
+/workspace/proj_20260618_145444/src/Rules.cpp:12:34: error: ‘const class Snake’ has no member named ‘get_length’
+   12 |     for (size_t i = 1; i < snake.get_length(); ++i) {
+      |                                  ^~~~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Game.h:5,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/include/Game.h:5,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_145444/include/Game.h:6,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Food.h:7:8: error: redefinition of ‘struct Position’
+    7 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/include/Game.h:5,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:5:8: note: previous definition of ‘struct Position’
+    5 | struct Position {
+      |        ^~~~~~~~
+/workspace/proj_20260618_145444/src/Snake.cpp:60:8: error: no declaration matches ‘size_t Snake::get_length() const’
+   60 | size_t Snake::get_length() const {
+      |        ^~~~~
+/workspace/proj_20260618_145444/src/Snake.cpp:60:8: note: no functions named ‘size_t Snake::get_length() const’
+In file included from /workspace/proj_20260618_145444/src/Snake.cpp:1:
+/workspace/proj_20260618_145444/include/Snake.h:21:7: note: ‘class Snake’ defined here
+   21 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260618_145444/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_145444/src/Game.cpp:8:26: error: no matching function for call to ‘Map::Map()’
+    8 |       is_game_over_(false) {
+      |                          ^
+In file included from /workspace/proj_20260618_145444/include/Snake.h:5,
+                 from /workspace/proj_20260618_145444/include/Game.h:5,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Map.h:13:14: note: candidate: ‘Map::Map(int, int)’
+   13 |     explicit Map(int width, int height);
+      |              ^~~
+/workspace/proj_20260618_145444/include/Map.h:13:14: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260618_145444/include/Map.h:10:7: note: candidate: ‘constexpr Map::Map(const Map&)’
+   10 | class Map {
+      |       ^~~
+/workspace/proj_20260618_145444/include/Map.h:10:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_145444/include/Map.h:10:7: note: candidate: ‘constexpr Map::Map(Map&&)’
+/workspace/proj_20260618_145444/include/Map.h:10:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_145444/src/Game.cpp:7:7: error: ‘Rules::Rules()’ is private within this context
+    7 |       rules_(),
+      |       ^~~~~~~~
+In file included from /workspace/proj_20260618_145444/include/Game.h:8,
+                 from /workspace/proj_20260618_145444/src/Game.cpp:1:
+/workspace/proj_20260618_145444/include/Rules.h:24:5: note: declared private here
+   24 |     Rules();
+      |     ^~~~~
+/workspace/proj_20260618_145444/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_145444/src/Game.cpp:27:14: error: ‘class Map’ has no member named ‘draw’
+   27 |         map_.draw(snake_, food_);
+      |              ^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260618_145444/src/Game.cpp:53:13: error: ‘usleep’ was not declared in this scope
+   53 |             usleep(500000); // Linux sleep in microseconds
+      |             ^~~~~~
+/workspace/proj_20260618_145444/src/Game.cpp:23:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   23 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

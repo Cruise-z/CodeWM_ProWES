@@ -1,0 +1,110 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF..FF                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_runtime_wiring_and_canonical_win _____________________
+
+    def test_runtime_wiring_and_canonical_win() -> None:
+        """Test that the demo runs and results in an X win after nine moves."""
+        # Import and run the demo
+        from Main import run_demo
+    
+        # Capture output by monkeypatching print
+        import io
+        import sys
+        from contextlib import redirect_stdout
+    
+        f = io.StringIO()
+        with redirect_stdout(f):
+            run_demo()
+        output = f.getvalue().strip()
+    
+        # Verify single output line with correct format
+>       assert output == "Status: X_WON", f"Expected 'Status: X_WON', got '{output}'"
+E       AssertionError: Expected 'Status: X_WON', got 'Status: IN_PROGRESS'
+E       assert 'Status: IN_PROGRESS' == 'Status: X_WON'
+E         - Status: X_WON
+E         + Status: IN_PROGRESS
+
+tests/test_main.py:36: AssertionError
+_________ test_validation_precedence_game_over_error_before_any_check __________
+
+    def test_validation_precedence_game_over_error_before_any_check() -> None:
+        """Test that GameOverError is raised before other validation checks if game is finished."""
+        game = CaroGame()
+    
+        # First, win the game
+        moves_to_win = [
+            (7, 6), (7, 7), (7, 8), (7, 9), (7, 5),
+            (6, 7), (5, 7), (4, 7), (7, 10)
+        ]
+        for row, col in moves_to_win:
+            game.move(row, col)
+    
+        # Now attempt to make a move - should raise GameOverError before
+        # any other validation since game is already over
+>       with pytest.raises(GameOverError) as exc_info:
+E       Failed: DID NOT RAISE <class 'caro.errors.GameOverError'>
+
+tests/test_main.py:53: Failed
+_______________ test_canonical_nine_move_horizontal_win_on_ninth _______________
+
+    def test_canonical_nine_move_horizontal_win_on_ninth() -> None:
+        """Test the precise canonical nine move sequence to trigger X win on ninth move."""
+        moves = [
+            (7, 6), (7, 7), (7, 8), (7, 9), (7, 5),
+            (6, 7), (5, 7), (4, 7), (7, 10)
+        ]
+    
+        game = CaroGame(first_player=Player.X)
+    
+        # Play all eight moves, ensuring game remains IN_PROGRESS
+        for i, (row, col) in enumerate(moves[:-1]):
+            game.move(row, col)
+            assert game.status() == Status.IN_PROGRESS
+            assert game.winner() is None
+    
+        # On ninth move, expect victory
+        game.move(7, 10)
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fb92c08bd30>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fb92c08bd30>> = <caro.game.CaroGame object at 0x7fb92c08bd30>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:103: AssertionError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test the reset functionality properly resets game to clean initial state."""
+        original_size = 15
+        original_first_player = Player.O
+    
+        game = CaroGame(size=original_size, first_player=original_first_player)
+    
+        # Play several moves
+        moves = [(0, 0), (1, 1), (2, 2)]
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Verify we have history and non-empty board
+        assert len(game.history()) == 3
+        assert game.status() == Status.IN_PROGRESS
+        assert game.winner() is None
+>       assert game.current_player() == Player.O  # Current player should be second due to turn flip
+E       AssertionError: assert <Player.X: 'X'> == <Player.O: 'O'>
+E        +  where <Player.X: 'X'> = <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7fb92c047430>>()
+E        +    where <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7fb92c047430>> = <caro.game.CaroGame object at 0x7fb92c047430>.current_player
+E        +  and   <Player.O: 'O'> = Player.O
+
+tests/test_main.py:123: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring_and_canonical_win - AssertionE...
+FAILED tests/test_main.py::test_validation_precedence_game_over_error_before_any_check
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win_on_ninth
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: assert <Play...
+4 failed, 2 passed in 0.05s

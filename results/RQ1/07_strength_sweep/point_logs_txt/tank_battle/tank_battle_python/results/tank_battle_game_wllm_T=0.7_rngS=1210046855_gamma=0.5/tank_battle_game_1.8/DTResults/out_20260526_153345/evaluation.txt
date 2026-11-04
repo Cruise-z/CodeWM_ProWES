@@ -1,0 +1,50 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+......F.                                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_basic_functionality ______________________
+
+    def test_core_rule_basic_functionality():
+        """Test one small core rule: State update functionality."""
+        state = State()
+    
+        # Verify initial state
+        assert state.get_score() == 0
+        assert state.get_round_number() == 1
+        assert state.is_game_over() is False
+        assert state.get_winner() is None
+    
+        # Update state
+        state.update()
+    
+        # Verify state after update
+        assert state.get_round_number() == 2
+        # Game should not be over after round 2
+        assert state.is_game_over() is False
+    
+        # Update more times to trigger game over condition
+        for _ in range(9):  # 9 more updates to reach round 10
+            state.update()
+    
+        # Verify game over condition
+        assert state.is_game_over() is True
+        # Winner should be "Player" since score is 0 (but we don't have scoring logic in this test)
+        # For this simple test, we're mainly checking that the game over flag is set
+>       assert state.get_winner() is None  # No winner determined due to lack of scoring logic
+E       AssertionError: assert 'Enemy' is None
+E        +  where 'Enemy' = <bound method State.get_winner of <tank_battle_game.state.State object at 0x7f5322726890>>()
+E        +    where <bound method State.get_winner of <tank_battle_game.state.State object at 0x7f5322726890>> = <tank_battle_game.state.State object at 0x7f5322726890>.get_winner
+
+tests/test_main.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_basic_functionality - AssertionErro...
+1 failed, 7 passed in 0.04s

@@ -1,0 +1,78 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+F....                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test that the game can be instantiated and run without errors."""
+        # Verify that all core modules can be imported and instantiated
+        game = Game()
+    
+        # Verify that the game has the expected components
+        assert isinstance(game._tank, Tank)
+        assert isinstance(game._projectile, Projectile)
+        assert isinstance(game._collision, Collision)
+        assert isinstance(game._state, State)
+    
+        # Verify that the run method can be called without error
+        try:
+>           game.run()
+
+tests/test_main.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f8ecfee5cf0>
+
+    def run(self) -> None:
+        """Run the main game loop.
+    
+        This method orchestrates the sequence of operations in each game tick,
+        including tank movement, projectile movement, collision detection,
+        and state updates.
+        """
+        # Example game loop structure
+        # In a real implementation, this would run continuously until game over
+        self._tank.move()
+        self._tank.fire()
+        self._projectile.move()
+        self._projectile.interact()
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tank_battle_game/game.py:38: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_runtime_wiring():
+        """Test that the game can be instantiated and run without errors."""
+        # Verify that all core modules can be imported and instantiated
+        game = Game()
+    
+        # Verify that the game has the expected components
+        assert isinstance(game._tank, Tank)
+        assert isinstance(game._projectile, Projectile)
+        assert isinstance(game._collision, Collision)
+        assert isinstance(game._state, State)
+    
+        # Verify that the run method can be called without error
+        try:
+            game.run()
+            assert True  # If we get here without exception, test passes
+        except Exception:
+>           pytest.fail("Game.run() raised an exception")
+E           Failed: Game.run() raised an exception
+
+tests/test_main.py:32: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - Failed: Game.run() raised an...
+1 failed, 4 passed in 0.04s

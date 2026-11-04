@@ -1,0 +1,63 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_110216/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+In file included from /workspace/proj_20260618_110216/src/Rules.cpp:17:
+/workspace/proj_20260618_110216/include/Rules.h:39:57: error: ‘Food’ does not name a type
+   39 |   bool check_food_consumption(const Snake& snake, const Food& food) const;
+      |                                                         ^~~~
+/workspace/proj_20260618_110216/include/Rules.h:46:40: error: ‘Food’ has not been declared
+   46 |   bool update_game_state(Snake& snake, Food& food, const Map& map);
+      |                                        ^~~~
+/workspace/proj_20260618_110216/src/Rules.cpp:47:62: error: ‘Food’ does not name a type
+   47 | bool Rules::check_food_consumption(const Snake& snake, const Food& food) const {
+      |                                                              ^~~~
+/workspace/proj_20260618_110216/src/Rules.cpp: In member function ‘bool Rules::check_food_consumption(const Snake&, const int&) const’:
+/workspace/proj_20260618_110216/src/Rules.cpp:54:29: error: request for member ‘get_position’ in ‘food’, which is of non-class type ‘const int’
+   54 |   auto food_position = food.get_position();
+      |                             ^~~~~~~~~~~~
+/workspace/proj_20260618_110216/src/Rules.cpp: At global scope:
+/workspace/proj_20260618_110216/src/Rules.cpp:60:45: error: ‘Food’ has not been declared
+   60 | bool Rules::update_game_state(Snake& snake, Food& food, const Map& map) {
+      |                                             ^~~~
+/workspace/proj_20260618_110216/src/Rules.cpp: In member function ‘bool Rules::update_game_state(Snake&, int&, const Map&)’:
+/workspace/proj_20260618_110216/src/Rules.cpp:72:10: error: request for member ‘generate’ in ‘food’, which is of non-class type ‘int’
+   72 |     food.generate();
+      |          ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_110216/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_110216/src/Game.cpp:43:11: error: ‘class Food’ has no member named ‘draw’
+   43 |     food_.draw();  // Assuming Food has a draw method
+      |           ^~~~
+/workspace/proj_20260618_110216/src/Game.cpp:67:7: error: ‘usleep’ was not declared in this scope
+   67 |       usleep(100000);  // Linux sleep in microseconds
+      |       ^~~~~~
+/workspace/proj_20260618_110216/src/Game.cpp:37:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   37 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

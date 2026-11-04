@@ -1,0 +1,102 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_045029/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+/workspace/proj_20260615_045029/src/Map.cpp: In constructor ‘snake_game::Map::Map(int, int)’:
+/workspace/proj_20260615_045029/src/Map.cpp:25:16: error: ‘invalid_argument’ is not a member of ‘std’
+   25 |     throw std::invalid_argument("Map dimensions must be positive");
+      |                ^~~~~~~~~~~~~~~~
+/workspace/proj_20260615_045029/src/Map.cpp: In member function ‘void snake_game::Map::draw() const’:
+/workspace/proj_20260615_045029/src/Map.cpp:45:8: error: ‘cout’ is not a member of ‘std’
+   45 |   std::cout << "Drawing map " << width_ << "x" << height_ << std::endl;
+      |        ^~~~
+/workspace/proj_20260615_045029/src/Map.cpp:18:1: note: ‘std::cout’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+   17 | #include "Map.h"
+  +++ |+#include <iostream>
+   18 | 
+/workspace/proj_20260615_045029/src/Map.cpp:45:67: error: ‘endl’ is not a member of ‘std’
+   45 |   std::cout << "Drawing map " << width_ << "x" << height_ << std::endl;
+      |                                                                   ^~~~
+/workspace/proj_20260615_045029/src/Map.cpp:18:1: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+   17 | #include "Map.h"
+  +++ |+#include <ostream>
+   18 | 
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260615_045029/src/Snake.cpp:17:
+/workspace/proj_20260615_045029/include/Snake.h:50:3: error: ‘size_t’ does not name a type
+   50 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260615_045029/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260615_045029/include/Rules.h:20,
+                 from /workspace/proj_20260615_045029/src/Rules.cpp:17:
+/workspace/proj_20260615_045029/include/Snake.h:50:3: error: ‘size_t’ does not name a type
+   50 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260615_045029/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260615_045029/include/Game.h:20,
+                 from /workspace/proj_20260615_045029/src/Game.cpp:17:
+/workspace/proj_20260615_045029/include/Snake.h:50:3: error: ‘size_t’ does not name a type
+   50 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260615_045029/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+/workspace/proj_20260615_045029/src/Snake.cpp:88:8: error: no declaration matches ‘size_t snake_game::Snake::get_length() const’
+   88 | size_t Snake::get_length() const {
+      |        ^~~~~
+/workspace/proj_20260615_045029/src/Snake.cpp:88:8: note: no functions named ‘size_t snake_game::Snake::get_length() const’
+In file included from /workspace/proj_20260615_045029/src/Snake.cpp:17:
+/workspace/proj_20260615_045029/include/Snake.h:26:7: note: ‘class snake_game::Snake’ defined here
+   26 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260615_045029/src/Rules.cpp: In member function ‘bool snake_game::Rules::check_self_collision(const snake_game::Snake&) const’:
+/workspace/proj_20260615_045029/src/Rules.cpp:69:30: error: ‘const class snake_game::Snake’ has no member named ‘get_length’
+   69 |   auto body_segments = snake.get_length();
+      |                              ^~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260615_045029/src/Food.cpp: In member function ‘void snake_game::Food::generate(int, int)’:
+/workspace/proj_20260615_045029/src/Food.cpp:26:16: error: ‘invalid_argument’ is not a member of ‘std’
+   26 |     throw std::invalid_argument("Map dimensions must be positive");
+      |                ^~~~~~~~~~~~~~~~
+/workspace/proj_20260615_045029/src/Game.cpp: In member function ‘void snake_game::Game::run()’:
+/workspace/proj_20260615_045029/src/Game.cpp:49:45: error: ‘class snake_game::Snake’ has no member named ‘get_length’
+   49 |     std::cout << "Snake length: " << snake_.get_length() << std::endl;
+      |                                             ^~~~~~~~~~
+/workspace/proj_20260615_045029/src/Game.cpp:42:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   42 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

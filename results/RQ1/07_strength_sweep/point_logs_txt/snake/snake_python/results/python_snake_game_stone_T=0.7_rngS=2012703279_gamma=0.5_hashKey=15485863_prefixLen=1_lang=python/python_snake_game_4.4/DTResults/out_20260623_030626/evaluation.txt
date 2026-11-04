@@ -1,0 +1,99 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...FFF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that Collision class can detect collisions."""
+        # Arrange
+        grid_width = 800
+        grid_height = 600
+        segment_size = 20
+        collision = Collision(grid_width, grid_height, segment_size)
+    
+        # Create a snake at position (200, 200)
+        snake = Snake((200, 200), segment_size)
+    
+        # Create food at the same position as snake head
+        food = Food(grid_width, grid_height, segment_size)
+        food.position = (200, 200)
+    
+        # Act & Assert: Test snake-food collision
+        assert collision.check_snake_food_collision(snake, food) is True
+    
+        # Create food at different position
+        food.position = (300, 300)
+    
+        # Act & Assert: Test snake-food collision (should be False)
+        assert collision.check_snake_food_collision(snake, food) is False
+    
+        # Create snake near boundary
+        boundary_snake = Snake((0, 200), segment_size)
+    
+        # Act & Assert: Test boundary collision (left boundary)
+>       assert collision.check_boundary_collision(boundary_snake) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7f16e6795330>>(<python_snake_game.snake.Snake object at 0x7f16e6794d90>)
+E        +    where <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7f16e6795330>> = <python_snake_game.collision.Collision object at 0x7f16e6795330>.check_boundary_collision
+
+tests/test_main.py:122: AssertionError
+_________________________ test_game_run_without_pygame _________________________
+
+    def test_game_run_without_pygame():
+        """Test that Game.run_game() returns correct values without pygame initialization."""
+        # Arrange
+        game = Game()
+    
+        # Mock pygame functions to avoid actual pygame initialization
+        with patch('pygame.init') as mock_init, \
+             patch('pygame.quit') as mock_quit, \
+             patch('pygame.time.Clock') as mock_clock, \
+             patch('pygame.event.get') as mock_events, \
+             patch('pygame.display.flip') as mock_flip, \
+             patch('pygame.display.set_mode') as mock_set_mode:
+    
+            # Setup mocks
+            mock_init.return_value = None
+            mock_clock.return_value = MagicMock()
+>           mock_events.return_value = [MagicMock(type=pygame.QUIT)]
+E           NameError: name 'pygame' is not defined
+
+tests/test_main.py:154: NameError
+__________________________ test_game_score_increment ___________________________
+
+    def test_game_score_increment():
+        """Test that game score increments when food is eaten."""
+        # Arrange
+        game = Game()
+    
+        # Mock the necessary pygame functions
+        with patch('pygame.init'), \
+             patch('pygame.quit'), \
+             patch('pygame.time.Clock'), \
+             patch('pygame.event.get') as mock_events, \
+             patch('pygame.display.flip'), \
+             patch('pygame.display.set_mode'):
+    
+            # Mock event to immediately quit
+>           mock_events.return_value = [MagicMock(type=pygame.QUIT)]
+E           NameError: name 'pygame' is not defined
+
+tests/test_main.py:183: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_game_run_without_pygame - NameError: name 'py...
+FAILED tests/test_main.py::test_game_score_increment - NameError: name 'pygam...
+3 failed, 3 passed in 0.28s

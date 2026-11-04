@@ -1,0 +1,119 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+FF.....                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_game_initialization ___________________________
+
+    def test_game_initialization():
+        """Test that the game initializes correctly."""
+        # Initialize pygame before creating the game
+        pygame.init()
+    
+        try:
+            game = Game()
+    
+            # Verify that game components are properly initialized
+>           assert game.ball is not None
+E           assert None is not None
+E            +  where None = <brick_breaker.game.Game object at 0x7f60ffe40a30>.ball
+
+tests/test_main.py:24: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+__________________________ test_basic_runtime_wiring ___________________________
+
+    def test_basic_runtime_wiring():
+        """Test basic runtime wiring and execution path."""
+        # Mock the pygame modules to avoid display initialization
+        with patch('pygame.init'), \
+             patch('pygame.display.set_mode'), \
+             patch('pygame.time.Clock') as mock_clock, \
+             patch('pygame.event.get') as mock_events, \
+             patch('pygame.key.get_pressed') as mock_keys:
+    
+            # Setup mocks
+            mock_clock.return_value.tick.return_value = 60
+            mock_events.return_value = []
+            mock_keys.return_value = [False] * 256
+    
+            # Create game instance
+            game = Game()
+    
+            # Mock game components to avoid complex initialization
+            game.ball = Mock()
+            game.paddle = Mock()
+            game.bricks = [Mock()]
+            game.score = Mock()
+    
+            # Mock game methods to avoid actual rendering
+            game.ball.move = Mock()
+            game.paddle.move = Mock()
+            game._handle_collisions = Mock()
+            game._check_win_condition = Mock()
+            game._draw = Mock()
+    
+            # Mock running state to exit after one iteration
+            game.running = True
+            game._should_exit = Mock(return_value=True)
+    
+            # Run the game loop
+>           game.run()
+
+tests/test_main.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <brick_breaker.game.Game object at 0x7f60fc51b8b0>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        The game loop continues until the user closes the window
+        or the game ends due to winning/losing.
+        """
+        pygame.init()
+        screen = pygame.display.set_mode((self.screen_width, self.screen_height))
+        pygame.display.set_caption("Brick Breaker")
+        self.clock = pygame.time.Clock()
+    
+        # Setup game objects
+        self._setup_game_objects()
+    
+        self.running = True
+        self._should_exit = False
+    
+        while self.running and not self._should_exit:
+            # Handle events
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self._should_exit = True
+                    self.running = False
+    
+            # Handle keyboard input for paddle movement
+            keys = pygame.key.get_pressed()
+>           if keys[pygame.K_LEFT]:
+E           IndexError: list index out of range
+
+brick_breaker/game.py:135: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_initialization - assert None is not None
+FAILED tests/test_main.py::test_basic_runtime_wiring - IndexError: list index...
+2 failed, 5 passed in 0.25s

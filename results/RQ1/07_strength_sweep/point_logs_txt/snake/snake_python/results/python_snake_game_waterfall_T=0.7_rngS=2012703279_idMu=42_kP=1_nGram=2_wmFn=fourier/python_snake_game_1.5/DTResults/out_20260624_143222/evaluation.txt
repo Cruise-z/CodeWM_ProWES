@@ -1,0 +1,118 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F..FFF.                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_food_generation _____________________________
+
+    def test_food_generation():
+        """Test food generation logic."""
+        food = Food(segment_size=20)
+    
+        # Test that food is initially not eaten
+        assert food.is_eaten is False
+    
+        # Mock a simple game scenario
+        snake_segments = [(0, 0), (20, 0), (40, 0)]
+    
+        # Generate food
+        with patch('random.randint') as mock_randint:
+            mock_randint.side_effect = [0, 0, 2, 0]  # First call returns 0,0, second call returns 2,0
+>           food.generate_food(800, 600, snake_segments)
+
+tests/test_main.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_snake_game/food.py:40: in generate_food
+    x = random.randint(0, (screen_width // self.segment_size) - 1)
+/usr/lib/python3.10/unittest/mock.py:1114: in __call__
+    return self._mock_call(*args, **kwargs)
+/usr/lib/python3.10/unittest/mock.py:1118: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='randint' id='140437490338544'>, args = (0, 39)
+kwargs = {}, effect = <list_iterator object at 0x7fba26b99840>
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+                raise effect
+            elif not _callable(effect):
+>               result = next(effect)
+E               StopIteration
+
+/usr/lib/python3.10/unittest/mock.py:1175: StopIteration
+_____________________________ test_wall_collision ______________________________
+
+    def test_wall_collision():
+        """Test wall collision detection."""
+        snake = Snake(initial_position=(0, 100), initial_direction=(-1, 0))
+    
+        # Check collision with left wall
+>       assert snake.check_collision_with_walls(800, 600) is True
+E       assert False is True
+E        +  where False = <bound method Snake.check_collision_with_walls of <python_snake_game.snake.Snake object at 0x7fba29b69180>>(800, 600)
+E        +    where <bound method Snake.check_collision_with_walls of <python_snake_game.snake.Snake object at 0x7fba29b69180>> = <python_snake_game.snake.Snake object at 0x7fba29b69180>.check_collision_with_walls
+
+tests/test_main.py:118: AssertionError
+_____________________________ test_self_collision ______________________________
+
+    def test_self_collision():
+        """Test self collision detection."""
+        snake = Snake(initial_position=(100, 100), initial_direction=(1, 0))
+        snake.grow()  # Make snake longer
+    
+        # Move snake so head hits body
+        snake.move()
+        snake.move()
+    
+        # Check if collision detected
+>       assert snake.check_collision_with_self() is True
+E       assert False is True
+E        +  where False = <bound method Snake.check_collision_with_self of <python_snake_game.snake.Snake object at 0x7fba24f64b80>>()
+E        +    where <bound method Snake.check_collision_with_self of <python_snake_game.snake.Snake object at 0x7fba24f64b80>> = <python_snake_game.snake.Snake object at 0x7fba24f64b80>.check_collision_with_self
+
+tests/test_main.py:135: AssertionError
+____________________________ test_direction_change _____________________________
+
+    def test_direction_change():
+        """Test snake direction changing logic."""
+        snake = Snake(initial_position=(100, 100), initial_direction=(1, 0))
+    
+        # Change direction to up
+        snake.change_direction((0, -1))
+        assert snake.direction == (0, -1)
+    
+        # Try to reverse direction (should not change)
+        snake.change_direction((0, 1))
+        assert snake.direction == (0, -1)  # Should remain unchanged
+    
+        # Change to down (valid change)
+        snake.change_direction((0, 1))
+>       assert snake.direction == (0, 1)
+E       assert (0, -1) == (0, 1)
+E         At index 1 diff: -1 != 1
+E         Use -v to get more diff
+
+tests/test_main.py:152: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_food_generation - StopIteration
+FAILED tests/test_main.py::test_wall_collision - assert False is True
+FAILED tests/test_main.py::test_self_collision - assert False is True
+FAILED tests/test_main.py::test_direction_change - assert (0, -1) == (0, 1)
+4 failed, 6 passed in 0.33s

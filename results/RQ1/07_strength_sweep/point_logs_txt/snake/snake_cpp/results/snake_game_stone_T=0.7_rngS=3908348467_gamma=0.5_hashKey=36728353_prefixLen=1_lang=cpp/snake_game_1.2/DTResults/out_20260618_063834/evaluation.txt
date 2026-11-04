@@ -1,0 +1,120 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_063834/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260618_063834/include/Rules.h:4,
+                 from /workspace/proj_20260618_063834/src/Rules.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:61:5: error: ‘size_t’ does not name a type
+   61 |     size_t getLength() const;
+      |     ^~~~~~
+/workspace/proj_20260618_063834/include/Snake.h:6:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+    5 | #include <cstdint>
+  +++ |+#include <cstddef>
+    6 | 
+In file included from /workspace/proj_20260618_063834/include/Food.h:4,
+                 from /workspace/proj_20260618_063834/include/Rules.h:5,
+                 from /workspace/proj_20260618_063834/src/Rules.cpp:1:
+/workspace/proj_20260618_063834/include/Map.h:6:8: error: redefinition of ‘struct Position’
+    6 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_063834/include/Rules.h:4,
+                 from /workspace/proj_20260618_063834/src/Rules.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:10:8: note: previous definition of ‘struct Position’
+   10 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_063834/src/Snake.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:61:5: error: ‘size_t’ does not name a type
+   61 |     size_t getLength() const;
+      |     ^~~~~~
+/workspace/proj_20260618_063834/include/Snake.h:6:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+    5 | #include <cstdint>
+  +++ |+#include <cstddef>
+    6 | 
+In file included from /workspace/proj_20260618_063834/include/Game.h:4,
+                 from /workspace/proj_20260618_063834/src/Game.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:61:5: error: ‘size_t’ does not name a type
+   61 |     size_t getLength() const;
+      |     ^~~~~~
+/workspace/proj_20260618_063834/include/Snake.h:6:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+    5 | #include <cstdint>
+  +++ |+#include <cstddef>
+    6 | 
+In file included from /workspace/proj_20260618_063834/include/Food.h:4,
+                 from /workspace/proj_20260618_063834/include/Game.h:5,
+                 from /workspace/proj_20260618_063834/src/Game.cpp:1:
+/workspace/proj_20260618_063834/include/Map.h:6:8: error: redefinition of ‘struct Position’
+    6 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260618_063834/include/Game.h:4,
+                 from /workspace/proj_20260618_063834/src/Game.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:10:8: note: previous definition of ‘struct Position’
+   10 | struct Position {
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_063834/src/Snake.cpp: In constructor ‘Snake::Snake()’:
+/workspace/proj_20260618_063834/src/Snake.cpp:12:37: error: ‘RIGHT’ is not a member of ‘Direction’
+   12 |       current_direction_(Direction::RIGHT) {
+      |                                     ^~~~~
+/workspace/proj_20260618_063834/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_063834/src/Game.cpp:10:45: warning: narrowing conversion of ‘(int)(((short unsigned int)((int)((Game*)this)->Game::map_.Map::getWidth())) / 2)’ from ‘int’ to ‘int16_t’ {aka ‘short int’} [-Wnarrowing]
+   10 |     Position initial_pos = {map_.getWidth() / 2, map_.getHeight() / 2};
+      |                             ~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260618_063834/src/Game.cpp:10:67: warning: narrowing conversion of ‘(int)(((short unsigned int)((int)((Game*)this)->Game::map_.Map::getHeight())) / 2)’ from ‘int’ to ‘int16_t’ {aka ‘short int’} [-Wnarrowing]
+   10 |     Position initial_pos = {map_.getWidth() / 2, map_.getHeight() / 2};
+      |                                                  ~~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260618_063834/src/Snake.cpp:14:28: error: ‘INITIAL_SNAKE_LENGTH’ was not declared in this scope
+   14 |     for (size_t i = 0; i < INITIAL_SNAKE_LENGTH - 1; ++i) {
+      |                            ^~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260618_063834/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_063834/src/Game.cpp:28:32: error: ‘RIGHT’ is not a member of ‘Direction’
+   28 |         snake_.move(Direction::RIGHT);  // Placeholder direction
+      |                                ^~~~~
+/workspace/proj_20260618_063834/src/Snake.cpp: In member function ‘void Snake::move(Direction)’:
+/workspace/proj_20260618_063834/src/Snake.cpp:28:25: error: ‘UP’ is not a member of ‘Direction’
+   28 |         case Direction::UP:
+      |                         ^~
+/workspace/proj_20260618_063834/src/Snake.cpp:31:25: error: ‘DOWN’ is not a member of ‘Direction’
+   31 |         case Direction::DOWN:
+      |                         ^~~~
+/workspace/proj_20260618_063834/src/Snake.cpp:34:25: error: ‘LEFT’ is not a member of ‘Direction’
+   34 |         case Direction::LEFT:
+      |                         ^~~~
+/workspace/proj_20260618_063834/src/Snake.cpp:37:25: error: ‘RIGHT’ is not a member of ‘Direction’
+   37 |         case Direction::RIGHT:
+      |                         ^~~~~
+/workspace/proj_20260618_063834/src/Snake.cpp: At global scope:
+/workspace/proj_20260618_063834/src/Snake.cpp:87:8: error: no declaration matches ‘size_t Snake::getLength() const’
+   87 | size_t Snake::getLength() const {
+      |        ^~~~~
+/workspace/proj_20260618_063834/src/Snake.cpp:87:8: note: no functions named ‘size_t Snake::getLength() const’
+In file included from /workspace/proj_20260618_063834/src/Snake.cpp:1:
+/workspace/proj_20260618_063834/include/Snake.h:19:7: note: ‘class Snake’ defined here
+   19 | class Snake {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

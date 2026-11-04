@@ -1,0 +1,54 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_validation_precedence_invalid_moves ___________________
+
+    def test_validation_precedence_invalid_moves() -> None:
+        """Test InvalidMoveError is correctly raised for various invalid scenarios."""
+        game = CaroGame()
+    
+        # Test 1: Move on already occupied cell
+        game.move(7, 7)  # First move
+        with pytest.raises(InvalidMoveError):
+            game.move(7, 7)  # Attempt to place on same spot
+    
+        # Test 2: Move beyond bounds
+        with pytest.raises(InvalidMoveError):
+            game.move(-1, 7)
+    
+        with pytest.raises(InvalidMoveError):
+            game.move(7, -1)
+    
+        with pytest.raises(InvalidMoveError):
+            game.move(15, 7)  # Beyond board edge
+    
+        with pytest.raises(InvalidMoveError):
+            game.move(7, 15)  # Beyond board edge
+    
+        # Test 3: Move after game over (should fail even with correct coordinates)
+        moves_to_complete_win = [
+            (7, 6),
+            (7, 5),
+            (7, 8),
+            (7, 4),
+            (7, 9),  # Makes 5 in a horizontal
+        ]
+        for row, col in moves_to_complete_win:
+            game.move(row, col)
+    
+        # Game status will change to draw or X_WON
+        expected_status = game.status()  # Could either be DRAW or X_WON
+    
+        if expected_status == Status.IN_PROGRESS:
+>           pytest.fail("Game did not reach a terminal condition")
+E           Failed: Game did not reach a terminal condition
+
+tests/test_main.py:106: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence_invalid_moves - Failed:...
+1 failed, 4 passed in 0.04s

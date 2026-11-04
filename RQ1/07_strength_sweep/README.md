@@ -2,7 +2,8 @@
 
 The canonical batch and method implementation is under `../source/DT/codeGen/`;
 see `batch_runner.py`, `batch_run_config.py`, `batch_zero_strength.py`, and
-`method_specs.py`. The supplied point table and 298 aggregate batch summaries
-are under `../../results/RQ1/07_strength_sweep/`. Per-point Docker logs and source
-repository snapshots are not present in the released data; see its
-`metadata.json` and `../../results/RQ1/README.md`.
+`method_specs.py`. The supplied point table, 300 log-derived batch summaries,
+9,777 selected per-point Docker execution logs, and classification audit are
+under `../../results/RQ1/07_strength_sweep/`. Per-strength generated repository
+snapshots remain outside the release; see its `metadata.json` and
+`../../results/RQ1/README.md`.

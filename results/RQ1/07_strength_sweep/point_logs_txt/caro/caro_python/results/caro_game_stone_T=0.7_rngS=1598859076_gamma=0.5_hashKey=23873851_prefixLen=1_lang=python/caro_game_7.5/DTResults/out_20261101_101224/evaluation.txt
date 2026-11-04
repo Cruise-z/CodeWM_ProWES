@@ -1,0 +1,43 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F..                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_validation_precedence_invalid_move_error_occupied ____________
+
+    def test_validation_precedence_invalid_move_error_occupied() -> None:
+      """Test InvalidMoveError is raised for attempting to occupy a cell in IN_PROGRESS game."""
+      game = CaroGame(first_player=Player.X)
+    
+      # Occupy a cell
+      game.move(0, 0)
+    
+      # Try to occupy same cell
+      with pytest.raises(InvalidMoveError):
+          game.move(0, 0)
+    
+      # Try to occupy adjacent cell
+      game.move(0, 2)  # This should work
+      game.move(5, 3)  # This should work
+    
+      # Confirm game state is unchanged
+>     assert len(game.history()) == 2
+E     AssertionError: assert 3 == 2
+E      +  where 3 = len([Move(row=0, col=0, player=<Player.X: 'X'>), Move(row=0, col=2, player=<Player.O: 'O'>), Move(row=5, col=3, player=<Player.X: 'X'>)])
+E      +    where [Move(row=0, col=0, player=<Player.X: 'X'>), Move(row=0, col=2, player=<Player.O: 'O'>), Move(row=5, col=3, player=<Player.X: 'X'>)] = <bound method CaroGame.history of <caro.game.CaroGame object at 0x7f253ab22020>>()
+E      +      where <bound method CaroGame.history of <caro.game.CaroGame object at 0x7f253ab22020>> = <caro.game.CaroGame object at 0x7f253ab22020>.history
+
+tests/test_main.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence_invalid_move_error_occupied
+1 failed, 5 passed in 0.04s

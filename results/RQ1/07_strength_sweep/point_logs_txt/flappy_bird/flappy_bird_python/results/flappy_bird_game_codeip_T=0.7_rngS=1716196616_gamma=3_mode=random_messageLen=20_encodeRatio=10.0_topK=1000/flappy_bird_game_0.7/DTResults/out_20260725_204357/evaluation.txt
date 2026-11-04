@@ -1,0 +1,69 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF.............F......                                                  [100%]
+=================================== FAILURES ===================================
+________________________________ test_bird_flap ________________________________
+
+    def test_bird_flap():
+        """Test Bird flap functionality."""
+        bird = Bird(x=100.0, y=300.0, width=30, height=20)
+        initial_velocity = bird.vy
+    
+        bird.flap()
+    
+        # Flap should apply positive impulse (upward velocity)
+>       assert bird.vy > initial_velocity
+E       assert -8.0 > 0.0
+E        +  where -8.0 = <flappy_bird_game.bird.Bird object at 0x7f81cd41e9b0>.vy
+
+tests/test_main.py:38: AssertionError
+___________________________ test_bird_apply_gravity ____________________________
+
+    def test_bird_apply_gravity():
+        """Test Bird gravity application."""
+        bird = Bird(x=100.0, y=300.0, width=30, height=20)
+        bird.vy = 5.0  # Start with upward velocity
+    
+        gravity = 0.5
+        bird.apply_gravity(gravity)
+    
+        # Velocity should decrease due to gravity
+>       assert bird.vy == 5.0 - gravity
+E       assert 5.5 == (5.0 - 0.5)
+E        +  where 5.5 = <flappy_bird_game.bird.Bird object at 0x7f81cd25bb80>.vy
+
+tests/test_main.py:52: AssertionError
+________________________________ test_game_flap ________________________________
+
+    def test_game_flap():
+        """Test bird flap action."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Initial velocity
+        initial_velocity = game.bird.vy
+    
+        game.flap()
+    
+        # Velocity should have changed
+>       assert game.bird.vy > initial_velocity
+E       assert -8.0 > 0.0
+E        +  where -8.0 = <flappy_bird_game.bird.Bird object at 0x7f81cd41d4e0>.vy
+E        +    where <flappy_bird_game.bird.Bird object at 0x7f81cd41d4e0> = <flappy_bird_game.game.Game object at 0x7f81cd41d5a0>.bird
+
+tests/test_main.py:266: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_flap - assert -8.0 > 0.0
+FAILED tests/test_main.py::test_bird_apply_gravity - assert 5.5 == (5.0 - 0.5)
+FAILED tests/test_main.py::test_game_flap - assert -8.0 > 0.0
+3 failed, 20 passed in 0.12s

@@ -1,0 +1,108 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260518_084345/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:10:
+/workspace/proj_20260518_084345/include/Paddle.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:9:
+/workspace/proj_20260518_084345/include/Ball.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:11:
+/workspace/proj_20260518_084345/include/Brick.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:9:
+/workspace/proj_20260518_084345/include/Ball.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:12:
+/workspace/proj_20260518_084345/include/Collision.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Game.cpp:9:
+/workspace/proj_20260518_084345/include/Ball.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:9:
+/workspace/proj_20260518_084345/include/Ball.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:8:
+/workspace/proj_20260518_084345/include/Collision.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:10:
+/workspace/proj_20260518_084345/include/Paddle.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:8:
+/workspace/proj_20260518_084345/include/Collision.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:11:
+/workspace/proj_20260518_084345/include/Brick.h:16:8: error: redefinition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:8:
+/workspace/proj_20260518_084345/include/Collision.h:16:8: note: previous definition of ‘struct Position’
+   16 | struct Position {
+      |        ^~~~~~~~
+/workspace/proj_20260518_084345/src/Collision.cpp: In static member function ‘static bool Collision::detect(const Ball&, const Paddle&)’:
+/workspace/proj_20260518_084345/src/Collision.cpp:29:61: error: ‘constexpr const float Paddle::width_’ is private within this context
+   29 |                         ball_pos.x <= paddle_pos.x + paddle.width_);
+      |                                                             ^~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:10:
+/workspace/proj_20260518_084345/include/Paddle.h:66:28: note: declared private here
+   66 |     static constexpr float width_ = 20.0f;
+      |                            ^~~~~~
+/workspace/proj_20260518_084345/src/Collision.cpp:33:61: error: ‘constexpr const float Paddle::height_’ is private within this context
+   33 |                         ball_pos.y <= paddle_pos.y + paddle.height_);
+      |                                                             ^~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:10:
+/workspace/proj_20260518_084345/include/Paddle.h:63:28: note: declared private here
+   63 |     static constexpr float height_ = 100.0f;
+      |                            ^~~~~~~
+/workspace/proj_20260518_084345/src/Collision.cpp: In static member function ‘static bool Collision::detect(const Ball&, const Brick&)’:
+/workspace/proj_20260518_084345/src/Collision.cpp:54:59: error: ‘constexpr const float Brick::width_’ is private within this context
+   54 |                         ball_pos.x <= brick_pos.x + brick.width_);
+      |                                                           ^~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:11:
+/workspace/proj_20260518_084345/include/Brick.h:67:28: note: declared private here
+   67 |     static constexpr float width_ = 80.0f;
+      |                            ^~~~~~
+/workspace/proj_20260518_084345/src/Collision.cpp:58:59: error: ‘constexpr const float Brick::height_’ is private within this context
+   58 |                         ball_pos.y <= brick_pos.y + brick.height_);
+      |                                                           ^~~~~~~
+In file included from /workspace/proj_20260518_084345/src/Collision.cpp:11:
+/workspace/proj_20260518_084345/include/Brick.h:70:28: note: declared private here
+   70 |     static constexpr float height_ = 30.0f;
+      |                            ^~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

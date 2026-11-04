@@ -1,0 +1,36 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<7.0.0,>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+......F..                                                                [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that the Collision class can detect collisions."""
+        tank = Tank(initial_position=(10.0, 10.0))
+        projectile = Projectile(
+            initial_position=(15.0, 10.0),  # Close enough to trigger collision
+            initial_velocity=(0.0, 0.0)
+        )
+    
+        collision = Collision()
+    
+        # Check if collision is detected
+        result = collision.detect_tank_projectile_collision(tank, projectile)
+    
+        # Should detect collision due to proximity
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:105: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+1 failed, 8 passed in 0.04s

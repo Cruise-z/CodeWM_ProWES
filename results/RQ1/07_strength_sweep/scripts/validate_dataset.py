@@ -7,6 +7,7 @@ import math
 import re
 from collections import Counter
 from pathlib import Path
+from pathlib import PurePosixPath
 
 
 REQUIRED_COLUMNS = (
@@ -23,10 +24,9 @@ REQUIRED_COLUMNS = (
     "evaluation_log",
 )
 OUTCOMES = {"Pass", "BE", "TE", "RE"}
-VALID_CATEGORIES = OUTCOMES | {"Excluded", "Unknown"}
+VALID_CATEGORIES = OUTCOMES | {"Excluded"}
 VALID_SOURCES = {
-    "log_and_batch_summary",
-    "batch_summary_calibrated",
+    "direct_log",
     "excluded_by_batch_summary",
     "no_batch_summary",
 }
@@ -46,6 +46,10 @@ def main():
     parser = argparse.ArgumentParser(description="Validate the released master watermark table.")
     parser.add_argument("--input", type=Path, default=package_root / "data" / "watermark_points.csv")
     parser.add_argument("--metadata", type=Path, default=package_root / "metadata.json")
+    parser.add_argument("--manifest", type=Path, default=package_root / "point_logs_txt" / "manifest.csv")
+    parser.add_argument("--audit", type=Path, default=package_root / "audit" / "classification_audit.csv")
+    parser.add_argument("--verify-log-sha256", action="store_true",
+                        help="Hash every standalone execution log (about 1.27 GB)")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -62,6 +66,17 @@ def main():
         errors.append(f"row count {len(rows)} != {metadata['row_count']}")
     if sha256(input_path) != metadata["master_table_sha256"]:
         errors.append("master table SHA-256 differs from metadata")
+
+    with args.manifest.resolve().open(encoding="utf-8", newline="") as handle:
+        manifest = list(csv.DictReader(handle))
+    if len(manifest) != len(rows):
+        errors.append(f"manifest row count {len(manifest)} != point row count {len(rows)}")
+    if sha256(args.manifest.resolve()) != metadata["point_logs"]["manifest_sha256"]:
+        errors.append("point-log manifest SHA-256 differs from metadata")
+    with args.audit.resolve().open(encoding="utf-8", newline="") as handle:
+        audit = list(csv.DictReader(handle))
+    if len(audit) != len(rows):
+        errors.append(f"classification audit row count {len(audit)} != point row count {len(rows)}")
 
     category_counts = Counter(row["category"] for row in rows)
     source_counts = Counter(row["classification_source"] for row in rows)
@@ -87,7 +102,7 @@ def main():
         seen.add(key)
         if row["category"] not in VALID_CATEGORIES:
             errors.append(f"invalid category at CSV line {line_number}: {row['category']}")
-        if row["log_category"] not in VALID_CATEGORIES:
+        if row["log_category"] not in OUTCOMES:
             errors.append(f"invalid log category at CSV line {line_number}: {row['log_category']}")
         try:
             if not math.isfinite(float(row["strength"])):
@@ -99,14 +114,149 @@ def main():
         if not RNG_SEED_RE.search(row["method_config"]):
             errors.append(f"missing rngS in method_config at CSV line {line_number}")
         source = row["classification_source"]
-        if source == "log_and_batch_summary" and row["category"] != row["log_category"]:
-            errors.append(f"log/summary mismatch at CSV line {line_number}")
-        if source == "batch_summary_calibrated" and row["category"] == row["log_category"]:
-            errors.append(f"unnecessary calibrated label at CSV line {line_number}")
+        if source == "direct_log" and row["category"] != row["log_category"]:
+            errors.append(f"direct log/category mismatch at CSV line {line_number}")
         if source in {"excluded_by_batch_summary", "no_batch_summary"} and row["category"] != "Excluded":
             errors.append(f"invalid excluded source at CSV line {line_number}")
+        if row["category"] == "Excluded" and source not in {"excluded_by_batch_summary", "no_batch_summary"}:
+            errors.append(f"invalid Excluded provenance at CSV line {line_number}")
         if source not in VALID_SOURCES:
             errors.append(f"invalid classification source at CSV line {line_number}: {source}")
+
+    by_log = {entry["source_log"].removeprefix("project_level/"): entry for entry in manifest}
+    if len(by_log) != len(manifest):
+        errors.append("duplicate source log in standalone manifest")
+    by_audit = {entry["evaluation_log"]: entry for entry in audit}
+    if len(by_audit) != len(audit):
+        errors.append("duplicate selected log in classification audit")
+    for line_number, row in enumerate(rows, start=2):
+        entry = by_log.get(row["evaluation_log"])
+        if entry is None:
+            errors.append(f"point missing from standalone manifest at line {line_number}")
+            continue
+        for column in (*REQUIRED_COLUMNS[:9],):
+            if entry.get(column) != row[column]:
+                errors.append(f"manifest {column} mismatch at CSV line {line_number}")
+        expected = PurePosixPath(row["evaluation_log"]).with_name("evaluation.txt").as_posix()
+        if entry["output_txt"] != expected:
+            errors.append(f"standalone log path mismatch at CSV line {line_number}")
+            continue
+        classified = by_audit.get(row["evaluation_log"])
+        if classified is None or classified["category"] != row["log_category"]:
+            errors.append(f"classification audit mismatch at CSV line {line_number}")
+        elif json.loads(classified["evidence_json"])["log_sha256"] != entry["sha256"]:
+            errors.append(f"classification audit hash mismatch at CSV line {line_number}")
+        path = package_root / "point_logs_txt" / expected
+        if not path.is_file():
+            errors.append(f"standalone log missing at CSV line {line_number}")
+        elif args.verify_log_sha256 and sha256(path) != entry["sha256"]:
+            errors.append(f"standalone log hash differs at CSV line {line_number}")
+
+    state_meta = metadata["caro_python_strength_states"]
+    with (package_root / state_meta["table"]).open(encoding="utf-8", newline="") as handle:
+        states = list(csv.DictReader(handle))
+    if len(states) != state_meta["all_strength_states"]:
+        errors.append("Caro/Python strength-state count differs from metadata")
+    state_keys = [(state["method_config"], state["strength"]) for state in states]
+    if len(state_keys) != len(set(state_keys)):
+        errors.append("Duplicate Caro/Python strength state")
+    state_configs = Counter(state["method_config"] for state in states)
+    if len(state_configs) != 20 or set(state_configs.values()) != {151}:
+        errors.append("Caro/Python state grid is not 20 configurations by 151 strengths")
+    positive_states = [state for state in states if state["positive"] == "True"]
+    if len(positive_states) != state_meta["positive_strength_states"]:
+        errors.append("Caro/Python positive strength-state count differs from metadata")
+    positive_counts = Counter(state["category"] for state in positive_states)
+    if positive_counts != Counter(state_meta["attempt_category_counts"]):
+        errors.append("Caro/Python attempt category counts differ from metadata")
+    subtype_counts = Counter(state["be_subtype"] for state in positive_states if state["be_subtype"])
+    if dict(subtype_counts) != state_meta["be_subtype_counts"]:
+        errors.append("Caro/Python BE subtype counts differ from metadata")
+    if positive_counts["BE"] != subtype_counts["generation_incomplete"] + subtype_counts["docker_build_or_configuration"]:
+        errors.append("Caro/Python BE count does not equal its two subtypes")
+    baselines = [state for state in states if state["positive"] == "False"]
+    if len(baselines) != 20 or any(
+        state["category"] != "NotEvaluated" or state["tested"] != "False"
+        or state["generation_evidence_json"] or state["be_subtype"]
+        for state in baselines
+    ):
+        errors.append("Caro/Python baseline state accounting differs")
+    caro_points = {
+        row["evaluation_log"]: row for row in rows
+        if row["project"] == "caro" and row["language"] == "python"
+    }
+    tested_states = [
+        state for state in states
+        if state["positive"] == "True" and state["tested"] == "True"
+    ]
+    tested_logs = [state["evaluation_log"] for state in tested_states]
+    if len(tested_states) != state_meta["docker_tested_positive_points"]:
+        errors.append("Caro/Python tested strength-state count differs from metadata")
+    if len(tested_logs) != len(set(tested_logs)) or set(tested_logs) != set(caro_points):
+        errors.append("Caro/Python tested strength states do not match the point table")
+    for state in tested_states:
+        point = caro_points.get(state["evaluation_log"])
+        if point and state["category"] != point["category"]:
+            errors.append(f"Caro/Python strength-state outcome differs: {state['evaluation_log']}")
+        if state["generation_complete"] != "True" or state["skipped"] != "False" or state["generation_evidence_json"]:
+            errors.append(f"Invalid Docker-tested state: {state['method_config']} {state['strength']}")
+        expected_subtype = "docker_build_or_configuration" if state["category"] == "BE" else ""
+        if state["be_subtype"] != expected_subtype:
+            errors.append(f"Invalid tested BE subtype: {state['method_config']} {state['strength']}")
+
+    generation_states = [state for state in positive_states if state["be_subtype"] == "generation_incomplete"]
+    skipped_states = [state for state in positive_states if state["category"] == "NotEvaluated"]
+    if len(generation_states) != state_meta["generation_truncated_positive_points"]:
+        errors.append("Generation-incomplete Caro/Python state count differs from metadata")
+    if len(skipped_states) != state_meta["positive_skipped_or_unchanged_points"]:
+        errors.append("Skipped/unchanged Caro/Python state count differs from metadata")
+    for state in skipped_states:
+        if (state["tested"] != "False" or state["skipped"] != "True"
+                or state["generation_complete"] != "True" or state["be_subtype"]
+                or state["generation_evidence_json"] or state["evaluation_log"]):
+            errors.append(f"Invalid skipped state: {state['method_config']} {state['strength']}")
+
+    evidence_manifest_path = package_root / state_meta["generation_status_manifest"]
+    if sha256(evidence_manifest_path) != state_meta["generation_status_manifest_sha256"]:
+        errors.append("Generation-status manifest SHA-256 differs from metadata")
+    with evidence_manifest_path.open(encoding="utf-8", newline="") as handle:
+        evidence_manifest = list(csv.DictReader(handle))
+    if len(evidence_manifest) != len(generation_states):
+        errors.append("Generation-status manifest count differs from BE states")
+    evidence_by_path = {entry["output_json"]: entry for entry in evidence_manifest}
+    if len(evidence_by_path) != len(evidence_manifest):
+        errors.append("Duplicate generation-status evidence path")
+    if set(evidence_by_path) != {state["generation_evidence_json"] for state in generation_states}:
+        errors.append("Generation-incomplete states do not match evidence manifest")
+    for state in generation_states:
+        label = f"{state['method_config']} {state['strength']}"
+        if (state["category"] != "BE" or state["tested"] != "False"
+                or state["skipped"] != "False" or state["generation_complete"] != "False"
+                or state["runner_status"] != "generation_truncated"
+                or state["evaluation_log"] or state["source_snapshot_hash"]):
+            errors.append(f"Invalid generation-stage BE: {label}")
+        relative = PurePosixPath(state["generation_evidence_json"])
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            errors.append(f"Unsafe generation evidence path: {label}")
+            continue
+        entry = evidence_by_path.get(relative.as_posix())
+        path = package_root / relative
+        if entry is None or not path.is_file():
+            errors.append(f"Missing generation evidence: {label}")
+            continue
+        if sha256(path) != entry["sha256"] or path.stat().st_size != int(entry["bytes"]):
+            errors.append(f"Generation evidence hash or length differs: {label}")
+            continue
+        status = json.loads(path.read_text(encoding="utf-8"))
+        report = status["generation_report"]
+        seed = RNG_SEED_RE.search(state["method_config"])
+        if (status["processor"] != state["method"] or status["wmS"] != state["strength"]
+                or seed is None or str(status["rng_seed"]) != seed.group(1)
+                or report["request_succeeded"] is not True
+                or report["generation_complete"] is not False
+                or report["aborted_on_truncation"] is not True
+                or not any(file.get("truncated") is True for file in report["files"])):
+            errors.append(f"Generation status disagrees with state: {label}")
 
     evaluated = sum(category_counts[category] for category in OUTCOMES)
     if evaluated != metadata["evaluated_row_count"]:

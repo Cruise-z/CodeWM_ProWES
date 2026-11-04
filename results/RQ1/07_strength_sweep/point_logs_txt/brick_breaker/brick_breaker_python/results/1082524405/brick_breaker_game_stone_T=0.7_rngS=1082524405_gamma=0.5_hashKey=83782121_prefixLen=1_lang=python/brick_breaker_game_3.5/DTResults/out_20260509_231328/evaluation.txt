@@ -1,0 +1,123 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..FF....                                                                 [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_detection_basic ________________________
+
+    def test_collision_detection_basic():
+        """Test basic collision detection functionality."""
+        # Create mock objects for testing
+        ball = MagicMock()
+        ball.x = 100
+        ball.y = 100
+        ball.radius = 10
+    
+        brick = MagicMock()
+        brick.x = 100
+        brick.y = 100
+        brick.width = 50
+        brick.height = 20
+    
+        # Test collision
+>       result = check_collision(ball, brick)
+
+tests/test_main.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj1 = <MagicMock id='139949426741872'>, obj2 = <MagicMock id='139949426738032'>
+
+    def check_collision(obj1: Union[Ball, Brick, Paddle], obj2: Union[Ball, Brick, Paddle]) -> bool:
+        """
+        Check if two game objects are colliding.
+    
+        This function implements axis-aligned bounding box (AABB) collision detection
+        for rectangular objects. For the ball, it uses the ball's radius to determine
+        if it's close enough to the other object to be considered colliding.
+    
+        Args:
+            obj1: First game object (Ball, Brick, or Paddle)
+            obj2: Second game object (Ball, Brick, or Paddle)
+    
+        Returns:
+            True if the objects are colliding, False otherwise
+        """
+        # Get bounding boxes for both objects
+        if isinstance(obj1, Ball):
+            # For ball, create a bounding box using its center and radius
+            obj1_left = obj1.x - obj1.radius
+            obj1_top = obj1.y - obj1.radius
+            obj1_right = obj1.x + obj1.radius
+            obj1_bottom = obj1.y + obj1.radius
+        else:
+            # For bricks and paddles, get their actual bounding boxes
+>           obj1_left, obj1_top, obj1_right, obj1_bottom = obj1.get_bounds()
+E           ValueError: not enough values to unpack (expected 4, got 0)
+
+brick_breaker/collision.py:38: ValueError
+____________________ test_collision_detection_no_collision _____________________
+
+    def test_collision_detection_no_collision():
+        """Test collision detection when objects don't collide."""
+        # Create mock objects for testing
+        ball = MagicMock()
+        ball.x = 100
+        ball.y = 100
+        ball.radius = 10
+    
+        brick = MagicMock()
+        brick.x = 200
+        brick.y = 200
+        brick.width = 50
+        brick.height = 20
+    
+        # Test no collision
+>       result = check_collision(ball, brick)
+
+tests/test_main.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj1 = <MagicMock id='139949426930208'>, obj2 = <MagicMock id='139949427017808'>
+
+    def check_collision(obj1: Union[Ball, Brick, Paddle], obj2: Union[Ball, Brick, Paddle]) -> bool:
+        """
+        Check if two game objects are colliding.
+    
+        This function implements axis-aligned bounding box (AABB) collision detection
+        for rectangular objects. For the ball, it uses the ball's radius to determine
+        if it's close enough to the other object to be considered colliding.
+    
+        Args:
+            obj1: First game object (Ball, Brick, or Paddle)
+            obj2: Second game object (Ball, Brick, or Paddle)
+    
+        Returns:
+            True if the objects are colliding, False otherwise
+        """
+        # Get bounding boxes for both objects
+        if isinstance(obj1, Ball):
+            # For ball, create a bounding box using its center and radius
+            obj1_left = obj1.x - obj1.radius
+            obj1_top = obj1.y - obj1.radius
+            obj1_right = obj1.x + obj1.radius
+            obj1_bottom = obj1.y + obj1.radius
+        else:
+            # For bricks and paddles, get their actual bounding boxes
+>           obj1_left, obj1_top, obj1_right, obj1_bottom = obj1.get_bounds()
+E           ValueError: not enough values to unpack (expected 4, got 0)
+
+brick_breaker/collision.py:38: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_basic - ValueError: not e...
+FAILED tests/test_main.py::test_collision_detection_no_collision - ValueError...
+2 failed, 6 passed in 0.06s

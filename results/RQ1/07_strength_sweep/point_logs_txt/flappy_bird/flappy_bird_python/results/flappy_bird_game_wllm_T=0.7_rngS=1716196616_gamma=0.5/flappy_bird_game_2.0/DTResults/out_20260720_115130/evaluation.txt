@@ -1,0 +1,111 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+........FF......F.F..                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_pipe_gap_bounds _____________________________
+
+    def test_pipe_gap_bounds():
+        """Test Pipe gap bounds calculation."""
+        pipe = Pipe(x=200, width=50, gap_y=250, gap_size=150)
+    
+        gap_top, gap_bottom = pipe.gap_bounds()
+>       assert gap_top == 125.0  # 250 - 150/2
+E       assert 175.0 == 125.0
+
+tests/test_main.py:140: AssertionError
+____________________________ test_pipe_body_regions ____________________________
+
+    def test_pipe_body_regions():
+        """Test Pipe body regions calculation."""
+        pipe = Pipe(x=200, width=50, gap_y=250, gap_size=150)
+    
+        upper_rect, lower_rect = pipe.body_regions(world_height=600)
+    
+        # Upper pipe region (from top to gap_top)
+        assert upper_rect[0] == 200      # x
+        assert upper_rect[1] == 0        # y (top of screen)
+        assert upper_rect[2] == 50       # width
+>       assert upper_rect[3] == 125.0    # height (gap_top)
+E       assert 175.0 == 125.0
+
+tests/test_main.py:154: AssertionError
+______________________________ test_game_scoring _______________________________
+
+    def test_game_scoring():
+        """Test game scoring when bird passes pipes."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe
+        game.add_pipe(x=100, width=50, gap_y=250, gap_size=150)
+    
+        # Move bird to pass the pipe
+        game.bird.x = 125  # Past the pipe's x position
+    
+        # Step until bird crosses the pipe
+        for _ in range(20):
+            game.step()
+            if game.bird.x < 100:  # Passed the pipe
+                break
+    
+        # Score should be incremented (but not yet, as we need to detect passing)
+        # Actually, let's simulate the passing by moving the bird past pipe
+        game.bird.x = 160  # After the pipe
+        game.bird.y = 270  # In the gap
+    
+        # Step to trigger scoring
+        game.step()
+    
+        # The pipe should now be marked as scored
+>       assert game.pipes[0].scored is True
+E       assert False is True
+E        +  where False = <flappy_bird_game.pipe.Pipe object at 0x7fa28683efe0>.scored
+
+tests/test_main.py:295: AssertionError
+_______________________________ test_game_reset ________________________________
+
+    def test_game_reset():
+        """Test game reset functionality."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe and flap the bird
+        game.add_pipe(x=100, width=50, gap_y=250, gap_size=150)
+        game.flap()
+    
+        # Make a few steps
+        for _ in range(5):
+            game.step()
+    
+        # Store initial conditions
+        initial_bird_x = game.bird.x
+        initial_bird_y = game.bird.y
+        initial_bird_vy = game.bird.vy
+        initial_pipe_x = game.pipes[0].x
+    
+        # Reset the game
+        game.reset()
+    
+        # Bird should be back to initial position
+        assert game.bird.x == initial_bird_x
+>       assert game.bird.y == initial_bird_y
+E       assert 300 == 267.5
+E        +  where 300 = <flappy_bird_game.bird.Bird object at 0x7fa2864d3460>.y
+E        +    where <flappy_bird_game.bird.Bird object at 0x7fa2864d3460> = <flappy_bird_game.game.Game object at 0x7fa2864d3610>.bird
+
+tests/test_main.py:342: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_pipe_gap_bounds - assert 175.0 == 125.0
+FAILED tests/test_main.py::test_pipe_body_regions - assert 175.0 == 125.0
+FAILED tests/test_main.py::test_game_scoring - assert False is True
+FAILED tests/test_main.py::test_game_reset - assert 300 == 267.5
+4 failed, 17 passed in 0.13s

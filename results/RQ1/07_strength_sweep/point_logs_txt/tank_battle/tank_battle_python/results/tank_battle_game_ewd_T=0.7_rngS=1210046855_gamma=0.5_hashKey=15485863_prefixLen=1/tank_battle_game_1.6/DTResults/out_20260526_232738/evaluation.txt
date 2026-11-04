@@ -1,0 +1,71 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+........F                                                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_game_run _________________________________
+
+    def test_game_run():
+        """Test that the Game class can run without errors."""
+        game = Game()
+    
+        # Run the game once and verify it doesn't raise an exception
+        try:
+>           game.run()
+
+tests/test_main.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f43b57bed70>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the game flow by calling the appropriate
+        methods on game components in the correct sequence.
+        """
+        # Move the tank
+        self.tank.move()
+    
+        # Fire projectile from tank
+        self.tank.fire()
+    
+        # Move the projectile
+        self.projectile.move()
+    
+        # Interact with environment (e.g., hit targets)
+        self.projectile.interact()
+    
+        # Detect collisions
+>       self.collision.detect()
+E       TypeError: Collision.detect() missing 4 required positional arguments: 'obj1_pos', 'obj1_size', 'obj2_pos', and 'obj2_size'
+
+tank_battle_game/game.py:49: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run():
+        """Test that the Game class can run without errors."""
+        game = Game()
+    
+        # Run the game once and verify it doesn't raise an exception
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception:
+>           pytest.fail("Game.run() raised an exception")
+E           Failed: Game.run() raised an exception
+
+tests/test_main.py:136: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run - Failed: Game.run() raised an excep...
+1 failed, 8 passed in 0.04s

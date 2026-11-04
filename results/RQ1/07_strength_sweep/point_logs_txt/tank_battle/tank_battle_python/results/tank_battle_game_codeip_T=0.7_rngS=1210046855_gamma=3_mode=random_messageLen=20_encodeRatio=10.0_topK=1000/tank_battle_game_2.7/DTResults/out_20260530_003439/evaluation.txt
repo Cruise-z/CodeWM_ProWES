@@ -1,0 +1,131 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.F                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that Collision can detect collisions."""
+        collision = Collision()
+        assert collision is not None
+    
+        # Test detect method exists and is callable
+        assert hasattr(collision, 'detect')
+        assert callable(getattr(collision, 'detect'))
+    
+        # Test that detect returns expected type
+        tank = Tank()
+        projectile = Projectile()
+>       result = collision.detect(tank, projectile)
+
+tests/test_main.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tank_battle_game/collision.py:41: in detect
+    if self._calculate_distance(tank, projectile) < self._collision_threshold:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7fc8b3b1fb80>
+tank = <tank_battle_game.tank.Tank object at 0x7fc8b3b1fd90>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7fc8b3b1fcd0>
+
+    def _calculate_distance(self, tank: Tank, projectile: Projectile) -> float:
+        """
+        Calculate the Euclidean distance between tank and projectile.
+    
+        Args:
+            tank: The tank object
+            projectile: The projectile object
+    
+        Returns:
+            float: The distance between the tank and projectile.
+        """
+        # Get positions from tank and projectile
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:57: AttributeError
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test that all components can be wired together properly."""
+        # This test ensures the basic runtime setup works
+        game = Game()
+    
+        # Verify all components are properly instantiated
+        assert game._tank is not None
+        assert game._projectile is not None
+        assert game._collision is not None
+        assert game._state is not None
+    
+        # Verify that the run method can be called without error
+        try:
+>           game.run()
+
+tests/test_main.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fc8b3b6e0b0>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the game flow by calling the appropriate
+        methods on the game components in the correct sequence.
+        """
+        # Move the tank
+        self._tank.move()
+    
+        # Fire the tank
+        self._tank.fire()
+    
+        # Move the projectile
+        self._projectile.move()
+    
+        # Interact with the projectile
+        self._projectile.interact()
+    
+        # Detect collisions
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tank_battle_game/game.py:49: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_runtime_wiring():
+        """Test that all components can be wired together properly."""
+        # This test ensures the basic runtime setup works
+        game = Game()
+    
+        # Verify all components are properly instantiated
+        assert game._tank is not None
+        assert game._projectile is not None
+        assert game._collision is not None
+        assert game._state is not None
+    
+        # Verify that the run method can be called without error
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tests/test_main.py:174: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - AttributeError: 'Tank' ...
+FAILED tests/test_main.py::test_runtime_wiring - Failed: Game.run() raised an...
+2 failed, 5 passed in 0.08s

@@ -1,0 +1,56 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+............F.....F....                                                  [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_bird_hits_pipe _________________________
+
+    def test_collision_bird_hits_pipe():
+        """Test Bird pipe collision detection."""
+        # Bird collides with upper pipe region
+        bird = Bird(x=220, y=180, width=30, height=30)
+        pipe = Pipe(x=200, width=50, gap_y=200, gap_size=150)
+>       assert bird_hits_pipe(bird, pipe, world_height=600) is True
+E       assert False is True
+E        +  where False = bird_hits_pipe(<flappy_bird_game.bird.Bird object at 0x7f53c17f3280>, <flappy_bird_game.pipe.Pipe object at 0x7f53c17f32b0>, world_height=600)
+
+tests/test_main.py:161: AssertionError
+_______________________ test_game_add_and_step_with_pipe _______________________
+
+    def test_game_add_and_step_with_pipe():
+        """Test game with added pipe and step through collision."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Add a pipe that bird will hit
+        pipe = game.add_pipe(x=200, width=50, gap_y=200, gap_size=150)
+    
+        # Position bird to collide with pipe
+        game.bird.x = 220
+        game.bird.y = 180  # Should hit upper pipe region
+    
+        game.step()
+    
+        state = game.get_state()
+>       assert state['game_over'] is True
+E       assert False is True
+
+tests/test_main.py:293: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_bird_hits_pipe - assert False is True
+FAILED tests/test_main.py::test_game_add_and_step_with_pipe - assert False is...
+2 failed, 21 passed in 0.10s

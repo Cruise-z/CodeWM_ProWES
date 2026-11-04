@@ -1,0 +1,52 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_function_runs ____________________________
+
+    def test_main_function_runs():
+        """Test that the main function can be executed without errors."""
+        # Import main function from Main.py
+        from Main import main
+    
+        # This should not raise an exception
+>       result = main()
+
+tests/test_main.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:22: in main
+    game.run()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fe81479a380>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the sequence of operations in each game tick,
+        including updating tank movements, projectile behavior, collision detection,
+        and state updates.
+        """
+        # In a real implementation, this would contain the actual game loop
+        # with proper timing and event handling
+        self._tank.move()
+        self._tank.fire()
+        self._projectile.move()
+        self._projectile.interact()
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tanks' and 'projectiles'
+
+tank_battle_game/game.py:44: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_runs - TypeError: Collision.det...
+1 failed, 5 passed in 0.04s

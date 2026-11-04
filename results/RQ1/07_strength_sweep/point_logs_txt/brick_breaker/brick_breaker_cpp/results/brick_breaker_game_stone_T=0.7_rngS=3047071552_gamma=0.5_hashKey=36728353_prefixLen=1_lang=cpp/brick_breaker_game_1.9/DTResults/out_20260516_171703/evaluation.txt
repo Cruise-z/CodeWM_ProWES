@@ -1,0 +1,76 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260516_171703/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_lib.dir/src/Game.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_lib.dir/src/Ball.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Brick.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Collision.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Paddle.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Score.cpp.o
+In file included from /workspace/proj_20260516_171703/src/Score.cpp:1:
+/workspace/proj_20260516_171703/include/Score.h:13:23: error: ‘Brick’ does not name a type
+   13 |     void update(const Brick& brick);
+      |                       ^~~~~
+/workspace/proj_20260516_171703/src/Score.cpp:7:26: error: ‘Brick’ does not name a type
+    7 | void Score::update(const Brick& brick) {
+      |                          ^~~~~
+/workspace/proj_20260516_171703/src/Score.cpp: In member function ‘void Score::update(const int&)’:
+/workspace/proj_20260516_171703/src/Score.cpp:10:16: error: request for member ‘is_destroyed’ in ‘brick’, which is of non-class type ‘const int’
+   10 |     if (!brick.is_destroyed()) {
+      |                ^~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:146: CMakeFiles/pong_lib.dir/src/Score.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260516_171703/src/Game.cpp:1:
+/workspace/proj_20260516_171703/include/Game.h:12:10: error: field ‘ball’ has incomplete type ‘Ball’
+   12 |     Ball ball;
+      |          ^~~~
+/workspace/proj_20260516_171703/include/Game.h:4:7: note: forward declaration of ‘class Ball’
+    4 | class Ball;
+      |       ^~~~
+/workspace/proj_20260516_171703/include/Game.h:13:12: error: field ‘paddle’ has incomplete type ‘Paddle’
+   13 |     Paddle paddle;
+      |            ^~~~~~
+/workspace/proj_20260516_171703/include/Game.h:5:7: note: forward declaration of ‘class Paddle’
+    5 | class Paddle;
+      |       ^~~~~~
+/workspace/proj_20260516_171703/include/Game.h:14:11: error: field ‘brick’ has incomplete type ‘Brick’
+   14 |     Brick brick;
+      |           ^~~~~
+/workspace/proj_20260516_171703/include/Game.h:6:7: note: forward declaration of ‘class Brick’
+    6 | class Brick;
+      |       ^~~~~
+/workspace/proj_20260516_171703/include/Game.h:15:15: error: field ‘collision’ has incomplete type ‘Collision’
+   15 |     Collision collision;
+      |               ^~~~~~~~~
+/workspace/proj_20260516_171703/include/Game.h:7:7: note: forward declaration of ‘class Collision’
+    7 | class Collision;
+      |       ^~~~~~~~~
+/workspace/proj_20260516_171703/include/Game.h:16:11: error: field ‘score’ has incomplete type ‘Score’
+   16 |     Score score;
+      |           ^~~~~
+/workspace/proj_20260516_171703/include/Game.h:8:7: note: forward declaration of ‘class Score’
+    8 | class Score;
+      |       ^~~~~
+/workspace/proj_20260516_171703/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260516_171703/src/Game.cpp:65:13: error: ‘usleep’ was not declared in this scope
+   65 |             usleep(10000); // 10ms delay
+      |             ^~~~~~
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:76: CMakeFiles/pong_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

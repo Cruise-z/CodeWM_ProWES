@@ -1,0 +1,68 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F..F..                                                                [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_wall_detection _________________________
+
+    def test_collision_wall_detection():
+        """Test wall collision detection with various scenarios."""
+        # Create a snake at the edge
+        snake = Snake((0, 10))  # At left edge
+    
+        # Test wall collision with grid of size 20x15
+        assert Collision.check_wall_collision(snake, 20, 15) is False  # Inside
+    
+        # Move snake outside left edge
+        snake.change_direction((-1, 0))
+        snake.move()
+>       assert Collision.check_wall_collision(snake, 20, 15) is True  # Outside left
+E       assert False is True
+E        +  where False = <function Collision.check_wall_collision at 0x7fedfc3017e0>(<python_snake_game.snake.Snake object at 0x7fedfc30ef80>, 20, 15)
+E        +    where <function Collision.check_wall_collision at 0x7fedfc3017e0> = Collision.check_wall_collision
+
+tests/test_main.py:67: AssertionError
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test that the snake moves correctly in different directions."""
+        # Test initial direction is right
+        snake = Snake((10, 10))
+        initial_head = snake.head
+        snake.move()
+    
+        # After moving right from (10,10), snake head should be at (11,10)
+        expected_head = (11, 10)
+        assert snake.head == expected_head
+    
+        # Test moving up
+        snake.change_direction((0, -1))
+        snake.move()
+        expected_head = (11, 9)
+        assert snake.head == expected_head
+    
+        # Test moving down
+        snake.change_direction((0, 1))
+        snake.move()
+        expected_head = (11, 10)
+>       assert snake.head == expected_head
+E       assert (11, 8) == (11, 10)
+E         At index 1 diff: 8 != 10
+E         Use -v to get more diff
+
+tests/test_main.py:147: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_wall_detection - assert False is True
+FAILED tests/test_main.py::test_snake_movement - assert (11, 8) == (11, 10)
+2 failed, 7 passed in 0.10s

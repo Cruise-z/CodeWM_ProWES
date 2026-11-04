@@ -1,0 +1,71 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_game_run_method _____________________________
+
+    def test_game_run_method():
+        """Test that the Game's run method executes without errors."""
+        game = Game()
+        # This test mainly ensures that the method doesn't raise exceptions
+        # The actual behavior is tested through component-specific tests
+        try:
+>           game.run()
+
+tests/test_main.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f3ca1fd9330>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the game flow by calling the necessary
+        methods on the game components in the correct order.
+        """
+        # Move the tank
+        self._tank.move()
+    
+        # Fire projectile from tank
+        self._tank.fire()
+    
+        # Move the projectile
+        self._projectile.move()
+    
+        # Interact with environment
+        self._projectile.interact()
+    
+        # Detect collisions
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tank_battle_game/game.py:54: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run_method():
+        """Test that the Game's run method executes without errors."""
+        game = Game()
+        # This test mainly ensures that the method doesn't raise exceptions
+        # The actual behavior is tested through component-specific tests
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception:
+>           pytest.fail("Game.run() raised an exception")
+E           Failed: Game.run() raised an exception
+
+tests/test_main.py:114: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_method - Failed: Game.run() raised a...
+1 failed, 8 passed in 0.07s

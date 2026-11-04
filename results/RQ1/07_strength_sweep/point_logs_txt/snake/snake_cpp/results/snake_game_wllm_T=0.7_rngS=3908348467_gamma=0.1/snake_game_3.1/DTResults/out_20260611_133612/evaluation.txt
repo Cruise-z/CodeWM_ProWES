@@ -1,0 +1,102 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_133612/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+In file included from /workspace/proj_20260611_133612/src/Map.cpp:17:
+/workspace/proj_20260611_133612/include/Map.h:44:30: error: ‘Position’ does not name a type
+   44 |   bool IsValidPosition(const Position& position) const;
+      |                              ^~~~~~~~
+/workspace/proj_20260611_133612/src/Map.cpp: In member function ‘void Map::Draw() const’:
+/workspace/proj_20260611_133612/src/Map.cpp:29:7: error: ‘Position’ was not declared in this scope
+   29 |       Position pos{x, y};
+      |       ^~~~~~~~
+/workspace/proj_20260611_133612/src/Map.cpp: At global scope:
+/workspace/proj_20260611_133612/src/Map.cpp:49:33: error: ‘Position’ does not name a type
+   49 | bool Map::IsValidPosition(const Position& position) const {
+      |                                 ^~~~~~~~
+/workspace/proj_20260611_133612/src/Map.cpp: In member function ‘bool Map::IsValidPosition(const int&) const’:
+/workspace/proj_20260611_133612/src/Map.cpp:50:19: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   50 |   return position.x >= 0 && position.x < static_cast<int32_t>(width_) &&
+      |                   ^
+/workspace/proj_20260611_133612/src/Map.cpp:50:38: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   50 |   return position.x >= 0 && position.x < static_cast<int32_t>(width_) &&
+      |                                      ^
+/workspace/proj_20260611_133612/src/Map.cpp:51:19: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   51 |          position.y >= 0 && position.y < static_cast<int32_t>(height_);
+      |                   ^
+/workspace/proj_20260611_133612/src/Map.cpp:51:38: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   51 |          position.y >= 0 && position.y < static_cast<int32_t>(height_);
+      |                                      ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260611_133612/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260611_133612/src/Game.cpp:54:5: error: ‘usleep’ was not declared in this scope
+   54 |     usleep(500000);  // 0.5 seconds
+      |     ^~~~~~
+/workspace/proj_20260611_133612/src/Game.cpp:57:53: error: ‘class Rules’ has no member named ‘GetScore’
+   57 |   std::cout << "Game Over! Final Score: " << rules_.GetScore() << std::endl;
+      |                                                     ^~~~~~~~
+/workspace/proj_20260611_133612/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260611_133612/src/Rules.cpp:33:45: error: ‘const class Snake’ has no member named ‘GetBody’
+   33 |   const std::vector<Position>& body = snake.GetBody();
+      |                                             ^~~~~~~
+/workspace/proj_20260611_133612/src/Rules.cpp: At global scope:
+/workspace/proj_20260611_133612/src/Rules.cpp:61:10: error: no declaration matches ‘uint32_t Rules::GetScore() const’
+   61 | uint32_t Rules::GetScore() const {
+      |          ^~~~~
+/workspace/proj_20260611_133612/src/Rules.cpp:61:10: note: no functions named ‘uint32_t Rules::GetScore() const’
+In file included from /workspace/proj_20260611_133612/src/Rules.cpp:17:
+/workspace/proj_20260611_133612/include/Rules.h:26:7: note: ‘class Rules’ defined here
+   26 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260611_133612/src/Rules.cpp:65:6: error: no declaration matches ‘bool Rules::IsRunning() const’
+   65 | bool Rules::IsRunning() const {
+      |      ^~~~~
+/workspace/proj_20260611_133612/src/Rules.cpp:65:6: note: no functions named ‘bool Rules::IsRunning() const’
+In file included from /workspace/proj_20260611_133612/src/Rules.cpp:17:
+/workspace/proj_20260611_133612/include/Rules.h:26:7: note: ‘class Rules’ defined here
+   26 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260611_133612/src/Food.cpp: In member function ‘void Food::Generate(const Map&, const Snake&)’:
+/workspace/proj_20260611_133612/src/Food.cpp:34:20: warning: narrowing conversion of ‘x’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   34 |       Position pos{x, y};
+      |                    ^
+/workspace/proj_20260611_133612/src/Food.cpp:34:23: warning: narrowing conversion of ‘y’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   34 |       Position pos{x, y};
+      |                       ^
+/workspace/proj_20260611_133612/src/Food.cpp:36:50: error: ‘const class Snake’ has no member named ‘GetBody’
+   36 |       bool occupied_by_snake = std::any_of(snake.GetBody().begin(), snake.GetBody().end(),
+      |                                                  ^~~~~~~
+/workspace/proj_20260611_133612/src/Food.cpp:36:75: error: ‘const class Snake’ has no member named ‘GetBody’
+   36 |       bool occupied_by_snake = std::any_of(snake.GetBody().begin(), snake.GetBody().end(),
+      |                                                                           ^~~~~~~
+/workspace/proj_20260611_133612/src/Game.cpp:36:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   36 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

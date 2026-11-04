@@ -1,0 +1,77 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_220156/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260612_220156/src/Food.cpp:1:
+/workspace/proj_20260612_220156/include/Food.h:31:41: error: ‘Snake’ does not name a type
+   31 |     void generate(const Map& map, const Snake& snake);
+      |                                         ^~~~~
+/workspace/proj_20260612_220156/src/Snake.cpp: In constructor ‘Snake::Snake()’:
+/workspace/proj_20260612_220156/src/Snake.cpp:13:24: error: ‘const int Map::DEFAULT_WIDTH’ is private within this context
+   13 |     int start_x = Map::DEFAULT_WIDTH / 2;
+      |                        ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260612_220156/include/Snake.h:5,
+                 from /workspace/proj_20260612_220156/src/Snake.cpp:1:
+/workspace/proj_20260612_220156/include/Map.h:75:22: note: declared private here
+   75 |     static const int DEFAULT_WIDTH = 20;   ///< Default map width
+      |                      ^~~~~~~~~~~~~
+/workspace/proj_20260612_220156/src/Snake.cpp:14:24: error: ‘const int Map::DEFAULT_HEIGHT’ is private within this context
+   14 |     int start_y = Map::DEFAULT_HEIGHT / 2;
+      |                        ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260612_220156/include/Snake.h:5,
+                 from /workspace/proj_20260612_220156/src/Snake.cpp:1:
+/workspace/proj_20260612_220156/include/Map.h:76:22: note: declared private here
+   76 |     static const int DEFAULT_HEIGHT = 20;  ///< Default map height
+      |                      ^~~~~~~~~~~~~~
+/workspace/proj_20260612_220156/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260612_220156/src/Game.cpp:14:14: error: cannot bind non-const lvalue reference of type ‘Snake&’ to an rvalue of type ‘Snake’
+   14 |     : snake_(Snake())
+      |              ^~~~~~~
+/workspace/proj_20260612_220156/src/Game.cpp:15:13: error: cannot bind non-const lvalue reference of type ‘Food&’ to an rvalue of type ‘Food’
+   15 |     , food_(Food())
+      |             ^~~~~~
+/workspace/proj_20260612_220156/src/Game.cpp:16:12: error: cannot bind non-const lvalue reference of type ‘Map&’ to an rvalue of type ‘Map’
+   16 |     , map_(Map())
+      |            ^~~~~
+/workspace/proj_20260612_220156/src/Game.cpp:17:14: error: cannot bind non-const lvalue reference of type ‘Rules&’ to an rvalue of type ‘Rules’
+   17 |     , rules_(Rules()) {
+      |              ^~~~~~~
+/workspace/proj_20260612_220156/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260612_220156/src/Game.cpp:62:9: error: ‘usleep’ was not declared in this scope
+   62 |         usleep(100000); // Linux sleep (100ms)
+      |         ^~~~~~
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:90: CMakeFiles/snake_game_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:76: CMakeFiles/snake_game_lib.dir/src/Game.cpp.o] Error 1
+/workspace/proj_20260612_220156/src/Food.cpp:24:43: error: ‘Snake’ does not name a type
+   24 | void Food::generate(const Map& map, const Snake& snake) {
+      |                                           ^~~~~
+/workspace/proj_20260612_220156/src/Food.cpp: In member function ‘void Food::generate(const Map&, const int&)’:
+/workspace/proj_20260612_220156/src/Food.cpp:43:42: error: request for member ‘get_head_position’ in ‘snake’, which is of non-class type ‘const int’
+   43 |         for (const auto& segment : snake.get_head_position()) {
+      |                                          ^~~~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:104: CMakeFiles/snake_game_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_game_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

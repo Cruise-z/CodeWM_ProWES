@@ -1,0 +1,33 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.......F                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by running the game components."""
+        # Create all components
+        tank = Tank()
+        projectile = Projectile()
+        collision = Collision()
+        state = State()
+        game = Game()
+    
+        # Verify all components are accessible through game
+>       assert game.tank is tank
+E       assert <tank_battle_game.tank.Tank object at 0x7f25ecce4ac0> is <tank_battle_game.tank.Tank object at 0x7f25ecce4eb0>
+E        +  where <tank_battle_game.tank.Tank object at 0x7f25ecce4ac0> = <tank_battle_game.game.Game object at 0x7f25ecce4a90>.tank
+
+tests/test_main.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - assert <tank_battle_game.tan...
+1 failed, 7 passed in 0.04s

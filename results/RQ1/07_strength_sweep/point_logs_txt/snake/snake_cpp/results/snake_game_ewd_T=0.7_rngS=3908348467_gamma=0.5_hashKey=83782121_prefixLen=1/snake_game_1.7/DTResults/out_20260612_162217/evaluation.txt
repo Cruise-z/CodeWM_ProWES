@@ -1,0 +1,72 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_162217/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+/workspace/proj_20260612_162217/src/Map.cpp: In member function ‘void Map::draw()’:
+/workspace/proj_20260612_162217/src/Map.cpp:39:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   39 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+/workspace/proj_20260612_162217/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260612_162217/src/Game.cpp:42:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   42 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_game.dir/src/Main.cpp.o
+/workspace/proj_20260612_162217/tests/test_main.cpp: In function ‘void test_runtime_wiring()’:
+/workspace/proj_20260612_162217/tests/test_main.cpp:44:11: error: ‘class Rules’ has no member named ‘check_collision’; did you mean ‘check_self_collision’?
+   44 |     rules.check_collision();
+      |           ^~~~~~~~~~~~~~~
+      |           check_self_collision
+/workspace/proj_20260612_162217/tests/test_main.cpp:45:33: error: no matching function for call to ‘Rules::check_food_consumption()’
+   45 |     rules.check_food_consumption();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_162217/include/Game.h:23,
+                 from /workspace/proj_20260612_162217/tests/test_main.cpp:17:
+/workspace/proj_20260612_162217/include/Rules.h:77:10: note: candidate: ‘bool Rules::check_food_consumption(const Snake&, const Food&) const’
+   77 |     bool check_food_consumption(const Snake& snake, const Food& food) const;
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260612_162217/include/Rules.h:77:10: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260612_162217/tests/test_main.cpp:46:28: error: no matching function for call to ‘Rules::update_game_state()’
+   46 |     rules.update_game_state();
+      |     ~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_162217/include/Game.h:23,
+                 from /workspace/proj_20260612_162217/tests/test_main.cpp:17:
+/workspace/proj_20260612_162217/include/Rules.h:92:10: note: candidate: ‘bool Rules::update_game_state(Snake&, Food&, const Map&)’
+   92 |     bool update_game_state(Snake& snake, Food& food, const Map& map);
+      |          ^~~~~~~~~~~~~~~~~
+/workspace/proj_20260612_162217/include/Rules.h:92:10: note:   candidate expects 3 arguments, 0 provided
+/workspace/proj_20260612_162217/tests/test_main.cpp: In function ‘void test_snake_movement_rule()’:
+/workspace/proj_20260612_162217/tests/test_main.cpp:69:28: error: ‘class Rules’ has no member named ‘check_collision’; did you mean ‘check_self_collision’?
+   69 |     bool collision = rules.check_collision();  // Should be false initially
+      |                            ^~~~~~~~~~~~~~~
+      |                            check_self_collision
+gmake[2]: *** [CMakeFiles/snake_test.dir/build.make:76: CMakeFiles/snake_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/snake_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 90%] Linking CXX executable snake_game
+[ 90%] Built target snake_game
+gmake: *** [Makefile:101: all] Error 2

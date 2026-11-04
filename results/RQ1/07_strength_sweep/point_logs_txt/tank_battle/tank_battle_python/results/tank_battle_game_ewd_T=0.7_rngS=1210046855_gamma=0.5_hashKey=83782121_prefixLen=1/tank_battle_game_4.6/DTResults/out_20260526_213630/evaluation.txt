@@ -1,0 +1,148 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+...FF.                                                                   [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_detection_basic ________________________
+
+    def test_collision_detection_basic():
+        """Test basic collision detection functionality."""
+        collision = Collision()
+    
+        # Create a tank at position (0, 0)
+        tank = Tank(x=0.0, y=0.0, direction=0.0)
+    
+        # Create a projectile at the same position
+        projectile = Projectile(x=0.0, y=0.0, direction=0.0, active=True)
+    
+        # Collision should be detected
+>       assert collision.detect(projectile, tank) is True
+
+tests/test_main.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7fd822d92fb0>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7fd822d930a0>
+tank = <tank_battle_game.tank.Tank object at 0x7fd822d93070>
+
+    def detect(self, projectile: Optional[Projectile], tank: Optional[Tank]) -> bool:
+        """Detect collision between a projectile and a tank.
+    
+        Args:
+            projectile: The projectile to check for collision
+            tank: The tank to check for collision
+    
+        Returns:
+            True if a collision is detected, False otherwise
+        """
+        # Check if both objects exist
+        if not projectile or not tank:
+            return False
+    
+        # Check if projectile is active
+        if not projectile.is_active():
+            return False
+    
+        # Simple collision detection based on position
+        # In a real implementation, this would use more sophisticated collision detection
+        proj_x, proj_y = projectile.get_position()
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:40: AttributeError
+_____________________________ test_game_run_method _____________________________
+
+    def test_game_run_method():
+        """Test that the Game run method executes without errors."""
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+>           game.run()
+
+tests/test_main.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fd822dd90f0>
+
+    def run(self) -> None:
+        """Execute the main game loop."""
+        # In a real implementation, this would contain the actual game loop logic
+        # For now, we'll just demonstrate the orchestration flow
+    
+        # Move the tank
+        if self._tank:
+            self._tank.move()
+    
+        # Fire projectile (if applicable)
+        if self._tank and self._projectile:
+            self._tank.fire(self._projectile)
+    
+        # Move projectile
+        if self._projectile:
+            self._projectile.move()
+    
+        # Check for collisions
+        if self._projectile and self._tank and self._collision:
+>           self._collision.detect(self._projectile, self._tank)
+
+tank_battle_game/game.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7fd822dd8880>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7fd822dd8820>
+tank = <tank_battle_game.tank.Tank object at 0x7fd822dd8a90>
+
+    def detect(self, projectile: Optional[Projectile], tank: Optional[Tank]) -> bool:
+        """Detect collision between a projectile and a tank.
+    
+        Args:
+            projectile: The projectile to check for collision
+            tank: The tank to check for collision
+    
+        Returns:
+            True if a collision is detected, False otherwise
+        """
+        # Check if both objects exist
+        if not projectile or not tank:
+            return False
+    
+        # Check if projectile is active
+        if not projectile.is_active():
+            return False
+    
+        # Simple collision detection based on position
+        # In a real implementation, this would use more sophisticated collision detection
+        proj_x, proj_y = projectile.get_position()
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:40: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run_method():
+        """Test that the Game run method executes without errors."""
+        game = Game()
+    
+        # This should not raise any exceptions
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: 'Tank' object has no attribute 'get_position'
+
+tests/test_main.py:80: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_basic - AttributeError: '...
+FAILED tests/test_main.py::test_game_run_method - Failed: Game.run() raised a...
+2 failed, 4 passed in 0.04s

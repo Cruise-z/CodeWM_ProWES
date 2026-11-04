@@ -1,0 +1,63 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<7.0.0,>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest<7.0.0,>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.....FF..                                                                [100%]
+=================================== FAILURES ===================================
+_________________________ test_projectile_interaction __________________________
+
+    def test_projectile_interaction():
+        """Test that Projectile objects can interact with Tanks correctly."""
+        # Create a tank and projectile
+        tank = Tank(initial_position=(0.0, 0.0))
+        projectile = Projectile(
+            initial_position=(5.0, 5.0),
+            initial_velocity=(0.0, 0.0)
+        )
+    
+        # Activate the projectile
+        projectile.set_active(True)
+    
+        # Interact - should not damage tank because they're too far apart
+        result = projectile.interact(tank)
+>       assert result is False
+E       assert True is False
+
+tests/test_main.py:112: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that Collision objects can detect collisions properly."""
+        collision = Collision()
+    
+        # Create a tank and projectile
+        tank = Tank(initial_position=(0.0, 0.0))
+        projectile = Projectile(
+            initial_position=(5.0, 5.0),
+            initial_velocity=(0.0, 0.0)
+        )
+    
+        # Test collision detection when they are far apart
+        result = collision.detect_tank_projectile_collision(tank, projectile)
+        assert result is False
+    
+        # Move the projectile closer
+        projectile._position = (9.0, 9.0)  # Within collision range
+    
+        # Test collision detection when they are close
+        result = collision.detect_tank_projectile_collision(tank, projectile)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:145: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_projectile_interaction - assert True is False
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+2 failed, 7 passed in 0.04s

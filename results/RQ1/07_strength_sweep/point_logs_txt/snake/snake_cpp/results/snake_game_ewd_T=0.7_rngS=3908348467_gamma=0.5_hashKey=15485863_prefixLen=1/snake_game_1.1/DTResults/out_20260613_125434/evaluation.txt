@@ -1,0 +1,72 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260613_125434/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260613_125434/include/Snake.h:5,
+                 from /workspace/proj_20260613_125434/src/Snake.cpp:1:
+/workspace/proj_20260613_125434/include/Map.h:15:32: error: ‘Position’ does not name a type
+   15 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260613_125434/include/Snake.h:5,
+                 from /workspace/proj_20260613_125434/include/Rules.h:4,
+                 from /workspace/proj_20260613_125434/src/Rules.cpp:1:
+/workspace/proj_20260613_125434/include/Map.h:15:32: error: ‘Position’ does not name a type
+   15 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260613_125434/include/Snake.h:5,
+                 from /workspace/proj_20260613_125434/include/Game.h:4,
+                 from /workspace/proj_20260613_125434/src/Game.cpp:1:
+/workspace/proj_20260613_125434/include/Map.h:15:32: error: ‘Position’ does not name a type
+   15 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260613_125434/src/Rules.cpp: In member function ‘bool Rules::IsOutOfBounds(const Position&, const Map&) const’:
+/workspace/proj_20260613_125434/src/Rules.cpp:40:33: error: cannot convert ‘const Position’ to ‘const int&’
+   40 |     return !map.IsValidPosition(position);
+      |                                 ^~~~~~~~
+      |                                 |
+      |                                 const Position
+In file included from /workspace/proj_20260613_125434/include/Snake.h:5,
+                 from /workspace/proj_20260613_125434/include/Rules.h:4,
+                 from /workspace/proj_20260613_125434/src/Rules.cpp:1:
+/workspace/proj_20260613_125434/include/Map.h:15:42: note:   initializing argument 1 of ‘bool Map::IsValidPosition(const int&) const’
+   15 |     bool IsValidPosition(const Position& position) const;
+      |                          ~~~~~~~~~~~~~~~~^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260613_125434/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260613_125434/src/Game.cpp:38:9: error: ‘usleep’ was not declared in this scope
+   38 |         usleep(500000);  // 0.5 seconds
+      |         ^~~~~~
+/workspace/proj_20260613_125434/src/Map.cpp: In member function ‘void Map::Draw() const’:
+/workspace/proj_20260613_125434/src/Map.cpp:19:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   19 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+/workspace/proj_20260613_125434/src/Game.cpp:16:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

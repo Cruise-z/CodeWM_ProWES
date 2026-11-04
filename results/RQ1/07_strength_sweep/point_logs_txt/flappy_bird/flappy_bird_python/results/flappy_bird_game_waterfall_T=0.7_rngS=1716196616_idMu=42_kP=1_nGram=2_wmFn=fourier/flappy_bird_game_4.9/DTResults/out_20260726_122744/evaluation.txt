@@ -1,0 +1,156 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FFF..F..                                                                [100%]
+=================================== FAILURES ===================================
+______________________________ test_bird_physics _______________________________
+
+    def test_bird_physics():
+        """Test bird physics including gravity and flapping."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Check initial bird state
+        bird = game.bird
+        assert bird.x == 100
+        assert bird.y == 300
+        assert bird.vy == 0.0
+        assert bird.alive is True
+        assert bird.collided is False
+    
+        # Apply gravity
+        game.step()
+        assert bird.vy == 0.5  # gravity should increase velocity
+        assert bird.y == 300.5  # new position should reflect velocity
+    
+        # Flap
+        game.flap()
+>       assert bird.vy == -8.0  # flap should give upward impulse
+E       assert 0.5 == -8.0
+E        +  where 0.5 = <flappy_bird_game.bird.Bird object at 0x7faabd809600>.vy
+
+tests/test_main.py:56: AssertionError
+_______________________ test_pipe_placement_and_movement _______________________
+
+    def test_pipe_placement_and_movement():
+        """Test pipe creation and horizontal movement."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Add a pipe
+        pipe = game.add_pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        assert isinstance(pipe, Pipe)
+        assert pipe.x == 300
+        assert pipe.width == 50
+        assert pipe.gap_y == 200
+        assert pipe.gap_size == 150
+        assert pipe.active is True
+        assert pipe.scored is False
+    
+        # Check pipe regions
+        gap_top, gap_bottom = pipe.gap_bounds()
+>       assert gap_top == 200
+E       assert 125.0 == 200
+
+tests/test_main.py:86: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test boundary and pipe collision detection."""
+        from flappy_bird_game.collision import bird_hits_boundary, bird_hits_pipe
+    
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Test boundary collision - bird hitting bottom
+        bird = game.bird
+        bird.y = 600  # Just at the bottom edge
+        assert bird_hits_boundary(bird, 600) is True
+    
+        # Test boundary collision - bird hitting top
+        bird.y = 0
+        assert bird_hits_boundary(bird, 600) is True
+    
+        # Test boundary collision - bird within bounds
+        bird.y = 300
+        assert bird_hits_boundary(bird, 600) is False
+    
+        # Create a pipe and test collision with it
+        pipe = game.add_pipe(x=150, width=50, gap_y=200, gap_size=150)
+        # Bird hits top of pipe (upper region)
+        bird.y = 190
+        bird.x = 175
+>       assert bird_hits_pipe(bird, pipe, 600) is True
+E       assert False is True
+E        +  where False = <function bird_hits_pipe at 0x7faabd7e3f40>(<flappy_bird_game.bird.Bird object at 0x7faabd7b3d90>, <flappy_bird_game.pipe.Pipe object at 0x7faabd7b3ca0>, 600)
+
+tests/test_main.py:134: AssertionError
+___________________________ test_reset_functionality ___________________________
+
+    def test_reset_functionality():
+        """Test that game resets properly to initial conditions."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Modify game state
+        game.score = 10
+        game.state = "game_over"
+        game.bird.y = 100
+        game.bird.vy = 10
+        game.bird.collided = True
+        game.bird.alive = False
+    
+        # Add a pipe
+        pipe = game.add_pipe(x=150, width=50, gap_y=200, gap_size=150)
+        pipe.scored = True
+        pipe.active = False
+    
+        # Reset game
+        game.reset()
+    
+        # Check everything is reset
+        assert game.score == 0
+        assert game.state == "running"
+        assert game.bird.y == 300
+        assert game.bird.vy == 0
+        assert game.bird.collided is False
+        assert game.bird.alive is True
+        assert len(game.pipes) == 0
+>       assert pipe.scored is False
+E       assert True is False
+E        +  where True = <flappy_bird_game.pipe.Pipe object at 0x7faabd5c2bf0>.scored
+
+tests/test_main.py:281: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_physics - assert 0.5 == -8.0
+FAILED tests/test_main.py::test_pipe_placement_and_movement - assert 125.0 ==...
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_reset_functionality - assert True is False
+4 failed, 5 passed in 0.13s

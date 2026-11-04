@@ -1,0 +1,118 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF..F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_runtime_wiring_and_demo _________________________
+
+    def test_runtime_wiring_and_demo():
+        """Test that Main.run_demo() executes the canonical sequence correctly."""
+        final_game = run_demo()
+    
+        # Verify game ended with X winning
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fde49289b10>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fde49289b10>> = <caro.game.CaroGame object at 0x7fde49289b10>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:24: AssertionError
+_____________ test_validation_precedenceGameOverBeforeOtherChecks ______________
+
+    def test_validation_precedenceGameOverBeforeOtherChecks():
+        """Verify GameOverError is raised before any other validation checks."""
+        game = CaroGame()
+    
+        # Make moves to get to a terminal state
+        moves = [(7, i) for i in range(9)]  # X wins on 9th move at (7,8)
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Now game should be over
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fde493ab370>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fde493ab370>> = <caro.game.CaroGame object at 0x7fde493ab370>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:49: AssertionError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win():
+        """Verify canonical nine-move sequence results in X win precisely on 9th move."""
+        game = CaroGame()
+    
+        # Make moves one by one and verify intermediate states
+        moves = [(7, i) for i in range(9)]
+    
+        # All moves except last one should be valid and not change status
+        move_count = 0
+        for row, col in moves:
+            if move_count == 8:  # Ninth move (0-indexed)
+                # Make sure this move is a win
+                game.move(row, col)  # X places at (7, 8)
+    
+                # Check that game now reports X_WIN and that winner matches
+                assert game.status() == Status.X_WON
+                assert game.winner() == Player.X
+                # Check that no change to current_player (no toggle) after game end
+                # But because last player to move is always current_player before game end,
+                # this check confirms that game ended at the correct point
+                # However, since last player moved and win was detected we're good
+                # No need to check current_player anymore as the sequence should stop here anyway.
+    
+                # Check final history has 9 elements
+                assert len(game.history()) == 9
+    
+                # Check that history has right sequence:
+                # Each history entry should be Move with (correct_row , correct_col , player_X)
+                for i, move in enumerate(game.history()):
+                    assert move.row == 7 and move.col == i
+                    assert move.player == Player.X
+                # Final assertion: last history record should reflect 7,8
+                final_history = game.history()[-1]
+                assert (final_history.row == 7 and final_history.col == 8 and
+                        final_history.player == Player.X)
+    
+                # Final status
+                assert(game.status() == Status.X_WON)
+    
+            else:
+                # Intermediate non-winning steps:
+                game.move(row, col)  # X places at (7, move_count), O should be current_player next
+                # Check still in-progress until last
+                assert(game.status() == Status.IN_PROGRESS)
+    
+                # Check move history updated:
+                # Total recorded moves = move_count + 1
+                assert(len(game.history())==move_count+1)
+    
+                # Check latest history record:
+                # Just validate last history record's row and col match expectations
+                history_item = game.history()[-1]
+>               assert history_item == Move(7, move_count, Player.X)
+E               AssertionError: assert Move(row=7, c...layer.O: 'O'>) == Move(row=7, c...layer.X: 'X'>)
+E                 
+E                 Omitting 2 identical items, use -vv to show
+E                 Differing attributes:
+E                 ['player']
+E                 
+E                 Drill down into differing attribute player:
+E                   player: <Player.O: 'O'> != <Player.X: 'X'>
+
+tests/test_main.py:134: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring_and_demo - AssertionError: ass...
+FAILED tests/test_main.py::test_validation_precedenceGameOverBeforeOtherChecks
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+3 failed, 3 passed in 0.05s

@@ -1,0 +1,42 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F...                                                                  [100%]
+=================================== FAILURES ===================================
+______________________ test_collision_detection_boundary _______________________
+
+    def test_collision_detection_boundary():
+        """Test that boundary collision detection works correctly."""
+        # Create a collision handler with a small grid
+        collision = Collision(5, 5)
+    
+        # Create a snake positioned at the boundary
+        snake = Snake((0, 0))
+    
+        # Create food at a different position
+        food = Food(5, 5)
+    
+        # Check collision - should be boundary collision
+        result = collision.check_collision(snake, food)
+    
+        # Should detect boundary collision
+>       assert result == "boundary"
+E       AssertionError: assert 'none' == 'boundary'
+E         - boundary
+E         + none
+
+tests/test_main.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_boundary - AssertionError...
+1 failed, 6 passed in 0.05s

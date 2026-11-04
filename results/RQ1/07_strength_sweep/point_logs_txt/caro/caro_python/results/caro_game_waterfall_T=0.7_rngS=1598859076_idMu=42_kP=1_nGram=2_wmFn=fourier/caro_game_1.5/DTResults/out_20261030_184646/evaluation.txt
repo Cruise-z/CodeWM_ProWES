@@ -1,0 +1,49 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence() -> None:
+        """Test that validation checks happen in correct order."""
+        # Create a new game
+        game = CaroGame(first_player=Player.X)
+    
+        # First move should succeed
+        game.move(7, 7)
+    
+        # Attempting another move on the same spot should fail with InvalidMoveError
+        with pytest.raises(InvalidMoveError):
+            game.move(7, 7)
+    
+        # Attempting move outside bounds should fail with InvalidMoveError
+        with pytest.raises(InvalidMoveError):
+            game.move(15, 15)
+    
+        # Finish the game by making moves that don't create a win
+        moves = [(6, 6), (6, 7), (6, 8), (6, 9), (6, 10), (6, 11), (6, 12), (6, 13)]
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Game should now be in DRAW status
+>       assert game.status() == Status.DRAW
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.DRAW: 'DRAW'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f462f503670>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f462f503670>> = <caro.game.CaroGame object at 0x7f462f503670>.status
+E        +  and   <Status.DRAW: 'DRAW'> = Status.DRAW
+
+tests/test_main.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence - AssertionError: asser...
+1 failed, 3 passed in 0.04s

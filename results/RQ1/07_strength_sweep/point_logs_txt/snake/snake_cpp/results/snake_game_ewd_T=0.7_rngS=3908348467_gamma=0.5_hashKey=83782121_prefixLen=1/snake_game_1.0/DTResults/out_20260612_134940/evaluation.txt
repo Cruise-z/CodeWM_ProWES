@@ -1,0 +1,64 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_134940/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_game.dir/src/Main.cpp.o
+[ 90%] Linking CXX executable snake_game
+/workspace/proj_20260612_134940/tests/test_main.cpp: In function ‘void TestRuntimeWiring()’:
+/workspace/proj_20260612_134940/tests/test_main.cpp:45:23: error: no matching function for call to ‘Rules::CheckCollision()’
+   45 |   rules.CheckCollision();
+      |   ~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_134940/include/Game.h:24,
+                 from /workspace/proj_20260612_134940/tests/test_main.cpp:17:
+/workspace/proj_20260612_134940/include/Rules.h:50:8: note: candidate: ‘bool Rules::CheckCollision(const Snake&, const Map&) const’
+   50 |   bool CheckCollision(const Snake& snake, const Map& map) const;
+      |        ^~~~~~~~~~~~~~
+/workspace/proj_20260612_134940/include/Rules.h:50:8: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260612_134940/tests/test_main.cpp:46:29: error: no matching function for call to ‘Rules::CheckFoodConsumption()’
+   46 |   rules.CheckFoodConsumption();
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_134940/include/Game.h:24,
+                 from /workspace/proj_20260612_134940/tests/test_main.cpp:17:
+/workspace/proj_20260612_134940/include/Rules.h:61:8: note: candidate: ‘bool Rules::CheckFoodConsumption(const Snake&, const Food&) const’
+   61 |   bool CheckFoodConsumption(const Snake& snake, const Food& food) const;
+      |        ^~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260612_134940/include/Rules.h:61:8: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260612_134940/tests/test_main.cpp:47:24: error: no matching function for call to ‘Rules::UpdateGameState()’
+   47 |   rules.UpdateGameState();
+      |   ~~~~~~~~~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_134940/include/Game.h:24,
+                 from /workspace/proj_20260612_134940/tests/test_main.cpp:17:
+/workspace/proj_20260612_134940/include/Rules.h:74:8: note: candidate: ‘bool Rules::UpdateGameState(Snake&, Food&, const Map&)’
+   74 |   bool UpdateGameState(Snake& snake, Food& food, const Map& map);
+      |        ^~~~~~~~~~~~~~~
+/workspace/proj_20260612_134940/include/Rules.h:74:8: note:   candidate expects 3 arguments, 0 provided
+gmake[2]: *** [CMakeFiles/snake_test.dir/build.make:76: CMakeFiles/snake_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/snake_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 90%] Built target snake_game
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,71 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F...F                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """Test a small core rule: collision detection between snake and food."""
+        # Create test objects
+        snake = Snake([(5, 5)])  # Snake at position (5, 5)
+        food = Food(10, 10)      # Food at default position
+        collision = Collision(10, 10)
+    
+        # Test that initially no collision occurs
+        assert not collision.check_collision(snake, food)
+    
+        # Move food to snake's position
+        food._position = (5, 5)
+    
+        # Now there should be a collision
+        assert collision.check_collision(snake, food)
+    
+        # Test wall collision
+        snake_at_wall = Snake([(0, 5)])  # Snake at left edge
+>       assert collision.check_wall_collision(snake_at_wall)
+E       assert False
+E        +  where False = <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7f68cc5570a0>>(<python_snake_game.snake.Snake object at 0x7f68cc556da0>)
+E        +    where <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7f68cc5570a0>> = <python_snake_game.collision.Collision object at 0x7f68cc5570a0>.check_wall_collision
+
+tests/test_main.py:55: AssertionError
+________________________________ test_game_run _________________________________
+
+mock_pygame_quit = <MagicMock name='quit' id='140088081872976'>
+mock_flip = <MagicMock name='flip' id='140088081865440'>
+mock_display = <MagicMock name='set_mode' id='140088081704144'>
+mock_init = <MagicMock name='init' id='140088081708752'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.display.flip')
+    @patch('pygame.quit')
+    def test_game_run(mock_pygame_quit, mock_flip, mock_display, mock_init):
+        """Test that the game can run without exceptions."""
+        # Mock pygame functions to avoid actual rendering
+        mock_display.return_value = MagicMock()
+        mock_init.return_value = None
+        mock_flip.return_value = None
+        mock_pygame_quit.return_value = None
+    
+        # Mock event handling to simulate quick exit
+        with patch('pygame.event.get') as mock_events:
+>           mock_events.return_value = [MagicMock(type=pygame.QUIT)]
+E           NameError: name 'pygame' is not defined
+
+tests/test_main.py:142: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert False
+FAILED tests/test_main.py::test_game_run - NameError: name 'pygame' is not de...
+2 failed, 4 passed in 0.12s

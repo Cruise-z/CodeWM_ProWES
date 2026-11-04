@@ -1,0 +1,69 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F.F.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_snake_movement_and_growth ________________________
+
+    def test_snake_movement_and_growth() -> None:
+        """Test basic snake movement and growth functionality."""
+        # Create a snake at a known position
+        initial_position = (5, 5)
+        snake = Snake(initial_position)
+    
+        # Verify initial state
+        assert snake.head == initial_position
+        assert len(snake.body) == 1
+    
+        # Test movement
+        snake.move()
+        expected_head = (6, 5)  # Moving right by default
+>       assert snake.head == expected_head
+E       assert (15, 5) == (6, 5)
+E         At index 0 diff: 15 != 6
+E         Use -v to get more diff
+
+tests/test_main.py:45: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection() -> None:
+        """Test basic collision detection logic."""
+        grid_size = (10, 10)
+        collision = Collision(grid_size)
+    
+        # Test boundary checking
+        assert collision.check_boundaries((5, 5)) is True  # Within bounds
+        assert collision.check_boundaries((-1, 5)) is False  # Out of bounds
+        assert collision.check_boundaries((5, 10)) is False  # Out of bounds
+    
+        # Test food collision
+        snake_head = (3, 3)
+        food_position = (3, 3)
+        assert collision.check_food_collision(snake_head, food_position) is True
+    
+        food_position = (4, 3)
+        assert collision.check_food_collision(snake_head, food_position) is False
+    
+        # Test self collision
+        snake_body = [(3, 3), (4, 3), (5, 3)]
+>       assert collision.check_self_collision(snake_head, snake_body) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f9f83702aa0>>((3, 3), [(3, 3), (4, 3), (5, 3)])
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f9f83702aa0>> = <python_snake_game.collision.Collision object at 0x7f9f83702aa0>.check_self_collision
+
+tests/test_main.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement_and_growth - assert (15, 5) ==...
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+2 failed, 3 passed in 0.48s

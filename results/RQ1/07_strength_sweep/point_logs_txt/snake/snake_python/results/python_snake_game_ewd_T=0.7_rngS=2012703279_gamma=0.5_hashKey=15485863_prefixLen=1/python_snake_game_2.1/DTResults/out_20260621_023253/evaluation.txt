@@ -1,0 +1,67 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.....F....F                                                              [100%]
+=================================== FAILURES ===================================
+_______________________________ test_snake_grow ________________________________
+
+    def test_snake_grow():
+        """Test that the Snake can grow when instructed."""
+        snake = Snake((20, 20), 20)
+    
+        # Store initial segments
+        initial_segments = snake.segments
+    
+        # Grow the snake
+        snake.grow()
+    
+        # Should have one more segment
+>       assert len(snake.segments) == len(initial_segments) + 1
+E       assert 1 == (1 + 1)
+E        +  where 1 = len([(20, 20)])
+E        +    where [(20, 20)] = <python_snake_game.snake.Snake object at 0x7fa16b18fc40>.segments
+E        +  and   1 = len([(20, 20)])
+
+tests/test_main.py:89: AssertionError
+________________________________ test_game_run _________________________________
+
+mock_quit = <MagicMock name='quit' id='140331263270656'>
+mock_flip = <MagicMock name='flip' id='140331263266864'>
+mock_get_pressed = <MagicMock name='get_pressed' id='140331263434400'>
+mock_event_get = <MagicMock name='get' id='140331263278960'>
+mock_clock = <MagicMock name='Clock' id='140331302760416'>
+mock_set_mode = <MagicMock name='set_mode' id='140331263250336'>
+mock_pygame_init = <MagicMock name='init' id='140331263496000'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.time.Clock')
+    @patch('pygame.event.get')
+    @patch('pygame.key.get_pressed')
+    @patch('pygame.display.flip')
+    @patch('pygame.quit')
+    def test_game_run(mock_quit, mock_flip, mock_get_pressed, mock_event_get,
+                      mock_clock, mock_set_mode, mock_pygame_init):
+        """Test that the game can run without errors."""
+        # Mock pygame functions to prevent actual window creation
+        mock_set_mode.return_value = MagicMock()
+        mock_clock.return_value = MagicMock()
+>       mock_event_get.return_value = [MagicMock(type=pygame.QUIT)]
+E       NameError: name 'pygame' is not defined
+
+tests/test_main.py:175: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_grow - assert 1 == (1 + 1)
+FAILED tests/test_main.py::test_game_run - NameError: name 'pygame' is not de...
+2 failed, 9 passed in 0.12s

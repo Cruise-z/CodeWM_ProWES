@@ -1,0 +1,156 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+........FF.FF....FFF                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_pipe_gap_bounds _____________________________
+
+    def test_pipe_gap_bounds():
+        """Test that Pipe gap_bounds returns correct tuple."""
+        pipe = Pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        gap_top, gap_bottom = pipe.gap_bounds()
+    
+>       assert gap_top == 200
+E       assert 125.0 == 200
+
+tests/test_main.py:130: AssertionError
+____________________________ test_pipe_body_regions ____________________________
+
+    def test_pipe_body_regions():
+        """Test that Pipe body_regions returns correct tuples."""
+        pipe = Pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        upper_rect, lower_rect = pipe.body_regions(600)
+    
+        # Upper pipe rectangle (x, y, width, height)
+>       assert upper_rect == (300, 0, 50, 200)
+E       assert (300, 0, 50, 125) == (300, 0, 50, 200)
+E         At index 3 diff: 125 != 200
+E         Use -v to get more diff
+
+tests/test_main.py:141: AssertionError
+________________________ test_collision_bird_pipe_upper ________________________
+
+    def test_collision_bird_pipe_upper():
+        """Test that bird_hits_pipe detects upper pipe collisions correctly."""
+        # Create bird colliding with upper pipe
+        bird_collide_upper = Bird(x=320, y=190, width=30, height=20)
+    
+        # Create bird not colliding with upper pipe
+        bird_no_collide_upper = Bird(x=320, y=210, width=30, height=20)
+    
+        pipe = Pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        # Collision with upper pipe
+>       assert bird_hits_pipe(bird_collide_upper, pipe, 600) is True
+E       assert False is True
+E        +  where False = bird_hits_pipe(<flappy_bird_game.bird.Bird object at 0x7f6e8df16050>, <flappy_bird_game.pipe.Pipe object at 0x7f6e8df15480>, 600)
+
+tests/test_main.py:179: AssertionError
+________________________ test_collision_bird_pipe_lower ________________________
+
+    def test_collision_bird_pipe_lower():
+        """Test that bird_hits_pipe detects lower pipe collisions correctly."""
+        # Create bird colliding with lower pipe
+        bird_collide_lower = Bird(x=320, y=360, width=30, height=20)
+    
+        # Create bird not colliding with lower pipe
+        bird_no_collide_lower = Bird(x=320, y=340, width=30, height=20)
+    
+        pipe = Pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        # Collision with lower pipe
+        assert bird_hits_pipe(bird_collide_lower, pipe, 600) is True
+    
+        # No collision with lower pipe
+>       assert bird_hits_pipe(bird_no_collide_lower, pipe, 600) is False
+E       assert True is False
+E        +  where True = bird_hits_pipe(<flappy_bird_game.bird.Bird object at 0x7f6e8de7ebc0>, <flappy_bird_game.pipe.Pipe object at 0x7f6e8de7eb60>, 600)
+
+tests/test_main.py:199: AssertionError
+______________________________ test_game_scoring _______________________________
+
+    def test_game_scoring():
+        """Test that Game scoring works correctly when passing pipes."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=2.0)
+    
+        # Add a pipe
+        game.add_pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        # Store initial score
+        initial_score = game.score
+    
+        # Simulate bird passing through pipe
+        game.bird.x = 340  # After passing the pipe's trailing edge
+    
+        # Step game to trigger scoring check
+        game.step()
+    
+        # Score should increase
+>       assert game.score == initial_score + 1
+E       assert 0 == (0 + 1)
+E        +  where 0 = <flappy_bird_game.game.Game object at 0x7f6e8df14af0>.score
+
+tests/test_main.py:299: AssertionError
+_____________________________ test_game_game_over ______________________________
+
+    def test_game_game_over():
+        """Test that Game transitions to game_over state correctly."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=2.0)
+    
+        # Add a pipe
+        game.add_pipe(x=300, width=50, gap_y=200, gap_size=150)
+    
+        # Position bird to hit the pipe
+        game.bird.x = 320
+        game.bird.y = 210  # This should collide with upper pipe
+    
+        # Step game to trigger collision check
+        game.step()
+    
+        # Game should be over
+>       assert game.state == "game_over"
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:317: AssertionError
+_____________________________ test_game_completion _____________________________
+
+    def test_game_completion():
+        """Test that Game transitions to completed state when no pipes remain."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=2.0)
+    
+        # Disable ending when no pipes
+        game.end_when_no_pipes = False
+    
+        # Step game to trigger completion check
+        game.step()
+    
+        # Game should be completed
+>       assert game.state == "completed"
+E       AssertionError: assert 'running' == 'completed'
+E         - completed
+E         + running
+
+tests/test_main.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_pipe_gap_bounds - assert 125.0 == 200
+FAILED tests/test_main.py::test_pipe_body_regions - assert (300, 0, 50, 125) ...
+FAILED tests/test_main.py::test_collision_bird_pipe_upper - assert False is True
+FAILED tests/test_main.py::test_collision_bird_pipe_lower - assert True is False
+FAILED tests/test_main.py::test_game_scoring - assert 0 == (0 + 1)
+FAILED tests/test_main.py::test_game_game_over - AssertionError: assert 'runn...
+FAILED tests/test_main.py::test_game_completion - AssertionError: assert 'run...
+7 failed, 13 passed in 0.10s

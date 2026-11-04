@@ -1,0 +1,39 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260714_122256/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 22%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o
+[ 22%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Game.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Bird.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Score.cpp.o
+/workspace/proj_20260714_122256/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260714_122256/src/Game.cpp:8:12: error: cannot bind non-const lvalue reference of type ‘Bird&’ to an rvalue of type ‘Bird’
+    8 |     : bird(Bird()),
+      |            ^~~~~~
+/workspace/proj_20260714_122256/src/Game.cpp:9:12: error: cannot bind non-const lvalue reference of type ‘Pipe&’ to an rvalue of type ‘Pipe’
+    9 |       pipe(Pipe(300.0f, 200.0f)),  // Initialize pipe at some starting position
+      |            ^~~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260714_122256/src/Game.cpp:10:13: error: cannot bind non-const lvalue reference of type ‘Score&’ to an rvalue of type ‘Score’
+   10 |       score(Score()) {
+      |             ^~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_lib.dir/build.make:76: CMakeFiles/flappybird_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

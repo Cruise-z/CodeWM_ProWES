@@ -1,0 +1,81 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260512_080801/build
+>>> Building C++ project
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+/workspace/proj_20260512_080801/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260512_080801/src/Collision.cpp:19:31: error: ‘const float Ball::kDefaultRadius’ is private within this context
+   19 |     float ball_radius = Ball::kDefaultRadius;
+      |                               ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260512_080801/src/Collision.cpp:2:
+/workspace/proj_20260512_080801/include/Ball.h:94:24: note: declared private here
+   94 |     static const float kDefaultRadius;  /**< Default radius of the ball */
+      |                        ^~~~~~~~~~~~~~
+/workspace/proj_20260512_080801/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Brick&) const’:
+/workspace/proj_20260512_080801/src/Collision.cpp:40:31: error: ‘const float Ball::kDefaultRadius’ is private within this context
+   40 |     float ball_radius = Ball::kDefaultRadius;
+      |                               ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260512_080801/src/Collision.cpp:2:
+/workspace/proj_20260512_080801/include/Ball.h:94:24: note: declared private here
+   94 |     static const float kDefaultRadius;  /**< Default radius of the ball */
+      |                        ^~~~~~~~~~~~~~
+/workspace/proj_20260512_080801/src/Collision.cpp: In member function ‘bool Collision::detectWallCollision(const Ball&, float, float) const’:
+/workspace/proj_20260512_080801/src/Collision.cpp:61:31: error: ‘const float Ball::kDefaultRadius’ is private within this context
+   61 |     float ball_radius = Ball::kDefaultRadius;
+      |                               ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260512_080801/src/Collision.cpp:2:
+/workspace/proj_20260512_080801/include/Ball.h:94:24: note: declared private here
+   94 |     static const float kDefaultRadius;  /**< Default radius of the ball */
+      |                        ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260512_080801/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260512_080801/src/Game.cpp:12:44: error: no matching function for call to ‘Brick::Brick()’
+   12 |                bricks_(new Brick[kNumBricks]),
+      |                                            ^
+In file included from /workspace/proj_20260512_080801/src/Game.cpp:4:
+/workspace/proj_20260512_080801/include/Brick.h:20:5: note: candidate: ‘Brick::Brick(float, float)’
+   20 |     Brick(float x, float y);
+      |     ^~~~~
+/workspace/proj_20260512_080801/include/Brick.h:20:5: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260512_080801/include/Brick.h:10:7: note: candidate: ‘constexpr Brick::Brick(const Brick&)’
+   10 | class Brick {
+      |       ^~~~~
+/workspace/proj_20260512_080801/include/Brick.h:10:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260512_080801/src/Game.cpp:17:38: error: ‘const float Brick::kDefaultWidth’ is private within this context
+   17 |     const float brick_width = Brick::kDefaultWidth;
+      |                                      ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260512_080801/src/Game.cpp:4:
+/workspace/proj_20260512_080801/include/Brick.h:77:24: note: declared private here
+   77 |     static const float kDefaultWidth;   /**< Default width of a brick */
+      |                        ^~~~~~~~~~~~~
+/workspace/proj_20260512_080801/src/Game.cpp:18:39: error: ‘const float Brick::kDefaultHeight’ is private within this context
+   18 |     const float brick_height = Brick::kDefaultHeight;
+      |                                       ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260512_080801/src/Game.cpp:4:
+/workspace/proj_20260512_080801/include/Brick.h:78:24: note: declared private here
+   78 |     static const float kDefaultHeight;  /**< Default height of a brick */
+      |                        ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

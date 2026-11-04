@@ -1,0 +1,49 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.......FF.                                                               [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_with_self ___________________________
+
+    def test_collision_with_self():
+        """Test that collision detection works with snake's own body."""
+        snake = Snake(initial_position=(5, 5))
+    
+        # Add a segment that will cause collision when snake moves forward
+        snake._segments.append((5, 6))
+        snake._direction = (0, -1)  # Move up
+        snake.move()  # Move to position (5, 6), which collides with second segment
+    
+        result = Collision.check_collision_with_self(snake)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:118: AssertionError
+__________________________ test_collision_with_walls ___________________________
+
+    def test_collision_with_walls():
+        """Test that collision detection works with grid walls."""
+        snake = Snake(initial_position=(0, 5))
+        snake._direction = (-1, 0)  # Move left
+    
+        # Check collision with left wall
+        result = Collision.check_collision_with_walls(snake, 10, 10)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_with_self - assert False is True
+FAILED tests/test_main.py::test_collision_with_walls - assert False is True
+2 failed, 8 passed in 0.10s

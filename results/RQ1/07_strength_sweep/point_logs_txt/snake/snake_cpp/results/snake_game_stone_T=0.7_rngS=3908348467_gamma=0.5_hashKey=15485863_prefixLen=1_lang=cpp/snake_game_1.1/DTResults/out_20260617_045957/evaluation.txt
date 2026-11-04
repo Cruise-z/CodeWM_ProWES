@@ -1,0 +1,468 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260617_045957/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260617_045957/include/Snake.h:5,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:12:32: error: ‘Position’ does not name a type
+   12 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260617_045957/include/Snake.h:5,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:12:32: error: ‘Position’ does not name a type
+   12 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260617_045957/include/Snake.h:5,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:12:32: error: ‘Position’ does not name a type
+   12 |     bool IsValidPosition(const Position& position) const;
+      |                                ^~~~~~~~
+/workspace/proj_20260617_045957/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260617_045957/src/Rules.cpp:11:30: error: cannot convert ‘Position’ to ‘const int&’
+   11 |     if (!map.IsValidPosition(head)) {
+      |                              ^~~~
+      |                              |
+      |                              Position
+In file included from /workspace/proj_20260617_045957/include/Snake.h:5,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:12:42: note:   initializing argument 1 of ‘bool Map::IsValidPosition(const int&) const’
+   12 |     bool IsValidPosition(const Position& position) const;
+      |                          ~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h: In instantiation of ‘bool __gnu_cxx::__ops::_Iter_equals_val<_Value>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<Position*, std::vector<Position> >; _Value = const Position]’:
+/usr/include/c++/11/bits/stl_algobase.h:2069:14:   required from ‘_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, std::random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algobase.h:2114:23:   required from ‘_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algo.h:3884:28:   required from ‘_IIter std::find(_IIter, _IIter, const _Tp&) [with _IIter = __gnu_cxx::__normal_iterator<Position*, std::vector<Position> >; _Tp = Position]’
+/workspace/proj_20260617_045957/src/Rules.cpp:19:21:   required from here
+/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for ‘operator==’ (operand types are ‘Position’ and ‘const Position’)
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note: candidate: ‘template<class _IteratorL, class _IteratorR, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_IteratorL, _Container>&, const __gnu_cxx::__normal_iterator<_IteratorR, _Container>&)’
+ 1155 |     operator==(const __normal_iterator<_IteratorL, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_IteratorL, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note: candidate: ‘template<class _Iterator, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_Iterator, _Container>&, const __gnu_cxx::__normal_iterator<_Iterator, _Container>&)’
+ 1163 |     operator==(const __normal_iterator<_Iterator, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Rules.h:4,
+                 from /workspace/proj_20260617_045957/src/Rules.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_Iterator, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h: In instantiation of ‘bool __gnu_cxx::__ops::_Iter_equals_val<_Value>::operator()(_Iterator) [with _Iterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Value = const Position]’:
+/usr/include/c++/11/bits/stl_algobase.h:2069:14:   required from ‘_RandomAccessIterator std::__find_if(_RandomAccessIterator, _RandomAccessIterator, _Predicate, std::random_access_iterator_tag) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algobase.h:2114:23:   required from ‘_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Predicate = __gnu_cxx::__ops::_Iter_equals_val<const Position>]’
+/usr/include/c++/11/bits/stl_algo.h:3884:28:   required from ‘_IIter std::find(_IIter, _IIter, const _Tp&) [with _IIter = __gnu_cxx::__normal_iterator<const Position*, std::vector<Position> >; _Tp = Position]’
+/workspace/proj_20260617_045957/src/Snake.cpp:67:21:   required from here
+/usr/include/c++/11/bits/predefined_ops.h:270:24: error: no match for ‘operator==’ (operand types are ‘const Position’ and ‘const Position’)
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note: candidate: ‘template<class _IteratorL, class _IteratorR, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_IteratorL, _Container>&, const __gnu_cxx::__normal_iterator<_IteratorR, _Container>&)’
+ 1155 |     operator==(const __normal_iterator<_IteratorL, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1155:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘const Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_IteratorL, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note: candidate: ‘template<class _Iterator, class _Container> bool __gnu_cxx::operator==(const __gnu_cxx::__normal_iterator<_Iterator, _Container>&, const __gnu_cxx::__normal_iterator<_Iterator, _Container>&)’
+ 1163 |     operator==(const __normal_iterator<_Iterator, _Container>& __lhs,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1163:5: note:   template argument deduction/substitution failed:
+In file included from /usr/include/c++/11/bits/stl_algobase.h:71,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/src/Snake.cpp:1:
+/usr/include/c++/11/bits/predefined_ops.h:270:24: note:   ‘const Position’ is not derived from ‘const __gnu_cxx::__normal_iterator<_Iterator, _Container>’
+  270 |         { return *__it == _M_value; }
+      |                  ~~~~~~^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/ratio: In member function ‘void Game::run()’:
+/usr/include/c++/11/ratio:42:15: error: expected ‘=’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/ratio:42:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/chrono:39,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:45:
+/usr/include/c++/11/ratio:42:14: error: expected ‘;’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/ratio:43:1: error: expected primary-expression before ‘{’ token
+   43 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/limits:158:15: error: expected ‘=’ before ‘__attribute__’
+  158 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/limits:158:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/chrono:41,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:45:
+/usr/include/c++/11/limits:158:14: error: expected ‘;’ before ‘__attribute__’
+  158 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/limits:159:1: error: expected primary-expression before ‘{’ token
+  159 | {
+      | ^
+In file included from /usr/include/c++/11/chrono:42,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:45:
+/usr/include/c++/11/ctime:58:1: error: ‘namespace’ definition is not allowed here
+   58 | namespace std
+      | ^~~~~~~~~
+/usr/include/c++/11/ctime:77:1: error: ‘namespace’ definition is not allowed here
+   77 | namespace std
+      | ^~~~~~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/parse_numbers.h:42:15: error: expected ‘=’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/parse_numbers.h:42:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/chrono:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:45:
+/usr/include/c++/11/bits/parse_numbers.h:42:14: error: expected ‘;’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/parse_numbers.h:43:1: error: expected primary-expression before ‘{’ token
+   43 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/chrono:49:15: error: expected ‘=’ before ‘__attribute__’
+   49 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/chrono:49:15: error: expected identifier before ‘__attribute__’
+In file included from /workspace/proj_20260617_045957/src/Game.cpp:45:
+/usr/include/c++/11/chrono:49:14: error: expected ‘;’ before ‘__attribute__’
+   49 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/chrono:50:1: error: expected primary-expression before ‘{’ token
+   50 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/stl_relops.h:67:15: error: expected ‘=’ before ‘__attribute__’
+   67 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/stl_relops.h:67:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/utility:69,
+                 from /usr/include/c++/11/tuple:38,
+                 from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/stl_relops.h:67:14: error: expected ‘;’ before ‘__attribute__’
+   67 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/stl_relops.h:68:1: error: expected primary-expression before ‘{’ token
+   68 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/utility:82:15: error: expected ‘=’ before ‘__attribute__’
+   82 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/utility:82:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/tuple:38,
+                 from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/utility:82:14: error: expected ‘;’ before ‘__attribute__’
+   82 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/utility:83:1: error: expected primary-expression before ‘{’ token
+   83 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/array:44:15: error: expected ‘=’ before ‘__attribute__’
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/array:44:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/tuple:39,
+                 from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/array:44:14: error: expected ‘;’ before ‘__attribute__’
+   44 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/array:45:1: error: expected primary-expression before ‘{’ token
+   45 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/uses_allocator.h:35:15: error: expected ‘=’ before ‘__attribute__’
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/uses_allocator.h:35:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/tuple:40,
+                 from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/uses_allocator.h:35:14: error: expected ‘;’ before ‘__attribute__’
+   35 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/uses_allocator.h:36:1: error: expected primary-expression before ‘{’ token
+   36 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/invoke.h:42:15: error: expected ‘=’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/invoke.h:42:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/tuple:41,
+                 from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/invoke.h:42:14: error: expected ‘;’ before ‘__attribute__’
+   42 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/invoke.h:43:1: error: expected primary-expression before ‘{’ token
+   43 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/tuple:47:15: error: expected ‘=’ before ‘__attribute__’
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/tuple:47:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/bits/std_thread.h:40,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/tuple:47:14: error: expected ‘;’ before ‘__attribute__’
+   47 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/tuple:48:1: error: expected primary-expression before ‘{’ token
+   48 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/refwrap.h:43:15: error: expected ‘=’ before ‘__attribute__’
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/refwrap.h:43:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/bits/std_thread.h:43,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/refwrap.h:43:14: error: expected ‘;’ before ‘__attribute__’
+   43 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/refwrap.h:44:1: error: expected primary-expression before ‘{’ token
+   44 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/unique_ptr.h:45:15: error: expected ‘=’ before ‘__attribute__’
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/unique_ptr.h:45:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/bits/std_thread.h:44,
+                 from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/unique_ptr.h:45:14: error: expected ‘;’ before ‘__attribute__’
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/unique_ptr.h:46:1: error: expected primary-expression before ‘{’ token
+   46 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/std_thread.h:53:15: error: expected ‘=’ before ‘__attribute__’
+   53 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/std_thread.h:53:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/thread:43,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/std_thread.h:53:14: error: expected ‘;’ before ‘__attribute__’
+   53 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/std_thread.h:54:1: error: expected primary-expression before ‘{’ token
+   54 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/bits/this_thread_sleep.h:45:15: error: expected ‘=’ before ‘__attribute__’
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/bits/this_thread_sleep.h:45:15: error: expected identifier before ‘__attribute__’
+In file included from /usr/include/c++/11/thread:44,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/bits/this_thread_sleep.h:45:14: error: expected ‘;’ before ‘__attribute__’
+   45 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/bits/this_thread_sleep.h:46:1: error: expected primary-expression before ‘{’ token
+   46 | {
+      | ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260617_045957/include/Snake.h:4,
+                 from /workspace/proj_20260617_045957/include/Game.h:4,
+                 from /workspace/proj_20260617_045957/src/Game.cpp:1:
+/usr/include/c++/11/thread:46:15: error: expected ‘=’ before ‘__attribute__’
+   46 | namespace std _GLIBCXX_VISIBILITY(default)
+      |               ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/11/thread:46:15: error: expected identifier before ‘__attribute__’
+In file included from /workspace/proj_20260617_045957/src/Game.cpp:46:
+/usr/include/c++/11/thread:46:14: error: expected ‘;’ before ‘__attribute__’
+   46 | namespace std _GLIBCXX_VISIBILITY(default)
+      |              ^
+      |              ;
+/usr/include/c++/11/thread:47:1: error: expected primary-expression before ‘{’ token
+   47 | {
+      | ^
+/workspace/proj_20260617_045957/src/Game.cpp:47:14: error: ‘std::this_thread’ has not been declared
+   47 |         std::this_thread::sleep_for(std::chrono::milliseconds(500));
+      |              ^~~~~~~~~~~
+/workspace/proj_20260617_045957/src/Game.cpp:47:42: error: ‘std::chrono’ has not been declared
+   47 |         std::this_thread::sleep_for(std::chrono::milliseconds(500));
+      |                                          ^~~~~~
+/workspace/proj_20260617_045957/src/Food.cpp: In member function ‘Position Food::Generate()’:
+/workspace/proj_20260617_045957/src/Food.cpp:10:58: error: ‘constexpr const int Map::kWidth’ is private within this context
+   10 |     static std::uniform_int_distribution<> dis_x(0, Map::kWidth - 1);
+      |                                                          ^~~~~~
+In file included from /workspace/proj_20260617_045957/include/Food.h:4,
+                 from /workspace/proj_20260617_045957/src/Food.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:16:26: note: declared private here
+   16 |     static constexpr int kWidth = 20;
+      |                          ^~~~~~
+/workspace/proj_20260617_045957/src/Food.cpp:11:58: error: ‘constexpr const int Map::kHeight’ is private within this context
+   11 |     static std::uniform_int_distribution<> dis_y(0, Map::kHeight - 1);
+      |                                                          ^~~~~~~
+In file included from /workspace/proj_20260617_045957/include/Food.h:4,
+                 from /workspace/proj_20260617_045957/src/Food.cpp:1:
+/workspace/proj_20260617_045957/include/Map.h:17:26: note: declared private here
+   17 |     static constexpr int kHeight = 20;
+      |                          ^~~~~~~
+/workspace/proj_20260617_045957/src/Game.cpp:20:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   20 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

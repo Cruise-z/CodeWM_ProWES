@@ -1,0 +1,85 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.........F...F...FF..                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_pipe_body_regions ____________________________
+
+    def test_pipe_body_regions():
+        """Test Pipe body regions calculation."""
+        pipe = Pipe(x=200, width=50, gap_y=250, gap_size=150)
+        world_height = 600
+        upper_rect, lower_rect = pipe.body_regions(world_height)
+        # Upper pipe region
+        assert upper_rect[0] == 200  # left
+        assert upper_rect[1] == 0   # top
+        assert upper_rect[2] == 250  # right
+        assert upper_rect[3] == 175  # bottom (gap_y - gap_size/2)
+        # Lower pipe region
+        assert lower_rect[0] == 200  # left
+>       assert lower_rect[1] == 425  # top (gap_y + gap_size/2)
+E       assert 325.0 == 425
+
+tests/test_main.py:114: AssertionError
+_________________________ test_game_step_without_pipes _________________________
+
+    def test_game_step_without_pipes():
+        """Test game step when no pipes exist."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+        initial_score = game.score
+        game.step()
+        assert game.score == initial_score
+>       assert game.state == 'running'
+E       AssertionError: assert 'completed' == 'running'
+E         - running
+E         + completed
+
+tests/test_main.py:164: AssertionError
+________________________ test_game_collision_with_pipe _________________________
+
+    def test_game_collision_with_pipe():
+        """Test game collision with pipe."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+        # Place a pipe at bird's position
+        pipe = game.add_pipe(x=100, width=50, gap_y=300, gap_size=150)
+        # Position bird to collide with pipe
+        game.bird.x = 100
+        game.bird.y = 250
+        game.step()
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:208: AssertionError
+______________________________ test_game_scoring _______________________________
+
+    def test_game_scoring():
+        """Test game scoring when passing pipes."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+        pipe = game.add_pipe(x=100, width=50, gap_y=300, gap_size=150)
+        # Move bird past the pipe
+        game.bird.x = 125  # Past the pipe's right edge
+        game.step()
+        # Score should increase
+>       assert game.score == 1
+E       assert 0 == 1
+E        +  where 0 = <flappy_bird_game.game.Game object at 0x7f07fed4a980>.score
+
+tests/test_main.py:220: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_pipe_body_regions - assert 325.0 == 425
+FAILED tests/test_main.py::test_game_step_without_pipes - AssertionError: ass...
+FAILED tests/test_main.py::test_game_collision_with_pipe - AssertionError: as...
+FAILED tests/test_main.py::test_game_scoring - assert 0 == 1
+4 failed, 17 passed in 0.10s

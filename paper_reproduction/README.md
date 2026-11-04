@@ -28,3 +28,16 @@ paper_reproduction/
 
 All committed files in these output directories are generated from the final
 released observations.
+
+The RQ1 applicability tables and figures use 9,704 eligible points with
+selected Docker execution logs, classified by the paper's outcome rules.
+Caro/Python all-attempt summaries use a separate denominator of 3,000
+positive-strength attempts. The RQ1 applicability output therefore has eight
+tables and 19 figures in total: six tables and 18 figures for Docker-log
+points, and two tables and one figure for Caro/Python all-attempt outcomes.
+The all-attempt results classify 1,486 generation-incomplete attempts as an
+end-to-end pre-test `BE` subtype without assigning a Docker
+outcome; see `../results/RQ1/07_strength_sweep/audit/RECOMPUTED_RESULTS.md`.
+The manuscript's complete-trajectory Table V and supplemental figure captions
+require separate revision before these descriptive figures are inserted into a
+new manuscript version.

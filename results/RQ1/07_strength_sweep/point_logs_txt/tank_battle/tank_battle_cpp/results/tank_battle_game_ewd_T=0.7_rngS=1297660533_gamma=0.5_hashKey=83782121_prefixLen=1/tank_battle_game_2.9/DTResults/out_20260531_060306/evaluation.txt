@@ -1,0 +1,101 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260531_060306/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 33%] Building CXX object CMakeFiles/tankgame_core.dir/src/Score.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_core.dir/src/Tank.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_core.dir/src/GameEngine.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_core.dir/src/Projectile.cpp.o
+/workspace/proj_20260531_060306/src/Tank.cpp: In constructor ‘Tank::Tank()’:
+/workspace/proj_20260531_060306/src/Tank.cpp:8:5: error: ‘position_x_’ was not declared in this scope
+    8 |     position_x_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:9:5: error: ‘position_y_’ was not declared in this scope
+    9 |     position_y_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:10:5: error: ‘direction_’ was not declared in this scope
+   10 |     direction_ = 0.0;
+      |     ^~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:11:5: error: ‘speed_’ was not declared in this scope
+   11 |     speed_ = 1.0;
+      |     ^~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp: In member function ‘void Tank::move()’:
+/workspace/proj_20260531_060306/src/Tank.cpp:30:5: error: ‘position_x_’ was not declared in this scope
+   30 |     position_x_ += speed_ * cos(direction_);
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:30:20: error: ‘speed_’ was not declared in this scope
+   30 |     position_x_ += speed_ * cos(direction_);
+      |                    ^~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:30:33: error: ‘direction_’ was not declared in this scope
+   30 |     position_x_ += speed_ * cos(direction_);
+      |                                 ^~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:30:29: error: ‘cos’ was not declared in this scope
+   30 |     position_x_ += speed_ * cos(direction_);
+      |                             ^~~
+/workspace/proj_20260531_060306/src/Tank.cpp:31:5: error: ‘position_y_’ was not declared in this scope
+   31 |     position_y_ += speed_ * sin(direction_);
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Tank.cpp:31:29: error: ‘sin’ was not declared in this scope
+   31 |     position_y_ += speed_ * sin(direction_);
+      |                             ^~~
+gmake[2]: *** [CMakeFiles/tankgame_core.dir/build.make:90: CMakeFiles/tankgame_core.dir/src/Tank.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260531_060306/src/Projectile.cpp: In constructor ‘Projectile::Projectile()’:
+/workspace/proj_20260531_060306/src/Projectile.cpp:9:5: error: ‘position_x_’ was not declared in this scope
+    9 |     position_x_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:10:5: error: ‘position_y_’ was not declared in this scope
+   10 |     position_y_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:11:5: error: ‘velocity_x_’ was not declared in this scope
+   11 |     velocity_x_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:12:5: error: ‘velocity_y_’ was not declared in this scope
+   12 |     velocity_y_ = 0.0;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:13:5: error: ‘active_’ was not declared in this scope
+   13 |     active_ = false;
+      |     ^~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp: In member function ‘void Projectile::move()’:
+/workspace/proj_20260531_060306/src/Projectile.cpp:32:5: error: ‘position_x_’ was not declared in this scope
+   32 |     position_x_ += velocity_x_;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:32:20: error: ‘velocity_x_’ was not declared in this scope
+   32 |     position_x_ += velocity_x_;
+      |                    ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:33:5: error: ‘position_y_’ was not declared in this scope
+   33 |     position_y_ += velocity_y_;
+      |     ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:33:20: error: ‘velocity_y_’ was not declared in this scope
+   33 |     position_y_ += velocity_y_;
+      |                    ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:38:9: error: ‘active_’ was not declared in this scope
+   38 |         active_ = false;
+      |         ^~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp: In member function ‘bool Projectile::check_collision()’:
+/workspace/proj_20260531_060306/src/Projectile.cpp:60:13: error: ‘position_x_’ was not declared in this scope
+   60 |     return (position_x_ >= 50 && position_x_ <= 55 &&
+      |             ^~~~~~~~~~~
+/workspace/proj_20260531_060306/src/Projectile.cpp:61:13: error: ‘position_y_’ was not declared in this scope
+   61 |             position_y_ >= 50 && position_y_ <= 55);
+      |             ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/tankgame_core.dir/build.make:104: CMakeFiles/tankgame_core.dir/src/Projectile.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tankgame_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

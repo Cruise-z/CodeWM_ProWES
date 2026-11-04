@@ -1,0 +1,117 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.....F..F                                                                [100%]
+=================================== FAILURES ===================================
+______________ TestGameIntegration.test_collision_detection_basic ______________
+
+self = <test_main.TestGameIntegration object at 0x7efcb0fd3a60>
+
+    def test_collision_detection_basic(self):
+        """Test basic collision detection between two objects."""
+        ball = Ball(50, 50)
+        paddle = Paddle(40, 500)
+    
+        # Mock the bounding boxes to simulate overlap
+        ball_rect = Mock()
+        ball_rect.colliderect.return_value = True
+        paddle_rect = Mock()
+        paddle_rect.colliderect.return_value = True
+    
+        # Simulate collision
+>       collision = detect_collision(ball, paddle)
+
+tests/test_main.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj1 = <brick_breaker.ball.Ball object at 0x7efcb356e7a0>
+obj2 = <brick_breaker.paddle.Paddle object at 0x7efcb356d660>
+
+    def detect_collision(obj1: object, obj2: object) -> bool:
+        """
+        Detect if two objects collide based on their bounding boxes.
+    
+        This function checks if the bounding boxes of two objects overlap.
+        It supports objects that have a 'get_bounds()' method returning
+        a tuple of (x, y, width, height).
+    
+        Args:
+            obj1: First object with get_bounds() method
+            obj2: Second object with get_bounds() method
+    
+        Returns:
+            True if the objects' bounding boxes overlap, False otherwise
+        """
+        # Get bounding boxes for both objects
+>       bounds1 = obj1.get_bounds()
+E       AttributeError: 'Ball' object has no attribute 'get_bounds'
+
+brick_breaker/collision.py:30: AttributeError
+___________________ TestGameIntegration.test_runtime_wiring ____________________
+
+self = <test_main.TestGameIntegration object at 0x7efcb0fd3010>
+
+    def test_runtime_wiring(self):
+        """Test that all expected classes can be imported and instantiated."""
+        # Import all required components
+        from brick_breaker.ball import Ball
+        from brick_breaker.paddle import Paddle
+        from brick_breaker.brick import Brick
+        from brick_breaker.collision import detect_collision
+        from brick_breaker.score import Score
+    
+        # Create instances
+        ball = Ball(0, 0)
+        paddle = Paddle(0, 0)
+        brick = Brick(0, 0, 10, 10)
+        score = Score()
+    
+        # Verify instantiation worked
+        assert isinstance(ball, Ball)
+        assert isinstance(paddle, Paddle)
+        assert isinstance(brick, Brick)
+        assert isinstance(score, Score)
+    
+        # Verify collision detection can be called
+>       result = detect_collision(ball, paddle)
+
+tests/test_main.py:149: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj1 = <brick_breaker.ball.Ball object at 0x7efcaf33fa30>
+obj2 = <brick_breaker.paddle.Paddle object at 0x7efcaf33e9b0>
+
+    def detect_collision(obj1: object, obj2: object) -> bool:
+        """
+        Detect if two objects collide based on their bounding boxes.
+    
+        This function checks if the bounding boxes of two objects overlap.
+        It supports objects that have a 'get_bounds()' method returning
+        a tuple of (x, y, width, height).
+    
+        Args:
+            obj1: First object with get_bounds() method
+            obj2: Second object with get_bounds() method
+    
+        Returns:
+            True if the objects' bounding boxes overlap, False otherwise
+        """
+        # Get bounding boxes for both objects
+>       bounds1 = obj1.get_bounds()
+E       AttributeError: 'Ball' object has no attribute 'get_bounds'
+
+brick_breaker/collision.py:30: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::TestGameIntegration::test_collision_detection_basic
+FAILED tests/test_main.py::TestGameIntegration::test_runtime_wiring - Attribu...
+2 failed, 7 passed in 0.59s

@@ -1,0 +1,145 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_080501/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+In file included from /workspace/proj_20260618_080501/src/Map.cpp:1:
+/workspace/proj_20260618_080501/include/Map.h:49:27: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |     bool isInBounds(const Point& point) const;
+      |                           ^~~~~
+      |                           int
+/workspace/proj_20260618_080501/src/Map.cpp:49:28: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 | bool Map::isInBounds(const Point& point) const {
+      |                            ^~~~~
+      |                            int
+/workspace/proj_20260618_080501/src/Map.cpp: In member function ‘bool Map::isInBounds(const int&) const’:
+/workspace/proj_20260618_080501/src/Map.cpp:50:29: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   50 |     return isInBounds(point.x, point.y);
+      |                             ^
+/workspace/proj_20260618_080501/src/Map.cpp:50:38: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   50 |     return isInBounds(point.x, point.y);
+      |                                      ^
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_080501/include/Food.h:4,
+                 from /workspace/proj_20260618_080501/src/Food.cpp:1:
+/workspace/proj_20260618_080501/include/Map.h:49:27: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |     bool isInBounds(const Point& point) const;
+      |                           ^~~~~
+      |                           int
+In file included from /workspace/proj_20260618_080501/src/Food.cpp:1:
+/workspace/proj_20260618_080501/include/Food.h:41:5: error: ‘Point’ does not name a type; did you mean ‘int’?
+   41 |     Point getPosition() const;
+      |     ^~~~~
+      |     int
+/workspace/proj_20260618_080501/include/Food.h:48:28: error: ‘Point’ does not name a type; did you mean ‘int’?
+   48 |     void setPosition(const Point& position);
+      |                            ^~~~~
+      |                            int
+/workspace/proj_20260618_080501/include/Food.h:58:5: error: ‘Point’ does not name a type; did you mean ‘int’?
+   58 |     Point position_;    ///< Current position of the food
+      |     ^~~~~
+      |     int
+In file included from /workspace/proj_20260618_080501/include/Snake.h:5,
+                 from /workspace/proj_20260618_080501/src/Rules.cpp:2:
+/workspace/proj_20260618_080501/include/Map.h:49:27: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |     bool isInBounds(const Point& point) const;
+      |                           ^~~~~
+      |                           int
+/workspace/proj_20260618_080501/src/Rules.cpp: In member function ‘bool Rules::checkCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260618_080501/src/Rules.cpp:24:24: error: no matching function for call to ‘Map::isInBounds(Point) const’
+   24 |     if (!map.isInBounds(snake.getPosition())) {
+      |          ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260618_080501/include/Snake.h:5,
+                 from /workspace/proj_20260618_080501/src/Rules.cpp:2:
+/workspace/proj_20260618_080501/include/Map.h:41:10: note: candidate: ‘bool Map::isInBounds(int, int) const’
+   41 |     bool isInBounds(int x, int y) const;
+      |          ^~~~~~~~~~
+/workspace/proj_20260618_080501/include/Map.h:41:10: note:   candidate expects 2 arguments, 1 provided
+/workspace/proj_20260618_080501/include/Map.h:49:10: note: candidate: ‘bool Map::isInBounds(const int&) const’
+   49 |     bool isInBounds(const Point& point) const;
+      |          ^~~~~~~~~~
+/workspace/proj_20260618_080501/include/Map.h:49:34: note:   no known conversion for argument 1 from ‘Point’ to ‘const int&’
+   49 |     bool isInBounds(const Point& point) const;
+      |                     ~~~~~~~~~~~~~^~~~~
+/workspace/proj_20260618_080501/src/Rules.cpp:30:38: error: ‘const class Snake’ has no member named ‘getBody’
+   30 |     for (const auto& segment : snake.getBody()) {
+      |                                      ^~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+In file included from /workspace/proj_20260618_080501/include/Snake.h:5,
+                 from /workspace/proj_20260618_080501/src/Game.cpp:2:
+/workspace/proj_20260618_080501/include/Map.h:49:27: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |     bool isInBounds(const Point& point) const;
+      |                           ^~~~~
+      |                           int
+/workspace/proj_20260618_080501/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_080501/src/Game.cpp:13:14: error: cannot bind non-const lvalue reference of type ‘Snake&’ to an rvalue of type ‘Snake’
+   13 |     : snake_(Snake()),
+      |              ^~~~~~~
+/workspace/proj_20260618_080501/src/Game.cpp:14:13: error: cannot bind non-const lvalue reference of type ‘Food&’ to an rvalue of type ‘Food’
+   14 |       food_(Food()),
+      |             ^~~~~~
+/workspace/proj_20260618_080501/src/Game.cpp:15:12: error: cannot bind non-const lvalue reference of type ‘Map&’ to an rvalue of type ‘Map’
+   15 |       map_(Map()),
+      |            ^~~~~
+/workspace/proj_20260618_080501/src/Game.cpp:16:14: error: cannot bind non-const lvalue reference of type ‘Rules&’ to an rvalue of type ‘Rules’
+   16 |       rules_(Rules()) {
+      |              ^~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+In file included from /workspace/proj_20260618_080501/include/Snake.h:5,
+                 from /workspace/proj_20260618_080501/src/Snake.cpp:1:
+/workspace/proj_20260618_080501/include/Map.h:49:27: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |     bool isInBounds(const Point& point) const;
+      |                           ^~~~~
+      |                           int
+/workspace/proj_20260618_080501/src/Food.cpp: In constructor ‘Food::Food()’:
+/workspace/proj_20260618_080501/src/Food.cpp:10:7: error: class ‘Food’ does not have any field named ‘position_’
+   10 |     : position_(Point(0, 0)),
+      |       ^~~~~~~~~
+/workspace/proj_20260618_080501/src/Food.cpp:10:17: error: ‘Point’ was not declared in this scope
+   10 |     : position_(Point(0, 0)),
+      |                 ^~~~~
+/workspace/proj_20260618_080501/src/Food.cpp: In member function ‘void Food::generate(const Map&)’:
+/workspace/proj_20260618_080501/src/Food.cpp:31:5: error: ‘position_’ was not declared in this scope
+   31 |     position_ = Point(x, y);
+      |     ^~~~~~~~~
+/workspace/proj_20260618_080501/src/Food.cpp:31:17: error: ‘Point’ was not declared in this scope
+   31 |     position_ = Point(x, y);
+      |                 ^~~~~
+/workspace/proj_20260618_080501/src/Food.cpp: At global scope:
+/workspace/proj_20260618_080501/src/Food.cpp:50:1: error: ‘Point’ does not name a type
+   50 | Point Food::getPosition() const {
+      | ^~~~~
+/workspace/proj_20260618_080501/src/Food.cpp:59:30: error: ‘Point’ does not name a type
+   59 | void Food::setPosition(const Point& position) {
+      |                              ^~~~~
+/workspace/proj_20260618_080501/src/Food.cpp: In member function ‘void Food::setPosition(const int&)’:
+/workspace/proj_20260618_080501/src/Food.cpp:60:5: error: ‘position_’ was not declared in this scope; did you mean ‘position’?
+   60 |     position_ = position;
+      |     ^~~~~~~~~
+      |     position
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

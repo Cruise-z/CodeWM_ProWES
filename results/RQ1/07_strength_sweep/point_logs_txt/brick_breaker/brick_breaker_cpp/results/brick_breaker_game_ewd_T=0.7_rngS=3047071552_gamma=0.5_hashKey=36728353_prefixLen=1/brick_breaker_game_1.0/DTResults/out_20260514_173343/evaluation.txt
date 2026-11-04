@@ -1,0 +1,54 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260514_173343/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_lib.dir/src/Score.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Ball.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Paddle.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_lib.dir/src/Game.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Brick.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Collision.cpp.o
+[ 63%] Linking CXX static library libpong_lib.a
+[ 63%] Built target pong_lib
+[ 72%] Building CXX object CMakeFiles/pong_game.dir/src/Main.cpp.o
+[ 81%] Building CXX object CMakeFiles/pong_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260514_173343/tests/test_main.cpp:1:10: fatal error: gtest/gtest.h: No such file or directory
+    1 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/pong_test.dir/build.make:76: CMakeFiles/pong_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/pong_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+/workspace/proj_20260514_173343/src/Main.cpp: In function ‘int main()’:
+/workspace/proj_20260514_173343/src/Main.cpp:5:10: error: no matching function for call to ‘Game::Game()’
+    5 |     Game game;
+      |          ^~~~
+In file included from /workspace/proj_20260514_173343/src/Main.cpp:2:
+/workspace/proj_20260514_173343/include/Game.h:34:5: note: candidate: ‘Game::Game(Ball&, Paddle&, Brick&, Collision&, Score&)’
+   34 |     Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score);
+      |     ^~~~
+/workspace/proj_20260514_173343/include/Game.h:34:5: note:   candidate expects 5 arguments, 0 provided
+/workspace/proj_20260514_173343/include/Game.h:16:7: note: candidate: ‘constexpr Game::Game(const Game&)’
+   16 | class Game {
+      |       ^~~~
+/workspace/proj_20260514_173343/include/Game.h:16:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260514_173343/include/Game.h:16:7: note: candidate: ‘constexpr Game::Game(Game&&)’
+/workspace/proj_20260514_173343/include/Game.h:16:7: note:   candidate expects 1 argument, 0 provided
+gmake[2]: *** [CMakeFiles/pong_game.dir/build.make:76: CMakeFiles/pong_game.dir/src/Main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:113: CMakeFiles/pong_game.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

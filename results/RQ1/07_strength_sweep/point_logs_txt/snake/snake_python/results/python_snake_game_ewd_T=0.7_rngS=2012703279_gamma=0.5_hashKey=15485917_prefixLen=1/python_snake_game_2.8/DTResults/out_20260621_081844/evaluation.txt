@@ -1,0 +1,60 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        collision = Collision(10, 10)
+    
+        # Test wall collision - head at boundary
+        assert collision.check_wall_collision((0, 0)) == False  # Inside grid
+        assert collision.check_wall_collision((-1, 0)) == True   # Left boundary
+        assert collision.check_wall_collision((10, 0)) == True   # Right boundary
+    
+        # Test self collision
+        snake_body = [(5, 5), (4, 5), (3, 5)]
+>       assert collision.check_self_collision((5, 5), snake_body) == True  # Head collides with body
+E       assert False == True
+E        +  where False = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f6dfd557070>>((5, 5), [(5, 5), (4, 5), (3, 5)])
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f6dfd557070>> = <python_snake_game.collision.Collision object at 0x7f6dfd557070>.check_self_collision
+
+tests/test_main.py:73: AssertionError
+_________________________ test_game_run_without_errors _________________________
+
+mock_event_get = <MagicMock name='get' id='140110378810480'>
+mock_clock = <MagicMock name='Clock' id='140110378802512'>
+mock_flip = <MagicMock name='flip' id='140110413890464'>
+mock_display_mode = <MagicMock name='set_mode' id='140110378622144'>
+mock_pygame_init = <MagicMock name='init' id='140110378912736'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.display.flip')
+    @patch('pygame.time.Clock')
+    @patch('pygame.event.get')
+    def test_game_run_without_errors(mock_event_get, mock_clock, mock_flip,
+                                   mock_display_mode, mock_pygame_init):
+        """Test that game run_game method executes without throwing exceptions."""
+        # Setup mocks
+>       mock_event_get.return_value = [MagicMock(type=pygame.QUIT)]
+E       NameError: name 'pygame' is not defined
+
+tests/test_main.py:90: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False == True
+FAILED tests/test_main.py::test_game_run_without_errors - NameError: name 'py...
+2 failed, 5 passed in 0.11s

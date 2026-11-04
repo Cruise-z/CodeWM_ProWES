@@ -1,0 +1,84 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260617_210608/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+In file included from /workspace/proj_20260617_210608/include/Rules.h:20,
+                 from /workspace/proj_20260617_210608/src/Rules.cpp:17:
+/workspace/proj_20260617_210608/include/Snake.h:48:3: error: ‘size_t’ does not name a type
+   48 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260617_210608/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260617_210608/src/Snake.cpp:17:
+/workspace/proj_20260617_210608/include/Snake.h:48:3: error: ‘size_t’ does not name a type
+   48 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260617_210608/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260617_210608/include/Food.h:20,
+                 from /workspace/proj_20260617_210608/src/Food.cpp:17:
+/workspace/proj_20260617_210608/include/Snake.h:48:3: error: ‘size_t’ does not name a type
+   48 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260617_210608/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260617_210608/include/Game.h:20,
+                 from /workspace/proj_20260617_210608/src/Game.cpp:17:
+/workspace/proj_20260617_210608/include/Snake.h:48:3: error: ‘size_t’ does not name a type
+   48 |   size_t get_length() const;
+      |   ^~~~~~
+/workspace/proj_20260617_210608/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+/workspace/proj_20260617_210608/src/Snake.cpp:86:8: error: no declaration matches ‘size_t Snake::get_length() const’
+   86 | size_t Snake::get_length() const {
+      |        ^~~~~
+/workspace/proj_20260617_210608/src/Snake.cpp:86:8: note: no functions named ‘size_t Snake::get_length() const’
+In file included from /workspace/proj_20260617_210608/src/Snake.cpp:17:
+/workspace/proj_20260617_210608/include/Snake.h:27:7: note: ‘class Snake’ defined here
+   27 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260617_210608/src/Rules.cpp: In member function ‘bool Rules::check_collision(const Snake&, const Map&) const’:
+/workspace/proj_20260617_210608/src/Rules.cpp:31:28: error: ‘const class Snake’ has no member named ‘get_body’
+   31 |   const auto& body = snake.get_body();
+      |                            ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260617_210608/src/Food.cpp: In member function ‘void Food::generate(const Snake&)’:
+/workspace/proj_20260617_210608/src/Food.cpp:39:38: error: ‘const class Snake’ has no member named ‘get_body’
+   39 |     for (const auto& segment : snake.get_body()) {
+      |                                      ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

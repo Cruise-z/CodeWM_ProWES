@@ -1,0 +1,203 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_185101/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+/workspace/proj_20260615_185101/src/Rules.cpp: In member function ‘bool Rules::checkFoodConsumption(const Snake&, const Food&) const’:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:36: error: no match for ‘operator==’ (operand types are ‘Point’ and ‘std::pair<int, int>’)
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |            ~~~~~~~~~~~~~~~~~~~~~~~ ^~ ~~~~~~~~~~~~~~~~~~
+      |                                 |                     |
+      |                                 Point                 std::pair<int, int>
+In file included from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/workspace/proj_20260615_185101/include/Snake.h:27:10: note: candidate: ‘bool Point::operator==(const Point&) const’
+   27 |     bool operator==(const Point& other) const {
+      |          ^~~~~~~~
+/workspace/proj_20260615_185101/include/Snake.h:27:34: note:   no known conversion for argument 1 from ‘std::pair<int, int>’ to ‘const Point&’
+   27 |     bool operator==(const Point& other) const {
+      |                     ~~~~~~~~~~~~~^~~~~
+In file included from /usr/include/c++/11/bits/stl_algobase.h:64,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_pair.h:466:5: note: candidate: ‘template<class _T1, class _T2> constexpr bool std::operator==(const std::pair<_T1, _T2>&, const std::pair<_T1, _T2>&)’
+  466 |     operator==(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_pair.h:466:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::pair<_T1, _T2>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:420:5: note: candidate: ‘template<class _Iterator> constexpr bool std::operator==(const std::reverse_iterator<_Iterator>&, const std::reverse_iterator<_Iterator>&)’
+  420 |     operator==(const reverse_iterator<_Iterator>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:420:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::reverse_iterator<_Iterator>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:459:5: note: candidate: ‘template<class _IteratorL, class _IteratorR> constexpr bool std::operator==(const std::reverse_iterator<_Iterator>&, const std::reverse_iterator<_IteratorR>&)’
+  459 |     operator==(const reverse_iterator<_IteratorL>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:459:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::reverse_iterator<_Iterator>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1585:5: note: candidate: ‘template<class _IteratorL, class _IteratorR> constexpr bool std::operator==(const std::move_iterator<_IteratorL>&, const std::move_iterator<_IteratorR>&)’
+ 1585 |     operator==(const move_iterator<_IteratorL>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1585:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::move_iterator<_IteratorL>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/bits/stl_algobase.h:67,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_iterator.h:1648:5: note: candidate: ‘template<class _Iterator> constexpr bool std::operator==(const std::move_iterator<_IteratorL>&, const std::move_iterator<_IteratorL>&)’
+ 1648 |     operator==(const move_iterator<_Iterator>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_iterator.h:1648:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::move_iterator<_IteratorL>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/vector:64,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/allocator.h:218:5: note: candidate: ‘template<class _T1, class _T2> bool std::operator==(const std::allocator<_Tp1>&, const std::allocator<_T2>&)’
+  218 |     operator==(const allocator<_T1>&, const allocator<_T2>&)
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/allocator.h:218:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::allocator<_Tp1>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/vector:67,
+                 from /workspace/proj_20260615_185101/include/Snake.h:4,
+                 from /workspace/proj_20260615_185101/include/Rules.h:4,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:1:
+/usr/include/c++/11/bits/stl_vector.h:1892:5: note: candidate: ‘template<class _Tp, class _Alloc> bool std::operator==(const std::vector<_Tp, _Alloc>&, const std::vector<_Tp, _Alloc>&)’
+ 1892 |     operator==(const vector<_Tp, _Alloc>& __x, const vector<_Tp, _Alloc>& __y)
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/stl_vector.h:1892:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::vector<_Tp, _Alloc>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/tuple:39,
+                 from /usr/include/c++/11/functional:54,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/array:276:5: note: candidate: ‘template<class _Tp, long unsigned int _Nm> bool std::operator==(const std::array<_Tp, _Nm>&, const std::array<_Tp, _Nm>&)’
+  276 |     operator==(const array<_Tp, _Nm>& __one, const array<_Tp, _Nm>& __two)
+      |     ^~~~~~~~
+/usr/include/c++/11/array:276:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::array<_Tp, _Nm>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/functional:54,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/tuple:1524:5: note: candidate: ‘template<class ... _TElements, class ... _UElements> constexpr bool std::operator==(const std::tuple<_Tps ...>&, const std::tuple<_Args2 ...>&)’
+ 1524 |     operator==(const tuple<_TElements...>& __t,
+      |     ^~~~~~~~
+/usr/include/c++/11/tuple:1524:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::tuple<_Tps ...>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/functional:59,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/bits/std_function.h:718:5: note: candidate: ‘template<class _Res, class ... _Args> bool std::operator==(const std::function<_Res(_ArgTypes ...)>&, std::nullptr_t)’
+  718 |     operator==(const function<_Res(_Args...)>& __f, nullptr_t) noexcept
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/std_function.h:718:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::function<_Res(_ArgTypes ...)>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/functional:59,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/bits/std_function.h:725:5: note: candidate: ‘template<class _Res, class ... _Args> bool std::operator==(std::nullptr_t, const std::function<_Res(_ArgTypes ...)>&)’
+  725 |     operator==(nullptr_t, const function<_Res(_Args...)>& __f) noexcept
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/std_function.h:725:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘std::pair<int, int>’ is not derived from ‘const std::function<_Res(_ArgTypes ...)>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/unordered_map:47,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/bits/unordered_map.h:2134:5: note: candidate: ‘template<class _Key1, class _Tp1, class _Hash1, class _Pred1, class _Alloc1> bool std::operator==(const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&)’
+ 2134 |     operator==(const unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/unordered_map.h:2134:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+In file included from /usr/include/c++/11/unordered_map:47,
+                 from /usr/include/c++/11/functional:61,
+                 from /usr/include/c++/11/pstl/glue_algorithm_defs.h:13,
+                 from /usr/include/c++/11/algorithm:74,
+                 from /workspace/proj_20260615_185101/src/Rules.cpp:2:
+/usr/include/c++/11/bits/unordered_map.h:2148:5: note: candidate: ‘template<class _Key1, class _Tp1, class _Hash1, class _Pred1, class _Alloc1> bool std::operator==(const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&)’
+ 2148 |     operator==(const unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/11/bits/unordered_map.h:2148:5: note:   template argument deduction/substitution failed:
+/workspace/proj_20260615_185101/src/Rules.cpp:13:56: note:   ‘Point’ is not derived from ‘const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>’
+   13 |     return snake.getHeadPosition() == food.getPosition();
+      |                                                        ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260615_185101/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260615_185101/src/Game.cpp:53:13: error: ‘usleep’ was not declared in this scope
+   53 |             usleep(500000);  // Linux sleep in microseconds
+      |             ^~~~~~
+/workspace/proj_20260615_185101/src/Game.cpp:22:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   22 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

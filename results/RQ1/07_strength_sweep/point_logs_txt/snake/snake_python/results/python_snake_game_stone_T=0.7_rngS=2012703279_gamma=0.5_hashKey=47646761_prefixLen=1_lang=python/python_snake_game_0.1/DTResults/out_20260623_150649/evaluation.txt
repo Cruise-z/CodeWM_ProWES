@@ -1,0 +1,52 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Collecting pytest==7.4.3 (from -r requirements.txt (line 2))
+  Downloading pytest-7.4.3-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+Downloading pytest-7.4.3-py3-none-any.whl (325 kB)
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 7.4.0
+    Uninstalling pytest-7.4.0:
+      Successfully uninstalled pytest-7.4.0
+Successfully installed pytest-7.4.3
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.........F                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_run_game_basic ______________________________
+
+mock_quit = <MagicMock name='quit' id='140365832698608'>
+mock_flip = <MagicMock name='flip' id='140365832691168'>
+mock_get = <MagicMock name='get' id='140365832815760'>
+mock_clock = <MagicMock name='Clock' id='140365832823584'>
+mock_set_mode = <MagicMock name='set_mode' id='140365832847856'>
+mock_init = <MagicMock name='init' id='140365832855680'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.time.Clock')
+    @patch('pygame.event.get')
+    @patch('pygame.display.flip')
+    @patch('pygame.quit')
+    def test_run_game_basic(mock_quit, mock_flip, mock_get, mock_clock,
+                           mock_set_mode, mock_init):
+        """Test basic game run functionality without actual rendering."""
+        # Setup mocks
+        mock_get.return_value = [
+>           MagicMock(type=pygame.QUIT)
+        ]
+E       NameError: name 'pygame' is not defined
+
+tests/test_main.py:150: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_run_game_basic - NameError: name 'pygame' is ...
+1 failed, 9 passed in 0.18s

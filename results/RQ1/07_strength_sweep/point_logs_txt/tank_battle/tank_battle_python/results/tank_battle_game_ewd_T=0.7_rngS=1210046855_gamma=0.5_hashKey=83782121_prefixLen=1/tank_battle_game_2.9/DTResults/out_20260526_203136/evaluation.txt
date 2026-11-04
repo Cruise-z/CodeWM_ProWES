@@ -1,0 +1,132 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.F.FFF.                                                                  [100%]
+=================================== FAILURES ===================================
+______________________________ test_tank_movement ______________________________
+
+    def test_tank_movement():
+        """Test that the Tank can move correctly."""
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+    
+        # Store initial position
+        initial_position = tank.get_position()
+    
+        # Move the tank
+        tank.move(5.0)
+    
+        # Check that position changed
+        new_position = tank.get_position()
+        assert new_position != initial_position
+>       assert new_position[0] == 5.0  # Moving forward along x-axis
+E       assert 0.0 == 5.0
+
+tests/test_main.py:40: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Tank moved to position: (0.0, 5.0)
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that collision detection works between tank and projectile."""
+        # Create tank and projectile
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+        projectile = Projectile(position=(5.0, 0.0), direction=0.0)
+    
+        # Create collision detector
+        collision = Collision()
+    
+        # Check collision (should be true since distance is 5, less than default 10)
+        result = collision.detect(tank, projectile)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:72: AssertionError
+______________________________ test_state_update _______________________________
+
+    def test_state_update():
+        """Test that state updates work correctly."""
+        # Create game components
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+        projectile = Projectile(position=(5.0, 0.0), direction=0.0)
+        collision = Collision()
+        state = State()
+    
+        # Update state
+        state_result = state.update(tank, projectile, collision)
+    
+        # Check that score increased due to collision
+>       assert state_result["score"] == 100
+E       assert 0 == 100
+
+tests/test_main.py:87: AssertionError
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by running the game loop."""
+        # This test simulates the basic runtime behavior
+        game = Game()
+    
+        # Call run method (this would normally start the game loop)
+        # Since this is a simple test, we just verify no exceptions occur
+        try:
+>           game.run()
+
+tests/test_main.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f46f495f700>
+
+    def run(self) -> None:
+        """Execute the main game loop."""
+        # In a real implementation, this would contain the actual game loop logic
+        # For now, we'll just demonstrate the orchestration by calling methods
+        # that would typically be called during the game loop
+    
+        # Example orchestration - these calls represent what might happen in a real game loop
+        if self._tank:
+            self._tank.move()
+            self._tank.fire()
+    
+        if self._projectile:
+            self._projectile.move()
+            self._projectile.interact()
+    
+        if self._collision:
+>           self._collision.detect()
+E           TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tank_battle_game/game.py:51: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by running the game loop."""
+        # This test simulates the basic runtime behavior
+        game = Game()
+    
+        # Call run method (this would normally start the game loop)
+        # Since this is a simple test, we just verify no exceptions occur
+        try:
+            game.run()
+            assert True  # If we reach here without exception, test passes
+        except Exception as e:
+>           pytest.fail(f"Game.run() raised an exception: {e}")
+E           Failed: Game.run() raised an exception: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectile'
+
+tests/test_main.py:103: Failed
+----------------------------- Captured stdout call -----------------------------
+Tank moved to position: (0.0, 1.0)
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_tank_movement - assert 0.0 == 5.0
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_state_update - assert 0 == 100
+FAILED tests/test_main.py::test_runtime_wiring - Failed: Game.run() raised an...
+4 failed, 3 passed in 0.05s

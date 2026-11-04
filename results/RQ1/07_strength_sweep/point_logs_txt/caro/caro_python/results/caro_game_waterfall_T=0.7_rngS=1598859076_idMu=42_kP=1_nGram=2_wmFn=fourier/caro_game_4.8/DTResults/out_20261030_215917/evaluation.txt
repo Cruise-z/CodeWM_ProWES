@@ -1,0 +1,106 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_runtime_wiring_and_demo _________________________
+
+    def test_runtime_wiring_and_demo():
+        """Verify runtime wiring and the canonical nine-move demo execution."""
+        # Run the demo sequence to get final game state
+        final_game = run_demo()
+    
+        # Assert the game reaches the expected final status
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe4e0e37d80>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe4e0e37d80>> = <caro.game.CaroGame object at 0x7fe4e0e37d80>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:17: AssertionError
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Verify validation order: GameOverError before other validations."""
+        # Set up a game that will end (draw) after one more move
+        game = CaroGame(first_player=Player.X)
+        # Make moves to fill the board except two spots:
+        moves = []
+        total_cells = 15 * 15
+        # Play enough moves to get close to a draw situation, but not quite full
+        # For simplicity, play the first few canonical moves and fill the rest manually
+        # But to make a proper test case, make a minimal setup
+    
+        # Play 200 moves to get close but not full, then play more to fill
+        # Just focus on testing game over error specifically:
+    
+        # Make moves to result in a draw first, ensuring the status becomes DRAW
+        moves = [(i,j) for i in range(2) for j in range(2)]  # Small test board
+    
+        # For better accuracy in validation order tests, build game to draw:
+    
+        # Reset game to a known state (but ensure a draw is about to happen after one more)
+        game.reset()
+    
+        # Play a minimal sequence to set things correctly (not full, but just before game end)
+        # For this test, manually create a situation close to draw
+    
+        # Instead, do this more directly with a working scenario:
+        # Play 200+ moves to fill the small board and check the behavior
+        test_sequence = [(7,2),(7,1),(7,3),(7,0),(7,4),(6,2),(7,5),(5,2),(7,6)]  # X Win move at (7,6)
+    
+        # But to check GameOver error precisely, make a game that finishes first:
+    
+        # We want to check GameOver error is raised immediately if game ended before making a move
+        final_game = CaroGame() # Default 15x15 board
+    
+        # Play a full sequence to get it to a terminal state
+        moves = [(7,2),(7,1),(7,3),(7,0),(7,4),(6,2),(7,5),(5,2),(7,6)] # X Win
+    
+        # But need precise control of state
+    
+        # Make a minimal, direct test:
+    
+        # Set up scenario: X already won, try another move => GameOverError
+        final_game = CaroGame()
+    
+        # Play a minimal sequence to get it to a terminal state
+        final_moves = [(7,2),(7,1),(7,3),(7,0),(7,4),(6,2),(7,5),(5,2),(7,6)]  # X Wins on 9th
+        # Play the demo again
+        final_demo_game = run_demo()
+    
+        # Now it should be X_WON, make sure no move is accepted now
+>       with pytest.raises(GameOverError):
+E       Failed: DID NOT RAISE <class 'caro.errors.GameOverError'>
+
+tests/test_main.py:83: Failed
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win():
+        """Verify canonical nine-move sequence results in X winning on the ninth move."""
+        # Run the demo sequence to get final game state
+        final_game = run_demo()
+    
+        # Check the status
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe4e0fbba10>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe4e0fbba10>> = <caro.game.CaroGame object at 0x7fe4e0fbba10>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring_and_demo - AssertionError: ass...
+FAILED tests/test_main.py::test_validation_precedence - Failed: DID NOT RAISE...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+3 failed, 1 passed in 0.05s

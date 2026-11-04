@@ -1,0 +1,114 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...FF....                                                                [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that collision detection works correctly."""
+        # Create snake head at position (100, 100)
+        snake_head = Mock()
+        snake_head.colliderect = Mock(return_value=True)
+    
+        # Create food at same position
+        food_position = Mock()
+    
+        # Test snake-food collision
+        result = Collision.check_snake_food_collision(snake_head, food_position)
+        assert result is True
+    
+        # Test boundary collision - head outside screen
+        snake_head.left = -10
+        result = Collision.check_snake_boundary_collision(snake_head, 800, 600, 20)
+        assert result is True
+    
+        # Test boundary collision - head inside screen
+        snake_head.left = 100
+>       result = Collision.check_snake_boundary_collision(snake_head, 800, 600, 20)
+
+tests/test_main.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+snake_head = <Mock id='139731601309072'>, screen_width = 800
+screen_height = 600, segment_size = 20
+
+    @staticmethod
+    def check_snake_boundary_collision(snake_head: pygame.Rect,
+                                      screen_width: int,
+                                      screen_height: int,
+                                      segment_size: int = 20) -> bool:
+        """
+        Check if the snake's head has collided with the game boundary.
+    
+        Args:
+            snake_head: The rectangle representing the snake's head position.
+            screen_width: The width of the game screen.
+            screen_height: The height of the game screen.
+            segment_size: The width and height of each snake segment.
+    
+        Returns:
+            True if the snake head collides with the boundary, False otherwise.
+        """
+        # Check if snake head goes beyond screen boundaries
+>       if (snake_head.left < 0 or snake_head.right > screen_width or
+            snake_head.top < 0 or snake_head.bottom > screen_height):
+E           TypeError: '>' not supported between instances of 'Mock' and 'int'
+
+python_snake_game/collision.py:52: TypeError
+_____________________________ test_game_run_method _____________________________
+
+    def test_game_run_method():
+        """Test that game run method returns correct status."""
+        with patch('pygame.init'), \
+             patch('pygame.display.set_mode'), \
+             patch('pygame.quit'), \
+             patch('pygame.time.Clock') as mock_clock:
+    
+            # Setup mock clock to avoid real sleep
+            mock_tick = Mock()
+            mock_clock.return_value.tick = mock_tick
+    
+            game = Game()
+    
+            # Mock the running state to exit immediately
+            game.running = False
+    
+            result = game.run_game()
+    
+            assert result == "game_over"
+>           mock_tick.assert_called_once_with(10)
+
+tests/test_main.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock name='Clock().tick' id='139731601534752'>, args = (10,)
+kwargs = {}, msg = "Expected 'tick' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'tick' to be called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:940: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - TypeError: '>' not supp...
+FAILED tests/test_main.py::test_game_run_method - AssertionError: Expected 't...
+2 failed, 7 passed in 0.38s

@@ -1,0 +1,74 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_182531/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260611_182531/include/Rules.h:20,
+                 from /workspace/proj_20260611_182531/src/Rules.cpp:17:
+/workspace/proj_20260611_182531/include/Snake.h:65:3: error: ‘size_t’ does not name a type
+   65 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_182531/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260611_182531/src/Snake.cpp:17:
+/workspace/proj_20260611_182531/include/Snake.h:65:3: error: ‘size_t’ does not name a type
+   65 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_182531/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <utility>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260611_182531/include/Food.h:21,
+                 from /workspace/proj_20260611_182531/src/Food.cpp:17:
+/workspace/proj_20260611_182531/include/Snake.h:65:3: error: ‘size_t’ does not name a type
+   65 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_182531/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <vector>
+  +++ |+#include <cstddef>
+   21 | #include <utility>
+/workspace/proj_20260611_182531/src/Snake.cpp:76:8: error: no declaration matches ‘size_t Snake::GetLength() const’
+   76 | size_t Snake::GetLength() const {
+      |        ^~~~~
+/workspace/proj_20260611_182531/src/Snake.cpp:76:8: note: no functions named ‘size_t Snake::GetLength() const’
+In file included from /workspace/proj_20260611_182531/src/Snake.cpp:17:
+/workspace/proj_20260611_182531/include/Snake.h:43:7: note: ‘class Snake’ defined here
+   43 | class Snake {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260611_182531/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260611_182531/src/Game.cpp:78:7: error: ‘usleep’ was not declared in this scope
+   78 |       usleep(500000); // Linux sleep in microseconds
+      |       ^~~~~~
+/workspace/proj_20260611_182531/src/Game.cpp:38:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   38 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

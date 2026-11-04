@@ -1,0 +1,89 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_060517/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+/workspace/proj_20260618_060517/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260618_060517/src/Game.cpp:45:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   45 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_game.dir/src/Main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+[ 90%] Linking CXX executable snake_game
+[100%] Linking CXX executable snake_test
+[100%] Built target snake_game
+[100%] Built target snake_test
+>>> Running CTest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+Internal ctest changing into directory: /workspace/proj_20260618_060517/build
+Test project /workspace/proj_20260618_060517/build
+    Start 1: snake_test
+1/1 Test #1: snake_test .......................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+>>> Packaging C++ runnable binary
+>>> C++ packaged artifact:
+-rwxr-xr-x 1 root root 29304 Jun 18 06:05 /workspace/proj_20260618_060517/DTResults/artifacts/proj_20260618_060517
+>>> Running packaged artifact smart runtime check (5s)
+[INFO] Runtime command: '/workspace/proj_20260618_060517/DTResults/artifacts/proj_20260618_060517'
+[INFO] Runtime output is captured in: /workspace/proj_20260618_060517/DTResults/runtime/cpp.log
+[INFO] Runtime thresholds: max_bytes=262144, max_lines=200, max_same_line=30, max_consecutive_same_line=10, cpu_busy_check=1
+[INFO] Packaged artifact is still running after 5s. Classifying as normal long-running startup or runtime error.
+[INFO] Runtime output stats: bytes=833, lines=25, max_same_line=11, max_consecutive_same_line=1
+[INFO] Packaged artifact is long-running, but runtime output pattern is not abnormal. Treating as successful startup.
+[INFO] Runtime log sample follows: /workspace/proj_20260618_060517/DTResults/runtime/cpp.log
+----- BEGIN runtime log tail (40 lines) -----
+Welcome to Snake Game!
+Use WASD keys to control the snake.
+Press any key to start...
+[H[2J[3JDrawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+[H[2J[3JUse WASD to move (or q to quit): Drawing map 20x20
+Score: 0
+----- END runtime log tail -----
+[RUNTIME_STATUS] {"phase":"runtime_check","status":"success","reason":"long_running_startup","exit_code":0,"output_bytes":833,"output_lines":25,"max_same_line":11,"max_consecutive_same_line":1,"cpu_busy_samples":0}
+[INFO] Evaluation, packaging, and smart runtime check finished successfully.
+[INFO] Packaged artifacts are stored in: /workspace/proj_20260618_060517/DTResults/artifacts

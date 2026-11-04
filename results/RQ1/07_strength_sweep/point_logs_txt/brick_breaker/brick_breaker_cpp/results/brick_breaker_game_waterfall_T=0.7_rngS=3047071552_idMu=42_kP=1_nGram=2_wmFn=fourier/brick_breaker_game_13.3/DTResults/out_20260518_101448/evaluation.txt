@@ -1,0 +1,87 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260518_101448/build
+>>> Building C++ project
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+In file included from /workspace/proj_20260518_101448/src/Collision.cpp:9:
+/workspace/proj_20260518_101448/include/Collision.h:40:23: error: ‘Ball’ does not name a type
+   40 |     bool detect(const Ball& ball, const Paddle& paddle) const;
+      |                       ^~~~
+/workspace/proj_20260518_101448/include/Collision.h:40:41: error: ‘Paddle’ does not name a type
+   40 |     bool detect(const Ball& ball, const Paddle& paddle) const;
+      |                                         ^~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:51:23: error: ‘Ball’ does not name a type
+   51 |     bool detect(const Ball& ball, const Brick& brick) const;
+      |                       ^~~~
+/workspace/proj_20260518_101448/include/Collision.h:51:41: error: ‘Brick’ does not name a type
+   51 |     bool detect(const Ball& ball, const Brick& brick) const;
+      |                                         ^~~~~
+/workspace/proj_20260518_101448/include/Collision.h:51:10: error: ‘bool Collision::detect(const int&, const int&) const’ cannot be overloaded with ‘bool Collision::detect(const int&, const int&) const’
+   51 |     bool detect(const Ball& ball, const Brick& brick) const;
+      |          ^~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:40:10: note: previous declaration ‘bool Collision::detect(const int&, const int&) const’
+   40 |     bool detect(const Ball& ball, const Paddle& paddle) const;
+      |          ^~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:63:36: error: ‘Ball’ does not name a type
+   63 |     bool detectWallCollision(const Ball& ball, float width, float height) const;
+      |                                    ^~~~
+/workspace/proj_20260518_101448/src/Collision.cpp:28:6: error: no declaration matches ‘bool Collision::detect(const Ball&, const Paddle&) const’
+   28 | bool Collision::detect(const Ball& ball, const Paddle& paddle) const {
+      |      ^~~~~~~~~
+In file included from /workspace/proj_20260518_101448/src/Collision.cpp:9:
+/workspace/proj_20260518_101448/include/Collision.h:40:10: note: candidate is: ‘bool Collision::detect(const int&, const int&) const’
+   40 |     bool detect(const Ball& ball, const Paddle& paddle) const;
+      |          ^~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:19:7: note: ‘class Collision’ defined here
+   19 | class Collision {
+      |       ^~~~~~~~~
+/workspace/proj_20260518_101448/src/Collision.cpp:54:6: error: no declaration matches ‘bool Collision::detect(const Ball&, const Brick&) const’
+   54 | bool Collision::detect(const Ball& ball, const Brick& brick) const {
+      |      ^~~~~~~~~
+In file included from /workspace/proj_20260518_101448/src/Collision.cpp:9:
+/workspace/proj_20260518_101448/include/Collision.h:40:10: note: candidate is: ‘bool Collision::detect(const int&, const int&) const’
+   40 |     bool detect(const Ball& ball, const Paddle& paddle) const;
+      |          ^~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:19:7: note: ‘class Collision’ defined here
+   19 | class Collision {
+      |       ^~~~~~~~~
+/workspace/proj_20260518_101448/src/Collision.cpp:86:6: error: no declaration matches ‘bool Collision::detectWallCollision(const Ball&, float, float) const’
+   86 | bool Collision::detectWallCollision(const Ball& ball, float width, float height) const {
+      |      ^~~~~~~~~
+In file included from /workspace/proj_20260518_101448/src/Collision.cpp:9:
+/workspace/proj_20260518_101448/include/Collision.h:63:10: note: candidate is: ‘bool Collision::detectWallCollision(const int&, float, float) const’
+   63 |     bool detectWallCollision(const Ball& ball, float width, float height) const;
+      |          ^~~~~~~~~~~~~~~~~~~
+/workspace/proj_20260518_101448/include/Collision.h:19:7: note: ‘class Collision’ defined here
+   19 | class Collision {
+      |       ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260518_101448/src/Game.cpp: In member function ‘int Game::run()’:
+/workspace/proj_20260518_101448/src/Game.cpp:52:11: error: ‘class Brick’ has no member named ‘setDestroyed’; did you mean ‘isDestroyed’?
+   52 |     brick.setDestroyed(false);
+      |           ^~~~~~~~~~~~
+      |           isDestroyed
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

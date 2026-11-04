@@ -1,0 +1,77 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.FF...F                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        from brick_breaker.collision import check_collision
+        from brick_breaker.ball import Ball
+        from brick_breaker.brick import Brick
+    
+        # Create a ball and brick at known positions
+        ball = Ball(100, 100)
+        brick = Brick(110, 110, 50, 20)
+    
+        # Test collision when ball is near brick
+        result = check_collision(ball, brick)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:34: AssertionError
+______________________________ test_ball_movement ______________________________
+
+    def test_ball_movement():
+        """Test basic ball movement functionality."""
+        from brick_breaker.ball import Ball
+    
+        # Create a ball at initial position
+        ball = Ball(100, 100)
+    
+        # Store initial position
+        initial_x = ball.x
+        initial_y = ball.y
+    
+        # Move the ball
+        ball.move()
+    
+        # Check that position changed
+>       assert ball.x != initial_x or ball.y != initial_y
+E       assert (100.0 != 100 or 100.0 != 100)
+E        +  where 100.0 = <brick_breaker.ball.Ball object at 0x7f58631985b0>.x
+E        +  and   100.0 = <brick_breaker.ball.Ball object at 0x7f58631985b0>.y
+
+tests/test_main.py:58: AssertionError
+______________________________ test_main_function ______________________________
+
+    def test_main_function():
+        """Test that the main function executes without error."""
+        from Main import main
+    
+        # Mock pygame to avoid display issues
+        with patch('pygame.init'):
+            with patch('pygame.display.set_mode'):
+                with patch('pygame.time.Clock'):
+                    with patch('pygame.event.get') as mock_event_get:
+                        # Mock event to quit immediately
+>                       mock_event_get.return_value = [Mock(type=pygame.QUIT)]
+E                       NameError: name 'pygame' is not defined
+
+tests/test_main.py:126: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_ball_movement - assert (100.0 != 100 or 100.0...
+FAILED tests/test_main.py::test_main_function - NameError: name 'pygame' is n...
+3 failed, 4 passed in 0.11s

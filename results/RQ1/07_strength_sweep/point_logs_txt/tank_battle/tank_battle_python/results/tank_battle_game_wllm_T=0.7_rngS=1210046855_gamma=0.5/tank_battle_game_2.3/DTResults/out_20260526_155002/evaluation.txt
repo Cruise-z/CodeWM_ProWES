@@ -1,0 +1,78 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.....FF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_game_run_method _____________________________
+
+    def test_game_run_method():
+        """Test that the Game.run() method executes without errors."""
+        game = Game()
+    
+        # This should not raise any exceptions
+>       game.run()
+
+tests/test_main.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fcdd8193100>
+
+    def run(self) -> None:
+        """Run the main game loop.
+    
+        This method orchestrates the game flow by calling the appropriate
+        methods on game components in the correct order.
+        """
+        # Move the tank
+        self._tank.move()
+    
+        # Fire projectile from tank
+        self._tank.fire()
+    
+        # Move the projectile
+        self._projectile.move()
+    
+        # Interact with environment
+        self._projectile.interact()
+    
+        # Detect collisions
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank' and 'projectiles'
+
+tank_battle_game/game.py:44: TypeError
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by ensuring all components work together."""
+        # Create all components
+        tank = Tank()
+        projectile = Projectile()
+        collision = Collision()
+        state = State()
+        game = Game()
+    
+        # Verify they are all properly instantiated
+        assert isinstance(tank, Tank)
+        assert isinstance(projectile, Projectile)
+        assert isinstance(collision, Collision)
+        assert isinstance(state, State)
+        assert isinstance(game, Game)
+    
+        # Verify that the game has references to these components
+>       assert game._tank is tank
+E       assert <tank_battle_game.tank.Tank object at 0x7fcdd8353c70> is <tank_battle_game.tank.Tank object at 0x7fcdd8353e80>
+E        +  where <tank_battle_game.tank.Tank object at 0x7fcdd8353c70> = <tank_battle_game.game.Game object at 0x7fcdd8353fd0>._tank
+
+tests/test_main.py:123: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_method - TypeError: Collision.detect...
+FAILED tests/test_main.py::test_runtime_wiring - assert <tank_battle_game.tan...
+2 failed, 5 passed in 0.05s

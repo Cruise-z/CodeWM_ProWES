@@ -1,0 +1,97 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_162701/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+In file included from /workspace/proj_20260618_162701/src/Map.cpp:17:
+/workspace/proj_20260618_162701/include/Map.h:30:3: error: ISO C++ forbids declaration of ‘uint16_tGetWidth’ with no type [-fpermissive]
+   30 |   uint16_tGetWidth() const;
+      |   ^~~~~~~~~~~~~~~~
+/workspace/proj_20260618_162701/include/Map.h:34:3: error: ISO C++ forbids declaration of ‘uint16_tGetHeight’ with no type [-fpermissive]
+   34 |   uint16_tGetHeight() const;
+      |   ^~~~~~~~~~~~~~~~~
+/workspace/proj_20260618_162701/include/Map.h:39:29: error: ‘Position’ does not name a type
+   39 |   bool IsWithinBounds(const Position& position) const;
+      |                             ^~~~~~~~
+/workspace/proj_20260618_162701/src/Map.cpp:22:10: error: no declaration matches ‘uint16_t Map::GetWidth() const’
+   22 | uint16_t Map::GetWidth() const {
+      |          ^~~
+/workspace/proj_20260618_162701/src/Map.cpp:22:10: note: no functions named ‘uint16_t Map::GetWidth() const’
+In file included from /workspace/proj_20260618_162701/src/Map.cpp:17:
+/workspace/proj_20260618_162701/include/Map.h:23:7: note: ‘class Map’ defined here
+   23 | class Map {
+      |       ^~~
+/workspace/proj_20260618_162701/src/Map.cpp:26:10: error: no declaration matches ‘uint16_t Map::GetHeight() const’
+   26 | uint16_t Map::GetHeight() const {
+      |          ^~~
+/workspace/proj_20260618_162701/src/Map.cpp:26:10: note: no functions named ‘uint16_t Map::GetHeight() const’
+In file included from /workspace/proj_20260618_162701/src/Map.cpp:17:
+/workspace/proj_20260618_162701/include/Map.h:23:7: note: ‘class Map’ defined here
+   23 | class Map {
+      |       ^~~
+/workspace/proj_20260618_162701/src/Map.cpp:30:32: error: ‘Position’ does not name a type
+   30 | bool Map::IsWithinBounds(const Position& position) const {
+      |                                ^~~~~~~~
+/workspace/proj_20260618_162701/src/Map.cpp: In member function ‘bool Map::IsWithinBounds(const int&) const’:
+/workspace/proj_20260618_162701/src/Map.cpp:31:20: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   31 |   return (position.x >= 0 && position.x < width_ &&
+      |                    ^
+/workspace/proj_20260618_162701/src/Map.cpp:31:39: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   31 |   return (position.x >= 0 && position.x < width_ &&
+      |                                       ^
+/workspace/proj_20260618_162701/src/Map.cpp:32:20: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   32 |           position.y >= 0 && position.y < height_);
+      |                    ^
+/workspace/proj_20260618_162701/src/Map.cpp:32:39: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   32 |           position.y >= 0 && position.y < height_);
+      |                                       ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_162701/include/Game.h:22,
+                 from /workspace/proj_20260618_162701/src/Game.cpp:17:
+/workspace/proj_20260618_162701/include/Map.h:30:3: error: ISO C++ forbids declaration of ‘uint16_tGetWidth’ with no type [-fpermissive]
+   30 |   uint16_tGetWidth() const;
+      |   ^~~~~~~~~~~~~~~~
+/workspace/proj_20260618_162701/include/Map.h:34:3: error: ISO C++ forbids declaration of ‘uint16_tGetHeight’ with no type [-fpermissive]
+   34 |   uint16_tGetHeight() const;
+      |   ^~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260618_162701/include/Rules.h:22,
+                 from /workspace/proj_20260618_162701/src/Rules.cpp:17:
+/workspace/proj_20260618_162701/include/Map.h:30:3: error: ISO C++ forbids declaration of ‘uint16_tGetWidth’ with no type [-fpermissive]
+   30 |   uint16_tGetWidth() const;
+      |   ^~~~~~~~~~~~~~~~
+/workspace/proj_20260618_162701/include/Map.h:34:3: error: ISO C++ forbids declaration of ‘uint16_tGetHeight’ with no type [-fpermissive]
+   34 |   uint16_tGetHeight() const;
+      |   ^~~~~~~~~~~~~~~~~
+/workspace/proj_20260618_162701/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260618_162701/src/Game.cpp:62:12: error: ‘class Snake’ has no member named ‘Draw’
+   62 |     snake_.Draw();  // Note: This method needs to be implemented in Snake class
+      |            ^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260618_162701/src/Game.cpp:41:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   41 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

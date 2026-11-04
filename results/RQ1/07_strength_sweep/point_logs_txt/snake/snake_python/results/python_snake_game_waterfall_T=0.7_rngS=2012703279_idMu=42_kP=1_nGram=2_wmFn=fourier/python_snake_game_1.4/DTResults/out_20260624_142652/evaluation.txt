@@ -1,0 +1,79 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.......F..F.                                                             [100%]
+=================================== FAILURES ===================================
+______________________ test_collision_detection_with_self ______________________
+
+    def test_collision_detection_with_self():
+        """Test that Collision detects self-collision."""
+        # Create a snake that will collide with itself
+        snake = Snake(initial_position=(100, 100), initial_direction=(1, 0))
+        # Make it grow so we have a body
+        snake.grow()
+        # Move it back to the head position to create self-collision
+        snake.change_direction((0, 1))
+        snake.move()
+        snake.move()
+    
+        # Create collision handler
+        collision = Collision(grid_width=20, grid_height=15, segment_size=20)
+    
+        # Create food (not relevant for this test)
+        food = Food()
+    
+        # Check collision result
+        result = collision.check_collision(snake, food)
+>       assert result == "self"
+E       AssertionError: assert 'none' == 'self'
+E         - self
+E         + none
+
+tests/test_main.py:131: AssertionError
+__________________________ test_game_over_conditions ___________________________
+
+    def test_game_over_conditions():
+        """Test that game properly detects game over conditions."""
+        # Test self collision
+        snake = Snake(initial_position=(100, 100), initial_direction=(1, 0))
+        snake.grow()
+        snake.change_direction((0, 1))
+        snake.move()
+        snake.move()
+    
+        food = Food()
+        collision = Collision()
+    
+        # Create a mock game to test update_game_state
+        with patch('python_snake_game.game.pygame') as mock_pygame:
+            mock_pygame.event.get.return_value = []
+            game = Game()
+            game.snake = snake
+            game.food = food
+            game.collision = collision
+    
+            # Mock the clock.tick method to avoid delays
+            game.clock = MagicMock()
+    
+            result = game.update_game_state()
+>           assert result == "game_over"
+E           AssertionError: assert 'running' == 'game_over'
+E             - game_over
+E             + running
+
+tests/test_main.py:192: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_with_self - AssertionErro...
+FAILED tests/test_main.py::test_game_over_conditions - AssertionError: assert...
+2 failed, 10 passed in 0.27s

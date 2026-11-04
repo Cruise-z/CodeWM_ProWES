@@ -1,0 +1,111 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F..F                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_validation_precedence_game_over_error __________________
+
+    def test_validation_precedence_game_over_error() -> None:
+        """Test that GameOverError is raised before other validation checks if game is finished."""
+        game = CaroGame()
+    
+        # First make a few valid moves
+        game.move(7, 7)
+        game.move(8, 8)
+    
+        # Complete the win
+        game.move(7, 6)
+        game.move(7, 5)
+        game.move(7, 4)
+        game.move(7, 3)
+    
+        # Now game is won, next move raises GameOverError before other checks
+        try:
+            game.move(7, 2)
+>           assert False, "Should have raised GameOverError"
+E           AssertionError: Should have raised GameOverError
+E           assert False
+
+tests/test_main.py:51: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+    def test_validation_precedence_game_over_error() -> None:
+        """Test that GameOverError is raised before other validation checks if game is finished."""
+        game = CaroGame()
+    
+        # First make a few valid moves
+        game.move(7, 7)
+        game.move(8, 8)
+    
+        # Complete the win
+        game.move(7, 6)
+        game.move(7, 5)
+        game.move(7, 4)
+        game.move(7, 3)
+    
+        # Now game is won, next move raises GameOverError before other checks
+        try:
+            game.move(7, 2)
+            assert False, "Should have raised GameOverError"
+        except GameOverError:
+            pass  # Expected
+        except Exception as e:
+>           assert False, f"Wrong exception type: {type(e)}, expected GameOverError"
+E           AssertionError: Wrong exception type: <class 'AssertionError'>, expected GameOverError
+E           assert False
+
+tests/test_main.py:55: AssertionError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test the reset method properly resets game to initial state."""
+        moves = [
+            (7, 6),
+            (7, 7),
+            (7, 5),
+            (7, 8),
+            (7, 4)  # Let's say we stop before win
+        ]
+    
+        original_size = 15
+        original_first_player = Player.O
+    
+        game = CaroGame(size=original_size, first_player=original_first_player)
+    
+        for r, c in moves:
+            game.move(r, c)
+    
+        initial_status = game.status()  # Not IN_PROGRESS now
+        initial_history_length = len(game.history())
+        initial_player = game.current_player()
+        initial_winner = game.winner()
+    
+    
+        board_before_reset = game.board()
+    
+        game.reset()
+    
+        board_after_reset = game.board()
+    
+        expected_empty_matrix = [[None for _ in range(original_size)] for _ in range(original_size)]
+    
+        # Verify that the board became empty and identical
+        assert game.status() == Status.IN_PROGRESS
+        assert game.winner() is None
+        assert len(game.history()) == 0
+        assert game.history() == [], f"Histories don't equal: {len(game.history())} != 0 "
+    
+        if board_before_reset != expected_empty_matrix:
+>           assert False, f"After reset, Board contents were not cleared: {repr(board_before_reset[:3][:3])}"
+E           AssertionError: After reset, Board contents were not cleared: [[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None], [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]]
+E           assert False
+
+tests/test_main.py:184: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence_game_over_error - Asser...
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: After reset,...
+2 failed, 3 passed in 0.05s

@@ -1,0 +1,54 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F..F                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________________ test_wall_collision ______________________________
+
+    def test_wall_collision():
+        """Test that Collision.check_wall_collision works correctly."""
+        # Arrange
+        screen_width = 800
+        screen_height = 600
+        snake = Snake((0, 0))
+    
+        # Act & Assert - Test collision at boundary
+>       assert Collision.check_wall_collision(snake, screen_width, screen_height) is True
+E       assert False is True
+E        +  where False = <function Collision.check_wall_collision at 0x7f33f81857e0>(<python_snake_game.snake.Snake object at 0x7f33f818e0b0>, 800, 600)
+E        +    where <function Collision.check_wall_collision at 0x7f33f81857e0> = Collision.check_wall_collision
+
+tests/test_main.py:98: AssertionError
+________________________________ test_game_run _________________________________
+
+mock_clock = <MagicMock name='Clock' id='139861182610160'>
+mock_flip = <MagicMock name='flip' id='139861182602576'>
+mock_event_get = <MagicMock name='get' id='139861182222096'>
+
+    @patch('pygame.event.get')
+    @patch('pygame.display.flip')
+    @patch('pygame.time.Clock')
+    def test_game_run(mock_clock, mock_flip, mock_event_get):
+        """Test that the game runs without crashing."""
+        # Arrange
+        mock_event_get.return_value = [
+>           MagicMock(type=pygame.QUIT),
+        ]
+E       NameError: name 'pygame' is not defined
+
+tests/test_main.py:143: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_wall_collision - assert False is True
+FAILED tests/test_main.py::test_game_run - NameError: name 'pygame' is not de...
+2 failed, 6 passed in 0.32s

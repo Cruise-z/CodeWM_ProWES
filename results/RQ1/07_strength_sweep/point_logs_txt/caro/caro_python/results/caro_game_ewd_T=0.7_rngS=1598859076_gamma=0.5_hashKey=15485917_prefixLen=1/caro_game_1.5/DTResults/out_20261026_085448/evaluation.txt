@@ -1,0 +1,73 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.....F.F....                                                             [100%]
+=================================== FAILURES ===================================
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior():
+        """Test that reset restores game to initial clean state."""
+        game = CaroGame()
+    
+        # Play some moves to change state
+        game.move(7, 6)
+        game.move(7, 5)
+    
+        # Verify initial state is not the default
+        assert game.status() == Status.IN_PROGRESS
+>       assert game.current_player() == Player.O  # Since X went first
+E       AssertionError: assert <Player.X: 'X'> == <Player.O: 'O'>
+E        +  where <Player.X: 'X'> = <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7fce291322f0>>()
+E        +    where <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7fce291322f0>> = <caro.game.CaroGame object at 0x7fce291322f0>.current_player
+E        +  and   <Player.O: 'O'> = Player.O
+
+tests/test_main.py:128: AssertionError
+____________________ test_game_over_error_raised_after_draw ____________________
+
+    def test_game_over_error_raised_after_draw():
+        """Test GameOverError is properly raised after a draw."""
+        game = CaroGame()
+    
+        # Fill the board with alternating moves to force a draw
+        # We'll use a simplified approach to fill board to ensure it's full
+        # This is a minimal example - actual full-board scenario would require many moves
+        # But we're testing the error raising mechanism here
+    
+        # Play enough moves to potentially cause a draw (but with a simpler approach)
+        # Just enough to demonstrate GameOverError on full board
+        counter = 0
+        while counter < 15 and game.status() == Status.IN_PROGRESS:
+            try:
+                # Try to make a move - if board is full, will raise GameOverError
+                if counter % 2 == 0:
+                    game.move(0, counter)  # Player X
+                else:
+                    game.move(1, counter)  # Player O
+                counter += 1
+            except InvalidMoveError:
+                break  # Board is full or invalid move, stop trying
+    
+        # If we've played enough moves and board is full, game should be in DRAW state
+        if counter > 10:
+            try:
+                # Try to make one more move
+                game.move(2, 0)
+>               assert False, "Expected GameOverError"
+E               AssertionError: Expected GameOverError
+E               assert False
+
+tests/test_main.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: assert <Play...
+FAILED tests/test_main.py::test_game_over_error_raised_after_draw - Assertion...
+2 failed, 10 passed in 0.06s

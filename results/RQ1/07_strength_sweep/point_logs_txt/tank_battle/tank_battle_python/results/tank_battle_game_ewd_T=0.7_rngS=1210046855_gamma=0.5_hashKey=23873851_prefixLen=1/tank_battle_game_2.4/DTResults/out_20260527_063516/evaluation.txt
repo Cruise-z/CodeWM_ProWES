@@ -1,0 +1,86 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.....FF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_game_run_method _____________________________
+
+    def test_game_run_method():
+        """Test that the game run method executes without errors."""
+        game = Game()
+    
+        # This should not raise any exceptions
+>       result = game.run()
+
+tests/test_main.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7f64ce29e290>
+
+    def run(self) -> str:
+        """Run the main game loop.
+    
+        Returns:
+            str: Game result message.
+        """
+        # Initialize game state
+        self.state.update("start")
+    
+        # Simulate game actions
+        self.tank.move()
+        self.tank.fire()
+        self.projectile.move()
+        self.projectile.interact()
+>       self.collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank_pos' and 'projectile_pos'
+
+tank_battle_game/game.py:33: TypeError
+______________________ test_main_function_runtime_wiring _______________________
+
+    def test_main_function_runtime_wiring():
+        """Test that the main function properly initializes and runs the game."""
+        with patch('sys.exit') as mock_exit:
+            # Mock the Game.run() method to return success
+            with patch.object(Game, 'run', return_value="success"):
+                # Import main after patches to ensure they take effect
+                from Main import main
+    
+                # Call main function
+                result = main()
+    
+                # Verify result
+                assert result == "success"
+    
+                # Verify sys.exit was called with correct exit code
+>               mock_exit.assert_called_once_with(0)
+
+tests/test_main.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='140070932578160'>, args = (0,), kwargs = {}
+msg = "Expected 'exit' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exit' to be called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:940: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_method - TypeError: Collision.detect...
+FAILED tests/test_main.py::test_main_function_runtime_wiring - AssertionError...
+2 failed, 5 passed in 0.10s

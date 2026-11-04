@@ -1,0 +1,191 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF.FFF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_runtime_wiring ___________________________
+
+    def test_main_runtime_wiring() -> None:
+        """Test that Main.run_demo() executes correctly and returns expected game state."""
+>       final_game = run_demo()
+
+tests/test_main.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:35: in run_demo
+    game.move(row, col)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f4cba071ae0>, row = 7, col = 2
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move for the current player at given position.
+    
+        Validates the move against current game state and applies it.
+        Updates the game state accordingly, including win/draw checking and
+        player switching.
+    
+        Raises:
+            GameOverError: When trying to move while game is over.
+            InvalidMoveError: When the move violates rules (out-of-bounds,
+                              cell occupation).
+    
+        Args:
+            row: Target row.
+            col: Target column.
+    
+        Postconditions:
+            If successful, adds move to history, sets cell to current
+            player. If game ends with win or draw, sets appropriate status
+            and winner. Does not switch players after wins (they remain
+            the same until reset).
+        """
+        # 1. Check game state first
+        if self._status != Status.IN_PROGRESS:
+            raise GameOverError()
+    
+        # 2. Validate bounds
+        if not self._board.in_bounds(row, col):
+            raise InvalidMoveError()
+    
+        # 3. Validate cell occupation
+        if not self._board.is_empty(row, col):
+>           raise InvalidMoveError()
+E           caro.errors.InvalidMoveError
+
+caro/game.py:69: InvalidMoveError
+__________________ test_validation_precedence_game_over_error __________________
+
+    def test_validation_precedence_game_over_error() -> None:
+        """Test GameOverError is raised before any other validation when game is finished."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Complete game with a win
+        moves = [(7, 0), (7, 2), (7, 1), (7, 3), (7, 2), (7, 4), (7, 3), (7, 5), (7, 4)]
+        for r, c in moves:
+>           game.move(r, c)
+
+tests/test_main.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f4cb9f3e2f0>, row = 7, col = 2
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move for the current player at given position.
+    
+        Validates the move against current game state and applies it.
+        Updates the game state accordingly, including win/draw checking and
+        player switching.
+    
+        Raises:
+            GameOverError: When trying to move while game is over.
+            InvalidMoveError: When the move violates rules (out-of-bounds,
+                              cell occupation).
+    
+        Args:
+            row: Target row.
+            col: Target column.
+    
+        Postconditions:
+            If successful, adds move to history, sets cell to current
+            player. If game ends with win or draw, sets appropriate status
+            and winner. Does not switch players after wins (they remain
+            the same until reset).
+        """
+        # 1. Check game state first
+        if self._status != Status.IN_PROGRESS:
+            raise GameOverError()
+    
+        # 2. Validate bounds
+        if not self._board.in_bounds(row, col):
+            raise InvalidMoveError()
+    
+        # 3. Validate cell occupation
+        if not self._board.is_empty(row, col):
+>           raise InvalidMoveError()
+E           caro.errors.InvalidMoveError
+
+caro/game.py:69: InvalidMoveError
+_______________ test_validation_precedence_invalid_move_occupied _______________
+
+    def test_validation_precedence_invalid_move_occupied() -> None:
+        """Test InvalidMoveError is raised correctly for occupied cell moves during IN_PROGRESS."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Occupy a cell
+        game.move(7, 7)
+    
+>       assert not game.board()[7][7]  # Cell should be occupied by now
+E       AssertionError: assert not <Player.X: 'X'>
+
+tests/test_main.py:69: AssertionError
+___________ test_canonical_nine_move_win_sequence_no_win_until_ninth ___________
+
+    def test_canonical_nine_move_win_sequence_no_win_until_ninth() -> None:
+        """Test canonical sequence results in no win before ninth move, then immediate X win."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Sequence of nine positional moves leading to horizontal X win
+        canonical_moves = [(7, 0), (7, 2), (7, 1), (7, 3), (7, 2), (7, 4), (7, 3), (7, 5), (7, 4)]
+    
+        expected_statuses = [
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.IN_PROGRESS,
+            Status.X_WON,
+        ]
+        expected_history_lengths = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    
+        assert len(canonical_moves) == len(expected_statuses)
+    
+        i = 0
+        for r, c in canonical_moves:
+            game.move(r, c)
+            expected = expected_statuses[i]
+            actual = game.status()
+            expected_len = expected_history_lengths[i]
+            actual_len = len(game.history())
+    
+            # Verify expected state after this move
+            assert actual == expected
+>           assert actual_len == expected_len
+E           assert 2 == 1
+
+tests/test_main.py:109: AssertionError
+_________________________ test_game_reset_clear_state __________________________
+
+    def test_game_reset_clear_state() -> None:
+        """Test reset() restores the game to pristine initial state."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Play some game
+        test_moves = [(7, 0), (6, 0)]
+        for r, c in test_moves:
+            game.move(r, c)
+    
+        assert len(game.history()) == 2
+>       assert not game.board()[7][0]
+E       AssertionError: assert not <Player.X: 'X'>
+
+tests/test_main.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_runtime_wiring - caro.errors.InvalidMove...
+FAILED tests/test_main.py::test_validation_precedence_game_over_error - caro....
+FAILED tests/test_main.py::test_validation_precedence_invalid_move_occupied
+FAILED tests/test_main.py::test_canonical_nine_move_win_sequence_no_win_until_ninth
+FAILED tests/test_main.py::test_game_reset_clear_state - AssertionError: asse...
+5 failed, 1 passed in 0.06s

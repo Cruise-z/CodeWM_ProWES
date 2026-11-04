@@ -1,0 +1,45 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test that reset restores the game to its initial clean state."""
+        original_game = CaroGame(first_player=Player.X)
+    
+        # Make some moves to change the game state
+        original_game.move(0, 0)
+        original_game.move(1, 1)
+    
+        # Store initial state details
+        initial_board = original_game.board()
+        initial_status = original_game.status()
+        initial_winner = original_game.winner()
+        initial_history = original_game.history()
+        initial_current_player = original_game.current_player()
+    
+        # Reset the game
+        original_game.reset()
+    
+        # Verify reset state matches initial state
+>       assert original_game.board() == initial_board
+E       AssertionError: assert [[None, None,...ne, ...], ...] == [[<Player.X: ...ne, ...], ...]
+E         At index 0 diff: [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None] != [<Player.X: 'X'>, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+E         Use -v to get more diff
+
+tests/test_main.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: assert [[Non...
+1 failed, 4 passed in 0.04s

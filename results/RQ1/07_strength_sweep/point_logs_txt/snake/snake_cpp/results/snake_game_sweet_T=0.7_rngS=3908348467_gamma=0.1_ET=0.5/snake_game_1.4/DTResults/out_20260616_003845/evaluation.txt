@@ -1,0 +1,76 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260616_003845/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260616_003845/include/Rules.h:22,
+                 from /workspace/proj_20260616_003845/src/Rules.cpp:17:
+/workspace/proj_20260616_003845/include/Map.h:23:8: error: redefinition of ‘struct Point’
+   23 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260616_003845/include/Rules.h:20,
+                 from /workspace/proj_20260616_003845/src/Rules.cpp:17:
+/workspace/proj_20260616_003845/include/Snake.h:24:8: note: previous definition of ‘struct Point’
+   24 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260616_003845/include/Game.h:23,
+                 from /workspace/proj_20260616_003845/src/Game.cpp:17:
+/workspace/proj_20260616_003845/include/Map.h:23:8: error: redefinition of ‘struct Point’
+   23 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260616_003845/include/Game.h:21,
+                 from /workspace/proj_20260616_003845/src/Game.cpp:17:
+/workspace/proj_20260616_003845/include/Snake.h:24:8: note: previous definition of ‘struct Point’
+   24 | struct Point {
+      |        ^~~~~
+/workspace/proj_20260616_003845/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260616_003845/src/Rules.cpp:34:28: error: ‘const class Snake’ has no member named ‘GetBody’
+   34 |   const auto& body = snake.GetBody();
+      |                            ^~~~~~~
+/workspace/proj_20260616_003845/src/Rules.cpp: At global scope:
+/workspace/proj_20260616_003845/src/Rules.cpp:73:10: error: no declaration matches ‘uint32_t Rules::GetScore() const’
+   73 | uint32_t Rules::GetScore() const {
+      |          ^~~~~
+/workspace/proj_20260616_003845/src/Rules.cpp:73:10: note: no functions named ‘uint32_t Rules::GetScore() const’
+In file included from /workspace/proj_20260616_003845/src/Rules.cpp:17:
+/workspace/proj_20260616_003845/include/Rules.h:26:7: note: ‘class Rules’ defined here
+   26 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260616_003845/src/Food.cpp: In lambda function:
+/workspace/proj_20260616_003845/src/Food.cpp:43:57: error: ‘const class Snake’ has no member named ‘GetBody’
+   43 |                        for (const auto& segment : snake.GetBody()) {
+      |                                                         ^~~~~~~
+/workspace/proj_20260616_003845/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260616_003845/src/Game.cpp:41:57: error: ‘class Rules’ has no member named ‘GetScore’
+   41 |       std::cout << "Game Over! Final Score: " << rules_.GetScore() << "\n";
+      |                                                         ^~~~~~~~
+/workspace/proj_20260616_003845/src/Game.cpp:51:5: error: ‘usleep’ was not declared in this scope
+   51 |     usleep(100000); // 100ms
+      |     ^~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,90 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________ test_main_function_signature _________________________
+
+    def test_main_function_signature():
+        """Test that main function has correct signature."""
+        from Main import main
+    
+        # Verify main function exists
+        assert callable(main)
+    
+        # Verify it's properly typed
+        import inspect
+        sig = inspect.signature(main)
+>       assert sig.return_annotation == inspect.Parameter.empty
+E       AssertionError: assert typing.NoReturn == <class 'inspect._empty'>
+E        +  where typing.NoReturn = <Signature () -> NoReturn>.return_annotation
+E        +  and   <class 'inspect._empty'> = <class 'inspect.Parameter'>.empty
+E        +    where <class 'inspect.Parameter'> = <module 'inspect' from '/usr/lib/python3.10/inspect.py'>.Parameter
+
+tests/test_main.py:72: AssertionError
+_____________________________ test_main_execution ______________________________
+
+    def test_main_execution():
+        """Test that main can be executed without errors."""
+        # Patch pygame.quit to avoid actual exit
+        with patch('sys.exit') as mock_exit:
+            # We expect this to raise SystemExit due to our mock
+            try:
+                from Main import main
+                main()
+            except SystemExit:
+                pass  # Expected behavior
+    
+            # Verify that sys.exit was called
+>           mock_exit.assert_called_once()
+
+tests/test_main.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='140276578190336'>
+
+    def assert_called_once(self):
+        """assert that the mock was called only once.
+        """
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to have been called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exit' to have been called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:908: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_signature - AssertionError: ass...
+FAILED tests/test_main.py::test_main_execution - AssertionError: Expected 'ex...
+2 failed, 5 passed in 300.04s (0:05:00)
+[INFO] Reached TIMEOUT (300s). Treating as SUCCESS by policy.
+>>> Packaging Python project into zipapp
+>>> Python packaged artifact:
+/workspace/proj_20260510_231451/DTResults/artifacts/proj_20260510_231451.pyz
+>>> Running packaged artifact smoke check (5s)
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+[INFO] Packaged artifact ran for 5s and was stopped by timeout. Treating as successful startup.
+[INFO] Evaluation, packaging, and smoke run-check finished successfully.
+[INFO] Packaged artifacts are stored in: /workspace/proj_20260510_231451/DTResults/artifacts

@@ -1,0 +1,115 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....FFFF                                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_boundary_collision ____________________________
+
+    def test_boundary_collision():
+        """Test boundary collision detection."""
+        # Create snake at boundary
+        snake = Snake(initial_position=(0, 0))
+    
+        # Create collision detector with standard screen size
+        collision = Collision(screen_width=800, screen_height=600, segment_size=20)
+    
+        # Check collision - should be true (at left boundary)
+>       assert collision.check_boundary_collision(snake) == True
+E       assert False == True
+E        +  where False = <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7f1e7fd918d0>>(<python_snake_game.snake.Snake object at 0x7f1e7fd919c0>)
+E        +    where <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7f1e7fd918d0>> = <python_snake_game.collision.Collision object at 0x7f1e7fd918d0>.check_boundary_collision
+
+tests/test_main.py:104: AssertionError
+_____________________________ test_self_collision ______________________________
+
+    def test_self_collision():
+        """Test self-collision detection."""
+        snake = Snake(initial_position=(100, 100))
+    
+        # Add some segments to make a simple self-collision scenario
+        snake.segments.append((120, 100))
+        snake.segments.append((140, 100))
+        snake.segments.append((160, 100))
+    
+        # Move snake head to overlap with its body
+        snake.direction = "LEFT"
+        snake.move()
+    
+        # Check collision - should be true
+        collision = Collision()
+>       assert collision.check_self_collision(snake) == True
+E       assert False == True
+E        +  where False = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f1e7fdc7040>>(<python_snake_game.snake.Snake object at 0x7f1e7fdc7070>)
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f1e7fdc7040>> = <python_snake_game.collision.Collision object at 0x7f1e7fdc7040>.check_self_collision
+
+tests/test_main.py:126: AssertionError
+____________________________ test_game_state_update ____________________________
+
+    def test_game_state_update():
+        """Test that game state updates correctly when snake eats food."""
+        game = Game()
+    
+        # Set snake head at same position as food
+        game.snake.segments = [(100, 100)]
+        game.food.position = (100, 100)
+    
+        # Mock the randomize_position method to avoid randomness in test
+        with patch.object(game.food, 'randomize_position') as mock_randomize:
+            mock_randomize.return_value = None
+    
+            # Update game state
+            game._update_game_state()
+    
+            # Check that snake grew and score increased
+>           assert len(game.snake.segments) == 2  # Snake should have grown
+E           assert 1 == 2
+E            +  where 1 = len([(120, 100)])
+E            +    where [(120, 100)] = <python_snake_game.snake.Snake object at 0x7f1e7fd93e50>.segments
+E            +      where <python_snake_game.snake.Snake object at 0x7f1e7fd93e50> = <python_snake_game.game.Game object at 0x7f1e7fd93730>.snake
+
+tests/test_main.py:145: AssertionError
+________________________________ test_run_game _________________________________
+
+mock_pygame_quit = <MagicMock name='quit' id='139768970453504'>
+mock_clock = <MagicMock name='Clock' id='139768970900144'>
+mock_display_mode = <MagicMock name='set_mode' id='139768970886976'>
+mock_pygame_init = <MagicMock name='init' id='139768970879296'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.time.Clock')
+    @patch('pygame.quit')
+    def test_run_game(mock_pygame_quit, mock_clock, mock_display_mode, mock_pygame_init):
+        """Test that run_game method works without errors."""
+        # Setup mocks
+        mock_screen = MagicMock()
+        mock_display_mode.return_value = mock_screen
+        mock_clock_instance = MagicMock()
+        mock_clock.return_value = mock_clock_instance
+    
+        # Create game instance
+        game = Game()
+    
+        # Mock the event queue to return quit event immediately
+        with patch('pygame.event.get') as mock_get_events:
+>           mock_get_events.return_value = [MagicMock(type=pygame.QUIT)]
+E           NameError: name 'pygame' is not defined
+
+tests/test_main.py:167: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_boundary_collision - assert False == True
+FAILED tests/test_main.py::test_self_collision - assert False == True
+FAILED tests/test_main.py::test_game_state_update - assert 1 == 2
+FAILED tests/test_main.py::test_run_game - NameError: name 'pygame' is not de...
+4 failed, 4 passed in 0.13s

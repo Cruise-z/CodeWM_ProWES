@@ -1,0 +1,73 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_game_flow_integration __________________________
+
+    def test_game_flow_integration():
+        """Test integration of core components in a simple game flow."""
+        # Create game instance
+        game = Game()
+    
+        # Verify initial state
+        assert game.tank._x == 0.0
+        assert game.tank._y == 0.0
+        assert game.projectile is None
+    
+        # Simulate one frame of game execution
+        # Move the tank
+        game.tank.move()
+    
+        # Tank should have moved
+        assert game.tank._x == 1.0
+        assert game.tank._y == 1.0
+    
+        # Fire projectile
+        if game.tank.can_fire():
+            game.projectile = game.tank.fire()
+    
+        # Projectile should now exist
+        assert game.projectile is not None
+        assert game.projectile._x == 1.0  # Tank's position when firing
+        assert game.projectile._y == 1.0
+    
+        # Move projectile
+        game.projectile.move()
+    
+        # Projectile should have moved
+        assert game.projectile._x == 6.0  # Initial position + speed
+    
+        # Interact with environment (no-op in current implementation)
+        game.projectile.interact()
+    
+        # Check collision detection
+        collision_result = game.collision.detect(game.projectile, game.tank)
+    
+        # Should not collide yet (projectile at (6,1), tank at (1,1))
+        # Distance = sqrt((6-1)^2 + (1-1)^2) = sqrt(25) = 5
+        # Which is greater than threshold of 1.0
+        assert collision_result is False
+    
+        # Update game state (no collision means no score change)
+        game.state.update()
+    
+        # Score should remain 0 since no collision occurred
+>       assert game.state._score == 0
+E       assert 1 == 0
+E        +  where 1 = <tank_battle_game.state.State object at 0x7f3ffae4b580>._score
+E        +    where <tank_battle_game.state.State object at 0x7f3ffae4b580> = <tank_battle_game.game.Game object at 0x7f3ffae49ae0>.state
+
+tests/test_main.py:132: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_flow_integration - assert 1 == 0
+1 failed, 2 passed in 0.03s

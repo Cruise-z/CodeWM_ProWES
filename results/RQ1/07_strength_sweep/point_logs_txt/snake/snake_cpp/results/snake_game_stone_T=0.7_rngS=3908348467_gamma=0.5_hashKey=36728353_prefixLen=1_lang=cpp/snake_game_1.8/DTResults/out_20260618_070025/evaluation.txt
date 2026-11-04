@@ -1,0 +1,87 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_070025/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260618_070025/src/Map.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:25: error: ‘Position’ does not name a type
+   11 |     bool isInside(const Position& pos) const;
+      |                         ^~~~~~~~
+In file included from /workspace/proj_20260618_070025/include/Snake.h:5,
+                 from /workspace/proj_20260618_070025/include/Rules.h:4,
+                 from /workspace/proj_20260618_070025/src/Rules.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:25: error: ‘Position’ does not name a type
+   11 |     bool isInside(const Position& pos) const;
+      |                         ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_070025/include/Food.h:4,
+                 from /workspace/proj_20260618_070025/src/Food.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:25: error: ‘Position’ does not name a type
+   11 |     bool isInside(const Position& pos) const;
+      |                         ^~~~~~~~
+In file included from /workspace/proj_20260618_070025/include/Snake.h:5,
+                 from /workspace/proj_20260618_070025/src/Snake.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:25: error: ‘Position’ does not name a type
+   11 |     bool isInside(const Position& pos) const;
+      |                         ^~~~~~~~
+In file included from /workspace/proj_20260618_070025/include/Snake.h:5,
+                 from /workspace/proj_20260618_070025/include/Game.h:4,
+                 from /workspace/proj_20260618_070025/src/Game.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:25: error: ‘Position’ does not name a type
+   11 |     bool isInside(const Position& pos) const;
+      |                         ^~~~~~~~
+/workspace/proj_20260618_070025/src/Map.cpp:17:26: error: ‘Position’ does not name a type
+   17 | bool Map::isInside(const Position& pos) const {
+      |                          ^~~~~~~~
+/workspace/proj_20260618_070025/src/Map.cpp: In member function ‘bool Map::isInside(const int&) const’:
+/workspace/proj_20260618_070025/src/Map.cpp:18:17: error: request for member ‘x’ in ‘pos’, which is of non-class type ‘const int’
+   18 |     return (pos.x >= 0 && pos.x < width_ && pos.y >= 0 && pos.y < height_);
+      |                 ^
+/workspace/proj_20260618_070025/src/Map.cpp:18:31: error: request for member ‘x’ in ‘pos’, which is of non-class type ‘const int’
+   18 |     return (pos.x >= 0 && pos.x < width_ && pos.y >= 0 && pos.y < height_);
+      |                               ^
+/workspace/proj_20260618_070025/src/Map.cpp:18:49: error: request for member ‘y’ in ‘pos’, which is of non-class type ‘const int’
+   18 |     return (pos.x >= 0 && pos.x < width_ && pos.y >= 0 && pos.y < height_);
+      |                                                 ^
+/workspace/proj_20260618_070025/src/Map.cpp:18:63: error: request for member ‘y’ in ‘pos’, which is of non-class type ‘const int’
+   18 |     return (pos.x >= 0 && pos.x < width_ && pos.y >= 0 && pos.y < height_);
+      |                                                               ^
+/workspace/proj_20260618_070025/src/Snake.cpp: In member function ‘bool Snake::checkCollision(const Map&) const’:
+/workspace/proj_20260618_070025/src/Snake.cpp:76:26: error: cannot convert ‘Position’ to ‘const int&’
+   76 |     return !map.isInside(head);
+      |                          ^~~~
+      |                          |
+      |                          Position
+In file included from /workspace/proj_20260618_070025/include/Snake.h:5,
+                 from /workspace/proj_20260618_070025/src/Snake.cpp:1:
+/workspace/proj_20260618_070025/include/Map.h:11:35: note:   initializing argument 1 of ‘bool Map::isInside(const int&) const’
+   11 |     bool isInside(const Position& pos) const;
+      |                   ~~~~~~~~~~~~~~~~^~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

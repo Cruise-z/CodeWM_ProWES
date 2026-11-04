@@ -1,0 +1,80 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.......FF..                                                              [100%]
+=================================== FAILURES ===================================
+___________________ test_projectile_activation_and_movement ____________________
+
+    def test_projectile_activation_and_movement():
+        """Test that the Projectile can be activated and moved."""
+        projectile = Projectile()
+    
+        # Initially inactive
+        assert projectile.is_active() is False
+    
+        # Activate projectile
+        projectile.activate((10.0, 10.0), 90.0)
+        assert projectile.is_active() is True
+    
+        # Get initial position
+        initial_pos = projectile.get_position()
+    
+        # Move projectile
+        projectile.move()
+    
+        # Should have moved right (90 degrees)
+        expected_x = initial_pos[0] + 10.0  # speed = 10.0
+        expected_y = initial_pos[1]  # no change in y
+    
+>       assert projectile.get_position()[0] == expected_x
+E       assert 10.0 == 20.0
+
+tests/test_main.py:108: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test that collision detection works correctly."""
+        tank = Tank(position=(0.0, 0.0))
+        projectile = Projectile(position=(10.0, 0.0))  # 10 units away
+    
+        collision = Collision()
+    
+        # No collision since distance is 10 units, threshold is 225 (15^2)
+>       result = collision.detect(tank, projectile)
+
+tests/test_main.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7f582e2fb4f0>
+tank = <tank_battle_game.tank.Tank object at 0x7f582e2fb700>
+projectile = <tank_battle_game.projectile.Projectile object at 0x7f582e2fb5b0>
+
+    def detect(self, tank: Tank, projectile: Projectile) -> Optional[Tuple[float, float]]:
+        """
+        Detect collision between tank and projectile.
+    
+        Args:
+            tank: The tank object to check collision with
+            projectile: The projectile object to check collision with
+    
+        Returns:
+            A tuple containing (x, y) coordinates of the collision point,
+            or None if no collision occurred
+        """
+        # Get tank and projectile positions
+>       tank_x, tank_y = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:38: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_projectile_activation_and_movement - assert 1...
+FAILED tests/test_main.py::test_collision_detection - AttributeError: 'Tank' ...
+2 failed, 9 passed in 0.05s

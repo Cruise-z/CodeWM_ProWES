@@ -1,0 +1,45 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260517_004633/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+/workspace/proj_20260517_004633/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260517_004633/src/Game.cpp:12:12: error: cannot bind non-const lvalue reference of type ‘Ball&’ to an rvalue of type ‘Ball’
+   12 |     : ball(Ball()),
+      |            ^~~~~~
+/workspace/proj_20260517_004633/src/Game.cpp:13:14: error: cannot bind non-const lvalue reference of type ‘Paddle&’ to an rvalue of type ‘Paddle’
+   13 |       paddle(Paddle()),
+      |              ^~~~~~~~
+/workspace/proj_20260517_004633/src/Game.cpp:14:13: error: cannot bind non-const lvalue reference of type ‘Brick&’ to an rvalue of type ‘Brick’
+   14 |       brick(Brick()),
+      |             ^~~~~~~
+/workspace/proj_20260517_004633/src/Game.cpp:15:17: error: cannot bind non-const lvalue reference of type ‘Collision&’ to an rvalue of type ‘Collision’
+   15 |       collision(Collision()),
+      |                 ^~~~~~~~~~~
+/workspace/proj_20260517_004633/src/Game.cpp:16:13: error: cannot bind non-const lvalue reference of type ‘Score&’ to an rvalue of type ‘Score’
+   16 |       score(Score()) {}
+      |             ^~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

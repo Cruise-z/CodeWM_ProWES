@@ -1,0 +1,78 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+________________________________ test_game_run _________________________________
+
+    def test_game_run():
+        """Test that the Game class can run without errors."""
+        game = Game()
+    
+        # This test just ensures the run method doesn't raise exceptions
+        # It doesn't verify actual game behavior since that would require
+        # more complex mocking/stubbing
+        try:
+>           game.run()
+
+tests/test_main.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7fd66ec162c0>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method orchestrates the game flow by calling the appropriate
+        methods on each component in the correct sequence.
+        """
+        # Move the tank
+        self._tank.move()
+    
+        # Fire projectile from tank
+        self._tank.fire()
+    
+        # Move the projectile
+        self._projectile.move()
+    
+        # Interact with environment
+        self._projectile.interact()
+    
+        # Detect collisions
+>       self._collision.detect()
+E       TypeError: Collision.detect() missing 2 required positional arguments: 'tank_position' and 'projectile_position'
+
+tank_battle_game/game.py:49: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run():
+        """Test that the Game class can run without errors."""
+        game = Game()
+    
+        # This test just ensures the run method doesn't raise exceptions
+        # It doesn't verify actual game behavior since that would require
+        # more complex mocking/stubbing
+        try:
+            game.run()
+            assert True  # If we reach here, no exception was raised
+        except Exception:
+>           pytest.fail("Game.run() raised an exception")
+E           Failed: Game.run() raised an exception
+
+tests/test_main.py:137: Failed
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run - Failed: Game.run() raised an excep...
+1 failed, 8 passed in 0.05s

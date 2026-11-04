@@ -1,0 +1,147 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.FF....                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_function_runs ____________________________
+
+    def test_main_function_runs():
+        """Test that the main function runs without error."""
+        try:
+            from Main import main
+>           result = main()
+
+tests/test_main.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:13: in main
+    game.run()
+brick_breaker/game.py:88: in run
+    if check_collision(self.ball, self.paddle):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ball = <brick_breaker.ball.Ball object at 0x7f13e2cc8d30>
+paddle = <brick_breaker.paddle.Paddle object at 0x7f13e2cc98a0>
+
+    def check_collision(ball: Ball, paddle: Paddle) -> bool:
+        """Check if the ball collides with the paddle.
+    
+        Args:
+            ball (Ball): The ball object.
+            paddle (Paddle): The paddle object.
+    
+        Returns:
+            bool: True if the ball collides with the paddle, False otherwise.
+        """
+        # Create rectangles for collision detection
+        ball_rect = type('Rect', (), {
+            'x': ball.x - ball.radius,
+            'y': ball.y - ball.radius,
+            'width': ball.radius * 2,
+            'height': ball.radius * 2,
+            'colliderect': lambda other: (
+                ball.x - ball.radius < other.x + other.width and
+                ball.x + ball.radius > other.x and
+                ball.y - ball.radius < other.y + other.height and
+                ball.y + ball.radius > other.y
+            )
+        })()
+    
+        paddle_rect = type('Rect', (), {
+            'x': paddle.x,
+            'y': paddle.y,
+            'width': paddle.width,
+            'height': paddle.height,
+            'colliderect': lambda other: (
+                paddle.x < other.x + other.width and
+                paddle.x + paddle.width > other.x and
+                paddle.y < other.y + other.height and
+                paddle.y + paddle.height > other.y
+            )
+        })()
+    
+>       return ball_rect.colliderect(paddle_rect)
+E       TypeError: check_collision.<locals>.<lambda>() takes 1 positional argument but 2 were given
+
+brick_breaker/collision.py:46: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_main_function_runs():
+        """Test that the main function runs without error."""
+        try:
+            from Main import main
+            result = main()
+            assert result == "Game finished successfully"
+        except Exception as e:
+>           pytest.fail(f"Main function failed: {e}")
+E           NameError: name 'pytest' is not defined
+
+tests/test_main.py:25: NameError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        from brick_breaker.collision import check_collision
+    
+        # Test ball collides with paddle
+        ball_rect = Mock()
+        ball_rect.colliderect.return_value = True
+    
+        paddle_rect = Mock()
+    
+>       result = check_collision(ball_rect, paddle_rect)
+
+tests/test_main.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ball = <Mock id='139723347501280'>, paddle = <Mock id='139723347501568'>
+
+    def check_collision(ball: Ball, paddle: Paddle) -> bool:
+        """Check if the ball collides with the paddle.
+    
+        Args:
+            ball (Ball): The ball object.
+            paddle (Paddle): The paddle object.
+    
+        Returns:
+            bool: True if the ball collides with the paddle, False otherwise.
+        """
+        # Create rectangles for collision detection
+        ball_rect = type('Rect', (), {
+>           'x': ball.x - ball.radius,
+            'y': ball.y - ball.radius,
+            'width': ball.radius * 2,
+            'height': ball.radius * 2,
+            'colliderect': lambda other: (
+                ball.x - ball.radius < other.x + other.width and
+                ball.x + ball.radius > other.x and
+                ball.y - ball.radius < other.y + other.height and
+                ball.y + ball.radius > other.y
+            )
+        })()
+E       TypeError: unsupported operand type(s) for -: 'Mock' and 'Mock'
+
+brick_breaker/collision.py:21: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_runs - NameError: name 'pytest'...
+FAILED tests/test_main.py::test_collision_detection - TypeError: unsupported ...
+2 failed, 5 passed in 0.46s

@@ -1,0 +1,54 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260516_235147/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+/workspace/proj_20260516_235147/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260516_235147/src/Game.cpp:10:35: error: cannot convert ‘std::_MakeUniq<Ball>::__single_object’ {aka ‘std::unique_ptr<Ball, std::default_delete<Ball> >’} to ‘Ball*’ in initialization
+   10 |     : ball_(std::make_unique<Ball>(100.0f, 100.0f, 5.0f, 5.0f)),
+      |             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                   |
+      |                                   std::_MakeUniq<Ball>::__single_object {aka std::unique_ptr<Ball, std::default_delete<Ball> >}
+/workspace/proj_20260516_235147/src/Game.cpp:11:39: error: cannot convert ‘std::_MakeUniq<Paddle>::__single_object’ {aka ‘std::unique_ptr<Paddle, std::default_delete<Paddle> >’} to ‘Paddle*’ in initialization
+   11 |       paddle_(std::make_unique<Paddle>(100.0f, 200.0f, 100.0f, 20.0f)),
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       |
+      |                                       std::_MakeUniq<Paddle>::__single_object {aka std::unique_ptr<Paddle, std::default_delete<Paddle> >}
+/workspace/proj_20260516_235147/src/Game.cpp:12:37: error: cannot convert ‘std::_MakeUniq<Brick>::__single_object’ {aka ‘std::unique_ptr<Brick, std::default_delete<Brick> >’} to ‘Brick*’ in initialization
+   12 |       brick_(std::make_unique<Brick>(150.0f, 150.0f, 50.0f, 20.0f)),
+      |              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                     |
+      |                                     std::_MakeUniq<Brick>::__single_object {aka std::unique_ptr<Brick, std::default_delete<Brick> >}
+/workspace/proj_20260516_235147/src/Game.cpp:13:45: error: cannot convert ‘std::_MakeUniq<Collision>::__single_object’ {aka ‘std::unique_ptr<Collision, std::default_delete<Collision> >’} to ‘Collision*’ in initialization
+   13 |       collision_(std::make_unique<Collision>()),
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+      |                                             |
+      |                                             std::_MakeUniq<Collision>::__single_object {aka std::unique_ptr<Collision, std::default_delete<Collision> >}
+/workspace/proj_20260516_235147/src/Game.cpp:14:37: error: cannot convert ‘std::_MakeUniq<Score>::__single_object’ {aka ‘std::unique_ptr<Score, std::default_delete<Score> >’} to ‘Score*’ in initialization
+   14 |       score_(std::make_unique<Score>()) {}
+      |              ~~~~~~~~~~~~~~~~~~~~~~~^~
+      |                                     |
+      |                                     std::_MakeUniq<Score>::__single_object {aka std::unique_ptr<Score, std::default_delete<Score> >}
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

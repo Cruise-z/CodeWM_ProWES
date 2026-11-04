@@ -1,0 +1,90 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260513_195004/build
+>>> Building C++ project
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Game.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Collision.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Paddle.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Ball.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Brick.cpp.o
+/workspace/proj_20260513_195004/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260513_195004/src/Collision.cpp:25:13: error: ‘constexpr const int Paddle::kDefaultWidth’ is private within this context
+   25 |     Paddle::kDefaultWidth, Paddle::kDefaultHeight
+      |             ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260513_195004/include/Collision.h:22,
+                 from /workspace/proj_20260513_195004/src/Collision.cpp:17:
+/workspace/proj_20260513_195004/include/Paddle.h:66:24: note: declared private here
+   66 |   static constexpr int kDefaultWidth = 60;  ///< Default width of the paddle
+      |                        ^~~~~~~~~~~~~
+/workspace/proj_20260513_195004/src/Collision.cpp:25:36: error: ‘constexpr const int Paddle::kDefaultHeight’ is private within this context
+   25 |     Paddle::kDefaultWidth, Paddle::kDefaultHeight
+      |                                    ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260513_195004/include/Collision.h:22,
+                 from /workspace/proj_20260513_195004/src/Collision.cpp:17:
+/workspace/proj_20260513_195004/include/Paddle.h:67:24: note: declared private here
+   67 |   static constexpr int kDefaultHeight = 10; ///< Default height of the paddle
+      |                        ^~~~~~~~~~~~~~
+/workspace/proj_20260513_195004/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Brick&) const’:
+/workspace/proj_20260513_195004/src/Collision.cpp:33:12: error: ‘constexpr const int Brick::kDefaultWidth’ is private within this context
+   33 |     Brick::kDefaultWidth, Brick::kDefaultHeight
+      |            ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260513_195004/include/Collision.h:23,
+                 from /workspace/proj_20260513_195004/src/Collision.cpp:17:
+/workspace/proj_20260513_195004/include/Brick.h:67:24: note: declared private here
+   67 |   static constexpr int kDefaultWidth = 50;  ///< Default width of the brick
+      |                        ^~~~~~~~~~~~~
+/workspace/proj_20260513_195004/src/Collision.cpp:33:34: error: ‘constexpr const int Brick::kDefaultHeight’ is private within this context
+   33 |     Brick::kDefaultWidth, Brick::kDefaultHeight
+      |                                  ^~~~~~~~~~~~~~
+In file included from /workspace/proj_20260513_195004/include/Collision.h:23,
+                 from /workspace/proj_20260513_195004/src/Collision.cpp:17:
+/workspace/proj_20260513_195004/include/Brick.h:68:24: note: declared private here
+   68 |   static constexpr int kDefaultHeight = 20; ///< Default height of the brick
+      |                        ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:132: CMakeFiles/pong_lib.dir/src/Collision.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260513_195004/src/Ball.cpp:45:5: error: no declaration matches ‘int Ball::getVelocityX() const’
+   45 | int Ball::getVelocityX() const {
+      |     ^~~~
+/workspace/proj_20260513_195004/src/Ball.cpp:45:5: note: no functions named ‘int Ball::getVelocityX() const’
+In file included from /workspace/proj_20260513_195004/src/Ball.cpp:17:
+/workspace/proj_20260513_195004/include/Ball.h:25:7: note: ‘class Ball’ defined here
+   25 | class Ball {
+      |       ^~~~
+/workspace/proj_20260513_195004/src/Ball.cpp:49:5: error: no declaration matches ‘int Ball::getVelocityY() const’
+   49 | int Ball::getVelocityY() const {
+      |     ^~~~
+/workspace/proj_20260513_195004/src/Ball.cpp:49:5: note: no functions named ‘int Ball::getVelocityY() const’
+In file included from /workspace/proj_20260513_195004/src/Ball.cpp:17:
+/workspace/proj_20260513_195004/include/Ball.h:25:7: note: ‘class Ball’ defined here
+   25 | class Ball {
+      |       ^~~~
+/workspace/proj_20260513_195004/src/Game.cpp: In member function ‘std::string Game::run()’:
+/workspace/proj_20260513_195004/src/Game.cpp:39:31: error: ‘class Ball’ has no member named ‘getVelocityX’; did you mean ‘setVelocity’?
+   39 |       ball_.setVelocity(ball_.getVelocityX(), -ball_.getVelocityY());
+      |                               ^~~~~~~~~~~~
+      |                               setVelocity
+/workspace/proj_20260513_195004/src/Game.cpp:39:54: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+   39 |       ball_.setVelocity(ball_.getVelocityX(), -ball_.getVelocityY());
+      |                                                      ^~~~~~~~~~~~
+      |                                                      setVelocity
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:90: CMakeFiles/pong_lib.dir/src/Ball.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/pong_lib.dir/build.make:76: CMakeFiles/pong_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

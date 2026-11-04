@@ -1,0 +1,123 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_121423/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260618_121423/src/Map.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:31: error: ‘Position’ does not name a type
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                               ^~~~~~~~
+In file included from /workspace/proj_20260618_121423/include/Food.h:4,
+                 from /workspace/proj_20260618_121423/src/Food.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:31: error: ‘Position’ does not name a type
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                               ^~~~~~~~
+In file included from /workspace/proj_20260618_121423/src/Food.cpp:1:
+/workspace/proj_20260618_121423/include/Food.h:9:25: error: ‘Position’ does not name a type
+    9 |     explicit Food(const Position& position);
+      |                         ^~~~~~~~
+/workspace/proj_20260618_121423/include/Food.h:18:5: error: ‘Position’ does not name a type
+   18 |     Position getPosition() const;
+      |     ^~~~~~~~
+/workspace/proj_20260618_121423/include/Food.h:25:5: error: ‘Position’ does not name a type
+   25 |     Position position_;
+      |     ^~~~~~~~
+In file included from /workspace/proj_20260618_121423/include/Snake.h:5,
+                 from /workspace/proj_20260618_121423/include/Rules.h:4,
+                 from /workspace/proj_20260618_121423/src/Rules.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:31: error: ‘Position’ does not name a type
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                               ^~~~~~~~
+In file included from /workspace/proj_20260618_121423/include/Snake.h:5,
+                 from /workspace/proj_20260618_121423/src/Snake.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:31: error: ‘Position’ does not name a type
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                               ^~~~~~~~
+In file included from /workspace/proj_20260618_121423/include/Snake.h:5,
+                 from /workspace/proj_20260618_121423/include/Game.h:5,
+                 from /workspace/proj_20260618_121423/src/Game.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:31: error: ‘Position’ does not name a type
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                               ^~~~~~~~
+/workspace/proj_20260618_121423/src/Rules.cpp: In member function ‘bool Rules::checkBoundaryCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260618_121423/src/Rules.cpp:6:32: error: cannot convert ‘Position’ to ‘const int&’
+    6 |     return !map.isWithinBounds(head);
+      |                                ^~~~
+      |                                |
+      |                                Position
+In file included from /workspace/proj_20260618_121423/include/Snake.h:5,
+                 from /workspace/proj_20260618_121423/include/Rules.h:4,
+                 from /workspace/proj_20260618_121423/src/Rules.cpp:1:
+/workspace/proj_20260618_121423/include/Map.h:16:41: note:   initializing argument 1 of ‘bool Map::isWithinBounds(const int&) const’
+   16 |     bool isWithinBounds(const Position& position) const;
+      |                         ~~~~~~~~~~~~~~~~^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260618_121423/src/Food.cpp:4:18: error: ‘Position’ does not name a type
+    4 | Food::Food(const Position& position)
+      |                  ^~~~~~~~
+/workspace/proj_20260618_121423/src/Food.cpp: In constructor ‘Food::Food(const int&)’:
+/workspace/proj_20260618_121423/src/Food.cpp:5:7: error: class ‘Food’ does not have any field named ‘position_’
+    5 |     : position_(position), active_(true) {}
+      |       ^~~~~~~~~
+/workspace/proj_20260618_121423/src/Food.cpp: In member function ‘void Food::generate(const Map&)’:
+/workspace/proj_20260618_121423/src/Food.cpp:17:5: error: ‘position_’ was not declared in this scope
+   17 |     position_ = {x_dist(gen), y_dist(gen)};
+      |     ^~~~~~~~~
+/workspace/proj_20260618_121423/src/Food.cpp: At global scope:
+/workspace/proj_20260618_121423/src/Food.cpp:28:1: error: ‘Position’ does not name a type
+   28 | Position Food::getPosition() const {
+      | ^~~~~~~~
+/workspace/proj_20260618_121423/src/Map.cpp:17:32: error: ‘Position’ does not name a type
+   17 | bool Map::isWithinBounds(const Position& position) const {
+      |                                ^~~~~~~~
+/workspace/proj_20260618_121423/src/Map.cpp: In member function ‘bool Map::isWithinBounds(const int&) const’:
+/workspace/proj_20260618_121423/src/Map.cpp:18:21: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   18 |     return position.x >= 0 && position.x < width_ &&
+      |                     ^
+/workspace/proj_20260618_121423/src/Map.cpp:18:40: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   18 |     return position.x >= 0 && position.x < width_ &&
+      |                                        ^
+/workspace/proj_20260618_121423/src/Map.cpp:19:21: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   19 |            position.y >= 0 && position.y < height_;
+      |                     ^
+/workspace/proj_20260618_121423/src/Map.cpp:19:40: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   19 |            position.y >= 0 && position.y < height_;
+      |                                        ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+/workspace/proj_20260618_121423/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_121423/src/Game.cpp:28:16: error: ‘class Snake’ has no member named ‘draw’
+   28 |         snake_.draw();
+      |                ^~~~
+/workspace/proj_20260618_121423/src/Game.cpp:29:15: error: ‘class Food’ has no member named ‘draw’
+   29 |         food_.draw();
+      |               ^~~~
+/workspace/proj_20260618_121423/src/Game.cpp:23:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   23 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

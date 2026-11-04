@@ -1,0 +1,76 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260716_084415/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/flappybird_core.dir/src/Pipe.cpp.o
+[ 22%] Building CXX object CMakeFiles/flappybird_core.dir/src/Game.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_core.dir/src/Bird.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_core.dir/src/Score.cpp.o
+/workspace/proj_20260716_084415/src/Game.cpp: In constructor ‘Game::Game(Bird&, Pipe&, Score&)’:
+/workspace/proj_20260716_084415/src/Game.cpp:9:7: error: class ‘Game’ does not have any field named ‘bird_’
+    9 |     : bird_(b), pipe_(p), score_(s) {}
+      |       ^~~~~
+/workspace/proj_20260716_084415/src/Game.cpp:9:17: error: class ‘Game’ does not have any field named ‘pipe_’
+    9 |     : bird_(b), pipe_(p), score_(s) {}
+      |                 ^~~~~
+/workspace/proj_20260716_084415/src/Game.cpp:9:27: error: class ‘Game’ does not have any field named ‘score_’
+    9 |     : bird_(b), pipe_(p), score_(s) {}
+      |                           ^~~~~~
+/workspace/proj_20260716_084415/src/Game.cpp:8:1: error: uninitialized reference member in ‘class Bird&’ [-fpermissive]
+    8 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260716_084415/src/Game.cpp:1:
+/workspace/proj_20260716_084415/include/Game.h:10:11: note: ‘Bird& Game::bird’ should be initialized
+   10 |     Bird& bird;
+      |           ^~~~
+/workspace/proj_20260716_084415/src/Game.cpp:8:1: error: uninitialized reference member in ‘class Pipe&’ [-fpermissive]
+    8 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260716_084415/src/Game.cpp:1:
+/workspace/proj_20260716_084415/include/Game.h:11:11: note: ‘Pipe& Game::pipe’ should be initialized
+   11 |     Pipe& pipe;
+      |           ^~~~
+/workspace/proj_20260716_084415/src/Game.cpp:8:1: error: uninitialized reference member in ‘class Score&’ [-fpermissive]
+    8 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260716_084415/src/Game.cpp:1:
+/workspace/proj_20260716_084415/include/Game.h:12:12: note: ‘Score& Game::score’ should be initialized
+   12 |     Score& score;
+      |            ^~~~~
+/workspace/proj_20260716_084415/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260716_084415/src/Game.cpp:19:9: error: ‘bird_’ was not declared in this scope; did you mean ‘bird’?
+   19 |         bird_.fall();
+      |         ^~~~~
+      |         bird
+/workspace/proj_20260716_084415/src/Game.cpp:22:9: error: ‘pipe_’ was not declared in this scope; did you mean ‘pipe’?
+   22 |         pipe_.move();
+      |         ^~~~~
+      |         pipe
+/workspace/proj_20260716_084415/src/Game.cpp:25:9: error: ‘score_’ was not declared in this scope; did you mean ‘score’?
+   25 |         score_.update();
+      |         ^~~~~~
+      |         score
+/workspace/proj_20260716_084415/src/Game.cpp:54:48: error: ‘score_’ was not declared in this scope; did you mean ‘score’?
+   54 |     std::cout << "Game Over! Final Score: " << score_.getValue() << std::endl;
+      |                                                ^~~~~~
+      |                                                score
+gmake[2]: *** [CMakeFiles/flappybird_core.dir/build.make:118: CMakeFiles/flappybird_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

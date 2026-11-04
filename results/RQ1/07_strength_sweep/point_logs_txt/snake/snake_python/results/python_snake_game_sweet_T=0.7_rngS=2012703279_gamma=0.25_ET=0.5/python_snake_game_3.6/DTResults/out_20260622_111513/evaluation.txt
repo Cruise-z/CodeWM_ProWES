@@ -1,0 +1,60 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+______________________________ test_main_function ______________________________
+
+    def test_main_function():
+        """Test the main function from Main.py."""
+        # This test verifies that the main function exists and can be called
+        # Import the main function from the Main module
+        from Main import main
+    
+        # Call main function (should return immediately due to mocking)
+        with patch('sys.exit') as mock_exit:
+            result = main()
+            # Should return a string
+            assert isinstance(result, str)
+            # Should not crash
+            assert "Error occurred during game execution" not in result
+            # Exit should be called with 0 (success)
+>           mock_exit.assert_called_with(0)
+
+tests/test_main.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='139965694310576'>, args = (0,), kwargs = {}
+expected = 'exit(0)', actual = 'not called.'
+error_message = 'expected call not found.\nExpected: exit(0)\nActual: not called.'
+
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+    
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\nActual: %s'
+                    % (expected, actual))
+>           raise AssertionError(error_message)
+E           AssertionError: expected call not found.
+E           Expected: exit(0)
+E           Actual: not called.
+
+/usr/lib/python3.10/unittest/mock.py:920: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function - AssertionError: expected call...
+1 failed, 4 passed in 0.08s

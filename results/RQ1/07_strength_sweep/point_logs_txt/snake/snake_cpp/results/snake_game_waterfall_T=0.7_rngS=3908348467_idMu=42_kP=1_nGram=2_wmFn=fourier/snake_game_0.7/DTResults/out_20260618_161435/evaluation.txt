@@ -1,0 +1,56 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_161435/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260618_161435/src/Map.cpp:17:
+/workspace/proj_20260618_161435/include/Map.h:48:23: error: ‘Position’ has not been declared
+   48 |   bool IsWithinBounds(Position position) const;
+      |                       ^~~~~~~~
+/workspace/proj_20260618_161435/src/Map.cpp:38:6: error: ‘bool Map::IsWithinBounds’ is not a static data member of ‘class Map’
+   38 | bool Map::IsWithinBounds(Position position) const {
+      |      ^~~
+/workspace/proj_20260618_161435/src/Map.cpp:38:26: error: ‘Position’ was not declared in this scope
+   38 | bool Map::IsWithinBounds(Position position) const {
+      |                          ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_161435/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260618_161435/src/Rules.cpp:35:32: error: ‘const class Snake’ has no member named ‘GetSegments’
+   35 |   for (size_t i = 1; i < snake.GetSegments().size(); ++i) {
+      |                                ^~~~~~~~~~~
+/workspace/proj_20260618_161435/src/Rules.cpp:36:15: error: ‘const class Snake’ has no member named ‘GetSegments’
+   36 |     if (snake.GetSegments()[i] == head) {
+      |               ^~~~~~~~~~~
+/workspace/proj_20260618_161435/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260618_161435/src/Game.cpp:54:10: error: ‘std::this_thread’ has not been declared
+   54 |     std::this_thread::sleep_for(std::chrono::milliseconds(500));
+      |          ^~~~~~~~~~~
+/workspace/proj_20260618_161435/src/Game.cpp:54:38: error: ‘std::chrono’ has not been declared
+   54 |     std::this_thread::sleep_for(std::chrono::milliseconds(500));
+      |                                      ^~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

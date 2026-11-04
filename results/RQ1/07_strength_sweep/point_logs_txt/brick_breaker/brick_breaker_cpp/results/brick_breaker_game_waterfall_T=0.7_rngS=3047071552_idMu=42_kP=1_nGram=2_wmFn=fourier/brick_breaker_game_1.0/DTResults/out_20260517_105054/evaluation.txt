@@ -1,0 +1,69 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260517_105054/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+/workspace/proj_20260517_105054/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260517_105054/src/Game.cpp:41:9: error: ‘usleep’ was not declared in this scope
+   41 |         usleep(16000); // ~60 FPS
+      |         ^~~~~~
+/workspace/proj_20260517_105054/src/Game.cpp: In member function ‘void Game::check_collisions()’:
+/workspace/proj_20260517_105054/src/Game.cpp:87:41: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+   87 |         float current_velocity_y = ball.getVelocityY();
+      |                                         ^~~~~~~~~~~~
+      |                                         setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:88:31: error: ‘class Ball’ has no member named ‘getVelocityX’; did you mean ‘setVelocity’?
+   88 |         ball.setVelocity(ball.getVelocityX(), -current_velocity_y);
+      |                               ^~~~~~~~~~~~
+      |                               setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:94:44: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+   94 |         ball.setVelocity(diff * 0.1f, ball.getVelocityY());
+      |                                            ^~~~~~~~~~~~
+      |                                            setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:105:45: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+  105 |             float current_velocity_y = ball.getVelocityY();
+      |                                             ^~~~~~~~~~~~
+      |                                             setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:106:35: error: ‘class Ball’ has no member named ‘getVelocityX’; did you mean ‘setVelocity’?
+  106 |             ball.setVelocity(ball.getVelocityX(), -current_velocity_y);
+      |                                   ^~~~~~~~~~~~
+      |                                   setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:117:41: error: ‘class Ball’ has no member named ‘getVelocityX’; did you mean ‘setVelocity’?
+  117 |         float current_velocity_x = ball.getVelocityX();
+      |                                         ^~~~~~~~~~~~
+      |                                         setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:118:52: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+  118 |         ball.setVelocity(-current_velocity_x, ball.getVelocityY());
+      |                                                    ^~~~~~~~~~~~
+      |                                                    setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:123:41: error: ‘class Ball’ has no member named ‘getVelocityY’; did you mean ‘setVelocity’?
+  123 |         float current_velocity_y = ball.getVelocityY();
+      |                                         ^~~~~~~~~~~~
+      |                                         setVelocity
+/workspace/proj_20260517_105054/src/Game.cpp:124:31: error: ‘class Ball’ has no member named ‘getVelocityX’; did you mean ‘setVelocity’?
+  124 |         ball.setVelocity(ball.getVelocityX(), -current_velocity_y);
+      |                               ^~~~~~~~~~~~
+      |                               setVelocity
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,59 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        # Create game with small grid for easy testing
+        game = Game(10, 10)
+    
+        # Test collision with food (should be false initially)
+        assert not game._collision.check_collision(game._snake, game._food)
+    
+        # Test self collision (should be false initially)
+        assert not game._collision.check_self_collision(game._snake)
+    
+        # Test boundary collision (should be false initially)
+>       assert not game._collision.check_boundary_collision(game._snake)
+E       assert not True
+E        +  where True = <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7fd86c101c00>>(<python_snake_game.snake.Snake object at 0x7fd86c1019f0>)
+E        +    where <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7fd86c101c00>> = <python_snake_game.collision.Collision object at 0x7fd86c101c00>.check_boundary_collision
+E        +      where <python_snake_game.collision.Collision object at 0x7fd86c101c00> = <python_snake_game.game.Game object at 0x7fd86c101b10>._collision
+E        +    and   <python_snake_game.snake.Snake object at 0x7fd86c1019f0> = <python_snake_game.game.Game object at 0x7fd86c101b10>._snake
+
+tests/test_main.py:92: AssertionError
+__________________________ test_game_over_conditions ___________________________
+
+    def test_game_over_conditions():
+        """Test that game over conditions are detected correctly."""
+        game = Game(10, 10)
+    
+        # Test boundary collision
+        game._snake._segments = [(0, 5)]  # Head at boundary
+>       assert game._collision.check_game_over(game._snake, game._food)
+E       assert False
+E        +  where False = <bound method Collision.check_game_over of <python_snake_game.collision.Collision object at 0x7fd86c13ffd0>>(<python_snake_game.snake.Snake object at 0x7fd86def3820>, <python_snake_game.food.Food object at 0x7fd86def09a0>)
+E        +    where <bound method Collision.check_game_over of <python_snake_game.collision.Collision object at 0x7fd86c13ffd0>> = <python_snake_game.collision.Collision object at 0x7fd86c13ffd0>.check_game_over
+E        +      where <python_snake_game.collision.Collision object at 0x7fd86c13ffd0> = <python_snake_game.game.Game object at 0x7fd86def32b0>._collision
+E        +    and   <python_snake_game.snake.Snake object at 0x7fd86def3820> = <python_snake_game.game.Game object at 0x7fd86def32b0>._snake
+E        +    and   <python_snake_game.food.Food object at 0x7fd86def09a0> = <python_snake_game.game.Game object at 0x7fd86def32b0>._food
+
+tests/test_main.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert not True
+FAILED tests/test_main.py::test_game_over_conditions - assert False
+2 failed, 5 passed in 0.11s

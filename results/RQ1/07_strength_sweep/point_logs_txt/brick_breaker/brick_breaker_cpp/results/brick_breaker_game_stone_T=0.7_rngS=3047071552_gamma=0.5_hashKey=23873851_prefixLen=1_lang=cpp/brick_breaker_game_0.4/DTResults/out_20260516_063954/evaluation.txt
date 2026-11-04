@@ -1,0 +1,126 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260516_063954/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+/workspace/proj_20260516_063954/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260516_063954/src/Collision.cpp:18:42: error: ‘const float Ball::kRadius’ is private within this context
+   18 |     float ball_left = ball.getX() - ball.kRadius;
+      |                                          ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:19:43: error: ‘const float Ball::kRadius’ is private within this context
+   19 |     float ball_right = ball.getX() + ball.kRadius;
+      |                                           ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:20:41: error: ‘const float Ball::kRadius’ is private within this context
+   20 |     float ball_top = ball.getY() - ball.kRadius;
+      |                                         ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:21:44: error: ‘const float Ball::kRadius’ is private within this context
+   21 |     float ball_bottom = ball.getY() + ball.kRadius;
+      |                                            ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Brick&) const’:
+/workspace/proj_20260516_063954/src/Collision.cpp:38:42: error: ‘const float Ball::kRadius’ is private within this context
+   38 |     float ball_left = ball.getX() - ball.kRadius;
+      |                                          ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:39:43: error: ‘const float Ball::kRadius’ is private within this context
+   39 |     float ball_right = ball.getX() + ball.kRadius;
+      |                                           ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:40:41: error: ‘const float Ball::kRadius’ is private within this context
+   40 |     float ball_top = ball.getY() - ball.kRadius;
+      |                                         ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:41:44: error: ‘const float Ball::kRadius’ is private within this context
+   41 |     float ball_bottom = ball.getY() + ball.kRadius;
+      |                                            ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp: In member function ‘bool Collision::detectWallCollision(const Ball&) const’:
+/workspace/proj_20260516_063954/src/Collision.cpp:58:28: error: ‘const float Ball::kRadius’ is private within this context
+   58 |     if (ball.getX() - ball.kRadius <= 0 || ball.getX() + ball.kRadius >= 800) {
+      |                            ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:58:63: error: ‘const float Ball::kRadius’ is private within this context
+   58 |     if (ball.getX() - ball.kRadius <= 0 || ball.getX() + ball.kRadius >= 800) {
+      |                                                               ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+/workspace/proj_20260516_063954/src/Collision.cpp:63:28: error: ‘const float Ball::kRadius’ is private within this context
+   63 |     if (ball.getY() - ball.kRadius <= 0) {
+      |                            ^~~~~~~
+In file included from /workspace/proj_20260516_063954/src/Collision.cpp:2:
+/workspace/proj_20260516_063954/include/Ball.h:92:24: note: declared private here
+   92 |     static const float kRadius;         /**< Ball radius for collision detection */
+      |                        ^~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260516_063954/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260516_063954/src/Game.cpp:12:36: error: no matching function for call to ‘Brick::Brick()’
+   12 |                bricks_(new Brick[10]),  // Initialize with 10 bricks
+      |                                    ^
+In file included from /workspace/proj_20260516_063954/src/Game.cpp:4:
+/workspace/proj_20260516_063954/include/Brick.h:19:5: note: candidate: ‘Brick::Brick(float, float)’
+   19 |     Brick(float x, float y);
+      |     ^~~~~
+/workspace/proj_20260516_063954/include/Brick.h:19:5: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260516_063954/include/Brick.h:9:7: note: candidate: ‘constexpr Brick::Brick(const Brick&)’
+    9 | class Brick {
+      |       ^~~~~
+/workspace/proj_20260516_063954/include/Brick.h:9:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260516_063954/src/Game.cpp:18:20: error: ‘class Brick’ has no member named ‘setPosition’
+   18 |         bricks_[i].setPosition(50 + i * 60, 50);  // Simple grid layout
+      |                    ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

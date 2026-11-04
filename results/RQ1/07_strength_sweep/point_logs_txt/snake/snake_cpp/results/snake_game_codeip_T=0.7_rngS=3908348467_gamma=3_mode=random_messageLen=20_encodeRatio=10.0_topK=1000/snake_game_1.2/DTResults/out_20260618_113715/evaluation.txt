@@ -1,0 +1,58 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_113715/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260618_113715/src/Food.cpp:1:
+/workspace/proj_20260618_113715/include/Food.h:15:14: error: field ‘position_’ has incomplete type ‘Position’
+   15 |     Position position_;
+      |              ^~~~~~~~~
+In file included from /workspace/proj_20260618_113715/include/Food.h:4,
+                 from /workspace/proj_20260618_113715/src/Food.cpp:1:
+/workspace/proj_20260618_113715/include/Map.h:8:8: note: forward declaration of ‘struct Position’
+    8 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_113715/src/Map.cpp: In member function ‘bool Map::is_valid_position(const Position&) const’:
+/workspace/proj_20260618_113715/src/Map.cpp:27:33: error: invalid use of incomplete type ‘const struct Position’
+   27 |     return is_valid_coordinates(pos.x, pos.y);
+      |                                 ^~~
+In file included from /workspace/proj_20260618_113715/src/Map.cpp:1:
+/workspace/proj_20260618_113715/include/Map.h:8:8: note: forward declaration of ‘struct Position’
+    8 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_113715/src/Map.cpp:27:40: error: invalid use of incomplete type ‘const struct Position’
+   27 |     return is_valid_coordinates(pos.x, pos.y);
+      |                                        ^~~
+In file included from /workspace/proj_20260618_113715/src/Map.cpp:1:
+/workspace/proj_20260618_113715/include/Map.h:8:8: note: forward declaration of ‘struct Position’
+    8 | struct Position;
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_113715/src/Food.cpp:8:31: error: return type ‘struct Position’ is incomplete
+    8 | Position Food::get_position() const {
+      |                               ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

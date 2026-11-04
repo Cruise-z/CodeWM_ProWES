@@ -1,0 +1,79 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.0.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.0.0->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+...........FF                                                            [100%]
+=================================== FAILURES ===================================
+__________________________ test_main_function_success __________________________
+
+    def test_main_function_success():
+        """Test that the main function runs successfully."""
+        with patch('sys.exit') as mock_exit:
+            # Mock the Game.run() method to avoid actual execution
+            with patch.object(Game, 'run', return_value='success'):
+                from Main import main
+                result = main()
+                assert result == "success"
+>               mock_exit.assert_called_once_with(0)
+
+tests/test_main.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='139736620336560'>, args = (0,), kwargs = {}
+msg = "Expected 'exit' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exit' to be called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:940: AssertionError
+______________________ test_main_function_error_handling _______________________
+
+    def test_main_function_error_handling():
+        """Test that the main function handles exceptions correctly."""
+        with patch('sys.exit') as mock_exit:
+            # Mock the Game.run() method to raise an exception
+            with patch.object(Game, 'run', side_effect=Exception("Test error")):
+                from Main import main
+                result = main()
+                assert result == "error"
+>               mock_exit.assert_called_once_with(1)
+
+tests/test_main.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='139736621445664'>, args = (1,), kwargs = {}
+msg = "Expected 'exit' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exit' to be called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:940: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Game error: Test error
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_success - AssertionError: Expec...
+FAILED tests/test_main.py::test_main_function_error_handling - AssertionError...
+2 failed, 11 passed in 0.13s

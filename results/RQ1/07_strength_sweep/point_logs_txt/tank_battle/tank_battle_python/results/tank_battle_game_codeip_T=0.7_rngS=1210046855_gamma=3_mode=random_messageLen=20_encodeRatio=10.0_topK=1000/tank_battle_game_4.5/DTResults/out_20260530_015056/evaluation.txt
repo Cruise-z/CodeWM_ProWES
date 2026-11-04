@@ -1,0 +1,88 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F...F                                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """
+        Test one small core rule: collision detection.
+    
+        This test verifies that the collision detection logic works correctly
+        for a projectile that goes out of bounds.
+        """
+        # Create a collision detector
+        collision = Collision()
+    
+        # Create a projectile that is out of bounds
+        # This projectile will be outside the default boundaries (0-100, 0-100)
+        projectile = Projectile(-1.0, 50.0)  # x is negative, should trigger collision
+    
+        # Check if collision is detected
+        assert collision.detect(projectile) is True
+    
+        # Create another projectile inside bounds
+        projectile2 = Projectile(50.0, 50.0)
+    
+        # Check that no collision is detected for this one
+        assert collision.detect(projectile2) is False
+    
+        # Create a projectile at the boundary
+        projectile3 = Projectile(100.0, 50.0)  # At maximum x boundary
+    
+        # Check that collision is detected
+>       assert collision.detect(projectile3) is True
+E       assert False is True
+E        +  where False = detect(<tank_battle_game.projectile.Projectile object at 0x7f50d2b216c0>)
+E        +    where detect = <tank_battle_game.collision.Collision object at 0x7f50d2aae4d0>.detect
+
+tests/test_main.py:72: AssertionError
+____________________________ test_game_integration _____________________________
+
+    def test_game_integration():
+        """
+        Test integration of core game components.
+    
+        This test verifies that the main game components work together correctly.
+        """
+        # Create a game instance
+        game = Game()
+    
+        # Verify initial state
+        assert game.tank is not None
+        assert game.projectile is None
+        assert game.collision is not None
+        assert game.state is not None
+    
+        # Move the tank
+        game.tank.move()
+    
+        # Check that tank moved
+        # Note: In our simple implementation, tank moves by (1,1) each time
+        # We cannot directly test this without exposing internal state,
+        # but we can verify the method call doesn't crash
+    
+        # Fire projectile
+        projectile = game.tank.fire()
+        assert projectile is not None
+>       assert game.projectile is projectile
+E       assert None is <tank_battle_game.projectile.Projectile object at 0x7f50d2b36a40>
+E        +  where None = <tank_battle_game.game.Game object at 0x7f50d2b36890>.projectile
+
+tests/test_main.py:185: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert False ...
+FAILED tests/test_main.py::test_game_integration - assert None is <tank_battl...
+2 failed, 4 passed in 0.06s

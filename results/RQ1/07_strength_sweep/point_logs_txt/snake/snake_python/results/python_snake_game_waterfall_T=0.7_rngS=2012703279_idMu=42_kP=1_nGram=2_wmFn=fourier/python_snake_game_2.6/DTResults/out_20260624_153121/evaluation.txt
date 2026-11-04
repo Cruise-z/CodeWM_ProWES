@@ -1,0 +1,84 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...........F                                                             [100%]
+=================================== FAILURES ===================================
+______________________________ test_game_run_game ______________________________
+
+mock_quit = <MagicMock name='quit' id='140636356939872'>
+mock_clock = <MagicMock name='Clock' id='140636356943040'>
+mock_display = <MagicMock name='set_mode' id='140636357036016'>
+mock_init = <MagicMock name='init' id='140636357043840'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.time.Clock')
+    @patch('pygame.quit')
+    def test_game_run_game(mock_quit, mock_clock, mock_display, mock_init):
+        """Test that Game.run_game runs without errors."""
+        # Setup mocks
+        mock_screen = MagicMock()
+        mock_display.return_value = mock_screen
+        mock_clock_instance = MagicMock()
+        mock_clock.return_value = mock_clock_instance
+    
+        # Create game instance
+        game = Game()
+    
+        # Mock the update_state and render methods to avoid full pygame rendering
+        with patch.object(game, '_update_state') as mock_update, \
+             patch.object(game, '_render') as mock_render:
+    
+            # Run the game for a short period
+>           result = game.run_game()
+
+tests/test_main.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7fe8741bc190>
+
+    def run_game(self) -> str:
+        """
+        Run the main game loop.
+    
+        Sets up the Pygame window, handles events, updates game state,
+        and renders the game.
+    
+        Returns:
+            A string indicating the game result ("quit" or "game_over")
+        """
+        # Initialize Pygame
+        pygame.init()
+    
+        # Set up the display
+        screen = pygame.display.set_mode((self.screen_width, self.screen_height))
+        pygame.display.set_caption("Snake Game")
+    
+        # Create clock for controlling frame rate
+        clock = pygame.time.Clock()
+    
+        # Initial food generation
+        self.food.generate_food(self.snake.segments)
+    
+        # Main game loop
+        self.running = True
+        while self.running:
+            # Handle events
+>           for event in pygame.event.get():
+E           pygame.error: video system not initialized
+
+python_snake_game/game.py:79: error
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_game - pygame.error: video system no...
+1 failed, 11 passed in 0.14s

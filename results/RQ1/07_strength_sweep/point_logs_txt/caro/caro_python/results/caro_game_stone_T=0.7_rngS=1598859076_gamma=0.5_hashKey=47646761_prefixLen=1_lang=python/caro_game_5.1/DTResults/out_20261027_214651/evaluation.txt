@@ -1,0 +1,297 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF.FFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test that Main.py runtime wiring produces expected outcome."""
+        # Import and run the demo from Main.py
+        game = CaroGame()
+    
+        # Execute the canonical nine-move sequence
+        for col in range(9):
+>           game.move(0, col)
+
+tests/test_main.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5a92440>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Test that GameOverError is raised before any other validation."""
+        game = CaroGame()
+    
+        # Complete the canonical sequence
+        for col in range(9):
+>           game.move(0, col)
+
+tests/test_main.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5806560>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+_______________________ test_invalid_move_occupied_cell ________________________
+
+    def test_invalid_move_occupied_cell():
+        """Test that InvalidMoveError is raised for moves on occupied cells."""
+        game = CaroGame()
+    
+        # Make first move
+>       game.move(0, 0)
+
+tests/test_main.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5a93a00>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win():
+        """Test the canonical nine-move sequence leads to an X win on the ninth move."""
+        game = CaroGame()
+    
+        # Verify initial state
+        assert game.current_player() == Player.X
+        assert game.status() == Status.IN_PROGRESS
+        assert len(game.history()) == 0
+    
+        # Execute first eight moves
+        for col in range(8):
+>           game.move(0, col)
+
+tests/test_main.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5923970>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior():
+        """Test that reset restores clean state properly."""
+        game = CaroGame()
+    
+        # Perform some moves to populate the board
+>       game.move(0, 0)
+
+tests/test_main.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5804640>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+________________________ test_game_over_error_after_win ________________________
+
+    def test_game_over_error_after_win():
+        """Test that GameOverError is still raised after game has already ended."""
+        game = CaroGame()
+    
+        # Complete the canonical sequence that results in an X win
+        for col in range(9):
+>           game.move(0, col)
+
+tests/test_main.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:78: in move
+    if has_five_or_more(self._board, row, col, self._current_player):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+board = <caro.board.Board object at 0x7fded5a91300>, row = 0, col = 0
+player = <Player.X: 'X'>
+
+    def has_five_or_more(board: "Board", row: int, col: int, player: "Player") -> bool:
+        """
+        Determine if placing a stone at (row, col) results in a winning sequence.
+    
+        A win occurs when there are five or more stones of the same player
+        in a continuous line in any of the four principal directions:
+        horizontal, vertical, diagonal down-right, and diagonal up-right.
+    
+        Args:
+            board: The game board to check.
+            row: The row index of the new stone.
+            col: The column index of the new stone.
+            player: The player placing the new stone.
+    
+        Returns:
+            True if the new stone creates a winning sequence (five or more in a line),
+            False otherwise.
+        """
+        if not board.in_bounds(row, col):
+            raise IndexError(f"Cell ({row}, {col}) is out of bounds")
+    
+        if board.get_cell(row, col) is not None:
+>           raise ValueError(f"Cell ({row}, {col}) is already occupied")
+E           ValueError: Cell (0, 0) is already occupied
+
+caro/rules.py:38: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - ValueError: Cell (0, 0) is a...
+FAILED tests/test_main.py::test_validation_precedence - ValueError: Cell (0, ...
+FAILED tests/test_main.py::test_invalid_move_occupied_cell - ValueError: Cell...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - ValueErr...
+FAILED tests/test_main.py::test_reset_behavior - ValueError: Cell (0, 0) is a...
+FAILED tests/test_main.py::test_game_over_error_after_win - ValueError: Cell ...
+6 failed, 1 passed in 0.08s

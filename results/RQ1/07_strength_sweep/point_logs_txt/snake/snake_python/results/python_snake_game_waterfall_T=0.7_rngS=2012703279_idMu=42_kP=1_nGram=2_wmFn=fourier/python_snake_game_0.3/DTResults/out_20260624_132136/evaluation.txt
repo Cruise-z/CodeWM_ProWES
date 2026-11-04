@@ -1,0 +1,90 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+......FF                                                                 [100%]
+=================================== FAILURES ===================================
+____________________________ test_game_integration _____________________________
+
+    def test_game_integration():
+        """Test the integration of game components."""
+        # Arrange
+        game = Game(800, 600, 20, (100, 100))
+    
+        # Act - Simulate one game tick
+        game.handle_input()  # No input, just process events
+        game.update()  # Update game state
+    
+        # Assert - Snake moved, no game over yet
+        assert game.snake.head[0] == 120  # Moved right
+        assert game.game_over is False
+    
+        # Act - Simulate eating food
+        # Manually set food position to match snake head
+        game.food.position = game.snake.head
+        game.update()  # Update game state again
+    
+        # Assert - Snake grew, score increased, new food generated
+>       assert len(game.snake.segments) == 2  # Snake grew
+E       assert 1 == 2
+E        +  where 1 = len([(140, 100)])
+E        +    where [(140, 100)] = <python_snake_game.snake.Snake object at 0x7f7be250b040>.segments
+E        +      where <python_snake_game.snake.Snake object at 0x7f7be250b040> = <python_snake_game.game.Game object at 0x7f7be250b010>.snake
+
+tests/test_main.py:188: AssertionError
+_________________________ test_game_run_returns_string _________________________
+
+    def test_game_run_returns_string():
+        """Test that run_game returns a string."""
+        # Arrange
+        game = Game(800, 600, 20, (100, 100))
+    
+        # Act
+>       result = game.run_game()
+
+tests/test_main.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_snake_game/game.py:162: in run_game
+    self.render()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f7be2536d70>
+
+    def render(self) -> None:
+        """
+        Render the current game state to the screen.
+    
+        Draws the snake, food, and score on the game surface.
+        """
+        # Fill the screen with black
+        self.screen.fill((0, 0, 0))
+    
+        # Draw the snake
+        for segment in self.snake.segments:
+            pygame.draw.rect(self.screen, (0, 255, 0),
+                           pygame.Rect(segment[0], segment[1],
+                                     self.segment_size, self.segment_size))
+    
+        # Draw the food
+        pygame.draw.rect(self.screen, (255, 0, 0),
+                       self.food.get_rect())
+    
+        # Draw score
+>       font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+python_snake_game/game.py:136: error
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_integration - assert 1 == 2
+FAILED tests/test_main.py::test_game_run_returns_string - pygame.error: font ...
+2 failed, 6 passed in 0.27s

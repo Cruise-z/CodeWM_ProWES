@@ -1,0 +1,99 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        # Initialize pygame for testing
+        pygame.init()
+    
+        # Create test snake and food
+        snake = Snake((5, 5))
+        food = Food((10, 10))
+    
+        # Test wall collision (snake at boundary)
+        wall_snake = Snake((0, 5))  # At left edge
+        collision = Collision()
+    
+        # Should not collide with wall initially
+        assert not collision.check_wall_collision(snake, (10, 10))
+    
+        # Should collide with wall when at boundary
+>       assert collision.check_wall_collision(wall_snake, (10, 10))
+E       assert False
+E        +  where False = <function Collision.check_wall_collision at 0x7f36cbbed090>(<python_snake_game.snake.Snake object at 0x7f36cbbfae30>, (10, 10))
+E        +    where <function Collision.check_wall_collision at 0x7f36cbbed090> = <python_snake_game.collision.Collision object at 0x7f36cbbfb430>.check_wall_collision
+
+tests/test_main.py:117: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+____________________________ test_game_integration _____________________________
+
+    def test_game_integration():
+        """Test integration of core components in the game."""
+        # Initialize pygame for testing
+        pygame.init()
+    
+        # Create a game instance
+        game = Game()
+    
+        # Test that snake moves correctly
+        initial_head = game._snake.head
+        game._snake.move()
+        moved_head = game._snake.head
+    
+        # Head should have moved
+        assert moved_head != initial_head
+    
+        # Test that snake grows when eating food
+        original_length = len(game._snake.segments)
+        game._snake.grow()
+        game._snake.move()
+        new_length = len(game._snake.segments)
+    
+        # Length should increase after growing
+        assert new_length > original_length
+    
+        # Test collision detection
+        collision = Collision()
+        wall_snake = Snake((0, 5))
+>       assert collision.check_wall_collision(wall_snake, (10, 10))
+E       assert False
+E        +  where False = <function Collision.check_wall_collision at 0x7f36cbbed090>(<python_snake_game.snake.Snake object at 0x7f36cb703b50>, (10, 10))
+E        +    where <function Collision.check_wall_collision at 0x7f36cbbed090> = <python_snake_game.collision.Collision object at 0x7f36cb703c10>.check_wall_collision
+
+tests/test_main.py:171: AssertionError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False
+FAILED tests/test_main.py::test_game_integration - assert False
+2 failed, 3 passed in 1.41s

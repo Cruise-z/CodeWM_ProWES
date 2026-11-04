@@ -1,0 +1,41 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_projectile_interaction __________________________
+
+    def test_projectile_interaction():
+        """Test that the Projectile class can interact correctly."""
+        projectile = Projectile()
+    
+        # Set initial active state and velocity
+        projectile.active = True
+        projectile.velocity_x = 10.0
+        projectile.velocity_y = 10.0
+    
+        # Interact with environment
+        projectile.interact()
+    
+        # Verify velocity decreases and projectile becomes inactive
+        assert projectile.velocity_x == 10.0 * 0.99
+        assert projectile.velocity_y == 10.0 * 0.99
+>       assert projectile.active is False
+E       assert True is False
+E        +  where True = <tank_battle_game.projectile.Projectile object at 0x7fe01c6fcb50>.active
+
+tests/test_main.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_projectile_interaction - assert True is False
+1 failed, 5 passed in 0.04s

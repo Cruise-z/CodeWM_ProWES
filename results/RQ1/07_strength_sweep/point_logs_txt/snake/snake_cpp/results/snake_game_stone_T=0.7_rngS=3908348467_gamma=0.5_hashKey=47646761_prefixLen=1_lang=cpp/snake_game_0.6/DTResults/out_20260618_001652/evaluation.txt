@@ -1,0 +1,56 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_001652/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+In file included from /workspace/proj_20260618_001652/include/Game.h:23,
+                 from /workspace/proj_20260618_001652/src/Game.cpp:17:
+/workspace/proj_20260618_001652/include/Map.h:23:8: error: redefinition of ‘struct Point’
+   23 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260618_001652/include/Game.h:21,
+                 from /workspace/proj_20260618_001652/src/Game.cpp:17:
+/workspace/proj_20260618_001652/include/Snake.h:24:8: note: previous definition of ‘struct Point’
+   24 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260618_001652/include/Rules.h:22,
+                 from /workspace/proj_20260618_001652/src/Rules.cpp:17:
+/workspace/proj_20260618_001652/include/Map.h:23:8: error: redefinition of ‘struct Point’
+   23 | struct Point {
+      |        ^~~~~
+In file included from /workspace/proj_20260618_001652/include/Rules.h:20,
+                 from /workspace/proj_20260618_001652/src/Rules.cpp:17:
+/workspace/proj_20260618_001652/include/Snake.h:24:8: note: previous definition of ‘struct Point’
+   24 | struct Point {
+      |        ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_001652/src/Food.cpp: In constructor ‘Food::Food(uint32_t, uint32_t)’:
+/workspace/proj_20260618_001652/src/Food.cpp:28:13: error: invalid cast from type ‘std::nullptr_t’ to type ‘const Snake*’
+   28 |   Generate(*reinterpret_cast<const Snake*>(nullptr));  // Pass dummy snake for initial generation
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

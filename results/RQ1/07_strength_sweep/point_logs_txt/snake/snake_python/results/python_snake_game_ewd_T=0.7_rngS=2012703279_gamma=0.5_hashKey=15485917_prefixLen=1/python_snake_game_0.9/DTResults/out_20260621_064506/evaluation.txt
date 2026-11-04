@@ -1,0 +1,81 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.FF                                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test collision detection logic."""
+        collision = Collision()
+    
+        # Test wall collision - snake at boundary
+        snake = Snake(initial_position=(0, 100), segment_size=20)
+        bounds = (800, 600)
+    
+        result = collision.check_wall_collision(snake, bounds)
+>       assert result == True
+E       assert False == True
+
+tests/test_main.py:100: AssertionError
+_____________________________ test_score_tracking ______________________________
+
+    def test_score_tracking():
+        """Test that score increases when snake eats food."""
+        game = Game(window_width=800, window_height=600, segment_size=20)
+    
+        # Mock food to be immediately collidable
+        game._food._position = game._snake.head
+        game._food._generated = True
+    
+        # Mock the render method to avoid pygame dependency
+        with patch.object(game, '_render'):
+            # This should trigger food collision and score increase
+            game._update_game_state()
+    
+>           assert game._score == 1
+E           assert 0 == 1
+E            +  where 0 = <python_snake_game.game.Game object at 0x7fc6587c7070>._score
+
+tests/test_main.py:150: AssertionError
+_______________________ test_direction_change_prevention _______________________
+
+    def test_direction_change_prevention():
+        """Test that snake cannot reverse into itself."""
+        snake = Snake(initial_position=(100, 100), segment_size=20)
+    
+        # Start moving right
+        snake.change_direction((1, 0))
+    
+        # Try to reverse left (should be ignored)
+        snake.change_direction((-1, 0))
+    
+        # Direction should still be right
+        assert snake._direction == (1, 0)
+    
+        # Try to move up (should be accepted)
+        snake.change_direction((0, -1))
+    
+        # Direction should now be up
+>       assert snake._direction == (0, -1)
+E       assert (1, 0) == (0, -1)
+E         At index 0 diff: 1 != 0
+E         Use -v to get more diff
+
+tests/test_main.py:171: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False == True
+FAILED tests/test_main.py::test_score_tracking - assert 0 == 1
+FAILED tests/test_main.py::test_direction_change_prevention - assert (1, 0) =...
+3 failed, 5 passed in 0.12s

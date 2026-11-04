@@ -1,0 +1,82 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_194105/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+/workspace/proj_20260618_194105/src/Map.cpp: In member function ‘void Map::Draw() const’:
+/workspace/proj_20260618_194105/src/Map.cpp:25:8: error: ‘cout’ is not a member of ‘std’
+   25 |   std::cout << "Drawing map with dimensions: (" << dimensions_.first << ", " << dimensions_.second << ")" << std::endl;
+      |        ^~~~
+/workspace/proj_20260618_194105/src/Map.cpp:18:1: note: ‘std::cout’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+   17 | #include "Map.h"
+  +++ |+#include <iostream>
+   18 | 
+/workspace/proj_20260618_194105/src/Map.cpp:25:115: error: ‘endl’ is not a member of ‘std’
+   25 |   std::cout << "Drawing map with dimensions: (" << dimensions_.first << ", " << dimensions_.second << ")" << std::endl;
+      |                                                                                                                   ^~~~
+/workspace/proj_20260618_194105/src/Map.cpp:18:1: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+   17 | #include "Map.h"
+  +++ |+#include <ostream>
+   18 | 
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_194105/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_194105/src/Game.cpp:20:32: error: no matching function for call to ‘Snake::Snake()’
+   20 | Game::Game() : is_running_(true) {}
+      |                                ^
+In file included from /workspace/proj_20260618_194105/include/Game.h:21,
+                 from /workspace/proj_20260618_194105/src/Game.cpp:17:
+/workspace/proj_20260618_194105/include/Snake.h:36:12: note: candidate: ‘Snake::Snake(std::pair<int, int>)’
+   36 |   explicit Snake(std::pair<int, int> start_position);
+      |            ^~~~~
+/workspace/proj_20260618_194105/include/Snake.h:36:12: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/include/Snake.h:33:7: note: candidate: ‘Snake::Snake(const Snake&)’
+   33 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260618_194105/include/Snake.h:33:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/include/Snake.h:33:7: note: candidate: ‘Snake::Snake(Snake&&)’
+/workspace/proj_20260618_194105/include/Snake.h:33:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/src/Game.cpp:20:32: error: no matching function for call to ‘Map::Map()’
+   20 | Game::Game() : is_running_(true) {}
+      |                                ^
+In file included from /workspace/proj_20260618_194105/include/Game.h:23,
+                 from /workspace/proj_20260618_194105/src/Game.cpp:17:
+/workspace/proj_20260618_194105/include/Map.h:25:12: note: candidate: ‘Map::Map(std::pair<int, int>)’
+   25 |   explicit Map(std::pair<int, int> dimensions);
+      |            ^~~
+/workspace/proj_20260618_194105/include/Map.h:25:12: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/include/Map.h:22:7: note: candidate: ‘constexpr Map::Map(const Map&)’
+   22 | class Map {
+      |       ^~~
+/workspace/proj_20260618_194105/include/Map.h:22:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/include/Map.h:22:7: note: candidate: ‘constexpr Map::Map(Map&&)’
+/workspace/proj_20260618_194105/include/Map.h:22:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260618_194105/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260618_194105/src/Game.cpp:26:17: error: ‘direction_’ was not declared in this scope; did you mean ‘Direction’?
+   26 |     snake_.Move(direction_);
+      |                 ^~~~~~~~~~
+      |                 Direction
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

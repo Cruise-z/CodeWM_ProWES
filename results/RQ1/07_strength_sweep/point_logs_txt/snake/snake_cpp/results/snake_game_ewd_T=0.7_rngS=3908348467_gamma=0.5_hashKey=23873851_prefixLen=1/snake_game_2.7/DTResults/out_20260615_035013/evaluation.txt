@@ -1,0 +1,84 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_035013/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+/workspace/proj_20260615_035013/src/Map.cpp: In member function ‘void snake_game::Map::Draw() const’:
+/workspace/proj_20260615_035013/src/Map.cpp:37:26: error: ‘snake_’ was not declared in this scope
+   37 |   for (size_t i = 0; i < snake_.GetBody().size(); ++i) {
+      |                          ^~~~~~
+/workspace/proj_20260615_035013/src/Map.cpp:49:26: error: ‘food_’ was not declared in this scope
+   49 |   const auto& food_pos = food_.GetPosition();
+      |                          ^~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260615_035013/src/Game.cpp: In constructor ‘snake_game::Game::Game()’:
+/workspace/proj_20260615_035013/src/Game.cpp:26:18: error: cannot bind non-const lvalue reference of type ‘std::mt19937&’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>&’} to an rvalue of type ‘std::mt19937’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>’}
+   26 |       food_(std::mt19937(std::chrono::steady_clock::now().time_since_epoch().count())),
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260615_035013/include/Game.h:21,
+                 from /workspace/proj_20260615_035013/src/Game.cpp:17:
+/workspace/proj_20260615_035013/include/Food.h:32:31: note:   initializing argument 1 of ‘snake_game::Food::Food(std::mt19937&)’
+   32 |   explicit Food(std::mt19937& rng);
+      |                 ~~~~~~~~~~~~~~^~~
+/workspace/proj_20260615_035013/src/Game.cpp:28:7: error: ‘constexpr snake_game::Rules::Rules()’ is private within this context
+   28 |       rules_() {
+      |       ^~~~~~~~
+In file included from /workspace/proj_20260615_035013/include/Game.h:23,
+                 from /workspace/proj_20260615_035013/src/Game.cpp:17:
+/workspace/proj_20260615_035013/include/Rules.h:47:3: note: declared private here
+   47 |   Rules() = default;
+      |   ^~~~~
+/workspace/proj_20260615_035013/src/Game.cpp:30:31: error: cannot bind non-const lvalue reference of type ‘std::mt19937&’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>&’} to an rvalue of type ‘std::mt19937’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>’}
+   30 |   food_.Generate(snake_, std::mt19937(std::chrono::steady_clock::now().time_since_epoch().count()));
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260615_035013/include/Game.h:21,
+                 from /workspace/proj_20260615_035013/src/Game.cpp:17:
+/workspace/proj_20260615_035013/include/Food.h:35:51: note:   initializing argument 2 of ‘void snake_game::Food::Generate(const snake_game::Snake&, std::mt19937&)’
+   35 |   void Generate(const Snake& snake, std::mt19937& rng);
+      |                                     ~~~~~~~~~~~~~~^~~
+/workspace/proj_20260615_035013/src/Game.cpp: In member function ‘void snake_game::Game::Run()’:
+/workspace/proj_20260615_035013/src/Game.cpp:60:37: error: cannot bind non-const lvalue reference of type ‘std::mt19937&’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>&’} to an rvalue of type ‘std::mt19937’ {aka ‘std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>’}
+   60 |         food_.Generate(snake_, std::mt19937(std::chrono::steady_clock::now().time_since_epoch().count()));
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260615_035013/include/Game.h:21,
+                 from /workspace/proj_20260615_035013/src/Game.cpp:17:
+/workspace/proj_20260615_035013/include/Food.h:35:51: note:   initializing argument 2 of ‘void snake_game::Food::Generate(const snake_game::Snake&, std::mt19937&)’
+   35 |   void Generate(const Snake& snake, std::mt19937& rng);
+      |                                     ~~~~~~~~~~~~~~^~~
+/workspace/proj_20260615_035013/src/Game.cpp:42:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   42 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+/workspace/proj_20260615_035013/src/Food.cpp: In constructor ‘snake_game::Food::Food(std::mt19937&)’:
+/workspace/proj_20260615_035013/src/Food.cpp:25:11: error: cannot convert ‘<brace-enclosed initializer list>’ to ‘const snake_game::Snake&’
+   25 |   Generate({}, rng);
+      |   ~~~~~~~~^~~~~~~~~
+In file included from /workspace/proj_20260615_035013/src/Food.cpp:17:
+/workspace/proj_20260615_035013/include/Food.h:35:30: note:   initializing argument 1 of ‘void snake_game::Food::Generate(const snake_game::Snake&, std::mt19937&)’
+   35 |   void Generate(const Snake& snake, std::mt19937& rng);
+      |                 ~~~~~~~~~~~~~^~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

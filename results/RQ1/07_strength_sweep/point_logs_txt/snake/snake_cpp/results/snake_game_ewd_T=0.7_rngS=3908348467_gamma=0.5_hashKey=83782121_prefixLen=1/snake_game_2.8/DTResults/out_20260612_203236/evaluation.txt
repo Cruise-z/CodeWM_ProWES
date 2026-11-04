@@ -1,0 +1,62 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_203236/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Rules.cpp.o
+In file included from /workspace/proj_20260612_203236/src/Food.cpp:1:
+/workspace/proj_20260612_203236/include/Food.h:30:41: error: ‘Snake’ does not name a type
+   30 |     void generate(const Map& map, const Snake& snake);
+      |                                         ^~~~~
+/workspace/proj_20260612_203236/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260612_203236/src/Game.cpp:14:14: error: cannot bind non-const lvalue reference of type ‘Snake&’ to an rvalue of type ‘Snake’
+   14 |     : snake_(Snake())
+      |              ^~~~~~~
+/workspace/proj_20260612_203236/src/Game.cpp:15:13: error: cannot bind non-const lvalue reference of type ‘Food&’ to an rvalue of type ‘Food’
+   15 |     , food_(Food())
+      |             ^~~~~~
+/workspace/proj_20260612_203236/src/Game.cpp:16:12: error: cannot bind non-const lvalue reference of type ‘Map&’ to an rvalue of type ‘Map’
+   16 |     , map_(Map())
+      |            ^~~~~
+/workspace/proj_20260612_203236/src/Game.cpp:17:14: error: cannot bind non-const lvalue reference of type ‘Rules&’ to an rvalue of type ‘Rules’
+   17 |     , rules_(Rules()) {
+      |              ^~~~~~~
+/workspace/proj_20260612_203236/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260612_203236/src/Game.cpp:38:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   38 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:76: CMakeFiles/snake_game_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260612_203236/src/Food.cpp:25:6: error: no declaration matches ‘void Food::generate(const Map&, const Snake&)’
+   25 | void Food::generate(const Map& map, const Snake& snake) {
+      |      ^~~~
+In file included from /workspace/proj_20260612_203236/src/Food.cpp:1:
+/workspace/proj_20260612_203236/include/Food.h:30:10: note: candidate is: ‘void Food::generate(const Map&, const int&)’
+   30 |     void generate(const Map& map, const Snake& snake);
+      |          ^~~~~~~~
+/workspace/proj_20260612_203236/include/Food.h:13:7: note: ‘class Food’ defined here
+   13 | class Food {
+      |       ^~~~
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:104: CMakeFiles/snake_game_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_game_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

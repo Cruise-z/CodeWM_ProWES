@@ -1,0 +1,71 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """Test a small core rule: collision detection between snake and food."""
+        # Create a game instance
+        game = Game()
+    
+        # Get the snake and food from the game
+        snake = game.get_snake()
+        food = game.get_food()
+        collision = game.get_collision()
+    
+        # Initially, snake should not collide with food (different positions)
+        assert not collision.check_collision(snake, food)
+    
+        # Move snake to food position
+        # First, let's manually set the snake head to match food position
+        food_pos = food.get_position()
+        snake_body = snake.get_body()
+    
+        # Modify snake body to have head at food position
+        snake._body = [food_pos] + snake_body[1:]
+    
+        # Now they should collide
+        assert collision.check_collision(snake, food)
+    
+        # Reset snake body
+        snake._body = snake_body
+    
+        # Test wall collision detection
+        # Create a snake positioned at the boundary
+        snake_at_boundary = Snake((0, 0))
+        snake_at_boundary.change_direction((-10, 0))  # Moving left
+        snake_at_boundary.move()  # Move into wall
+    
+        assert collision.check_wall_collision(snake_at_boundary)
+    
+        # Test self collision
+        # Create a snake that will collide with itself
+        self_colliding_snake = Snake((100, 100))
+        self_colliding_snake.change_direction((10, 0))
+        self_colliding_snake.move()  # Move to create a body segment
+        self_colliding_snake.change_direction((-10, 0))
+        self_colliding_snake.move()  # Move back to collide with body
+    
+        # We expect the collision system to detect this
+>       assert collision.check_self_collision(self_colliding_snake)
+E       assert False
+E        +  where False = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f09aaa8b6a0>>(<python_snake_game.snake.Snake object at 0x7f09aaa8bdc0>)
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f09aaa8b6a0>> = <python_snake_game.collision.Collision object at 0x7f09aaa8b6a0>.check_self_collision
+
+tests/test_main.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert False
+1 failed, 3 passed in 0.05s

@@ -1,0 +1,85 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.....F..F.F.                                                             [100%]
+=================================== FAILURES ===================================
+______________________________ test_snake_growth _______________________________
+
+    def test_snake_growth():
+        """Test that the snake can grow correctly."""
+        initial_position = (100, 100)
+        snake = Snake(initial_position, segment_size=20)
+    
+        # Store original segment count
+        original_length = len(snake.segments)
+    
+        # Grow the snake
+        snake.grow()
+    
+        # Verify the snake grew
+>       assert len(snake.segments) == original_length + 1
+E       assert 1 == (1 + 1)
+E        +  where 1 = len([(100, 100)])
+E        +    where [(100, 100)] = <python_snake_game.snake.Snake object at 0x7fcd845472b0>.segments
+
+tests/test_main.py:99: AssertionError
+________________________ test_self_collision_detection _________________________
+
+    def test_self_collision_detection():
+        """Test that self collision is detected correctly."""
+        collision = Collision(screen_width=800, screen_height=600, segment_size=20)
+    
+        # Create segments that would cause self collision
+        segments = [(100, 100), (120, 100), (140, 100), (120, 100)]  # Head collides with segment at index 3
+    
+        # Test collision detection
+        assert collision.check_self_collision((120, 100), segments) is True
+    
+        # Test no collision case
+        segments_no_collision = [(100, 100), (120, 100), (140, 100), (160, 100)]
+>       assert collision.check_self_collision((120, 100), segments_no_collision) is False
+E       assert True is False
+E        +  where True = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7fcd845c2110>>((120, 100), [(100, 100), (120, 100), (140, 100), (160, 100)])
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7fcd845c2110>> = <python_snake_game.collision.Collision object at 0x7fcd845c2110>.check_self_collision
+
+tests/test_main.py:148: AssertionError
+___________________________ test_game_over_condition ___________________________
+
+    def test_game_over_condition():
+        """Test that the game can detect game over conditions."""
+        # Mock pygame to avoid actual initialization
+        with patch('pygame.display.set_mode'):
+            with patch('pygame.time.Clock'):
+                # Create a game instance
+                game = Game()
+    
+                # Manually set a collision condition
+                # Move snake to a position that would hit the wall
+                game.snake = Snake((0, 0), segment_size=20)
+                game.snake.change_direction((-1, 0))  # Move left to hit wall
+    
+                # Update game state
+                game.update()
+    
+                # Verify game over was triggered
+>               assert game.game_over is True
+E               assert False is True
+E                +  where False = <python_snake_game.game.Game object at 0x7fcd845cf670>.game_over
+
+tests/test_main.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_growth - assert 1 == (1 + 1)
+FAILED tests/test_main.py::test_self_collision_detection - assert True is False
+FAILED tests/test_main.py::test_game_over_condition - assert False is True
+3 failed, 9 passed in 0.24s

@@ -1,0 +1,170 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260616_084713/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260616_084713/include/Game.h:22,
+                 from /workspace/proj_20260616_084713/src/Game.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: error: redefinition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:21,
+                 from /workspace/proj_20260616_084713/src/Game.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: note: previous definition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:23,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Map.h:24:8: error: redefinition of ‘struct Position’
+   24 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:22,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: note: previous definition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:24,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Rules.h:35:29: error: ‘Snake’ does not name a type
+   35 |   bool CheckCollision(const Snake& snake, const Map& map) const;
+      |                             ^~~~~
+/workspace/proj_20260616_084713/include/Rules.h:41:35: error: ‘Snake’ does not name a type
+   41 |   bool CheckFoodConsumption(const Snake& snake, const Food& food) const;
+      |                                   ^~~~~
+/workspace/proj_20260616_084713/include/Rules.h:48:24: error: ‘Snake’ has not been declared
+   48 |   bool UpdateGameState(Snake& snake, Food& food, const Map& map);
+      |                        ^~~~~
+In file included from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Game.h:37:3: error: ‘Snake’ does not name a type
+   37 |   Snake snake_;
+      |   ^~~~~
+In file included from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: error: redefinition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:22,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/src/Snake.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: note: previous definition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:23,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/include/Rules.h:20,
+                 from /workspace/proj_20260616_084713/src/Rules.cpp:17:
+/workspace/proj_20260616_084713/include/Map.h:24:8: error: redefinition of ‘struct Position’
+   24 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:22,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/include/Rules.h:20,
+                 from /workspace/proj_20260616_084713/src/Rules.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: note: previous definition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/include/Rules.h:20,
+                 from /workspace/proj_20260616_084713/src/Rules.cpp:17:
+/workspace/proj_20260616_084713/include/Game.h:37:3: error: ‘Snake’ does not name a type
+   37 |   Snake snake_;
+      |   ^~~~~
+/workspace/proj_20260616_084713/include/Game.h:46:3: error: ‘Rules’ does not name a type
+   46 |   Rules rules_;
+      |   ^~~~~
+In file included from /workspace/proj_20260616_084713/include/Rules.h:20,
+                 from /workspace/proj_20260616_084713/src/Rules.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: error: redefinition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:22,
+                 from /workspace/proj_20260616_084713/include/Snake.h:21,
+                 from /workspace/proj_20260616_084713/include/Rules.h:20,
+                 from /workspace/proj_20260616_084713/src/Rules.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: note: previous definition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:23,
+                 from /workspace/proj_20260616_084713/src/Game.cpp:17:
+/workspace/proj_20260616_084713/include/Map.h:24:8: error: redefinition of ‘struct Position’
+   24 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:21,
+                 from /workspace/proj_20260616_084713/src/Game.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: note: previous definition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+/workspace/proj_20260616_084713/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260616_084713/src/Game.cpp:58:7: error: ‘usleep’ was not declared in this scope
+   58 |       usleep(500000); // Linux sleep in microseconds
+      |       ^~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:23,
+                 from /workspace/proj_20260616_084713/include/Food.h:20,
+                 from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Map.h:24:8: error: redefinition of ‘struct Position’
+   24 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:21,
+                 from /workspace/proj_20260616_084713/include/Food.h:20,
+                 from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: note: previous definition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:24,
+                 from /workspace/proj_20260616_084713/include/Food.h:20,
+                 from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Rules.h:41:55: error: ‘Food’ does not name a type
+   41 |   bool CheckFoodConsumption(const Snake& snake, const Food& food) const;
+      |                                                       ^~~~
+/workspace/proj_20260616_084713/include/Rules.h:48:38: error: ‘Food’ has not been declared
+   48 |   bool UpdateGameState(Snake& snake, Food& food, const Map& map);
+      |                                      ^~~~
+In file included from /workspace/proj_20260616_084713/include/Food.h:20,
+                 from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Game.h:40:3: error: ‘Food’ does not name a type
+   40 |   Food food_;
+      |   ^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260616_084713/src/Game.cpp:36:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   36 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+In file included from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Food.h:25:8: error: redefinition of ‘struct Position’
+   25 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260616_084713/include/Game.h:21,
+                 from /workspace/proj_20260616_084713/include/Food.h:20,
+                 from /workspace/proj_20260616_084713/src/Food.cpp:17:
+/workspace/proj_20260616_084713/include/Snake.h:32:8: note: previous definition of ‘struct Position’
+   32 | struct Position {
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

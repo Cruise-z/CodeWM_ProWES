@@ -1,0 +1,48 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test that all components work together in the game loop."""
+        # Create game instance
+        game = Game()
+    
+        # Verify all components exist and are of correct types
+        assert isinstance(game.tank, Tank)
+        assert isinstance(game.collision, Collision)
+        assert isinstance(game.state, State)
+    
+        # Verify projectile is None initially
+        assert game.projectile is None
+    
+        # Test that we can call methods without errors
+        # This simulates what happens in the game loop
+        game.tank.move()
+        assert game.tank._x == 1.0
+        assert game.tank._y == 1.0
+    
+        # Fire projectile
+        projectile = game.tank.fire()
+        assert projectile is not None
+>       assert game.projectile is projectile
+E       assert None is <tank_battle_game.projectile.Projectile object at 0x7fcd30eb9720>
+E        +  where None = <tank_battle_game.game.Game object at 0x7fcd30eb8580>.projectile
+
+tests/test_main.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - assert None is <tank_battle_...
+1 failed, 6 passed in 0.05s

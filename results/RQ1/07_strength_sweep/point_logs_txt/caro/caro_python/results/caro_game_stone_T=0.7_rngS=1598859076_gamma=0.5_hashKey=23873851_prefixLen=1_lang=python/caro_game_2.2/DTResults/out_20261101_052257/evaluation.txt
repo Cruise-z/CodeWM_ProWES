@@ -1,0 +1,53 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test that reset restores the game to its initial clean state."""
+        # Start with a new game
+        original_game = CaroGame()
+    
+        # Play some moves to change the state
+        moves = [
+            (7, 3),  # X
+            (6, 3),  # O
+            (7, 4),  # X
+        ]
+    
+        for row, col in moves:
+            original_game.move(row, col)
+    
+        # Verify state changed
+        assert original_game.status() == Status.IN_PROGRESS
+        assert len(original_game.history()) == 3
+    
+        # Reset the game
+        original_game.reset()
+    
+        # Verify state restored
+        assert original_game.status() == Status.IN_PROGRESS
+        assert original_game.winner() is None
+        assert len(original_game.history()) == 0
+        assert original_game.current_player() == Player.X  # Default first player
+>       assert original_game.board() != [[None] * 15 for _ in range(15)]  # Just checking it's a new board
+E       assert [[None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, ...one, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], ...] != [[None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, ...one, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], ...]
+E        +  where [[None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, ...one, None, None, None, ...], [None, None, None, None, None, None, ...], [None, None, None, None, None, None, ...], ...] = <bound method CaroGame.board of <caro.game.CaroGame object at 0x7f2678b6bd60>>()
+E        +    where <bound method CaroGame.board of <caro.game.CaroGame object at 0x7f2678b6bd60>> = <caro.game.CaroGame object at 0x7f2678b6bd60>.board
+
+tests/test_main.py:162: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_reset_behavior - assert [[None, None, None, N...
+1 failed, 5 passed in 0.05s

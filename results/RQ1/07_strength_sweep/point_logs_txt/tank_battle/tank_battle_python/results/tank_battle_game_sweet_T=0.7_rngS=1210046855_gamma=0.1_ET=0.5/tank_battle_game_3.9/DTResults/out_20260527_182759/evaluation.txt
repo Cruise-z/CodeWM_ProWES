@@ -1,0 +1,96 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """
+        Test one small core rule: collision detection between tank and projectile.
+    
+        This verifies the collision detection logic works correctly.
+        """
+        # Create instances of components
+        collision = Collision()
+        tank = Tank(x=0.0, y=0.0)
+        projectile = Projectile(x=0.5, y=0.5)
+    
+        # Test collision detection when objects are close enough
+        result = collision.detect(
+            tank_position=(tank.x, tank.y),
+            projectile_positions=[(projectile.x, projectile.y)],
+            collision_radius=1.0
+        )
+    
+        # Should detect collision since distance is sqrt(0.5^2 + 0.5^2) = sqrt(0.5) ≈ 0.707 < 1.0
+        assert result is not None
+        assert result == (0, 0)  # Tank index 0, projectile index 0
+    
+        # Test collision detection when objects are too far apart
+        projectile_far = Projectile(x=2.0, y=2.0)
+        result = collision.detect(
+            tank_position=(tank.x, tank.y),
+            projectile_positions=[(projectile_far.x, projectile_far.y)],
+            collision_radius=1.0
+        )
+    
+        # Should not detect collision since distance is sqrt(2^2 + 2^2) = sqrt(8) ≈ 2.828 > 1.0
+        assert result is None
+    
+        # Test with multiple projectiles, one collides
+        projectile_collide = Projectile(x=0.8, y=0.8)
+        projectile_no_collide = Projectile(x=3.0, y=3.0)
+        result = collision.detect(
+            tank_position=(tank.x, tank.y),
+            projectile_positions=[
+                (projectile_collide.x, projectile_collide.y),
+                (projectile_no_collide.x, projectile_no_collide.y)
+            ],
+            collision_radius=1.0
+        )
+    
+        # Should detect collision with first projectile (index 0)
+>       assert result is not None
+E       assert None is not None
+
+tests/test_main.py:97: AssertionError
+_________________________ test_core_rule_state_update __________________________
+
+    def test_core_rule_state_update():
+        """
+        Test one small core rule: game state updates based on events.
+    
+        This verifies the state management logic works correctly.
+        """
+        # Create a state instance
+        state = State()
+    
+        # Get initial state
+        initial_state = state.get_state()
+        assert initial_state["score"] == 0
+        assert initial_state["health"] == 100
+        assert initial_state["level"] == 1
+        assert initial_state["game_over"] is False
+        assert initial_state["winner"] is None
+    
+        # Test default update
+        state.update()
+        updated_state = state.get_state()
+        assert updated_state["level"] == 2  # Should increment level
+>       assert updated_state["health"] == 101  # Should increase health
+E       assert 100 == 101
+
+tests/test_main.py:122: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert None i...
+FAILED tests/test_main.py::test_core_rule_state_update - assert 100 == 101
+2 failed, 1 passed in 0.06s

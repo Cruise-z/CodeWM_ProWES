@@ -1,0 +1,139 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260617_002001/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_game_lib.dir/src/Map.cpp.o
+/workspace/proj_20260617_002001/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260617_002001/src/Game.cpp:12:14: error: invalid initialization of non-const reference of type ‘Snake&’ from an rvalue of type ‘Snake*’
+   12 |     : snake_(new Snake()),
+      |              ^~~~~~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:13:13: error: invalid initialization of non-const reference of type ‘Food&’ from an rvalue of type ‘Food*’
+   13 |       food_(new Food()),
+      |             ^~~~~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:14:12: error: invalid user-defined conversion from ‘Map*’ to ‘Map&’ [-fpermissive]
+   14 |       map_(new Map()),
+      |            ^~~~~~~~~
+In file included from /workspace/proj_20260617_002001/src/Game.cpp:4:
+/workspace/proj_20260617_002001/include/Map.h:18:5: note: candidate is: ‘Map::Map(int, int)’ (near match)
+   18 |     Map(int width = 20, int height = 20);
+      |     ^~~
+/workspace/proj_20260617_002001/include/Map.h:18:5: note:   conversion of argument 1 would be ill-formed:
+/workspace/proj_20260617_002001/src/Game.cpp:14:12: error: invalid conversion from ‘Map*’ to ‘int’ [-fpermissive]
+   14 |       map_(new Map()),
+      |            ^~~~~~~~~
+      |            |
+      |            Map*
+/workspace/proj_20260617_002001/src/Game.cpp:14:12: error: invalid conversion from ‘Map*’ to ‘int’ [-fpermissive]
+   14 |       map_(new Map()),
+      |            ^~~~~~~~~
+      |            |
+      |            Map*
+In file included from /workspace/proj_20260617_002001/src/Game.cpp:4:
+/workspace/proj_20260617_002001/include/Map.h:18:13: note:   initializing argument 1 of ‘Map::Map(int, int)’
+   18 |     Map(int width = 20, int height = 20);
+      |         ~~~~^~~~~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:14:7: error: conversion to non-const reference type ‘class Map&’ from rvalue of type ‘Map’ [-fpermissive]
+   14 |       map_(new Map()),
+      |       ^~~~~~~~~~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:15:14: error: invalid initialization of non-const reference of type ‘Rules&’ from an rvalue of type ‘Rules*’
+   15 |       rules_(new Rules()) {
+      |              ^~~~~~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260617_002001/src/Game.cpp:26:11: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   26 |     snake_->setPosition(5, 5);
+      |           ^~
+/workspace/proj_20260617_002001/src/Game.cpp:27:10: error: base operand of ‘->’ has non-pointer type ‘Food’
+   27 |     food_->generate(map_->getWidth(), map_->getHeight());
+      |          ^~
+/workspace/proj_20260617_002001/src/Game.cpp:27:25: error: base operand of ‘->’ has non-pointer type ‘Map’
+   27 |     food_->generate(map_->getWidth(), map_->getHeight());
+      |                         ^~
+/workspace/proj_20260617_002001/src/Game.cpp:27:43: error: base operand of ‘->’ has non-pointer type ‘Map’
+   27 |     food_->generate(map_->getWidth(), map_->getHeight());
+      |                                           ^~
+/workspace/proj_20260617_002001/src/Game.cpp:35:15: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   35 |         snake_->move();
+      |               ^~
+/workspace/proj_20260617_002001/src/Game.cpp:38:19: error: base operand of ‘->’ has non-pointer type ‘Rules’
+   38 |         if (rules_->checkCollision(*snake_, *map_, snake_->getX(), snake_->getY())) {
+      |                   ^~
+/workspace/proj_20260617_002001/src/Game.cpp:38:36: error: no match for ‘operator*’ (operand type is ‘Snake’)
+   38 |         if (rules_->checkCollision(*snake_, *map_, snake_->getX(), snake_->getY())) {
+      |                                    ^~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:38:45: error: no match for ‘operator*’ (operand type is ‘Map’)
+   38 |         if (rules_->checkCollision(*snake_, *map_, snake_->getX(), snake_->getY())) {
+      |                                             ^~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:38:58: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   38 |         if (rules_->checkCollision(*snake_, *map_, snake_->getX(), snake_->getY())) {
+      |                                                          ^~
+/workspace/proj_20260617_002001/src/Game.cpp:38:74: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   38 |         if (rules_->checkCollision(*snake_, *map_, snake_->getX(), snake_->getY())) {
+      |                                                                          ^~
+/workspace/proj_20260617_002001/src/Game.cpp:46:19: error: base operand of ‘->’ has non-pointer type ‘Rules’
+   46 |         if (rules_->checkFoodConsumption(*snake_, food_->getX(), food_->getY())) {
+      |                   ^~
+/workspace/proj_20260617_002001/src/Game.cpp:46:42: error: no match for ‘operator*’ (operand type is ‘Snake’)
+   46 |         if (rules_->checkFoodConsumption(*snake_, food_->getX(), food_->getY())) {
+      |                                          ^~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:46:56: error: base operand of ‘->’ has non-pointer type ‘Food’
+   46 |         if (rules_->checkFoodConsumption(*snake_, food_->getX(), food_->getY())) {
+      |                                                        ^~
+/workspace/proj_20260617_002001/src/Game.cpp:46:71: error: base operand of ‘->’ has non-pointer type ‘Food’
+   46 |         if (rules_->checkFoodConsumption(*snake_, food_->getX(), food_->getY())) {
+      |                                                                       ^~
+/workspace/proj_20260617_002001/src/Game.cpp:47:19: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   47 |             snake_->grow();
+      |                   ^~
+/workspace/proj_20260617_002001/src/Game.cpp:48:18: error: base operand of ‘->’ has non-pointer type ‘Food’
+   48 |             food_->generate(map_->getWidth(), map_->getHeight());
+      |                  ^~
+/workspace/proj_20260617_002001/src/Game.cpp:48:33: error: base operand of ‘->’ has non-pointer type ‘Map’
+   48 |             food_->generate(map_->getWidth(), map_->getHeight());
+      |                                 ^~
+/workspace/proj_20260617_002001/src/Game.cpp:48:51: error: base operand of ‘->’ has non-pointer type ‘Map’
+   48 |             food_->generate(map_->getWidth(), map_->getHeight());
+      |                                                   ^~
+/workspace/proj_20260617_002001/src/Game.cpp:53:29: error: base operand of ‘->’ has non-pointer type ‘Rules’
+   53 |         gameRunning = rules_->updateGameState(*snake_, food_->getX(), food_->getY(), hasEaten);
+      |                             ^~
+/workspace/proj_20260617_002001/src/Game.cpp:53:47: error: no match for ‘operator*’ (operand type is ‘Snake’)
+   53 |         gameRunning = rules_->updateGameState(*snake_, food_->getX(), food_->getY(), hasEaten);
+      |                                               ^~~~~~~
+/workspace/proj_20260617_002001/src/Game.cpp:53:61: error: base operand of ‘->’ has non-pointer type ‘Food’
+   53 |         gameRunning = rules_->updateGameState(*snake_, food_->getX(), food_->getY(), hasEaten);
+      |                                                             ^~
+/workspace/proj_20260617_002001/src/Game.cpp:53:76: error: base operand of ‘->’ has non-pointer type ‘Food’
+   53 |         gameRunning = rules_->updateGameState(*snake_, food_->getX(), food_->getY(), hasEaten);
+      |                                                                            ^~
+/workspace/proj_20260617_002001/src/Game.cpp:57:48: error: base operand of ‘->’ has non-pointer type ‘Snake’
+   57 |         std::cout << "Snake length: " << snake_->getLength() << std::endl;
+      |                                                ^~
+/workspace/proj_20260617_002001/src/Game.cpp: At global scope:
+/workspace/proj_20260617_002001/src/Game.cpp:63:13: error: definition of implicitly-declared ‘Game::~Game()’
+   63 | Game::~Game() {
+      |             ^
+gmake[2]: *** [CMakeFiles/snake_game_lib.dir/build.make:76: CMakeFiles/snake_game_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_game_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

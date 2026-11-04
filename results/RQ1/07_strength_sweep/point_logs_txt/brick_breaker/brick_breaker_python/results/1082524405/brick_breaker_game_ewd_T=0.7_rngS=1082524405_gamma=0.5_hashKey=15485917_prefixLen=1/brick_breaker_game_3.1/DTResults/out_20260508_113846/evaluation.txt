@@ -1,0 +1,52 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..F....                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection logic."""
+        # Create mock objects to test collision logic
+        ball = Ball(100, 100, 5, 5)
+        paddle = Paddle(90, 300, 100, 20)
+        brick = Brick(100, 100, 50, 20, 1)
+    
+        # Test collision between ball and paddle
+>       assert check_collision(ball, paddle) is True
+
+tests/test_main.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entity1 = <brick_breaker.ball.Ball object at 0x7fcc691424a0>
+entity2 = <brick_breaker.paddle.Paddle object at 0x7fcc69142860>
+
+    def check_collision(entity1: object, entity2: object) -> bool:
+        """
+        Check if two entities collide based on their bounding boxes.
+    
+        Args:
+            entity1: First entity with a get_bounds() method returning (x, y, width, height).
+            entity2: Second entity with a get_bounds() method returning (x, y, width, height).
+    
+        Returns:
+            True if the entities collide, False otherwise.
+        """
+        # Get bounding boxes for both entities
+>       bounds1 = entity1.get_bounds()
+E       AttributeError: 'Ball' object has no attribute 'get_bounds'
+
+brick_breaker/collision.py:26: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - AttributeError: 'Ball' ...
+1 failed, 6 passed in 0.45s
