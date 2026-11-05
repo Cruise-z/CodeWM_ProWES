@@ -53,7 +53,3 @@
 | CodeMark | CSN-Java | all | 0.9801 | 0.5418 | 0.4384 | 0.1091 | 0.9559 | 0.9559 |
 
 完整 checkpoint 哈希、训练记录、状态计数和 95% CI 见 `rq2_fresh_results.json`；扁平指标见 `rq2_fresh_rule_metrics.csv`。
-
-## 尚未生成的数据
-
-当前 workspace 未配置可用的真实 LLM provider/API 凭据，因此本报告不把 mock identity 输出作为 LLM 攻击性能数据。规则攻击和检测数据均为本次 fresh checkpoint 实际运行结果。

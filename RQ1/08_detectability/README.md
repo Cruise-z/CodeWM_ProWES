@@ -16,19 +16,16 @@ RDSC scores are unavailable. The evidence runner and analysis scripts are
 
 ## Input and model identity
 
-The four original small-project inputs and team snapshots are in `inputs/`.
-Their hashes are in `inputs/INPUT_MANIFEST.csv`. The manuscript's small-project
-detection experiment uses **Qwen2.5-Coder-32B-Instruct**. The Qwen3 model used
-for the medium-project campaign would produce a different experiment. The
-runner checks `/v1/models` before generation and rejects a model mismatch.
-The score campaign uses the [frozen available detector runtime](historical_runtime/README.md),
-including its generation-coupled SWEET detector, rather than the medium-project
-runtime's later standalone SWEET detector. The available source snapshot does
-not by itself establish the exact January 2026 server revision.
+The four small-project inputs and team snapshots are in `inputs/`; their hashes
+are in `inputs/INPUT_MANIFEST.csv`. Score generation requires
+**Qwen2.5-Coder-32B-Instruct** and the
+[packaged detector runtime](historical_runtime/README.md), including its
+generation-coupled SWEET detector. The runner checks `/v1/models` and rejects
+a model mismatch. The available source snapshot does not independently
+establish the exact server revision used for the archived aggregate logs.
 
-The local Qwen2.5 checkpoint for this environment is
-`/home/zhaorz/.cache/modelscope/hub/models/Qwen/Qwen2___5-Coder-32B-Instruct`.
-Metadata fingerprints, which do not hash all 62 GB of weight shards, are:
+The checkpoint metadata fingerprints below identify the model used for the
+saved point runs; they do not hash the complete model weights:
 
 | File | SHA-256 |
 | --- | --- |
@@ -39,20 +36,19 @@ Metadata fingerprints, which do not hash all 62 GB of weight shards, are:
 To launch the small-project model on an available GPU, from the artifact root:
 
 ```bash
-CODEWM_MODEL_ID=/home/zhaorz/.cache/modelscope/hub/models/Qwen/Qwen2___5-Coder-32B-Instruct \
-CUDA_VISIBLE_DEVICES=2 CODEWM_MODEL_PORT=8001 \
+CODEWM_MODEL_PYTHON=/path/to/model-server-python \
+CODEWM_MODEL_ID=/path/to/Qwen2.5-Coder-32B-Instruct \
+CUDA_VISIBLE_DEVICES=0 CODEWM_MODEL_PORT=8001 \
 RQ1/08_detectability/historical_runtime/run_model_server.sh
 ```
 
-The Qwen2.5 launch above explicitly selects the small-project model.
+## Generate one sample
 
-## One-sample verification
-
-Use the `myMetagpt` campaign environment to generate each sample. A single
-negative-control pilot is:
+Use a Python environment with the generation dependencies. For example, this
+command generates one negative-control sample outside the artifact:
 
 ```bash
-/home/zhaorz/software/anaconda3/envs/myMetagpt/bin/python \
+/path/to/generation-python \
   tools/run_rq1_detection_evidence.py run \
   --project tiny_snake_game --language java \
   --input-zip RQ1/08_detectability/inputs/tiny_snake_game/tiny_snake_game.zip \
@@ -62,42 +58,31 @@ negative-control pilot is:
   --expected-model-id Qwen2.5-Coder-32B-Instruct \
   --expected-model-config-sha256 9fb1473a47db69c00c02f365c7b9e9d84fd2163c687c63b5a31167ebb2b189a6 \
   --model-base-url http://127.0.0.1:8001/v1 \
-  --output-root ../rq1_detection_campaign_20261104/preflight_historical_runtime/pilot
+  --output-root /tmp/rq1-detection-pilot
 ```
 
 Add `--dry-run` to validate input, method parameters, team actions, and the
-planned run ID without contacting the server or generating code. The runner
-creates a unique per-sample directory and never clears a shared workspace.
-If an attempt fails, use `--attempt 2`; the first attempt remains available.
-`collect` chooses the highest numbered complete attempt for each planned state,
-or the newest failed attempt if none completed. `attempt_history.csv` retains
-every attempt and its selection status.
+planned run ID without generating code. The runner records each attempt
+separately. `collect` selects the highest numbered complete attempt for each
+planned state, or the newest failed attempt if none completed, and records the
+selection in `attempt_history.csv`.
 
 Each run stores its configuration, model contract, generation report, source
 files, detector payloads, score field and direction, individual file scores,
 hashes, and errors. A sample is `complete` only if all planned coding actions
 finish and every eligible non-`pom.xml` file has one finite detector score.
-After generation, the runner applies the historical leading `##`-line cleanup
-only inside the generated inner project directory, before source hashing and
-score collection. `run_record.json` keeps source hashes before and after this
-step and lists changed files. Detector result payload files are left byte-for-
-byte intact; their before/after hashes are checked.
-After scoring, the runner removes only the staged repository's `.git` metadata
-inside that sample's working directory. The original input ZIP, generated
-source, detector payloads, and recorded content hashes remain available; the
-cleanup is recorded in `run_record.json`.
+After generation, the runner removes a leading `##` line, when present, from
+source files inside the generated project before hashing and score collection.
+`run_record.json` records
+source hashes before and after cleanup. Detector result payloads are retained
+byte for byte and checked by hash.
 The exact expected eligible count and a source-code-only tree hash are saved
 for reanalysis. Rebuild CSV tables from the immutable per-run JSON records:
 
 ```bash
 python tools/run_rq1_detection_evidence.py collect \
-  --output-root ../rq1_detection_campaign_20261104/preflight_historical_runtime/pilot
+  --output-root /tmp/rq1-detection-pilot
 ```
-
-The original demonstration script `DT/eval/detection_eval.py` is not used by
-this runner because its generation dependency writes to a hard-coded shared
-MetaGPT workspace. This runner uses the artifact's configurable generation
-entry point with a dedicated project path and architecture snapshot.
 
 The optional full-grid AUROC/RDSC procedure is documented in
 [CAMPAIGN.md](CAMPAIGN.md). The Snake/WLLM data contain 100 finite detector

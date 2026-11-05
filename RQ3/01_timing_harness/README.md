@@ -32,9 +32,13 @@ CUDA_VISIBLE_DEVICES=2,3 python RQ3/01_timing_harness/benchmark_logits_bias.py \
 ```
 
 The two semantic campaigns use the released fresh-training implementation and
-run independently on physical GPUs 2 and 3. `RQ2_INPUTS` is the prepared RQ2
-working tree containing the archived CSN-JavaScript split and transformation
-metadata; their exact SHA-256 identities are embedded in each raw result.
+run independently on physical GPUs 2 and 3. `RQ2_INPUTS` is a separately
+prepared RQ2 working tree containing the CSN-JavaScript test split and three
+transformation-metadata files. These canonical inputs are not bundled in this
+artifact; their SHA-256 hashes are recorded in each raw result.
+The released raw timing JSON is sufficient to recompute Table X with
+`../../paper_reproduction/reproduce_rq3.sh`. A fresh semantic timing run also
+requires the separately prepared split and transformation metadata.
 
 ```bash
 ARTIFACT_ROOT=/path/to/CodeWM_ProWES

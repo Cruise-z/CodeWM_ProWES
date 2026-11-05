@@ -1,10 +1,8 @@
 # RQ2 formal results
 
-This tree contains only formal inputs/observations used by the final paper
-analysis, plus per-run logs. Old archived runs, caches, redundant checkpoints,
-temporary MBXP chunks, mock LLM outputs, and dependency installations were
-excluded.
+This tree contains the formal inputs and observations used by the paper
+analysis, per-run logs, model checkpoints, and aggregate results.
 
 Large JSONL files are intentionally uncompressed so reviewers can stream,
-inspect, and independently analyze individual records. `SHA256SUMS.txt`
-protects all released payloads.
+inspect, and independently analyze individual records. The root
+`../../SHA256SUMS.txt` lists the SHA-256 checksums for released payloads.

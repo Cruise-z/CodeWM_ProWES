@@ -44,7 +44,8 @@ positive-strength attempts. The RQ1 applicability output therefore has eight
 tables and 19 figures in total: six tables and 18 figures for Docker-log
 points, and two tables and one figure for Caro/Python all-attempt outcomes.
 The all-attempt results classify 1,486 generation-incomplete attempts as an
-end-to-end pre-test `BE` subtype without assigning a Docker
-outcome; see `../results/RQ1/07_strength_sweep/audit/RECOMPUTED_RESULTS.md`.
+end-to-end pre-test `BE` subtype without assigning a Docker outcome; see
+`../results/RQ1/07_strength_sweep/README.md` for the denominator and outcome
+definitions.
 The Docker-log and all-attempt outputs use the denominators specified in their
 tables.

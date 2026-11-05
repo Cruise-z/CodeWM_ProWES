@@ -17,6 +17,10 @@ per_strength_evidence/                    Point-level Docker logs, generated rep
 per_strength_evidence/manifest.csv        Point-to-log paths, provenance, sizes, hashes
 per_strength_evidence/repository_manifest.csv
                                    Point-to-repository-file paths and hashes
+per_strength_evidence/baseline_strength_index.csv
+                                   One strength-0.0 repository per configuration
+per_strength_evidence/baseline_repository_manifest.csv
+                                   Source members and hashes for baseline files
 per_strength_evidence/generation_status_manifest.csv
                                    Hashes for 1,486 generation-incomplete Caro/Python states
 audit/                             Direct-log input, classifier evidence,
@@ -30,6 +34,8 @@ scripts/plot_results.py            Eighteen Docker-log method-by-language figure
 scripts/extract_docker_logs.py  Rebuild or verify the Docker-log inventory
 scripts/import_repository_snapshots.py
                                    Import or verify paired repository snapshots
+scripts/import_baseline_snapshots.py
+                                   Import or verify strength-0.0 snapshots
 metadata.json                      Counts, schema, and provenance
 SHA256SUMS                         File-integrity checksums
 ```
@@ -40,6 +46,15 @@ The table has 9,777 positive-strength Docker evaluations from 302 parameter
 runs. All 9,777 enter the Docker-log outcome denominator and figures:
 1,864 `Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`. Each classified Docker
 log contributes one row.
+
+Each of the 302 parameter runs also has a generated repository snapshot at
+`δ=0.0`. These snapshots are indexed separately and do not enter the
+positive-strength Docker-log denominator. For completed generated outputs, the
+batch runner compares its language-specific source snapshot with the previous
+completed one; equal snapshots skip the Docker test and have no Docker outcome
+to count. The Docker-log master therefore includes the available classifiable
+Docker evaluations, while the baseline snapshots provide the comparison input
+for the first positive-strength transition.
 
 For 20 Caro/Python batch configurations, the table contains 1,331 Docker-evaluated
 positive-strength points. Its other positive-strength states comprise 1,486
@@ -105,6 +120,10 @@ log path, byte count, and SHA-256 for all 9,777 files. These are **Docker execut
 logs**, not per-sample watermark detector scores. The same strength directory
 contains its generated repository snapshot; `repository_manifest.csv` maps
 all 171,036 retained repository files to the 9,777 Docker-evaluated points.
+The 302 `δ=0.0` repositories contain 5,240 files, listed in
+`baseline_repository_manifest.csv`; `baseline_strength_index.csv` gives each
+configuration's baseline directory and repository digest. The baseline file
+manifest also records each source ZIP member and file hash.
 The 1,486 generation-incomplete Caro/Python states have normalized status evidence
 but no complete repository snapshot or Docker log.
 Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
@@ -165,4 +184,7 @@ already extracted logs against the packaged classification audit.
 their hashes, and point coverage. The Caro/Python source hashes for all 1,331
 Docker-evaluated strengths are also checked against the state ledger by
 `scripts/validate_dataset.py`.
+`scripts/import_baseline_snapshots.py verify` checks all 302 baseline
+repositories and their 5,240 files using only the artifact. With the source
+ZIP available, add `--archive PATH` to compare each file to the source member.
 `scripts/audit_paper_outcomes.py --help` describes the read-only log audit.

@@ -1,7 +1,7 @@
 # RQ1 detector score analysis
 
 `analyze_rq1_detection.py` reconstructs the detectability statistics from
-individual detector results. It does not parse the older aggregate logs.
+individual detector results.
 
 ## Inputs
 

@@ -51,19 +51,24 @@ retrieval with top-k 6, temperature 0, and seed 42.
 
 ```bash
 export OPENAI_API_KEY=...
+export OPENAI_BASE_URL=https://api.chatanywhere.tech/v1
 python project/srcMarker/SrcMarker/1_obfus_AI.py \
   --input /path/to/clean_predictions.jsonl \
   --output /path/to/llm_attacked.jsonl \
   --lang java --channel all --seed 42 \
   --sample-size 125 --selection longest \
   --provider openai-compatible \
-  --base-url https://api.openai.com/v1 --model gpt-5 \
+  --base-url "$OPENAI_BASE_URL" --model gpt-5 \
   --temperature 0 --top-k 6
 ```
 
-The released formal observations contain 1,000 calls. All returned model IDs
-are `gpt-5-2025-08-07`; 972 outputs are valid attacks, 23 are no-ops, and five
-are syntax-invalid. Credentials are never archived.
+For the archived formal calls, the `base_url` and requested model alias in
+`../../results/RQ2/05_llm_rag/protocol.json` are authoritative. A different
+endpoint may produce different responses. The 1,000 calls requested `gpt-5`;
+their provider response metadata reported `gpt-5-2025-08-07`. These returned
+IDs do not independently verify the backend model. Of the outputs, 972 are
+valid attacks, 23 are no-ops, and five are syntax-invalid. Credentials are
+never archived.
 
 ## MBXP validation
 

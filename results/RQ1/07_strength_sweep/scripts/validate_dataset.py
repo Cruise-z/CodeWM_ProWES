@@ -10,6 +10,8 @@ from decimal import Decimal
 from pathlib import Path
 from pathlib import PurePosixPath
 
+from import_baseline_snapshots import expected_points as baseline_expected_points, verify_baselines
+
 
 REQUIRED_COLUMNS = (
     "watermark_method",
@@ -374,6 +376,27 @@ def main():
             errors.append(f"Batch-summary provenance differs from master: {relative}")
     if batch_keys != set(grouped):
         errors.append("Some classified parameter runs have no batch summary")
+
+    baseline_meta = metadata["baseline_snapshots"]
+    baseline_index_path = package_root / baseline_meta["index"]
+    baseline_manifest_path = package_root / baseline_meta["manifest"]
+    if sha256(baseline_index_path) != baseline_meta["index_sha256"]:
+        errors.append("Strength-0.0 index SHA-256 differs from metadata")
+    if sha256(baseline_manifest_path) != baseline_meta["manifest_sha256"]:
+        errors.append("Strength-0.0 file manifest SHA-256 differs from metadata")
+    with baseline_index_path.open(encoding="utf-8", newline="") as handle:
+        baseline_index = list(csv.DictReader(handle))
+    with baseline_manifest_path.open(encoding="utf-8", newline="") as handle:
+        baseline_files = list(csv.DictReader(handle))
+    if (len(baseline_index) != baseline_meta["parameter_run_count"]
+            or len(baseline_index) != len(grouped)):
+        errors.append("Strength-0.0 repository count differs from parameter runs")
+    if len(baseline_files) != baseline_meta["repository_file_count"]:
+        errors.append("Strength-0.0 file count differs from metadata")
+    try:
+        verify_baselines(baseline_expected_points(), None)
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"Strength-0.0 repository verification failed: {exc}")
 
     evaluated = sum(category_counts[category] for category in OUTCOMES)
     if evaluated != metadata["evaluated_row_count"]:

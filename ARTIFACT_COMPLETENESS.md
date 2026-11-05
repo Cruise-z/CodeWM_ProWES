@@ -1,28 +1,25 @@
-# Artifact completion audit
+# Evidence inventory
 
-Status meanings: **present** is released and checksummed; **partial** is useful
-but does not fully satisfy the paper claim; **missing** was not found in the
-three supplied inputs and was not fabricated.
+**Present** evidence is included in the artifact; **partial** evidence has the
+specified limits; **missing** inputs are required for a fuller reproduction.
 
 | Evidence item | Status | Location / action |
 |---|---|---|
-| Root instructions and evidence map | Present | `README.md`, `ARTIFACT_MANIFEST.*` |
 | Exact source revisions | Present | `00_common/upstream_commits/METHODS.md` |
 | Software/hardware records | Present | `00_common/environment/`, `00_common/hardware/` |
-| Root project license | Missing | Choose an umbrella license before public release; third-party notices are retained. |
 | RQ1 14-task specification | Present | `RQ1/01_task_specs/manifest.json` |
 | RQ1 formal prompts | Present | `RQ1/02_prompts/` contains 42 exact Stage-0 payloads plus 480 exact accepted-run Stage-1 system/user prompts, contexts, hashes, model/response metadata, and a deterministic builder. |
 | RQ1 42 serialized architecture checkpoints | Present | Each unit has `architecture/team/team.json` and provenance evidence. |
-| RQ1 current initial repositories | Present | Beside each architecture checkpoint. |
+| RQ1 initial repositories | Present | Beside each architecture checkpoint. |
 | RQ1 frozen generator/framework/evaluator | Present | `RQ1/source/`, `RQ1/04_docker/` |
-| RQ1 baseline attempts, accepted repositories, replay logs | Present | `results/RQ1/05_baseline_qualification/` contains 88 attempts, 42 accepted snapshots, 42 verified replays, worker/evaluator logs, hashes, and reviewer indexes. |
-| RQ1 packaged applicability observations | Present | `results/RQ1/07_strength_sweep/` contains 9,777 classified Docker-log points and paired generated repository snapshots, 302 log-derived batch summaries, and a separate Caro/Python ledger for 3,000 positive-strength attempts. The ledger records 1,486 generation-incomplete `BE` states with normalized status JSON and a hash manifest. |
+| RQ1 baseline attempts, accepted repositories, replay logs | Present | `results/RQ1/05_baseline_qualification/` contains 88 attempts, 42 accepted snapshots, 42 verified replays, worker/evaluator logs, hashes, and indexes. |
+| RQ1 applicability observations | Present | `results/RQ1/07_strength_sweep/` contains 302 strength-0.0 generated repositories (5,240 files), 9,777 classified Docker-log points and paired generated repository snapshots, 302 log-derived batch summaries, and a separate Caro/Python ledger for 3,000 positive-strength attempts. Baseline and positive-strength repositories have separate file-hash manifests. The ledger records 1,486 generation-incomplete `BE` states with normalized status JSON and a hash manifest. |
 | RQ1 detectability observations | Partial | `results/RQ1/08_detectability/derived/per_sample_scores.csv` links all 20 project-method groups (2,000 finite scores) to source and detector evidence. The supplied AUROC ZIP is extracted as 11,869 files under `auroc/strength_snapshots/`, and `auroc/runs/` holds 102 point-run records for 100 Snake Game/WLLM states. Of those source generations, 99 completed and one scored source reached the token limit. RDSC high-resolution scores, Docker/mvn validation, and manuscript three-file small-project inputs are unavailable. |
-| RQ1 supplied-result reproduction | Present | `paper_reproduction/reproduce_rq1.sh` verifies the baseline and both RQ1 result trees, then regenerates three baseline ledgers, eight applicability tables, 19 applicability figures, score analyses, and the current detectability table from its per-sample evidence. |
+| RQ1 output reproduction | Present | `paper_reproduction/reproduce_rq1.sh` verifies the baseline and both RQ1 result trees, then regenerates three baseline ledgers, eight applicability tables, 19 applicability figures, score analyses, and the detectability table from its per-sample evidence. |
 | RQ2 GitHub/MBXP splits and stable LLM cohort | Present | `results/RQ2/01_datasets/`, `results/RQ2/05_llm_rag/cohort/` |
-| RQ2 CSN train/validation source files | Missing | Upstream download/preprocessing instructions are in the SrcMarker README; test observations and UIDs are present. |
+| RQ2 CSN train/validation/test source splits | Missing | Upstream download/preprocessing instructions are in the SrcMarker README; clean test observations and UIDs are present, but the canonical CSN source JSONL files are not packaged. |
 | RQ2 fresh training configs/history/logs | Present | `results/RQ2/02_training/` |
-| RQ2 exact best checkpoints | Present (Git LFS) | Eight `models_best.pt` files plus SHA-256 identities. |
+| RQ2 best checkpoints | Present (Git LFS) | Eight `models_best.pt` files plus SHA-256 identities. |
 | RQ2 clean per-sample predictions | Present | `results/RQ2/02_training/clean_predictions/` |
 | RQ2 32 rule attack/evaluation cells | Present | `results/RQ2/03_rule_attacks/` |
 | RQ2 full MBXP validity matrix | Present | `results/RQ2/04_mbxp_validation/` |
@@ -30,23 +27,7 @@ three supplied inputs and was not fabricated.
 | RQ2 45-program LLM MBXP pilot | Present | `results/RQ2/06_llm_rag_mbxp_pilot/epr/` |
 | RQ2 predictions/statistics/bootstrap/table/figures | Present | `results/RQ2/`, `RQ2/source/`, `paper_reproduction/tables/RQ2/`, `paper_reproduction/figures/RQ2/` |
 | RQ3 timing implementation hooks | Present | `RQ3/01_timing_harness/` plus synchronized instrumentation under `RQ1/source/` and `RQ2/source/`. |
+| RQ3 semantic timing source inputs | Missing | The canonical CSN-JavaScript test split and three transformation-metadata files are not packaged; their hashes are retained in the raw timing records. |
 | RQ3 raw timings/token counts/repetition statistics | Present | `RQ3/02_raw_timings/`, `RQ3/04_token_counts/`, 180 adjacent WM-ON/WM-OFF pairs (30 per logits method), and recomputed 95% bootstrap intervals. |
 | RQ3 training cost evidence | Present | Canonical CSN-JavaScript fresh-training logs and parsed durations in `RQ3/03_training_logs/`. |
 | RQ3 Table X reproduction | Present | `paper_reproduction/reproduce_rq3.sh` regenerates CSV/JSON/LaTeX from raw records. |
-
-Before public release, run:
-
-```bash
-python tools/verify_release_layout.py
-python tools/verify_rq1_evidence.py
-python tools/verify_rq2_evidence.py
-./paper_reproduction/reproduce_all.sh
-python tools/check_release_language.py
-python tools/artifact_manifest.py --write
-python tools/artifact_manifest.py --verify
-git lfs ls-files
-```
-
-The missing/partial rows above are the remaining evidence-chain gaps. The
-artifact intentionally does not infer per-run records from aggregates or
-reconstruct absent RQ3 timings from paper point estimates.

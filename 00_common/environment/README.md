@@ -6,8 +6,7 @@
   consistency.
 - `rq2_environment.json`: RQ2 seed, payload size, parser identity, input and
   checkpoint hashes, and bootstrap protocol.
-- `requirements_rq2.txt`: minimum packages for the revised RQ2 attack layer.
+- `requirements_rq2.txt`: minimum packages for the RQ2 attack layer.
 
-The RQ1 workspace did not supply a standalone lockfile. Its preflight package
-inventory is the authoritative record of the executed environment; this is
-listed as a packaging limitation rather than replaced by guessed pins.
+RQ1 has no standalone lockfile. The preflight package inventory records the
+versions in the executed environment.

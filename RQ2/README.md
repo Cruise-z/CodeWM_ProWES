@@ -1,8 +1,7 @@
 # RQ2 — robustness
 
-`source/` is the exact curated source artifact from the 2026-09-16 final RQ2
-release. The numbered directories are reviewer-oriented indexes; formal data
-and observations are under `../results/RQ2/`.
+`source/` contains the RQ2 implementation. The numbered directories index the
+experiment stages; formal data and observations are under `../results/RQ2/`.
 
 | Stage | Implementation | Released evidence |
 |---|---|---|

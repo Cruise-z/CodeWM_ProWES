@@ -29,7 +29,11 @@ qualification is part of the experimental protocol.
 `07_strength_sweep/` contains 9,777 point rows, 302 log-derived batch summaries, and
 9,777 selected per-point Docker execution logs as `evaluation.txt`, each
 beside its generated repository snapshot, with separate log and repository
-file/hash manifests. All rows have a direct-log outcome (1,864
+file/hash manifests. It also contains one `δ=0.0` generated repository per
+configuration: 302 repositories and 5,240 files with their own index and
+file-hash manifest. The batch runner skips Docker when a completed generated
+source snapshot matches the previous completed snapshot; only classifiable
+Docker outcomes enter the Docker-log tables. All point rows have a direct-log outcome (1,864
 `Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`). The logs include 1,331 Caro/Python points. The package includes
 classification auditing, validation, statistics, and plotting scripts. Batch
 outcome counts derive from all classifiable point logs under the paper's stage rules.
@@ -73,7 +77,7 @@ The result trees contain the released evidence and calculations.
 
 The baseline qualification chain is complete. The strength-sweep evidence
 contains generated repository snapshots for all 9,777 Docker-evaluated
-positive-strength points. The Caro/Python state ledger also records
+positive-strength points and all 302 strength-0.0 configurations. The Caro/Python state ledger also records
 generation-incomplete and unchanged strengths. Detectability has a unified 2,000-row
 score ledger and matching source evidence, including the extracted strength
 snapshots and 100 Snake Game/WLLM point records. RDSC raw trajectories remain absent.

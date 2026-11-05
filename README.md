@@ -42,10 +42,10 @@ experiment reproduction commands are documented in `RQ2/source/README.md`.
 | Path | Purpose |
 |---|---|
 | `00_common/` | Environment, hardware, revisions, upstream repositories, and disclosure of known gaps. |
-| `RQ1/` | Latest logits-bias implementation, task specifications, 42 Stage-0 prompts, 480 accepted-run Stage-1 prompts/contexts, serialized architecture checkpoints, initial repositories, and evaluator. |
+| `RQ1/` | Logits-bias implementation, task specifications, 42 Stage-0 prompts, 480 accepted-run Stage-1 prompts/contexts, serialized architecture checkpoints, initial repositories, and evaluator. |
 | `RQ2/` | Fresh-training, rule attack, MBXP, LLM+RAG, detector, and statistics source code. |
 | `RQ3/` | Non-intrusive paired WM-OFF timing, standalone final-text extraction, semantic end-to-end timing, raw/token ledgers, training logs, normalization, and Table X reproduction. |
-| `results/RQ1/` | Complete baseline qualification evidence plus expanded applicability and detectability evidence. |
+| `results/RQ1/` | Baseline qualification, applicability, and detectability evidence. |
 | `results/RQ2/` | Formal RQ2 datasets/splits, checkpoints, logs, raw attacks, predictions, MBXP executions, LLM manifests/responses, statistics, tables, and figures. |
 | `paper_reproduction/` | Reviewer entry points and final outputs, partitioned as `tables/{RQ1,RQ2,RQ3}` and `figures/{RQ1,RQ2,RQ3}`. |
 | `ARTIFACT_MANIFEST.csv/json` | Machine-readable file-to-RQ/evidence map. |
@@ -62,9 +62,12 @@ entry points.
 ## Scope and important boundaries
 
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
-  snapshots, 42 verified replays, 9,777 point-level applicability rows, 9,777
-  selected per-point Docker evaluation logs and their generated repository
-  snapshots in a shared per-point directory, 302 log-derived batch summaries, four
+  snapshots, 42 verified replays, and 9,777 generated repositories whose source
+  snapshots changed under the batch runner's language-specific hash comparison
+  and were then Docker-tested. Their 9,777 classifiable Docker logs, generated
+  repository snapshots, and point-level applicability rows are released with
+  302 strength-0.0 generated repositories in the same evidence directory.
+  RQ1 also contains 302 log-derived batch summaries, four
   aggregate detectability logs, a shared 2,000-row AUROC score ledger across
   all 20 project-method groups, 11,869 extracted strength-snapshot files,
   and 100 Snake Game/WLLM score observations. The
@@ -108,45 +111,9 @@ ordinary Git files. Reviewers who only need the reported tables can skip LFS
 checkout and use the already released statistics. Checkpoint verification,
 detector execution, and complete point-log inspection require the LFS objects.
 
-## Facts checked by the verifiers
-
-RQ1:
-
-- 42 exact Stage-0 architecture payloads (14 per language) and 480 exact
-  accepted-run Stage-1 file-generation prompts with checkpoint/source hashes.
-- 88 baseline generation attempts: 42 accepted and 46 failed attempts.
-- 42 accepted canonical repositories and 42 successful same-seed/hash replays.
-- 9,777 selected applicability logs: all evaluated (1,864 `Pass`, 4,993
-  `BE`, 2,761 `TE`, 159 `RE`), across 302
-  parameter runs, including 1,331 Caro/Python logs.
-- 302 batch summaries derived from all classifiable point logs;
-  each records the master-table digest used to calculate its Docker outcome
-  counts. The 20 Caro/Python batch records also provide separate all-attempt
-  `attempt_counts` and `be_subtype_counts`.
-- The Caro/Python state ledger covers 20 baselines and 3,000 positive-strength
-  attempts; normalized status JSON and a hash manifest support the 1,486
-  generation-incomplete records.
-- Four detectability repositories and five methods. The unified ledger has
-  2,000 per-sample scores with source and detector hashes; the supplied ZIP's
-  11,869 files are also available as extracted strength snapshots. The
-  Snake Game/WLLM pooled AUROC is 0.826875 and FNR5 is 0.425. One scored
-  positive source reached the output token limit.
-
-RQ2:
-
-- 8 fresh random-initialization models, seed 42, 25 epochs, 4-bit payload.
-- 32 method/dataset/channel rule-robustness cells.
-- 9,444 post-transformation passes among 9,572 changed and syntax-valid MBXP
-  programs (weighted EPR 98.66%).
-- 1,000 LLM+RAG requests: 972 valid attacks, 23 no-ops, 5 syntax-invalid
-  outputs, and no provider errors; returned snapshot `gpt-5-2025-08-07`.
-- 45/45 post-pass programs in the independent LLM+RAG MBXP pilot.
-- 10,000 sample-level paired bootstrap replicates per reported robustness cell.
-
 ## Source revisions
 
-The final RQ1 source snapshot was taken from `CodeWM_ProWES_Logits` commit
-`1d4f0cbad7fb76a31684b615dfe4f880ca7ee176`. RQ2 was taken from the supplied
-`RQ2_Final_Codex_Release` bundle dated 2026-09-16 and reduced to its final
-implementation and formal outputs. Further provenance is in
+The RQ1 source snapshot comes from `CodeWM_ProWES_Logits` commit
+`1d4f0cbad7fb76a31684b615dfe4f880ca7ee176`. The RQ2 source comes from the
+`RQ2_Final_Codex_Release` bundle dated 2026-09-16. Further provenance is in
 `00_common/upstream_commits/METHODS.md`.

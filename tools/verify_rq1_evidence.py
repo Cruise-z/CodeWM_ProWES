@@ -582,6 +582,8 @@ def verify_applicability() -> dict[str, object]:
         "excluded_rows": categories["Excluded"],
         "parameter_runs": len(runs),
         "batch_summaries": len(batch_summaries),
+        "strength_zero_repositories": metadata["baseline_snapshots"]["parameter_run_count"],
+        "strength_zero_repository_files": metadata["baseline_snapshots"]["repository_file_count"],
         "positive_attempt_states": len(positive_states),
         "generation_stage_BE": state_meta["generation_truncated_positive_points"],
         "attempt_batches": attempt_batches,

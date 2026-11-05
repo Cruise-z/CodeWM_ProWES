@@ -8,12 +8,10 @@
 | WLLM | Paper implementation cited in source as `https://arxiv.org/abs/2301.10226` | Upstream repository/commit not recorded | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/wllm/` |
 | EWD | Migrated/local adapter | Upstream repository/commit not recorded | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/ewd/` |
 | STONE | Migrated/local adapter | Upstream repository/commit not recorded | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/stone/` |
-| CodeIP | Migrated on 2026-08-17; per-file source hashes retained in `SOURCE_PROVENANCE.md` | Original checkout was not a Git repository | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/` |
+| CodeIP | Per-file source hashes are retained in `SOURCE_PROVENANCE.md` | Original checkout was not a Git repository | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/` |
 | Waterfall | Migrated/local adapter | Upstream repository/commit not recorded | `RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/waterfall/` |
 | SrcMarker | `https://github.com/YBRua/SrcMarker.git` | `2fb71cf816c12b0b07bb4d84dbe44ca0816662eb` before recorded local modifications | `RQ2/source/training/SrcMarker_fresh/` |
 | CodeMark | `https://github.com/v587su/CodeMark.git` | Reference checkout `7958e66d083c9ab4bb3d5c1434f6a1df4bb670ff`; the paper's fresh run uses the unified local training pipeline | `RQ2/source/training/SrcMarker_fresh/` |
 
-Unknown upstream revisions are stated explicitly because assigning a guessed
-commit would weaken, rather than improve, artifact traceability. Before public
-release, the authors should fill those rows from their original clone metadata
-or retain patches against a confirmed upstream tag.
+For components without an upstream commit, the released source snapshot is the
+reproducible implementation record.
