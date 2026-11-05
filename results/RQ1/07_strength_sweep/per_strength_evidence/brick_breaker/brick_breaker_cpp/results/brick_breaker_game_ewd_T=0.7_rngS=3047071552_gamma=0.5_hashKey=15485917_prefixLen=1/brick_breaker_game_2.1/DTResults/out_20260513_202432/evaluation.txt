@@ -1,0 +1,66 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260513_202432/build
+>>> Building C++ project
+[ 18%] Building CXX object CMakeFiles/pong_lib.dir/src/Ball.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_lib.dir/src/Collision.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_lib.dir/src/Game.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_lib.dir/src/Paddle.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_lib.dir/src/Brick.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_lib.dir/src/Score.cpp.o
+[ 63%] Linking CXX static library libpong_lib.a
+[ 63%] Built target pong_lib
+[ 81%] Building CXX object CMakeFiles/pong_game.dir/src/Main.cpp.o
+[ 81%] Building CXX object CMakeFiles/pong_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260513_202432/tests/test_main.cpp: In function ‘int main()’:
+/workspace/proj_20260513_202432/tests/test_main.cpp:95:14: error: ‘cout’ is not a member of ‘std’
+   95 |         std::cout << "All tests passed!" << std::endl;
+      |              ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:24:1: note: ‘std::cout’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+   23 | #include "Score.h"
+  +++ |+#include <iostream>
+   24 | 
+/workspace/proj_20260513_202432/tests/test_main.cpp:95:50: error: ‘endl’ is not a member of ‘std’
+   95 |         std::cout << "All tests passed!" << std::endl;
+      |                                                  ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:24:1: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+   23 | #include "Score.h"
+  +++ |+#include <ostream>
+   24 | 
+/workspace/proj_20260513_202432/tests/test_main.cpp:98:14: error: ‘cerr’ is not a member of ‘std’
+   98 |         std::cerr << "Test failed with exception: " << e.what() << std::endl;
+      |              ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:98:14: note: ‘std::cerr’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+/workspace/proj_20260513_202432/tests/test_main.cpp:98:73: error: ‘endl’ is not a member of ‘std’
+   98 |         std::cerr << "Test failed with exception: " << e.what() << std::endl;
+      |                                                                         ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:98:73: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+/workspace/proj_20260513_202432/tests/test_main.cpp:101:14: error: ‘cerr’ is not a member of ‘std’
+  101 |         std::cerr << "Test failed with unknown exception" << std::endl;
+      |              ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:101:14: note: ‘std::cerr’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+/workspace/proj_20260513_202432/tests/test_main.cpp:101:67: error: ‘endl’ is not a member of ‘std’
+  101 |         std::cerr << "Test failed with unknown exception" << std::endl;
+      |                                                                   ^~~~
+/workspace/proj_20260513_202432/tests/test_main.cpp:101:67: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+gmake[2]: *** [CMakeFiles/pong_test.dir/build.make:76: CMakeFiles/pong_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/pong_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 90%] Linking CXX executable pong_game
+[ 90%] Built target pong_game
+gmake: *** [Makefile:101: all] Error 2

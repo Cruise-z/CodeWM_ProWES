@@ -1,0 +1,92 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260530_205620/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Tank.cpp.o
+[ 22%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Score.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Projectile.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_lib.dir/src/GameEngine.cpp.o
+/workspace/proj_20260530_205620/src/Tank.cpp: In member function ‘void Tank::move()’:
+/workspace/proj_20260530_205620/src/Tank.cpp:30:20: error: ‘cos’ was not declared in this scope
+   30 |     x_ += speed_ * cos(angle_);
+      |                    ^~~
+/workspace/proj_20260530_205620/src/Tank.cpp:31:20: error: ‘sin’ was not declared in this scope
+   31 |     y_ += speed_ * sin(angle_);
+      |                    ^~~
+/workspace/proj_20260530_205620/src/Tank.cpp: In member function ‘Projectile* Tank::fire()’:
+/workspace/proj_20260530_205620/src/Tank.cpp:39:41: error: invalid use of incomplete type ‘class Projectile’
+   39 |     return new Projectile(x_, y_, angle_);
+      |                                         ^
+In file included from /workspace/proj_20260530_205620/src/Tank.cpp:17:
+/workspace/proj_20260530_205620/include/Tank.h:37:11: note: forward declaration of ‘class Projectile’
+   37 |     class Projectile* fire();
+      |           ^~~~~~~~~~
+gmake[2]: *** [CMakeFiles/tankgame_lib.dir/build.make:90: CMakeFiles/tankgame_lib.dir/src/Tank.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260530_205620/src/Projectile.cpp:30:1: error: no declaration matches ‘Projectile::Projectile(float, float, float)’
+   30 | Projectile::Projectile(float x, float y, float angle)
+      | ^~~~~~~~~~
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: candidates are: ‘constexpr Projectile::Projectile(Projectile&&)’
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note:                 ‘constexpr Projectile::Projectile(const Projectile&)’
+/workspace/proj_20260530_205620/src/Projectile.cpp:21:1: note:                 ‘Projectile::Projectile()’
+   21 | Projectile::Projectile()
+      | ^~~~~~~~~~
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: ‘class Projectile’ defined here
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:65:7: error: no declaration matches ‘float Projectile::get_x() const’
+   65 | float Projectile::get_x() const {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:65:7: note: no functions named ‘float Projectile::get_x() const’
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: ‘class Projectile’ defined here
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:69:7: error: no declaration matches ‘float Projectile::get_y() const’
+   69 | float Projectile::get_y() const {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:69:7: note: no functions named ‘float Projectile::get_y() const’
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: ‘class Projectile’ defined here
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:73:7: error: no declaration matches ‘float Projectile::get_radius() const’
+   73 | float Projectile::get_radius() const {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:73:7: note: no functions named ‘float Projectile::get_radius() const’
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: ‘class Projectile’ defined here
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:77:5: error: no declaration matches ‘int Projectile::get_lifetime() const’
+   77 | int Projectile::get_lifetime() const {
+      |     ^~~~~~~~~~
+/workspace/proj_20260530_205620/src/Projectile.cpp:77:5: note: no functions named ‘int Projectile::get_lifetime() const’
+In file included from /workspace/proj_20260530_205620/src/Projectile.cpp:17:
+/workspace/proj_20260530_205620/include/Projectile.h:11:7: note: ‘class Projectile’ defined here
+   11 | class Projectile {
+      |       ^~~~~~~~~~
+gmake[2]: *** [CMakeFiles/tankgame_lib.dir/build.make:104: CMakeFiles/tankgame_lib.dir/src/Projectile.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tankgame_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

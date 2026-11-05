@@ -1,0 +1,57 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....F.F..                                                                [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_self_detection _________________________
+
+    def test_collision_self_detection():
+        """Test self collision detection logic."""
+        # Arrange
+        snake_head = (100, 100)
+        snake_segments = [(100, 100), (120, 100), (140, 100)]
+    
+        # Act
+        result = Collision.check_self_collision(snake_head, snake_segments)
+    
+        # Assert
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:93: AssertionError
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test snake movement logic."""
+        # Arrange
+        initial_position = (100, 100)
+        snake = Snake(initial_position, 3)
+    
+        # Act
+        original_segments = snake.segments.copy()
+        snake.move()
+        new_segments = snake.segments
+    
+        # Assert
+        assert len(new_segments) == len(original_segments)
+>       assert new_segments[0] == (120, 100)  # Head should have moved right
+E       assert (101, 100) == (120, 100)
+E         At index 0 diff: 101 != 120
+E         Use -v to get more diff
+
+tests/test_main.py:122: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_self_detection - assert False is True
+FAILED tests/test_main.py::test_snake_movement - assert (101, 100) == (120, 100)
+2 failed, 7 passed in 0.24s

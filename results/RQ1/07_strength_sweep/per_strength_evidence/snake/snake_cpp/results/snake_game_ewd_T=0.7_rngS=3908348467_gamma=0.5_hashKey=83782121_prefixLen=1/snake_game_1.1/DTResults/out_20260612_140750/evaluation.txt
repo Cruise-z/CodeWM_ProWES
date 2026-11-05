@@ -1,0 +1,58 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260612_140750/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+/workspace/proj_20260612_140750/src/Rules.cpp: In member function ‘bool Rules::UpdateGameState()’:
+/workspace/proj_20260612_140750/src/Rules.cpp:92:18: error: passing ‘const Food’ as ‘this’ argument discards qualifiers [-fpermissive]
+   92 |     food_.Consume();
+      |     ~~~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_140750/include/Rules.h:21,
+                 from /workspace/proj_20260612_140750/src/Rules.cpp:17:
+/workspace/proj_20260612_140750/include/Food.h:55:8: note:   in call to ‘void Food::Consume()’
+   55 |   void Consume();
+      |        ^~~~~~~
+/workspace/proj_20260612_140750/src/Rules.cpp:95:16: error: passing ‘const Snake’ as ‘this’ argument discards qualifiers [-fpermissive]
+   95 |     snake_.Grow();
+      |     ~~~~~~~~~~~^~
+In file included from /workspace/proj_20260612_140750/include/Rules.h:20,
+                 from /workspace/proj_20260612_140750/src/Rules.cpp:17:
+/workspace/proj_20260612_140750/include/Snake.h:58:8: note:   in call to ‘void Snake::Grow()’
+   58 |   void Grow();
+      |        ^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260612_140750/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260612_140750/src/Game.cpp:57:12: error: ‘class Snake’ has no member named ‘Draw’
+   57 |     snake_.Draw();
+      |            ^~~~
+/workspace/proj_20260612_140750/src/Game.cpp:60:11: error: ‘class Food’ has no member named ‘Draw’
+   60 |     food_.Draw();
+      |           ^~~~
+/workspace/proj_20260612_140750/src/Game.cpp:50:15: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   50 |         system("clear");
+      |         ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

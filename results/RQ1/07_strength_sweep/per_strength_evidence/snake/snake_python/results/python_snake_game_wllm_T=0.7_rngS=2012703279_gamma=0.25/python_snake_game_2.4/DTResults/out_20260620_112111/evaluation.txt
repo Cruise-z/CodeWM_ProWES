@@ -1,0 +1,98 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_game_over_conditions ___________________________
+
+    def test_game_over_conditions():
+        """Test that game over conditions are properly detected."""
+        # Arrange
+        game = Game()
+    
+        # Act & Assert
+        # Test wall collision
+        game._snake = Snake((0, 0))
+        game._snake.change_direction((-1, 0))  # Move left from edge
+        game._update_game_state()
+>       assert game._game_over == True
+E       assert False == True
+E        +  where False = <python_snake_game.game.Game object at 0x7f70a958a0e0>._game_over
+
+tests/test_main.py:100: AssertionError
+________________________________ test_run_game _________________________________
+
+mock_pygame_quit = <MagicMock name='quit' id='140121854392064'>
+mock_flip = <MagicMock name='flip' id='140121854379776'>
+mock_set_mode = <MagicMock name='set_mode' id='140121884804864'>
+mock_init = <MagicMock name='init' id='140121854223616'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.display.flip')
+    @patch('pygame.quit')
+    def test_run_game(mock_pygame_quit, mock_flip, mock_set_mode, mock_init):
+        """Test that the game runs without errors."""
+        # Arrange
+        game = Game()
+    
+        # Mock pygame functions to avoid actual rendering
+        mock_set_mode.return_value = MagicMock()
+        mock_init.return_value = None
+        mock_pygame_quit.return_value = None
+        mock_flip.return_value = None
+    
+        # Act
+>       result = game.run_game()
+
+tests/test_main.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f70a95b3730>
+
+    def run_game(self) -> str:
+        """
+        Run the main game loop.
+    
+        Initializes pygame, sets up the display, and runs the game until
+        game over condition is met.
+    
+        Returns:
+            String indicating game result ("game_over" or "quit")
+        """
+        # Initialize pygame
+        pygame.init()
+    
+        # Set up display
+        cell_size = 20
+        screen_width = self._grid_size[0] * cell_size
+        screen_height = self._grid_size[1] * cell_size
+        screen = pygame.display.set_mode((screen_width, screen_height))
+        pygame.display.set_caption("Python Snake Game")
+    
+        # Set up clock for consistent frame rate
+        clock = pygame.time.Clock()
+    
+        # Game loop
+        running = True
+        while running and not self._game_over:
+            # Handle events
+>           for event in pygame.event.get():
+E           pygame.error: video system not initialized
+
+python_snake_game/game.py:126: error
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_over_conditions - assert False == True
+FAILED tests/test_main.py::test_run_game - pygame.error: video system not ini...
+2 failed, 4 passed in 0.13s

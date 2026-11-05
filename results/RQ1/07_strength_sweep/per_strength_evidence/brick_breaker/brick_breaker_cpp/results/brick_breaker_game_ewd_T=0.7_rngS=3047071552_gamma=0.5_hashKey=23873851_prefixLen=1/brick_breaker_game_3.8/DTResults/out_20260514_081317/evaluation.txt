@@ -1,0 +1,61 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260514_081317/build
+>>> Building C++ project
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 63%] Linking CXX static library libpong_core.a
+[ 63%] Built target pong_core
+[ 81%] Building CXX object CMakeFiles/pong_test.dir/tests/test_main.cpp.o
+[ 81%] Building CXX object CMakeFiles/pong_runtime.dir/src/Main.cpp.o
+[ 90%] Linking CXX executable pong_test
+[100%] Linking CXX executable pong_runtime
+[100%] Built target pong_test
+[100%] Built target pong_runtime
+>>> Running CTest
+Internal ctest changing into directory: /workspace/proj_20260514_081317/build
+Test project /workspace/proj_20260514_081317/build
+    Start 1: pong_test
+1/1 Test #1: pong_test ........................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+>>> Packaging C++ runnable binary
+>>> C++ packaged artifact:
+-rwxr-xr-x 1 root root 19696 May 14 08:13 /workspace/proj_20260514_081317/DTResults/artifacts/proj_20260514_081317
+>>> Running packaged artifact smoke check (5s)
+Starting Pong Game...
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Score: 0
+Game Over! Final Score: 0
+[INFO] Packaged artifact exited successfully during smoke check.
+[INFO] Evaluation, packaging, and smoke run-check finished successfully.
+[INFO] Packaged artifacts are stored in: /workspace/proj_20260514_081317/DTResults/artifacts

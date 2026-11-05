@@ -1,0 +1,43 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260704_072539/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 12%] Building CXX object CMakeFiles/tictactoe_lib.dir/src/Game.cpp.o
+[ 25%] Building CXX object CMakeFiles/tictactoe_lib.dir/src/Player.cpp.o
+[ 37%] Building CXX object CMakeFiles/tictactoe_lib.dir/src/Rules.cpp.o
+/workspace/proj_20260704_072539/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260704_072539/src/Game.cpp:22:49: error: cannot convert ‘std::_MakeUniq<Player>::__single_object’ {aka ‘std::unique_ptr<Player, std::default_delete<Player> >’} to ‘Player*’ in initialization
+   22 | Game::Game() : player1_(std::make_unique<Player>(1)),
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+      |                                                 |
+      |                                                 std::_MakeUniq<Player>::__single_object {aka std::unique_ptr<Player, std::default_delete<Player> >}
+/workspace/proj_20260704_072539/src/Game.cpp:23:49: error: cannot convert ‘std::_MakeUniq<Player>::__single_object’ {aka ‘std::unique_ptr<Player, std::default_delete<Player> >’} to ‘Player*’ in initialization
+   23 |                player2_(std::make_unique<Player>(2)),
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~^~~
+      |                                                 |
+      |                                                 std::_MakeUniq<Player>::__single_object {aka std::unique_ptr<Player, std::default_delete<Player> >}
+/workspace/proj_20260704_072539/src/Game.cpp:24:46: error: cannot convert ‘std::_MakeUniq<Rules>::__single_object’ {aka ‘std::unique_ptr<Rules, std::default_delete<Rules> >’} to ‘Rules*’ in initialization
+   24 |                rules_(std::make_unique<Rules>()) {}
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~^~
+      |                                              |
+      |                                              std::_MakeUniq<Rules>::__single_object {aka std::unique_ptr<Rules, std::default_delete<Rules> >}
+gmake[2]: *** [CMakeFiles/tictactoe_lib.dir/build.make:76: CMakeFiles/tictactoe_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tictactoe_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

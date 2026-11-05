@@ -1,0 +1,36 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..F...                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_ball_paddle_collision __________________________
+
+    def test_ball_paddle_collision():
+        """Test ball-paddle collision logic."""
+        # Create mock objects
+        ball = Ball(100, 290)
+        paddle = Paddle(90, 300)
+    
+        # Simulate collision
+        original_y_speed = ball.y_speed
+        check_collision(ball, paddle)
+    
+        # Verify ball bounced (y_speed should change sign)
+>       assert ball.y_speed != original_y_speed
+E       assert -3.0 != -3.0
+E        +  where -3.0 = <brick_breaker.ball.Ball object at 0x7fe3032dde40>.y_speed
+
+tests/test_main.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_ball_paddle_collision - assert -3.0 != -3.0
+1 failed, 5 passed in 0.05s

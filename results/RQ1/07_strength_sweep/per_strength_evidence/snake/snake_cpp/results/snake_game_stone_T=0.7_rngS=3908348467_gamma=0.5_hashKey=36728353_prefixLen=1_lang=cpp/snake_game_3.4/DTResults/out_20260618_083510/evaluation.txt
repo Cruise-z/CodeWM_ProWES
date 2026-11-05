@@ -1,0 +1,101 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_083510/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+/workspace/proj_20260618_083510/src/Map.cpp: In member function ‘bool Map::isWithinBounds(const Position&) const’:
+/workspace/proj_20260618_083510/src/Map.cpp:17:13: error: invalid use of incomplete type ‘const struct Position’
+   17 |     return (position.x >= 0 && position.x < static_cast<int16_t>(width_) &&
+      |             ^~~~~~~~
+In file included from /workspace/proj_20260618_083510/src/Map.cpp:1:
+/workspace/proj_20260618_083510/include/Map.h:6:8: note: forward declaration of ‘struct Position’
+    6 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_083510/src/Map.cpp:17:32: error: invalid use of incomplete type ‘const struct Position’
+   17 |     return (position.x >= 0 && position.x < static_cast<int16_t>(width_) &&
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260618_083510/src/Map.cpp:1:
+/workspace/proj_20260618_083510/include/Map.h:6:8: note: forward declaration of ‘struct Position’
+    6 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_083510/src/Map.cpp:18:13: error: invalid use of incomplete type ‘const struct Position’
+   18 |             position.y >= 0 && position.y < static_cast<int16_t>(height_));
+      |             ^~~~~~~~
+In file included from /workspace/proj_20260618_083510/src/Map.cpp:1:
+/workspace/proj_20260618_083510/include/Map.h:6:8: note: forward declaration of ‘struct Position’
+    6 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_083510/src/Map.cpp:18:32: error: invalid use of incomplete type ‘const struct Position’
+   18 |             position.y >= 0 && position.y < static_cast<int16_t>(height_));
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260618_083510/src/Map.cpp:1:
+/workspace/proj_20260618_083510/include/Map.h:6:8: note: forward declaration of ‘struct Position’
+    6 | struct Position;
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_083510/src/Food.cpp:1:
+/workspace/proj_20260618_083510/include/Food.h:44:14: error: field ‘position_’ has incomplete type ‘Position’
+   44 |     Position position_;
+      |              ^~~~~~~~~
+In file included from /workspace/proj_20260618_083510/include/Food.h:4,
+                 from /workspace/proj_20260618_083510/src/Food.cpp:1:
+/workspace/proj_20260618_083510/include/Map.h:6:8: note: forward declaration of ‘struct Position’
+    6 | struct Position;
+      |        ^~~~~~~~
+/workspace/proj_20260618_083510/src/Snake.cpp: In constructor ‘Snake::Snake()’:
+/workspace/proj_20260618_083510/src/Snake.cpp:6:37: error: ‘UP’ is not a member of ‘Direction’
+    6 |       current_direction_(Direction::UP) {
+      |                                     ^~
+/workspace/proj_20260618_083510/src/Snake.cpp: In member function ‘void Snake::move(Direction)’:
+/workspace/proj_20260618_083510/src/Snake.cpp:16:25: error: ‘UP’ is not a member of ‘Direction’
+   16 |         case Direction::UP:
+      |                         ^~
+/workspace/proj_20260618_083510/src/Snake.cpp:19:25: error: ‘DOWN’ is not a member of ‘Direction’
+   19 |         case Direction::DOWN:
+      |                         ^~~~
+/workspace/proj_20260618_083510/src/Snake.cpp:22:25: error: ‘LEFT’ is not a member of ‘Direction’
+   22 |         case Direction::LEFT:
+      |                         ^~~~
+/workspace/proj_20260618_083510/src/Snake.cpp:25:25: error: ‘RIGHT’ is not a member of ‘Direction’
+   25 |         case Direction::RIGHT:
+      |                         ^~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260618_083510/src/Food.cpp:34:30: error: return type ‘struct Position’ is incomplete
+   34 | Position Food::getPosition() const {
+      |                              ^~~~~
+/workspace/proj_20260618_083510/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_083510/src/Game.cpp:21:10: error: ‘class Map’ has no member named ‘draw’
+   21 |     map_.draw(snake_, food_);
+      |          ^~~~
+/workspace/proj_20260618_083510/src/Game.cpp:25:32: error: ‘UP’ is not a member of ‘Direction’
+   25 |         snake_.move(Direction::UP); // Default direction, would be controlled by input in real game
+      |                                ^~
+/workspace/proj_20260618_083510/src/Game.cpp:50:14: error: ‘class Map’ has no member named ‘draw’
+   50 |         map_.draw(snake_, food_);
+      |              ^~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

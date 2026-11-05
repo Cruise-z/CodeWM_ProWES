@@ -12,13 +12,13 @@ should be interpreted within this exploratory, game-domain sample.
 ```text
 data/watermark_points.csv          Point table used for analysis
 data/<project>/<language>/         Log-derived per-configuration batch summaries
-point_logs_txt/                    Point-level Docker logs, generated repository
+per_strength_evidence/                    Point-level Docker logs, generated repository
                                    snapshots, and normalized status evidence
-point_logs_txt/manifest.csv        Point-to-log paths, provenance, sizes, hashes
-point_logs_txt/repository_manifest.csv
+per_strength_evidence/manifest.csv        Point-to-log paths, provenance, sizes, hashes
+per_strength_evidence/repository_manifest.csv
                                    Point-to-repository-file paths and hashes
-point_logs_txt/generation_status_manifest.csv
-                                   Hashes for 58 generation-incomplete Caro/Python states
+per_strength_evidence/generation_status_manifest.csv
+                                   Hashes for 1,486 generation-incomplete Caro/Python states
 audit/                             Direct-log input, classifier evidence,
                                    Caro strength states and all-attempt summaries
 scripts/build_log_based_master.py  Rebuild the master from all log labels
@@ -27,7 +27,7 @@ scripts/audit_paper_outcomes.py    Inspect paper-defined terminal-stage evidence
 scripts/validate_dataset.py        Table integrity and schema checks
 scripts/compute_statistics.py      Derived applicability tables
 scripts/plot_results.py            Eighteen Docker-log method-by-language figures
-scripts/extract_point_logs_txt.py  Rebuild or verify the standalone log folder
+scripts/extract_docker_logs.py  Rebuild or verify the Docker-log inventory
 scripts/import_repository_snapshots.py
                                    Import or verify paired repository snapshots
 metadata.json                      Counts, schema, and provenance
@@ -36,24 +36,24 @@ SHA256SUMS                         File-integrity checksums
 
 ## Dataset scope and denominator
 
-The table has 9,513 positive-strength Docker evaluations from 302 parameter
-runs. All 9,513 enter the Docker-log outcome denominator and figures:
-1,848 `Pass`, 4,980 `BE`, 2,526 `TE`, and 159 `RE`. The presence or absence
-of an earlier batch aggregate does not determine point inclusion.
+The table has 9,777 positive-strength Docker evaluations from 302 parameter
+runs. All 9,777 enter the Docker-log outcome denominator and figures:
+1,864 `Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`. Each classified Docker
+log contributes one row.
 
-For 20 Caro/Python batch configurations, the table contains 1,067 Docker-evaluated
-Caro/Python
-positive-strength points. Its other positive-strength states comprise 58
-generation-incomplete and 75 unchanged or skipped points; they have no Docker
-evaluation log. The 58 generation-incomplete states
+For 20 Caro/Python batch configurations, the table contains 1,331 Docker-evaluated
+positive-strength points. Its other positive-strength states comprise 1,486
+generation-incomplete and 183 unchanged or skipped points; they have no Docker
+evaluation log. The 1,486 generation-incomplete states
 are classified as the `generation_incomplete` subtype of end-to-end `BE` in
-the separate all-attempt ledger; they are not Docker build failures. The 75
+the separate all-attempt ledger; they are not Docker build failures. The 183
 unchanged or skipped states remain `NotEvaluated`. Twenty baseline states are
 separate from the positive-strength denominator.
 
-Across all 1,200 Caro/Python positive-strength attempts, the ledger records
-58 generation-incomplete `BE`, 155 Docker build/configuration `BE`, 599
-`TE`, 313 `Pass`, and 75 `NotEvaluated`. Its denominator and outcome scope
+Across all 3,000 Caro/Python positive-strength attempts (`δ=0.1,…,15.0`),
+the ledger records 1,486 generation-incomplete `BE`, 168 Docker
+build/configuration `BE`, 834
+`TE`, 329 `Pass`, and 183 `NotEvaluated`. Its denominator and outcome scope
 differ from those of the Docker-log master, six tables, and 18 figures. Two
 additional all-attempt tables and one figure display the separate ledger.
 
@@ -99,13 +99,13 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 | `embedded` | Table marker for a point with `DTResults`; not detector evidence. |
 | `evaluation_log` | Original path to the selected Docker log, relative to `project_level`. |
 
-`point_logs_txt/` mirrors each selected log's directory hierarchy, changing
+`per_strength_evidence/` mirrors each selected log's directory hierarchy, changing
 only `evaluation.log` to `evaluation.txt`. Its manifest records the selected
-log path, byte count, and SHA-256 for all 9,513 files. These are **Docker execution
+log path, byte count, and SHA-256 for all 9,777 files. These are **Docker execution
 logs**, not per-sample watermark detector scores. The same strength directory
 contains its generated repository snapshot; `repository_manifest.csv` maps
-all 165,756 retained repository files to the 9,513 Docker-evaluated points.
-The 58 generation-incomplete Caro/Python states have normalized status evidence
+all 171,036 retained repository files to the 9,777 Docker-evaluated points.
+The 1,486 generation-incomplete Caro/Python states have normalized status evidence
 but no complete repository snapshot or Docker log.
 Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
 their LFS objects.
@@ -117,9 +117,9 @@ the paper's stage-based classification rules. Each JSON records its source and
 the SHA-256 digest of the master table used to rebuild it. Run
 `scripts/rebuild_batch_summaries.py` to reproduce their counts from the master.
 For the 20 Caro/Python batches, `counts` retains this Docker-log scope and
-`attempt_counts` separately aggregates all 60 positive-strength attempts per
+`attempt_counts` separately aggregates all 150 positive-strength attempts per
 batch. `be_subtype_counts` divides all-attempt `BE` into
-`generation_incomplete` and `docker_build_or_configuration`; the 75
+`generation_incomplete` and `docker_build_or_configuration`; the 183
 unchanged or skipped states appear as `[Unchanged]` in `attempt_counts`.
 
 ## Validate and regenerate outputs
@@ -148,21 +148,21 @@ cmp /tmp/watermark_points.csv data/watermark_points.csv
 ```
 
 `audit/classification_audit.csv` records the per-log classifier evidence and
-log hashes. `audit/caro_python_strength_states.csv` records all 1,220
+log hashes. `audit/caro_python_strength_states.csv` records all 3,020
 Caro/Python states, including states without Docker logs. Its `be_subtype`
 and `generation_evidence_json` fields identify the failure stage and the
-supporting normalized status record. The 58 normalized JSON files and
-`point_logs_txt/generation_status_manifest.csv` provide packaged and raw-source hashes;
+supporting normalized status record. The 1,486 normalized JSON files and
+`per_strength_evidence/generation_status_manifest.csv` provide packaged and raw-source hashes;
 environment-specific absolute source paths are omitted from the packaged
 JSON. `audit/caro_python_attempt_summary.csv` and
 `audit/caro_python_strength_band_summary.csv` aggregate the all-attempt
 ledger; `audit/caro_python_attempt_outcomes.pdf` visualizes its outcome
-distribution. The summary CSVs use `Unchanged` for the 75 state-ledger rows
+distribution. The summary CSVs use `Unchanged` for the 183 state-ledger rows
 whose category is `NotEvaluated` because they were unchanged or skipped.
-`scripts/extract_point_logs_txt.py --refresh-manifest` checks
+`scripts/extract_docker_logs.py --refresh-manifest` checks
 already extracted logs against the packaged classification audit.
 `scripts/import_repository_snapshots.py verify` checks the repository files,
-their hashes, and point coverage. The Caro/Python source hashes for all 1,067
+their hashes, and point coverage. The Caro/Python source hashes for all 1,331
 Docker-evaluated strengths are also checked against the state ledger by
 `scripts/validate_dataset.py`.
 `scripts/audit_paper_outcomes.py --help` describes the read-only log audit.

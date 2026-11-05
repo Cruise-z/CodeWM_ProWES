@@ -1,0 +1,77 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..........F.....F.F.                                                     [100%]
+=================================== FAILURES ===================================
+___________________________ test_bird_pipe_collision ___________________________
+
+    def test_bird_pipe_collision():
+        """Test Bird-Pipe collision detection."""
+        bird = Bird(x=320.0, y=300.0, width=30, height=20)
+        pipe = Pipe(x=300.0, width=60, gap_y=250, gap_size=150)
+    
+        # Bird should hit pipe (in gap area)
+>       assert bird_hits_pipe(bird, pipe, 600) is True
+E       assert False is True
+E        +  where False = bird_hits_pipe(<flappy_bird_game.bird.Bird object at 0x7feba0e80160>, <flappy_bird_game.pipe.Pipe object at 0x7feba0e83820>, 600)
+
+tests/test_main.py:160: AssertionError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test collision detection with pipe."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe
+        pipe = game.add_pipe(x=300, width=60, gap_y=250, gap_size=150)
+    
+        # Position bird to hit pipe
+        game.bird.x = 320
+        game.bird.y = 300
+    
+        # Step to trigger collision
+        game.step()
+    
+        # Game should be over
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:276: AssertionError
+__________________________________ test_reset __________________________________
+
+    def test_reset():
+        """Test resetting the game to initial state."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe and score
+        game.add_pipe(x=300, width=60, gap_y=250, gap_size=150)
+        game.bird.x = 360
+        game.bird.y = 300
+        game.step()  # Trigger scoring
+    
+        # Verify state before reset
+        assert game.score == 1
+        assert len(game.pipes) == 1
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:309: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_pipe_collision - assert False is True
+FAILED tests/test_main.py::test_collision_detection - AssertionError: assert ...
+FAILED tests/test_main.py::test_reset - AssertionError: assert 'running' == '...
+3 failed, 17 passed in 0.10s

@@ -1,0 +1,59 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..F..F...                                                                [100%]
+=================================== FAILURES ===================================
+______________ TestGameIntegration.test_ball_movement_simulation _______________
+
+self = <test_main.TestGameIntegration object at 0x7ff1b99d54b0>
+
+    def test_ball_movement_simulation(self):
+        """Test basic ball movement functionality."""
+        ball = Ball(100, 100)
+        initial_x, initial_y = ball.x, ball.y
+    
+        # Move the ball
+        ball.move()
+    
+        # Verify position changed
+>       assert ball.x != initial_x or ball.y != initial_y
+E       assert (100.0 != 100 or 100.0 != 100)
+E        +  where 100.0 = <brick_breaker.ball.Ball object at 0x7ff1b99d6d70>.x
+E        +  and   100.0 = <brick_breaker.ball.Ball object at 0x7ff1b99d6d70>.y
+
+tests/test_main.py:46: AssertionError
+______________ TestGameIntegration.test_collision_detection_basic ______________
+
+self = <test_main.TestGameIntegration object at 0x7ff1b99d7130>
+
+    def test_collision_detection_basic(self):
+        """Test basic collision detection between two objects."""
+        ball = Ball(50, 50)
+        paddle = Paddle(40, 500)
+    
+        # Mock the bounding boxes to simulate overlap
+        ball_rect = Mock()
+        ball_rect.colliderect.return_value = True
+        paddle_rect = Mock()
+        paddle_rect.colliderect.return_value = True
+    
+        # Simulate collision
+        collision = detect_collision(ball, paddle)
+>       assert collision is True
+E       assert False is True
+
+tests/test_main.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::TestGameIntegration::test_ball_movement_simulation
+FAILED tests/test_main.py::TestGameIntegration::test_collision_detection_basic
+2 failed, 7 passed in 0.73s

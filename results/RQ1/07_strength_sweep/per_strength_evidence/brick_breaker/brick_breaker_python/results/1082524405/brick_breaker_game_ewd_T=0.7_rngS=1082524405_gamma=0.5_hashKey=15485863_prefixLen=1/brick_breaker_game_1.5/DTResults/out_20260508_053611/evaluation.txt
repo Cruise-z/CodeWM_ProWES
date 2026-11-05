@@ -1,0 +1,65 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_detection_basic ________________________
+
+    def test_collision_detection_basic():
+        """Test basic collision detection functionality."""
+        # Create mock objects for testing collision
+        ball_rect = Mock()
+        ball_rect.x = 100
+        ball_rect.y = 100
+        ball_rect.width = 10
+        ball_rect.height = 10
+    
+        brick_rect = Mock()
+        brick_rect.x = 105
+        brick_rect.y = 105
+        brick_rect.width = 50
+        brick_rect.height = 20
+    
+        # Test collision detection
+        result = check_collision(ball_rect, brick_rect)
+>       assert result is True
+E       AssertionError: assert <Mock name='mock.colliderect()' id='140582607239920'> is True
+
+tests/test_main.py:52: AssertionError
+____________________ test_collision_detection_no_collision _____________________
+
+    def test_collision_detection_no_collision():
+        """Test collision detection when there is no collision."""
+        # Create mock objects for testing collision
+        ball_rect = Mock()
+        ball_rect.x = 100
+        ball_rect.y = 100
+        ball_rect.width = 10
+        ball_rect.height = 10
+    
+        brick_rect = Mock()
+        brick_rect.x = 200
+        brick_rect.y = 200
+        brick_rect.width = 50
+        brick_rect.height = 20
+    
+        # Test collision detection
+        result = check_collision(ball_rect, brick_rect)
+>       assert result is False
+E       AssertionError: assert <Mock name='mock.colliderect()' id='140582607225952'> is False
+
+tests/test_main.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_basic - AssertionError: a...
+FAILED tests/test_main.py::test_collision_detection_no_collision - AssertionE...
+2 failed, 3 passed in 6.29s

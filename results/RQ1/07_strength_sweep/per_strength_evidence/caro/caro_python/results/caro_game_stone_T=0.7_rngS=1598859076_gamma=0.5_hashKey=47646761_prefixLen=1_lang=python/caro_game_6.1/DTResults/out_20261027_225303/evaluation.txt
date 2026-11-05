@@ -1,0 +1,205 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF.FF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """
+        Verify runtime wiring: import Main and caro; construct and run demo;
+        assert final status X_WON; ensure single print event and deterministic exit.
+        """
+        # Import and run the demo
+        game = CaroGame()
+    
+        # Define the canonical nine-move sequence for a horizontal win
+        moves = [
+            (7, 5),  # X places stone
+            (7, 6),  # O places stone
+            (7, 4),  # X places stone
+            (7, 7),  # O places stone
+            (7, 3),  # X places stone
+            (7, 8),  # O places stone
+            (7, 2),  # X places stone
+            (7, 9),  # O places stone
+            (7, 1),  # X places stone (creates five-in-a-row)
+        ]
+    
+        # Execute each move in the sequence
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Verify the final status is X_WON
+        assert game.status() == Status.X_WON
+    
+        # Verify the history contains exactly 9 moves
+        assert len(game.history()) == 9
+    
+        # Verify the current player is O (since last move was X)
+>       assert game.current_player() == Player.O
+E       AssertionError: assert <Player.X: 'X'> == <Player.O: 'O'>
+E        +  where <Player.X: 'X'> = <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff26289e200>>()
+E        +    where <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff26289e200>> = <caro.game.CaroGame object at 0x7ff26289e200>.current_player
+E        +  and   <Player.O: 'O'> = Player.O
+
+tests/test_main.py:50: AssertionError
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """
+        Verify validation precedence:
+        - GameOverError before any other checks
+        - InvalidMoveError for out-of-bounds and occupied on an IN_PROGRESS game
+        - Game state remains unchanged
+        """
+        game = CaroGame()
+    
+        # Fill the board to trigger a draw
+        moves_to_fill_board = [
+            (0, 0), (0, 1), (0, 2), (0, 3), (0, 4),
+            (1, 0), (1, 1), (1, 2), (1, 3), (1, 4),
+            (2, 0), (2, 1), (2, 2), (2, 3), (2, 4),
+            (3, 0), (3, 1), (3, 2), (3, 3), (3, 4),
+            (4, 0), (4, 1), (4, 2), (4, 3), (4, 4),
+        ]
+    
+        # Fill the board with alternating moves
+        for i, (row, col) in enumerate(moves_to_fill_board):
+            if i % 2 == 0:
+                game.move(row, col)  # X move
+            else:
+>               game.move(row, col)  # O move
+
+tests/test_main.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7ff26276bc40>, row = 4, col = 1
+
+    def move(self, row: int, col: int) -> None:
+        """
+        Make a move at the specified position.
+    
+        This method performs the following validations in order:
+        1. Check if the game is still in progress; if not, raise GameOverError
+        2. Check if the target position is within board bounds; if not, raise InvalidMoveError
+        3. Check if the target cell is empty; if not, raise InvalidMoveError
+    
+        If all validations pass:
+        - Places the current player's stone on the board
+        - Updates the game history with the new move
+        - Checks for a winning condition
+        - Updates game status accordingly (WIN or DRAW)
+        - Switches to the next player if the game continues
+    
+        Args:
+            row: The zero-based row index of the cell where the move is placed.
+            col: The zero-based column index of the cell where the move is placed.
+    
+        Raises:
+            GameOverError: If attempt is made to play after game has ended.
+            InvalidMoveError: If move is out of bounds or targets an already occupied cell.
+        """
+        # Step 1: Validate game is in progress
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError("Cannot make a move when the game is over.")
+E           caro.errors.GameOverError: Cannot make a move when the game is over.
+
+caro/game.py:76: GameOverError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior():
+        """
+        Verify reset behavior:
+        - empty board
+        - cleared history/winner
+        - status IN_PROGRESS
+        - first player restored
+        """
+        game = CaroGame()
+    
+        moves = [
+            (0, 5),  # X places stone
+            (0, 6),  # O places stone
+            (0, 4),  # X places stone
+        ]
+    
+        # Execute some moves
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Verify game has started and moved
+        assert len(game.history()) == 3
+>       assert game.current_player() == Player.X
+E       AssertionError: assert <Player.O: 'O'> == <Player.X: 'X'>
+E        +  where <Player.O: 'O'> = <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff262866e30>>()
+E        +    where <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff262866e30>> = <caro.game.CaroGame object at 0x7ff262866e30>.current_player
+E        +  and   <Player.X: 'X'> = Player.X
+
+tests/test_main.py:162: AssertionError
+________________ test_game_over_then_move_raises_gameovererror _________________
+
+    def test_game_over_then_move_raises_gameovererror():
+        """
+        Verify that GameOverError is raised after game has finished.
+        """
+        game = CaroGame()
+    
+        moves = [
+            (0, 5),  # X places stone
+            (0, 6),  # O places stone
+            (0, 4),  # X places stone
+        ]
+    
+        # Execute some moves
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Simulate a draw by filling enough space to make board full
+        additional_moves = [
+            (1, 5), (1, 6), (1, 4),
+        ]
+    
+        for row, col in additional_moves:
+            game.move(row, col)
+    
+        # After filling half, let fill the board to trigger a draw
+        remaining_moves = [
+            (2, 5), (2, 6), (2, 4),
+        ]
+    
+        for row, col in remaining_moves:
+            game.move(row, col)
+    
+        # At final stages, continue until board is filled
+        final_moves = [
+            (0, 9), (0, 10), (0, 11), (0, 12), (0, 13), (0, 14),
+        ]
+    
+        for row, col in final_moves:
+            game.move(row, col)
+    
+        # Finalize and verify game has reached DRAW state
+>       assert game.status() == Status.DRAW
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.DRAW: 'DRAW'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff26276a200>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7ff26276a200>> = <caro.game.CaroGame object at 0x7ff26276a200>.status
+E        +  and   <Status.DRAW: 'DRAW'> = Status.DRAW
+
+tests/test_main.py:234: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - AssertionError: assert <Play...
+FAILED tests/test_main.py::test_validation_precedence - caro.errors.GameOverE...
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: assert <Play...
+FAILED tests/test_main.py::test_game_over_then_move_raises_gameovererror - As...
+4 failed, 1 passed in 0.06s

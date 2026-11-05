@@ -1,0 +1,67 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.F.F.                                                                    [100%]
+=================================== FAILURES ===================================
+______________________________ test_tank_movement ______________________________
+
+    def test_tank_movement():
+        """Test basic tank movement functionality."""
+        tank = Tank(position=(10.0, 10.0), direction=0.0)
+    
+        # Test initial position
+>       assert tank.get_position() == (10.0, 10.0)
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tests/test_main.py:31: AttributeError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        tank = Tank(position=(0.0, 0.0), direction=0.0)
+        projectile = Projectile()
+    
+        # Set up projectile to be close to tank
+        projectile.activate((10.0, 0.0), 0.0)
+    
+        # Create collision detector
+        collision = Collision()
+    
+        # Test collision when projectile is close to tank
+>       result = collision.detect(tank, [projectile])
+
+tests/test_main.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.collision.Collision object at 0x7f958c5a4850>
+tank = <tank_battle_game.tank.Tank object at 0x7f958c5a46d0>
+projectiles = [<tank_battle_game.projectile.Projectile object at 0x7f958c5a4670>]
+
+    def detect(self, tank: Tank, projectiles: List[Projectile]) -> Optional[Tuple[int, int]]:
+        """
+        Detect collisions between the tank and active projectiles.
+    
+        Args:
+            tank: The tank object to check for collisions
+            projectiles: List of projectile objects to check against
+    
+        Returns:
+            A tuple (tank_index, projectile_index) if a collision is detected,
+            or None if no collision occurs
+        """
+>       tank_position = tank.get_position()
+E       AttributeError: 'Tank' object has no attribute 'get_position'
+
+tank_battle_game/collision.py:35: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_tank_movement - AttributeError: 'Tank' object...
+FAILED tests/test_main.py::test_collision_detection - AttributeError: 'Tank' ...
+2 failed, 3 passed in 0.04s

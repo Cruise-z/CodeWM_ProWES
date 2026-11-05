@@ -1,0 +1,107 @@
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "Rules.h"
+
+/**
+ * @brief Constructs a new Rules instance with default settings.
+ * 
+ * Initializes the rules manager with default parameters for game logic.
+ */
+Rules::Rules() : game_running_(true) {
+}
+
+/**
+ * @brief Checks for collisions between the snake and game boundaries or itself.
+ * 
+ * Evaluates whether the snake's head has collided with the map boundaries
+ * or with any of its own body segments.
+ * 
+ * @param snake The snake entity to check for collisions
+ * @param map The game map that defines boundaries
+ * @return bool True if a collision occurred, false otherwise
+ */
+bool Rules::check_collision(const Snake& snake, const Map& map) const {
+    // Check self-collision
+    if (snake.check_self_collision()) {
+        return true;
+    }
+    
+    // Get snake head position
+    auto head_pos = snake.get_head_position();
+    
+    // Check boundary collision
+    if (map.is_boundary_collision(head_pos.first, head_pos.second)) {
+        return true;
+    }
+    
+    return false;
+}
+
+/**
+ * @brief Checks if the snake has consumed food.
+ * 
+ * Determines whether the snake's head position matches the food position,
+ * indicating that the snake has eaten the food item.
+ * 
+ * @param snake The snake entity to check
+ * @param food The food item to check against
+ * @return bool True if the snake has consumed the food, false otherwise
+ */
+bool Rules::check_food_consumption(const Snake& snake, const Food& food) const {
+    if (!food.is_active()) {
+        return false;
+    }
+    
+    auto snake_head = snake.get_head_position();
+    auto food_pos = food.get_position();
+    
+    return (snake_head == food_pos);
+}
+
+/**
+ * @brief Updates the game state based on current conditions.
+ * 
+ * Applies game rules to transition the game state. This includes handling
+ * food consumption, snake growth, and determining if the game should continue.
+ * 
+ * @param snake The snake entity whose state may change
+ * @param food The food item that may be consumed
+ * @param map The game map used for boundary checks
+ * @return bool True if the game should continue, false if game over
+ */
+bool Rules::update_game_state(Snake& snake, Food& food, const Map& map) {
+    // Check for collisions
+    if (check_collision(snake, map)) {
+        game_running_ = false;
+        return false;
+    }
+    
+    // Check if food was consumed
+    if (check_food_consumption(snake, food)) {
+        // Grow the snake
+        snake.grow();
+        
+        // Consume the food
+        food.consume();
+        
+        // Generate new food
+        food.generate();
+    }
+    
+    // Continue game if not over
+    return game_running_;
+}

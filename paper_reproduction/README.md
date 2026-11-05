@@ -37,14 +37,14 @@ completed and one scored source reached the output token limit. The score-only
 rule includes that score in the table; the sensitivity analysis reports the
 estimate after excluding it.
 
-The RQ1 applicability tables and figures use all 9,513 points with
+The RQ1 applicability tables and figures use all 9,777 points with
 selected Docker execution logs, classified by the paper's outcome rules.
-Caro/Python all-attempt summaries use a separate denominator of 1,200
+Caro/Python all-attempt summaries use a separate denominator of 3,000
 positive-strength attempts. The RQ1 applicability output therefore has eight
 tables and 19 figures in total: six tables and 18 figures for Docker-log
 points, and two tables and one figure for Caro/Python all-attempt outcomes.
-The all-attempt results classify 58 generation-incomplete attempts as an
+The all-attempt results classify 1,486 generation-incomplete attempts as an
 end-to-end pre-test `BE` subtype without assigning a Docker
 outcome; see `../results/RQ1/07_strength_sweep/audit/RECOMPUTED_RESULTS.md`.
-These descriptive outputs have different denominators from complete-trajectory
-metrics in the manuscript.
+The Docker-log and all-attempt outputs use the denominators specified in their
+tables.

@@ -1,0 +1,87 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.F....                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_function_runs ____________________________
+
+    def test_main_function_runs():
+        """Test that the main function executes without throwing an exception."""
+        try:
+            from Main import main
+            # Mock pygame.init to avoid actual display initialization
+            with patch('pygame.init'):
+>               main()
+
+tests/test_main.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:14: in main
+    game.run()
+brick_breaker/game.py:202: in run
+    self._draw()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <brick_breaker.game.Game object at 0x7f64cefefbe0>
+
+    def _draw(self) -> None:
+        """Draw all game objects to the screen."""
+        # Fill background
+        self.screen.fill((0, 0, 0))
+    
+        # Draw ball
+        pygame.draw.circle(
+            self.screen,
+            (255, 255, 255),
+            (int(self.ball.x), int(self.ball.y)),
+            int(self.ball.radius)
+        )
+    
+        # Draw paddle
+        pygame.draw.rect(
+            self.screen,
+            (255, 255, 255),
+            self.paddle.get_rect()
+        )
+    
+        # Draw bricks
+        for brick in self.bricks:
+            if not brick.destroyed:
+                pygame.draw.rect(
+                    self.screen,
+                    brick.color,
+                    brick.get_rect()
+                )
+    
+        # Draw score
+>       font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+brick_breaker/game.py:178: error
+
+During handling of the above exception, another exception occurred:
+
+    def test_main_function_runs():
+        """Test that the main function executes without throwing an exception."""
+        try:
+            from Main import main
+            # Mock pygame.init to avoid actual display initialization
+            with patch('pygame.init'):
+                main()
+        except Exception as e:
+>           pytest.fail(f"Main function failed with exception: {e}")
+E           NameError: name 'pytest' is not defined
+
+tests/test_main.py:26: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_runs - NameError: name 'pytest'...
+1 failed, 5 passed in 0.20s

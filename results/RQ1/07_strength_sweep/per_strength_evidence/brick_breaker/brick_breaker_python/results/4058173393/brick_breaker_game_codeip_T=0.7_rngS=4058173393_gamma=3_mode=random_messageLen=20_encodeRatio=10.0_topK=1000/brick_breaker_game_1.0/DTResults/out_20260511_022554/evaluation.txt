@@ -1,0 +1,104 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def main() -> str:
+        """Run the brick breaker game.
+    
+        Returns:
+            str: A message indicating the game has started.
+        """
+        try:
+            game = Game()
+>           game.run()
+
+Main.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <brick_breaker.game.Game object at 0x7fc6953f8b80>
+
+    def run(self) -> str:
+        """Run the main game loop.
+    
+        Returns:
+            A message indicating the game has completed.
+        """
+        # Initialize pygame
+        pygame.init()
+        screen = pygame.display.set_mode((self.screen_width, self.screen_height))
+        clock = pygame.time.Clock()
+    
+        self.running = True
+    
+        while self.running:
+            # Handle events
+>           for event in pygame.event.get():
+E           pygame.error: video system not initialized
+
+brick_breaker/game.py:79: error
+
+During handling of the above exception, another exception occurred:
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring of the application."""
+        # Mock pygame initialization to avoid display issues
+        with patch('pygame.init') as mock_init, \
+             patch('pygame.display.set_mode') as mock_display, \
+             patch('pygame.time.Clock') as mock_clock:
+    
+            # Setup mocks
+            mock_init.return_value = None
+            mock_display.return_value = Mock()
+            mock_clock.return_value = Mock()
+    
+            # Test that we can create and run the game without errors
+            try:
+                game = Game()
+                # We don't actually run the game, just verify it can be instantiated
+                assert game is not None
+                assert isinstance(game, Game)
+            except Exception as e:
+                pytest.fail(f"Game instantiation failed: {e}")
+    
+            # Verify the main function can be called without exceptions
+            try:
+                from Main import main
+>               result = main()
+
+tests/test_main.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main() -> str:
+        """Run the brick breaker game.
+    
+        Returns:
+            str: A message indicating the game has started.
+        """
+        try:
+            game = Game()
+            game.run()
+            return "Game completed successfully"
+        except Exception as e:
+            print(f"Error running game: {e}")
+>           sys.exit(1)
+E           SystemExit: 1
+
+Main.py:19: SystemExit
+----------------------------- Captured stdout call -----------------------------
+Error running game: video system not initialized
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - SystemExit: 1
+1 failed, 4 passed in 0.10s

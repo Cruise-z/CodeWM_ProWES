@@ -17,6 +17,7 @@ PACKAGE = Path(__file__).resolve().parents[1]
 SEGMENTS = (
     ("Pass", "Protocol Pass", "#009E73"),
     ("TE", "Test Error", "#E69F00"),
+    ("RE", "Runtime Error", "#7B61A8"),
     ("BE_docker_build_or_configuration", "Build/Configuration BE", "#D55E00"),
     ("BE_generation_incomplete", "Generation Incomplete BE", "#526A7A"),
     ("Unchanged", "Unchanged", "#BDBDBD"),
@@ -31,16 +32,14 @@ def main() -> None:
 
     with args.input.open(newline="", encoding="utf-8") as handle:
         rows = [row for row in csv.DictReader(handle) if row["method"] == "All"]
-    if len(rows) != 2:
-        raise ValueError(f"Expected two aggregate strength bands, found {len(rows)}")
+    if len(rows) != 5:
+        raise ValueError(f"Expected five aggregate strength bands, found {len(rows)}")
     labels = [row["strength_band"] for row in rows]
-    if len(set(labels)) != 2:
+    if len(set(labels)) != 5:
         raise ValueError("Strength-band labels are duplicated")
     totals = [int(row["total_attempts"]) for row in rows]
-    if sum(totals) != 1200 or any(total != 600 for total in totals):
+    if sum(totals) != 3000 or any(total != 600 for total in totals):
         raise ValueError(f"Unexpected strength-band coverage: {totals}")
-    if any(int(row["RE"]) for row in rows):
-        raise ValueError("RE is nonzero; update this figure's segment specification")
     for row, total in zip(rows, totals, strict=True):
         if sum(int(row[key]) for key, _, _ in SEGMENTS) != total:
             raise ValueError(f"Outcome categories do not partition {row['strength_band']}")
@@ -50,7 +49,7 @@ def main() -> None:
         "axes.spines.top": False, "axes.spines.right": False,
         "pdf.fonttype": 42,
     })
-    fig, ax = plt.subplots(figsize=(8.4, 4.6))
+    fig, ax = plt.subplots(figsize=(10.2, 4.6))
     fig.patch.set_facecolor("white")
     x = list(range(len(rows)))
     bottom = [0.0] * len(rows)

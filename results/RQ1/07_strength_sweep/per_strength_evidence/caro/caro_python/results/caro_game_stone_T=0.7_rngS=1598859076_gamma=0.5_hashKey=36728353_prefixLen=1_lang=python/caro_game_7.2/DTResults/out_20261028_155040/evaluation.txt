@@ -1,0 +1,38 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_invalid_moves_do_not_change_state ____________________
+
+    def test_invalid_moves_do_not_change_state() -> None:
+        """Test InvalidMoveError for bounds and occupied positions without changing state."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Play a few initial moves to get into the midgame
+        initial_moves = [(0, 0), (1, 0)]  # These are valid moves
+        for row, col in initial_moves:
+            game.move(row, col)
+    
+        # Test move with out of bounds
+        try:
+            game.move(20, 0)
+            assert False, "Should have raised InvalidMoveError for bounds"
+        except InvalidMoveError:
+            pass  # Good - we raised the error and state unchanged
+    
+        # State should be as it were after initial 2 moves
+        assert game.status() == Status.IN_PROGRESS
+>       assert game.current_player() == Player.O  # Player after two moves
+E       AssertionError: assert <Player.X: 'X'> == <Player.O: 'O'>
+E        +  where <Player.X: 'X'> = <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff0f533a890>>()
+E        +    where <bound method CaroGame.current_player of <caro.game.CaroGame object at 0x7ff0f533a890>> = <caro.game.CaroGame object at 0x7ff0f533a890>.current_player
+E        +  and   <Player.O: 'O'> = Player.O
+
+tests/test_main.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_invalid_moves_do_not_change_state - Assertion...
+1 failed, 4 passed in 0.04s

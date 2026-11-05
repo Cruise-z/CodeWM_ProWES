@@ -1,0 +1,81 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.....F.F                                                                 [100%]
+=================================== FAILURES ===================================
+______________ TestGameIntegration.test_collision_detection_basic ______________
+
+self = <test_main.TestGameIntegration object at 0x7f2eca6b78b0>
+
+    def test_collision_detection_basic(self):
+        """Test basic collision detection between two objects."""
+        ball = Ball(50, 50)
+        brick = Brick(60, 60, 20, 20)
+    
+        # Create mock positions and sizes for testing
+        ball_rect = Mock()
+        ball_rect.left = ball.x
+        ball_rect.right = ball.x + 10
+        ball_rect.top = ball.y
+        ball_rect.bottom = ball.y + 10
+    
+        brick_rect = Mock()
+        brick_rect.left = brick.x
+        brick_rect.right = brick.x + brick.width
+        brick_rect.top = brick.y
+        brick_rect.bottom = brick.y + brick.height
+    
+        # Mock collision detection
+>       with patch('brick_breaker.collision.pygame.Rect') as mock_rect:
+
+tests/test_main.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.10/unittest/mock.py:1431: in __enter__
+    self.target = self.getter()
+/usr/lib/python3.10/unittest/mock.py:1618: in <lambda>
+    getter = lambda: _importer(target)
+/usr/lib/python3.10/unittest/mock.py:1261: in _importer
+    thing = _dot_lookup(thing, comp, import_path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+thing = <module 'brick_breaker.collision' from '/workspace/proj_20260508_222727/brick_breaker/collision.py'>
+comp = 'pygame', import_path = 'brick_breaker.collision.pygame'
+
+    def _dot_lookup(thing, comp, import_path):
+        try:
+            return getattr(thing, comp)
+        except AttributeError:
+>           __import__(import_path)
+E           ModuleNotFoundError: No module named 'brick_breaker.collision.pygame'; 'brick_breaker.collision' is not a package
+
+/usr/lib/python3.10/unittest/mock.py:1250: ModuleNotFoundError
+__________ TestGameIntegration.test_game_components_are_correct_types __________
+
+self = <test_main.TestGameIntegration object at 0x7f2eca6b7bb0>
+
+    def test_game_components_are_correct_types(self):
+        """Test that all game components are instantiated with correct types."""
+        game = Game()
+    
+        assert isinstance(game.ball, Ball)
+        assert isinstance(game.paddle, Paddle)
+        assert isinstance(game.bricks, list)
+        assert all(isinstance(brick, Brick) for brick in game.bricks)
+>       assert isinstance(game.score, Score)
+E       NameError: name 'Score' is not defined
+
+tests/test_main.py:115: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::TestGameIntegration::test_collision_detection_basic
+FAILED tests/test_main.py::TestGameIntegration::test_game_components_are_correct_types
+2 failed, 6 passed in 0.13s

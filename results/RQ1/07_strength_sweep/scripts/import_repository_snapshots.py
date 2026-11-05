@@ -24,7 +24,7 @@ import zipfile
 
 SWEEP = Path(__file__).resolve().parents[1]
 MASTER = SWEEP / "data/watermark_points.csv"
-ROOT = SWEEP / "point_logs_txt"
+ROOT = SWEEP / "per_strength_evidence"
 MANIFEST_NAME = "repository_manifest.csv"
 # The full path identifies the project, language, configuration, and strength.
 # The archive member is always ``project_level/`` plus this relative path; its
@@ -62,8 +62,8 @@ def load_points(master: Path, root: Path) -> dict[str, dict[str, str]]:
         strength_parts = parts[:parts.index("DTResults")]
         if not strength_parts or Decimal(strength_parts[-1].rsplit("_", 1)[-1]) != Decimal(row["strength"]):
             raise ValueError(f"strength path disagrees with master: {evaluation_log}")
-        if (row["project"], row["language"]) == ("caro", "python") and Decimal(row["strength"]) > 6:
-            raise ValueError(f"Caro/Python point exceeds selected range: {evaluation_log}")
+        if not Decimal("0") < Decimal(row["strength"]) <= Decimal("15.0"):
+            raise ValueError(f"point strength is outside (0, 15.0]: {evaluation_log}")
         repository_name = strength_parts[-1].rsplit("_", 1)[0]
         repository_root = PurePosixPath(*strength_parts, repository_name).as_posix()
         source_prefix = f"project_level/{repository_root}/"

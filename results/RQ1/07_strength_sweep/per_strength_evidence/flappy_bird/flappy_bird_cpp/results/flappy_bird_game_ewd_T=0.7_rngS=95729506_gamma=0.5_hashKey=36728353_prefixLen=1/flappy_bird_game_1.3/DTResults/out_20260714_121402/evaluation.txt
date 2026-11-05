@@ -1,0 +1,81 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260714_121402/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Game.cpp.o
+[ 22%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Score.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Bird.cpp.o
+/workspace/proj_20260714_121402/src/Game.cpp: In constructor ‘Game::Game(Bird&, Pipe&, Score&)’:
+/workspace/proj_20260714_121402/src/Game.cpp:8:7: error: class ‘Game’ does not have any field named ‘bird_’
+    8 |     : bird_(b), pipe_(p), score_(s) {}
+      |       ^~~~~
+/workspace/proj_20260714_121402/src/Game.cpp:8:17: error: class ‘Game’ does not have any field named ‘pipe_’
+    8 |     : bird_(b), pipe_(p), score_(s) {}
+      |                 ^~~~~
+/workspace/proj_20260714_121402/src/Game.cpp:8:27: error: class ‘Game’ does not have any field named ‘score_’
+    8 |     : bird_(b), pipe_(p), score_(s) {}
+      |                           ^~~~~~
+/workspace/proj_20260714_121402/src/Game.cpp:7:1: error: uninitialized reference member in ‘class Bird&’ [-fpermissive]
+    7 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260714_121402/src/Game.cpp:1:
+/workspace/proj_20260714_121402/include/Game.h:10:11: note: ‘Bird& Game::bird’ should be initialized
+   10 |     Bird& bird;
+      |           ^~~~
+/workspace/proj_20260714_121402/src/Game.cpp:7:1: error: uninitialized reference member in ‘class Pipe&’ [-fpermissive]
+    7 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260714_121402/src/Game.cpp:1:
+/workspace/proj_20260714_121402/include/Game.h:11:11: note: ‘Pipe& Game::pipe’ should be initialized
+   11 |     Pipe& pipe;
+      |           ^~~~
+/workspace/proj_20260714_121402/src/Game.cpp:7:1: error: uninitialized reference member in ‘class Score&’ [-fpermissive]
+    7 | Game::Game(Bird& b, Pipe& p, Score& s)
+      | ^~~~
+In file included from /workspace/proj_20260714_121402/src/Game.cpp:1:
+/workspace/proj_20260714_121402/include/Game.h:12:12: note: ‘Score& Game::score’ should be initialized
+   12 |     Score& score;
+      |            ^~~~~
+/workspace/proj_20260714_121402/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260714_121402/src/Game.cpp:13:5: error: ‘bird_’ was not declared in this scope; did you mean ‘bird’?
+   13 |     bird_.flap();  // Start the bird in a flapping motion
+      |     ^~~~~
+      |     bird
+/workspace/proj_20260714_121402/src/Game.cpp:14:5: error: ‘pipe_’ was not declared in this scope; did you mean ‘pipe’?
+   14 |     pipe_.generate();  // Generate initial pipe
+      |     ^~~~~
+      |     pipe
+/workspace/proj_20260714_121402/src/Game.cpp:25:9: error: ‘score_’ was not declared in this scope; did you mean ‘score’?
+   25 |         score_.update();
+      |         ^~~~~~
+      |         score
+gmake[2]: *** [CMakeFiles/flappybird_lib.dir/build.make:76: CMakeFiles/flappybird_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260714_121402/src/Pipe.cpp: In member function ‘void Pipe::generate()’:
+/workspace/proj_20260714_121402/src/Pipe.cpp:21:75: error: ‘rand’ was not declared in this scope
+   21 |     y_top_ = min_height + (max_height - min_height) * static_cast<double>(rand()) / RAND_MAX;
+      |                                                                           ^~~~
+/workspace/proj_20260714_121402/src/Pipe.cpp:21:85: error: ‘RAND_MAX’ was not declared in this scope
+   21 |     y_top_ = min_height + (max_height - min_height) * static_cast<double>(rand()) / RAND_MAX;
+      |                                                                                     ^~~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_lib.dir/build.make:104: CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

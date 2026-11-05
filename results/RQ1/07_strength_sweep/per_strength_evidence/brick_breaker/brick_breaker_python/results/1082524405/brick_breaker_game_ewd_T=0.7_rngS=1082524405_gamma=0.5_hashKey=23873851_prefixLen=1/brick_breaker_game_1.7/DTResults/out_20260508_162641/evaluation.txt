@@ -1,0 +1,305 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.FF..F                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_main_function_runs ____________________________
+
+    def test_main_function_runs():
+        """Test that the main function executes without throwing an exception."""
+        try:
+            from Main import main
+            # Mock pygame.init to avoid actual display initialization
+            with patch('pygame.init'):
+>               main()
+
+tests/test_main.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:14: in main
+    game.run()
+brick_breaker/game.py:160: in run
+    self.update()
+brick_breaker/game.py:96: in update
+    handle_ball_paddle_collision(self.ball, self.paddle)
+brick_breaker/collision.py:54: in handle_ball_paddle_collision
+    if check_collision(ball, paddle):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rect1 = <brick_breaker.ball.Ball object at 0x7f18a89fd870>
+rect2 = (350, 550, 100, 10)
+
+    def check_collision(rect1: Union[Tuple[float, float, int, int], Ball, Paddle, Brick],
+                       rect2: Union[Tuple[float, float, int, int], Ball, Paddle, Brick]) -> bool:
+        """
+        Check if two rectangles collide.
+    
+        Args:
+            rect1: First rectangle (x, y, width, height) or game object with get_rect() method
+            rect2: Second rectangle (x, y, width, height) or game object with get_rect() method
+    
+        Returns:
+            True if the rectangles overlap, False otherwise
+        """
+        # If either parameter is a game object with get_rect(), retrieve its rectangle
+        if hasattr(rect1, 'get_rect'):
+            rect1 = rect1.get_rect()
+        if hasattr(rect2, 'get_rect'):
+            rect2 = rect2.get_rect()
+    
+        # Unpack rectangles
+>       x1, y1, w1, h1 = rect1
+E       TypeError: cannot unpack non-iterable Ball object
+
+brick_breaker/collision.py:33: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_main_function_runs():
+        """Test that the main function executes without throwing an exception."""
+        try:
+            from Main import main
+            # Mock pygame.init to avoid actual display initialization
+            with patch('pygame.init'):
+                main()
+        except Exception as e:
+>           pytest.fail(f"Main function failed with exception: {e}")
+E           NameError: name 'pytest' is not defined
+
+tests/test_main.py:26: NameError
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        from brick_breaker.collision import check_collision
+    
+        # Test ball colliding with paddle
+        ball_rect = Mock()
+        ball_rect.colliderect.return_value = True
+    
+        paddle_rect = Mock()
+    
+>       result = check_collision(ball_rect, paddle_rect)
+
+tests/test_main.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rect1 = <Mock name='mock.get_rect()' id='139743884910288'>
+rect2 = <Mock name='mock.get_rect()' id='139743884916624'>
+
+    def check_collision(rect1: Union[Tuple[float, float, int, int], Ball, Paddle, Brick],
+                       rect2: Union[Tuple[float, float, int, int], Ball, Paddle, Brick]) -> bool:
+        """
+        Check if two rectangles collide.
+    
+        Args:
+            rect1: First rectangle (x, y, width, height) or game object with get_rect() method
+            rect2: Second rectangle (x, y, width, height) or game object with get_rect() method
+    
+        Returns:
+            True if the rectangles overlap, False otherwise
+        """
+        # If either parameter is a game object with get_rect(), retrieve its rectangle
+        if hasattr(rect1, 'get_rect'):
+            rect1 = rect1.get_rect()
+        if hasattr(rect2, 'get_rect'):
+            rect2 = rect2.get_rect()
+    
+        # Unpack rectangles
+>       x1, y1, w1, h1 = rect1
+E       TypeError: cannot unpack non-iterable Mock object
+
+brick_breaker/collision.py:33: TypeError
+________________________________ test_game_run _________________________________
+
+self = <unittest.mock._patch object at 0x7f18a89eb7f0>
+
+    def __enter__(self):
+        """Perform the patch."""
+        new, spec, spec_set = self.new, self.spec, self.spec_set
+        autospec, kwargs = self.autospec, self.kwargs
+        new_callable = self.new_callable
+        self.target = self.getter()
+    
+        # normalise False to None
+        if spec is False:
+            spec = None
+        if spec_set is False:
+            spec_set = None
+        if autospec is False:
+            autospec = None
+    
+        if spec is not None and autospec is not None:
+            raise TypeError("Can't specify spec and autospec")
+        if ((spec is not None or autospec is not None) and
+            spec_set not in (True, None)):
+            raise TypeError("Can't provide explicit spec_set *and* spec or autospec")
+    
+        original, local = self.get_original()
+    
+        if new is DEFAULT and autospec is None:
+            inherit = False
+            if spec is True:
+                # set spec to the object we are replacing
+                spec = original
+                if spec_set is True:
+                    spec_set = original
+                    spec = None
+            elif spec is not None:
+                if spec_set is True:
+                    spec_set = spec
+                    spec = None
+            elif spec_set is True:
+                spec_set = original
+    
+            if spec is not None or spec_set is not None:
+                if original is DEFAULT:
+                    raise TypeError("Can't use 'spec' with create=True")
+                if isinstance(original, type):
+                    # If we're patching out a class and there is a spec
+                    inherit = True
+            if spec is None and _is_async_obj(original):
+                Klass = AsyncMock
+            else:
+                Klass = MagicMock
+            _kwargs = {}
+            if new_callable is not None:
+                Klass = new_callable
+            elif spec is not None or spec_set is not None:
+                this_spec = spec
+                if spec_set is not None:
+                    this_spec = spec_set
+                if _is_list(this_spec):
+                    not_callable = '__call__' not in this_spec
+                else:
+                    not_callable = not callable(this_spec)
+                if _is_async_obj(this_spec):
+                    Klass = AsyncMock
+                elif not_callable:
+                    Klass = NonCallableMagicMock
+    
+            if spec is not None:
+                _kwargs['spec'] = spec
+            if spec_set is not None:
+                _kwargs['spec_set'] = spec_set
+    
+            # add a name to mocks
+            if (isinstance(Klass, type) and
+                issubclass(Klass, NonCallableMock) and self.attribute):
+                _kwargs['name'] = self.attribute
+    
+            _kwargs.update(kwargs)
+            new = Klass(**_kwargs)
+    
+            if inherit and _is_instance_mock(new):
+                # we can only tell if the instance should be callable if the
+                # spec is not a list
+                this_spec = spec
+                if spec_set is not None:
+                    this_spec = spec_set
+                if (not _is_list(this_spec) and not
+                    _instance_callable(this_spec)):
+                    Klass = NonCallableMagicMock
+    
+                _kwargs.pop('name')
+                new.return_value = Klass(_new_parent=new, _new_name='()',
+                                         **_kwargs)
+        elif autospec is not None:
+            # spec is ignored, new *must* be default, spec_set is treated
+            # as a boolean. Should we check spec is not None and that spec_set
+            # is a bool?
+            if new is not DEFAULT:
+                raise TypeError(
+                    "autospec creates the mock for you. Can't specify "
+                    "autospec and new."
+                )
+            if original is DEFAULT:
+                raise TypeError("Can't use 'autospec' with create=True")
+            spec_set = bool(spec_set)
+            if autospec is True:
+                autospec = original
+    
+            if _is_instance_mock(self.target):
+                raise InvalidSpecError(
+                    f'Cannot autospec attr {self.attribute!r} as the patch '
+                    f'target has already been mocked out. '
+                    f'[target={self.target!r}, attr={autospec!r}]')
+            if _is_instance_mock(autospec):
+                target_name = getattr(self.target, '__name__', self.target)
+                raise InvalidSpecError(
+                    f'Cannot autospec attr {self.attribute!r} from target '
+                    f'{target_name!r} as it has already been mocked out. '
+                    f'[target={self.target!r}, attr={autospec!r}]')
+    
+            new = create_autospec(autospec, spec_set=spec_set,
+                                  _name=self.attribute, **kwargs)
+        elif kwargs:
+            # can't set keyword args when we aren't creating the mock
+            # XXXX If new is a Mock we could call new.configure_mock(**kwargs)
+            raise TypeError("Can't pass kwargs to a mock we aren't creating")
+    
+        new_attr = new
+    
+        self.temp_original = original
+        self.is_local = local
+        self._exit_stack = contextlib.ExitStack()
+        try:
+>           setattr(self.target, self.attribute, new_attr)
+E           TypeError: cannot set 'tick' attribute of immutable type 'pygame.time.Clock'
+
+/usr/lib/python3.10/unittest/mock.py:1556: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run():
+        """Test that game.run() method can be called without errors."""
+        from brick_breaker.game import Game
+    
+        # Create a mock game instance
+        game = Game()
+    
+        # Mock the necessary components to avoid actual rendering
+>       with patch.object(game, 'update') as mock_update, \
+             patch.object(game, 'draw') as mock_draw, \
+             patch.object(game, 'handle_events') as mock_handle_events, \
+             patch('pygame.time.Clock.tick'):
+
+tests/test_main.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.10/unittest/mock.py:1569: in __enter__
+    if not self.__exit__(*sys.exc_info()):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <unittest.mock._patch object at 0x7f18a89eb7f0>
+exc_info = (<class 'TypeError'>, TypeError("cannot set 'tick' attribute of immutable type 'pygame.time.Clock'"), <traceback object at 0x7f18a85179c0>)
+
+    def __exit__(self, *exc_info):
+        """Undo the patch."""
+        if self.is_local and self.temp_original is not DEFAULT:
+>           setattr(self.target, self.attribute, self.temp_original)
+E           TypeError: cannot set 'tick' attribute of immutable type 'pygame.time.Clock'
+
+/usr/lib/python3.10/unittest/mock.py:1575: TypeError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_runs - NameError: name 'pytest'...
+FAILED tests/test_main.py::test_collision_detection - TypeError: cannot unpac...
+FAILED tests/test_main.py::test_game_run - TypeError: cannot set 'tick' attri...
+3 failed, 3 passed in 0.54s

@@ -1,0 +1,54 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260715_202929/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Game.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Bird.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Score.cpp.o
+[ 55%] Linking CXX static library libflappybird_lib.a
+[ 55%] Built target flappybird_lib
+[ 66%] Building CXX object CMakeFiles/flappybird.dir/src/Main.cpp.o
+[ 77%] Building CXX object CMakeFiles/flappybird_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260715_202929/tests/test_main.cpp:1:10: fatal error: gtest/gtest.h: No such file or directory
+    1 | #include <gtest/gtest.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/flappybird_test.dir/build.make:76: CMakeFiles/flappybird_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/flappybird_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+/workspace/proj_20260715_202929/src/Main.cpp: In function ‘int main()’:
+/workspace/proj_20260715_202929/src/Main.cpp:5:10: error: no matching function for call to ‘Game::Game()’
+    5 |     Game game;
+      |          ^~~~
+In file included from /workspace/proj_20260715_202929/src/Main.cpp:2:
+/workspace/proj_20260715_202929/include/Game.h:15:5: note: candidate: ‘Game::Game(Bird&, Pipe&, Score&)’
+   15 |     Game(Bird& b, Pipe& p, Score& s);
+      |     ^~~~
+/workspace/proj_20260715_202929/include/Game.h:15:5: note:   candidate expects 3 arguments, 0 provided
+/workspace/proj_20260715_202929/include/Game.h:8:7: note: candidate: ‘constexpr Game::Game(const Game&)’
+    8 | class Game {
+      |       ^~~~
+/workspace/proj_20260715_202929/include/Game.h:8:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260715_202929/include/Game.h:8:7: note: candidate: ‘constexpr Game::Game(Game&&)’
+/workspace/proj_20260715_202929/include/Game.h:8:7: note:   candidate expects 1 argument, 0 provided
+gmake[2]: *** [CMakeFiles/flappybird.dir/build.make:76: CMakeFiles/flappybird.dir/src/Main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:113: CMakeFiles/flappybird.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

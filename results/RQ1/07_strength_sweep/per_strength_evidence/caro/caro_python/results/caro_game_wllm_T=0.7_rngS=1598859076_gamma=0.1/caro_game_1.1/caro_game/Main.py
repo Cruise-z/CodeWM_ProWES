@@ -1,0 +1,32 @@
+"""Runtime bootstrap executing the canonical nine-move demo and printing once."""
+
+from caro import CaroGame, Player
+
+def run_demo() -> CaroGame:
+    """Execute the canonical nine-move sequence and return the final game state.
+    
+    The sequence creates a horizontal line of five X's starting at (7, 3),
+    followed by four more X's to complete the win on the ninth move.
+    
+    Returns:
+        The game state after executing all nine moves.
+    """
+    # Create game with default 15x15 board and X as first player
+    game = CaroGame()
+    
+    # Canonical nine-move sequence for horizontal X win
+    # Positions: (7, 3), (7, 4), (7, 5), (7, 6), (7, 7), (7, 8), (7, 9), (7, 10), (7, 11)
+    moves = [
+        (7, 3), (7, 4), (7, 5), (7, 6), (7, 7),
+        (7, 8), (7, 9), (7, 10), (7, 11)
+    ]
+    
+    for row, col in moves:
+        game.move(row, col)
+    
+    return game
+
+if __name__ == "__main__":
+    # Run the canonical demo and print the final status
+    final_game = run_demo()
+    print(f"Status: {final_game.status().value}")

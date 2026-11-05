@@ -1,0 +1,114 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260614_111745/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260614_111745/src/Food.cpp:17:
+/workspace/proj_20260614_111745/include/Food.h:20:10: fatal error: Position.h: No such file or directory
+   20 | #include "Position.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260614_111745/include/Game.h:22,
+                 from /workspace/proj_20260614_111745/src/Game.cpp:17:
+/workspace/proj_20260614_111745/include/Food.h:20:10: fatal error: Position.h: No such file or directory
+   20 | #include "Position.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+In file included from /workspace/proj_20260614_111745/src/Snake.cpp:17:
+/workspace/proj_20260614_111745/include/Snake.h:86:5: error: ‘size_t’ does not name a type
+   86 |     size_t getLength() const;
+      |     ^~~~~~
+/workspace/proj_20260614_111745/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <utility>
+  +++ |+#include <cstddef>
+   21 | 
+/workspace/proj_20260614_111745/include/Snake.h:96:5: error: ‘size_t’ does not name a type
+   96 |     size_t length_;
+      |     ^~~~~~
+/workspace/proj_20260614_111745/include/Snake.h:96:5: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+In file included from /workspace/proj_20260614_111745/include/Rules.h:20,
+                 from /workspace/proj_20260614_111745/src/Rules.cpp:17:
+/workspace/proj_20260614_111745/include/Snake.h:86:5: error: ‘size_t’ does not name a type
+   86 |     size_t getLength() const;
+      |     ^~~~~~
+/workspace/proj_20260614_111745/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <utility>
+  +++ |+#include <cstddef>
+   21 | 
+/workspace/proj_20260614_111745/include/Snake.h:96:5: error: ‘size_t’ does not name a type
+   96 |     size_t length_;
+      |     ^~~~~~
+/workspace/proj_20260614_111745/include/Snake.h:96:5: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+In file included from /workspace/proj_20260614_111745/src/Rules.cpp:17:
+/workspace/proj_20260614_111745/include/Rules.h:45:57: error: ‘Food’ does not name a type
+   45 |     bool checkFoodConsumption(const Snake& snake, const Food& food) const;
+      |                                                         ^~~~
+/workspace/proj_20260614_111745/include/Rules.h:54:40: error: ‘Food’ has not been declared
+   54 |     bool updateGameState(Snake& snake, Food& food, const Map& map);
+      |                                        ^~~~
+/workspace/proj_20260614_111745/src/Snake.cpp: In constructor ‘Snake::Snake(const Position&)’:
+/workspace/proj_20260614_111745/src/Snake.cpp:27:7: error: class ‘Snake’ does not have any field named ‘length_’
+   27 |       length_(1) {}
+      |       ^~~~~~~
+/workspace/proj_20260614_111745/src/Snake.cpp: In member function ‘void Snake::grow()’:
+/workspace/proj_20260614_111745/src/Snake.cpp:56:5: error: ‘length_’ was not declared in this scope
+   56 |     length_ += 1;
+      |     ^~~~~~~
+/workspace/proj_20260614_111745/src/Snake.cpp: At global scope:
+/workspace/proj_20260614_111745/src/Snake.cpp:71:8: error: no declaration matches ‘size_t Snake::getLength() const’
+   71 | size_t Snake::getLength() const {
+      |        ^~~~~
+/workspace/proj_20260614_111745/src/Snake.cpp:71:8: note: no functions named ‘size_t Snake::getLength() const’
+In file included from /workspace/proj_20260614_111745/src/Snake.cpp:17:
+/workspace/proj_20260614_111745/include/Snake.h:57:7: note: ‘class Snake’ defined here
+   57 | class Snake {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260614_111745/src/Rules.cpp:44:60: error: ‘Food’ does not name a type
+   44 | bool Rules::checkFoodConsumption(const Snake& snake, const Food& food) const {
+      |                                                            ^~~~
+/workspace/proj_20260614_111745/src/Rules.cpp: In member function ‘bool Rules::checkFoodConsumption(const Snake&, const int&) const’:
+/workspace/proj_20260614_111745/src/Rules.cpp:45:14: error: request for member ‘isConsumed’ in ‘food’, which is of non-class type ‘const int’
+   45 |     if (food.isConsumed()) {
+      |              ^~~~~~~~~~
+/workspace/proj_20260614_111745/src/Rules.cpp:50:30: error: request for member ‘getPosition’ in ‘food’, which is of non-class type ‘const int’
+   50 |     Position food_pos = food.getPosition();
+      |                              ^~~~~~~~~~~
+/workspace/proj_20260614_111745/src/Rules.cpp: At global scope:
+/workspace/proj_20260614_111745/src/Rules.cpp:62:43: error: ‘Food’ has not been declared
+   62 | bool Rules::updateGameState(Snake& snake, Food& food, const Map& map) {
+      |                                           ^~~~
+/workspace/proj_20260614_111745/src/Rules.cpp: In member function ‘bool Rules::updateGameState(Snake&, int&, const Map&)’:
+/workspace/proj_20260614_111745/src/Rules.cpp:74:14: error: request for member ‘consume’ in ‘food’, which is of non-class type ‘int’
+   74 |         food.consume();
+      |              ^~~~~~~
+/workspace/proj_20260614_111745/src/Rules.cpp:77:14: error: request for member ‘generate’ in ‘food’, which is of non-class type ‘int’
+   77 |         food.generate(map.getWidth(), map.getHeight());
+      |              ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

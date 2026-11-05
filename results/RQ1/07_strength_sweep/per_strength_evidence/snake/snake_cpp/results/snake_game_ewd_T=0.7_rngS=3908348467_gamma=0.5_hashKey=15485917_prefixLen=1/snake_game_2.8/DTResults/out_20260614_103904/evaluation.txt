@@ -1,0 +1,68 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260614_103904/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+/workspace/proj_20260614_103904/src/Rules.cpp: In member function ‘void Rules::updateGameState(Snake&, Food&, const Map&, bool, bool) const’:
+/workspace/proj_20260614_103904/src/Rules.cpp:84:41: error: ‘rand’ was not declared in this scope
+   84 |         food.generate({static_cast<int>(rand() % map.getWidth()),
+      |                                         ^~~~
+/workspace/proj_20260614_103904/src/Rules.cpp:84:22: error: cannot convert ‘<brace-enclosed initializer list>’ to ‘const Point&’
+   84 |         food.generate({static_cast<int>(rand() % map.getWidth()),
+      |         ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   85 |                       static_cast<int>(rand() % map.getHeight())});
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260614_103904/include/Rules.h:21,
+                 from /workspace/proj_20260614_103904/src/Rules.cpp:17:
+/workspace/proj_20260614_103904/include/Food.h:44:32: note:   initializing argument 1 of ‘void Food::generate(const Point&)’
+   44 |     void generate(const Point& position);
+      |                   ~~~~~~~~~~~~~^~~~~~~~
+/workspace/proj_20260614_103904/src/Rules.cpp:90:21: error: assignment of member ‘Rules::is_running_’ in read-only object
+   90 |         is_running_ = false;  // Stop the game
+      |         ~~~~~~~~~~~~^~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260614_103904/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260614_103904/src/Game.cpp:27:12: error: no matching function for call to ‘Snake::Snake()’
+   27 | Game::Game() {}
+      |            ^
+In file included from /workspace/proj_20260614_103904/include/Game.h:21,
+                 from /workspace/proj_20260614_103904/src/Game.cpp:17:
+/workspace/proj_20260614_103904/include/Snake.h:54:14: note: candidate: ‘Snake::Snake(const Point&)’
+   54 |     explicit Snake(const Point& initial_position);
+      |              ^~~~~
+/workspace/proj_20260614_103904/include/Snake.h:54:14: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260614_103904/include/Snake.h:47:7: note: candidate: ‘constexpr Snake::Snake(const Snake&)’
+   47 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260614_103904/include/Snake.h:47:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260614_103904/include/Snake.h:47:7: note: candidate: ‘constexpr Snake::Snake(Snake&&)’
+/workspace/proj_20260614_103904/include/Snake.h:47:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260614_103904/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260614_103904/src/Game.cpp:47:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   47 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

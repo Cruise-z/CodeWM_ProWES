@@ -26,21 +26,21 @@ qualification is part of the experimental protocol.
 
 ## Strength sweep
 
-`07_strength_sweep/` contains 9,513 point rows, 302 log-derived batch summaries, and
-9,513 selected per-point Docker execution logs as `evaluation.txt`, each
+`07_strength_sweep/` contains 9,777 point rows, 302 log-derived batch summaries, and
+9,777 selected per-point Docker execution logs as `evaluation.txt`, each
 beside its generated repository snapshot, with separate log and repository
-file/hash manifests. All rows have a direct-log outcome (1,848
-`Pass`, 4,980 `BE`, 2,526 `TE`, and 159 `RE`). The logs include 1,067 Caro/Python points. The package includes
+file/hash manifests. All rows have a direct-log outcome (1,864
+`Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`). The logs include 1,331 Caro/Python points. The package includes
 classification auditing, validation, statistics, and plotting scripts. Batch
 outcome counts derive from all classifiable point logs under the paper's stage rules.
 
-A separate Caro/Python ledger records all 1,200 positive-strength attempts
-at `δ=0.1,0.2,…,6.0`. Its end-to-end `BE` category includes 58
-generation-incomplete states without a Docker evaluation and 155 Docker
-build/configuration failures. Another 599 states are `TE`, 313 are `Pass`,
-and 75 are unchanged or skipped.
+A separate Caro/Python ledger records all 3,000 positive-strength attempts
+at `δ=0.1,0.2,…,15.0`. Its end-to-end `BE` category includes 1,486
+generation-incomplete states without a Docker evaluation and 168 Docker
+build/configuration failures. Another 834 states are `TE`, 329 are `Pass`,
+and 183 are unchanged or skipped.
 The attempt-level summaries are in `07_strength_sweep/audit/`; normalized
-status JSON and a hash manifest are in `07_strength_sweep/point_logs_txt/`.
+status JSON and a hash manifest are in `07_strength_sweep/per_strength_evidence/`.
 These counts have a different denominator from the Docker-log tables and
 figures.
 
@@ -72,10 +72,9 @@ The result trees contain the released evidence and calculations.
 ## Scope boundary
 
 The baseline qualification chain is complete. The strength-sweep evidence
-contains generated repository snapshots for all 9,513 Docker-evaluated
-positive-strength points. It does not supply a complete repository-and-Docker
-pair for every other strength state. Detectability has a unified 2,000-row
+contains generated repository snapshots for all 9,777 Docker-evaluated
+positive-strength points. The Caro/Python state ledger also records
+generation-incomplete and unchanged strengths. Detectability has a unified 2,000-row
 score ledger and matching source evidence, including the extracted strength
 snapshots and 100 Snake Game/WLLM point records. RDSC raw trajectories remain absent.
-The Docker logs cannot be used as detector scores. These boundaries are not
-filled with inferred data.
+The Docker logs cannot be used as detector scores.

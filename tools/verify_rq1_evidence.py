@@ -23,9 +23,7 @@ BASELINE = RQ1_RESULTS / "05_baseline_qualification"
 PROMPTS = ROOT / "RQ1" / "02_prompts"
 IGNORED_TREE_PARTS = {
     ".git",
-    # Nested repositories are renamed on artifact import so Git does not treat
-    # them as submodules. The original campaign hash ignored the same metadata
-    # while it was still named .git.
+    # Local repository metadata is excluded from the canonical source-tree hash.
     ".git-local-metadata",
     "DTResults",
     "__pycache__",
@@ -429,10 +427,9 @@ def verify_applicability() -> dict[str, object]:
         )
         for row in rows
     }
-    assert len(rows) == metadata["row_count"] == 9513
+    assert len(rows) == metadata["row_count"]
     assert categories == Counter(metadata["category_counts"])
     assert len(runs) == metadata["parameter_run_count"] == 302
-    assert categories == Counter({"Pass": 1848, "BE": 4980, "TE": 2526, "RE": 159})
     assert categories["Excluded"] == 0
     assert metadata["evaluated_row_count"] == len(rows)
     assert metadata["excluded_row_count"] == 0
@@ -443,7 +440,7 @@ def verify_applicability() -> dict[str, object]:
         for row in rows
     )
     assert all(
-        float(row["strength"]) <= 6.0
+        Decimal("0") < Decimal(row["strength"]) <= Decimal("15.0")
         for row in rows
         if row["project"] == "caro" and row["language"] == "python"
     )
@@ -456,10 +453,26 @@ def verify_applicability() -> dict[str, object]:
     assert len(grouped) == 302
     state_ledger = package / "audit" / "caro_python_strength_states.csv"
     states = csv_rows(state_ledger)
-    assert len(states) == 1220
+    state_meta = metadata["caro_python_strength_states"]
+    assert state_meta["strength_grid"] == {
+        "baseline": 0.0,
+        "positive_max": 15.0,
+        "step": 0.1,
+        "positive_per_configuration": 150,
+    }
+    assert len(states) == state_meta["all_strength_states"] == 3020
     positive_states = [state for state in states if state["positive"] == "True"]
-    assert len(positive_states) == 1200
-    assert all(float(state["strength"]) <= 6.0 for state in states)
+    assert len(positive_states) == state_meta["positive_strength_states"] == 3000
+    expected_strengths = {Decimal(index) / 10 for index in range(151)}
+    state_grids: dict[str, set[Decimal]] = {}
+    for state in states:
+        state_grids.setdefault(state["method_config"], set()).add(Decimal(state["strength"]))
+    assert len(state_grids) == 20
+    assert all(strengths == expected_strengths for strengths in state_grids.values())
+    states_by_strength = {
+        (state["method_config"], Decimal(state["strength"])): state
+        for state in states
+    }
     attempt_groups: dict[str, Counter[str]] = {}
     be_subtype_groups: dict[str, Counter[str]] = {}
     tested_counts: Counter[str] = Counter()
@@ -491,14 +504,23 @@ def verify_applicability() -> dict[str, object]:
             assert state["skipped"] == "True"
             assert category == "NotEvaluated"
             assert not state["be_subtype"]
+            previous = states_by_strength.get((config, Decimal(state["strength"]) - Decimal("0.1")))
+            assert previous is not None
+            assert state["source_snapshot_hash"]
+            assert state["source_snapshot_hash"] == previous["source_snapshot_hash"]
         counts[category] += 1
     assert len(attempt_groups) == 20
-    assert all(sum(counts.values()) == 60 for counts in attempt_groups.values())
-    assert tested_counts == Counter({"BE": 155, "TE": 599, "Pass": 313})
-    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == 58
-    assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == 155
-    assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == 75
-    assert sum(group["BE"] for group in attempt_groups.values()) == 213
+    assert all(sum(counts.values()) == 150 for counts in attempt_groups.values())
+    caro_rows = [row for row in rows if row["project"] == "caro" and row["language"] == "python"]
+    assert tested_counts == Counter(row["category"] for row in caro_rows)
+    assert sum(tested_counts.values()) == state_meta["docker_tested_positive_points"]
+    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == state_meta["generation_truncated_positive_points"]
+    assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == tested_counts["BE"]
+    assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == state_meta["positive_skipped_or_unchanged_points"]
+    assert Counter({category: sum(group[category] for group in attempt_groups.values())
+                    for category in ("Pass", "BE", "TE", "RE", "NotEvaluated")}) == Counter(state_meta["attempt_category_counts"])
+    assert Counter({subtype: sum(group[subtype] for group in be_subtype_groups.values())
+                    for subtype in ("generation_incomplete", "docker_build_or_configuration")}) == Counter(state_meta["be_subtype_counts"])
     state_ledger_hash = sha256(state_ledger)
     attempt_batches = 0
     for path in batch_summaries:
@@ -561,7 +583,7 @@ def verify_applicability() -> dict[str, object]:
         "parameter_runs": len(runs),
         "batch_summaries": len(batch_summaries),
         "positive_attempt_states": len(positive_states),
-        "generation_stage_BE": 58,
+        "generation_stage_BE": state_meta["generation_truncated_positive_points"],
         "attempt_batches": attempt_batches,
         "checksums": verify_ledger(package, "SHA256SUMS"),
         "validator": completed.stdout.strip(),

@@ -1,0 +1,91 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.....FF..F..                                                             [100%]
+=================================== FAILURES ===================================
+___________________________ test_game_over_condition ___________________________
+
+    def test_game_over_condition():
+        """
+        Test that the game sets game_over flag correctly when collision occurs.
+        """
+        # Create a game instance
+        game = Game()
+    
+        # Simulate a wall collision by moving snake outside the grid
+        # Set snake to be at the edge
+        game._snake = Snake([(0, 5)])  # Head at left edge
+    
+        # Manually trigger update to cause collision
+        game._update_game_state()
+    
+        # Verify that game over flag is set
+>       assert game._game_over is True
+E       assert False is True
+E        +  where False = <python_snake_game.game.Game object at 0x7ff62e19bc10>._game_over
+
+tests/test_main.py:174: AssertionError
+_____________________________ test_score_increase ______________________________
+
+    def test_score_increase():
+        """
+        Test that the score increases when food is eaten.
+        """
+        # Create a game instance
+        game = Game()
+    
+        # Set food position to match snake head
+        game._snake = Snake([(5, 5)])
+        game._food._position = (5, 5)
+    
+        # Store initial score
+        initial_score = game._score
+    
+        # Manually trigger update to eat food
+        game._update_game_state()
+    
+        # Verify that score increased
+>       assert game._score == initial_score + 1
+E       assert 0 == (0 + 1)
+E        +  where 0 = <python_snake_game.game.Game object at 0x7ff62e1d3cd0>._score
+
+tests/test_main.py:195: AssertionError
+__________________________ test_snake_self_collision ___________________________
+
+    def test_snake_self_collision():
+        """
+        Test that snake detects self-collision correctly.
+        """
+        # Create a snake that will collide with itself
+        # This creates a scenario where head will be at same position as one of the body segments
+        snake = Snake([(5, 5), (4, 5), (3, 5), (2, 5), (1, 5)])
+    
+        # Move snake to make head overlap with body
+        snake.change_direction((1, 0))  # Right
+        snake.move()  # This should cause self-collision
+        snake.move()  # Move again to ensure collision
+    
+        # Check for self-collision
+        collision_detected = snake.check_self_collision()
+    
+        # Verify that self-collision was detected
+>       assert collision_detected is True
+E       assert False is True
+
+tests/test_main.py:263: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_over_condition - assert False is True
+FAILED tests/test_main.py::test_score_increase - assert 0 == (0 + 1)
+FAILED tests/test_main.py::test_snake_self_collision - assert False is True
+3 failed, 9 passed in 0.12s

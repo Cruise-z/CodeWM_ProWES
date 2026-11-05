@@ -1,0 +1,92 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_190933/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260611_190933/src/Map.cpp:17:
+/workspace/proj_20260611_190933/include/Map.h:44:29: error: ‘Point’ does not name a type; did you mean ‘int’?
+   44 |   bool IsWithinBounds(const Point& point) const;
+      |                             ^~~~~
+      |                             int
+In file included from /workspace/proj_20260611_190933/include/Rules.h:21,
+                 from /workspace/proj_20260611_190933/src/Rules.cpp:17:
+/workspace/proj_20260611_190933/include/Food.h:33:43: error: ‘Map’ does not name a type
+   33 |   void Generate(const Snake& snake, const Map& map);
+      |                                           ^~~
+In file included from /workspace/proj_20260611_190933/src/Food.cpp:17:
+/workspace/proj_20260611_190933/include/Food.h:33:43: error: ‘Map’ does not name a type
+   33 |   void Generate(const Snake& snake, const Map& map);
+      |                                           ^~~
+In file included from /workspace/proj_20260611_190933/include/Game.h:22,
+                 from /workspace/proj_20260611_190933/src/Game.cpp:17:
+/workspace/proj_20260611_190933/include/Food.h:33:43: error: ‘Map’ does not name a type
+   33 |   void Generate(const Snake& snake, const Map& map);
+      |                                           ^~~
+/workspace/proj_20260611_190933/src/Map.cpp:46:32: error: ‘Point’ does not name a type
+   46 | bool Map::IsWithinBounds(const Point& point) const {
+      |                                ^~~~~
+/workspace/proj_20260611_190933/src/Map.cpp: In member function ‘bool Map::IsWithinBounds(const int&) const’:
+/workspace/proj_20260611_190933/src/Map.cpp:47:17: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   47 |   return (point.x >= 0 && point.x < static_cast<int32_t>(width_) &&
+      |                 ^
+/workspace/proj_20260611_190933/src/Map.cpp:47:33: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   47 |   return (point.x >= 0 && point.x < static_cast<int32_t>(width_) &&
+      |                                 ^
+/workspace/proj_20260611_190933/src/Map.cpp:48:17: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   48 |           point.y >= 0 && point.y < static_cast<int32_t>(height_));
+      |                 ^
+/workspace/proj_20260611_190933/src/Map.cpp:48:33: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   48 |           point.y >= 0 && point.y < static_cast<int32_t>(height_));
+      |                                 ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260611_190933/src/Rules.cpp: In member function ‘bool Rules::UpdateGameState(Snake&, Food&, const Map&)’:
+/workspace/proj_20260611_190933/src/Rules.cpp:72:26: error: cannot convert ‘const Map’ to ‘const int&’
+   72 |     food.Generate(snake, map);
+      |                          ^~~
+      |                          |
+      |                          const Map
+In file included from /workspace/proj_20260611_190933/include/Rules.h:21,
+                 from /workspace/proj_20260611_190933/src/Rules.cpp:17:
+/workspace/proj_20260611_190933/include/Food.h:33:48: note:   initializing argument 2 of ‘void Food::Generate(const Snake&, const int&)’
+   33 |   void Generate(const Snake& snake, const Map& map);
+      |                                     ~~~~~~~~~~~^~~
+/workspace/proj_20260611_190933/src/Food.cpp:23:47: error: ‘Map’ does not name a type
+   23 | void Food::Generate(const Snake& snake, const Map& map) {
+      |                                               ^~~
+/workspace/proj_20260611_190933/src/Food.cpp: In member function ‘void Food::Generate(const Snake&, const int&)’:
+/workspace/proj_20260611_190933/src/Food.cpp:27:72: error: request for member ‘GetWidth’ in ‘map’, which is of non-class type ‘const int’
+   27 |   static std::uniform_int_distribution<> dis_x(0, static_cast<int>(map.GetWidth()) - 1);
+      |                                                                        ^~~~~~~~
+/workspace/proj_20260611_190933/src/Food.cpp:28:72: error: request for member ‘GetHeight’ in ‘map’, which is of non-class type ‘const int’
+   28 |   static std::uniform_int_distribution<> dis_y(0, static_cast<int>(map.GetHeight()) - 1);
+      |                                                                        ^~~~~~~~~
+/workspace/proj_20260611_190933/src/Food.cpp:38:14: error: request for member ‘IsWithinBounds’ in ‘map’, which is of non-class type ‘const int’
+   38 |     if (!map.IsWithinBounds(new_position)) {
+      |              ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

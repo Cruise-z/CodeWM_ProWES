@@ -1,0 +1,41 @@
+/**
+ * ScoreBoard class keeps track of the game score.
+ * This class implements the pure rule logic for scoring.
+ */
+public class ScoreBoard {
+    // Current score
+    private int score;
+
+    /**
+     * Default constructor initializes score to zero.
+     */
+    public ScoreBoard() {
+        this.score = 0;
+    }
+
+    /**
+     * Updates the game score based on game events.
+     * In a real implementation, this would be called with appropriate events.
+     */
+    public void updateScore() {
+        // For now, we'll just increment the score for demonstration
+        // In a real game, this would be triggered by events like destroying enemies
+        this.score += 10;
+    }
+
+    /**
+     * Gets the current score.
+     * 
+     * @return the current score
+     */
+    public int getScore() {
+        return score;
+    }
+
+    /**
+     * Resets the score to zero.
+     */
+    public void resetScore() {
+        this.score = 0;
+    }
+}

@@ -1,0 +1,44 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+_________________________ test_paddle_movement_bounds __________________________
+
+    def test_paddle_movement_bounds():
+        """Test that paddle respects movement bounds."""
+        from brick_breaker.paddle import Paddle
+    
+        # Create paddle at edge of screen
+        paddle = Paddle(0, 0, 100, 10)
+    
+        # Test moving left beyond bounds
+        original_x = paddle.x
+        paddle.move(-200)  # Move far left
+    
+        # Paddle should be constrained to 0 position
+        assert paddle.x == 0
+    
+        # Test moving right beyond bounds
+        paddle.move(200)  # Move far right
+    
+        # Paddle should be constrained to screen width minus paddle width
+        # This test assumes standard screen width of 800 (as used in game.py)
+>       assert paddle.x == 700  # 800 - 100 = 700
+E       assert 200 == 700
+E        +  where 200 = <brick_breaker.paddle.Paddle object at 0x7fb831be2410>.x
+
+tests/test_main.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_paddle_movement_bounds - assert 200 == 700
+1 failed, 8 passed in 0.56s

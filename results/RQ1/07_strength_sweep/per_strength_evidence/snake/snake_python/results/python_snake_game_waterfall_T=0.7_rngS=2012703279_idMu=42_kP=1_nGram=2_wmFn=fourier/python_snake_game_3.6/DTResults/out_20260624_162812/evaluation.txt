@@ -1,0 +1,82 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        # Create game components manually to test collision logic
+        grid_width, grid_height, segment_size = 40, 30, 20
+    
+        # Create a snake at the origin
+        snake = Snake((0, 0), segment_size)
+    
+        # Create food at the same position as snake head
+        food = Food(grid_width, grid_height, segment_size)
+        food.position = (0, 0)  # Position food at snake head
+    
+        # Create collision detector
+        collision = Collision(grid_width, grid_height, segment_size)
+    
+        # Test food collision - should be true
+        assert collision.check_food_collision(snake, food) is True
+    
+        # Move snake away from food
+        snake.move()
+        # Test food collision - should be false
+        assert collision.check_food_collision(snake, food) is False
+    
+        # Test boundary collision with snake at boundary
+        boundary_snake = Snake((0, 0), segment_size)
+        boundary_snake.direction = "LEFT"  # Move left to go out of bounds
+        boundary_collision = Collision(grid_width, grid_height, segment_size)
+>       assert boundary_collision.check_boundary_collision(boundary_snake) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7fc39d5156f0>>(<python_snake_game.snake.Snake object at 0x7fc39d515690>)
+E        +    where <bound method Collision.check_boundary_collision of <python_snake_game.collision.Collision object at 0x7fc39d5156f0>> = <python_snake_game.collision.Collision object at 0x7fc39d5156f0>.check_boundary_collision
+
+tests/test_main.py:63: AssertionError
+__________________________ test_basic_runtime_wiring ___________________________
+
+    def test_basic_runtime_wiring():
+        """Test that the main modules can be imported and used together."""
+        # Test importing modules
+        from python_snake_game import Game, Snake, Food, Collision
+    
+        # Test that we can create instances
+        game = Game(800, 600, 40, 30, 20)
+        snake = Snake((100, 100), 20)
+        food = Food(40, 30, 20)
+        collision = Collision(40, 30, 20)
+    
+        # Verify all objects are created correctly
+        assert isinstance(game, Game)
+        assert isinstance(snake, Snake)
+        assert isinstance(food, Food)
+        assert isinstance(collision, Collision)
+    
+        # Verify basic functionality
+        assert snake.get_head_position() == (100, 100)
+>       assert food.get_position() == (0, 0)  # Default position
+E       assert (560, 240) == (0, 0)
+E         At index 0 diff: 560 != 0
+E         Use -v to get more diff
+
+tests/test_main.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_basic_runtime_wiring - assert (560, 240) == (...
+2 failed, 1 passed in 0.23s

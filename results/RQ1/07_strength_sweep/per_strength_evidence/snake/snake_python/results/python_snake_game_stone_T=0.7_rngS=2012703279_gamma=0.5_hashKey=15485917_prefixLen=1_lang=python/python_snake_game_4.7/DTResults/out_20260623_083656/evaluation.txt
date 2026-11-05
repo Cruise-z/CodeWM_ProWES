@@ -1,0 +1,252 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+F...FF                                                                   [100%]
+=================================== FAILURES ===================================
+___________________________ test_game_initialization ___________________________
+
+    def test_game_initialization():
+        """Test that the Game class initializes correctly."""
+>       game = Game(screen_width=800, screen_height=600, cell_size=20, initial_snake_length=3)
+
+tests/test_main.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f2900173310>
+screen_width = 800, screen_height = 600, cell_size = 20
+initial_snake_length = 3
+
+    def __init__(self,
+                 screen_width: int = 800,
+                 screen_height: int = 600,
+                 cell_size: int = 20,
+                 initial_snake_length: int = 3) -> None:
+        """
+        Initialize the game with default parameters.
+    
+        Args:
+            screen_width: Width of the game window in pixels
+            screen_height: Height of the game window in pixels
+            cell_size: Size of each grid cell in pixels
+            initial_snake_length: Initial length of the snake in segments
+        """
+        # Game window setup
+        self._screen_width = screen_width
+        self._screen_height = screen_height
+        self._cell_size = cell_size
+    
+        # Calculate grid dimensions based on screen size and cell size
+        self._grid_width = screen_width // cell_size
+        self._grid_height = screen_height // cell_size
+        self._grid_size = (self._grid_width, self._grid_height)
+    
+        # Initialize game components
+        self._snake = Snake(
+            initial_position=(self._grid_width // 2, self._grid_height // 2),
+            initial_length=initial_snake_length
+        )
+        self._food = Food(self._grid_size, cell_size)
+    
+        # Game state
+        self._game_over = False
+        self._score = 0
+        self._clock = pygame.time.Clock()
+    
+        # Initialize pygame display
+        self._screen = pygame.display.set_mode((screen_width, screen_height))
+        pygame.display.set_caption("Snake Game")
+    
+        # Font for score display
+>       self._font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+python_snake_game/game.py:60: error
+__________________________ test_game_over_conditions ___________________________
+
+    def test_game_over_conditions():
+        """Test that game over conditions are detected correctly."""
+>       game = Game(screen_width=800, screen_height=600, cell_size=20, initial_snake_length=3)
+
+tests/test_main.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f2900172e90>
+screen_width = 800, screen_height = 600, cell_size = 20
+initial_snake_length = 3
+
+    def __init__(self,
+                 screen_width: int = 800,
+                 screen_height: int = 600,
+                 cell_size: int = 20,
+                 initial_snake_length: int = 3) -> None:
+        """
+        Initialize the game with default parameters.
+    
+        Args:
+            screen_width: Width of the game window in pixels
+            screen_height: Height of the game window in pixels
+            cell_size: Size of each grid cell in pixels
+            initial_snake_length: Initial length of the snake in segments
+        """
+        # Game window setup
+        self._screen_width = screen_width
+        self._screen_height = screen_height
+        self._cell_size = cell_size
+    
+        # Calculate grid dimensions based on screen size and cell size
+        self._grid_width = screen_width // cell_size
+        self._grid_height = screen_height // cell_size
+        self._grid_size = (self._grid_width, self._grid_height)
+    
+        # Initialize game components
+        self._snake = Snake(
+            initial_position=(self._grid_width // 2, self._grid_height // 2),
+            initial_length=initial_snake_length
+        )
+        self._food = Food(self._grid_size, cell_size)
+    
+        # Game state
+        self._game_over = False
+        self._score = 0
+        self._clock = pygame.time.Clock()
+    
+        # Initialize pygame display
+        self._screen = pygame.display.set_mode((screen_width, screen_height))
+        pygame.display.set_caption("Snake Game")
+    
+        # Font for score display
+>       self._font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+python_snake_game/game.py:60: error
+___________________________ test_main_function_runs ____________________________
+
+mock_clock = <MagicMock name='Clock' id='139814072360656'>
+mock_event_get = <MagicMock name='get' id='139814072357776'>
+mock_flip = <MagicMock name='flip' id='139814071909104'>
+mock_display_mode = <MagicMock name='set_mode' id='139814071937072'>
+mock_quit = <MagicMock name='quit' id='139814071930544'>
+mock_init = <MagicMock name='init' id='139814071691072'>
+
+    @patch('pygame.init')
+    @patch('pygame.quit')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.display.flip')
+    @patch('pygame.event.get')
+    @patch('pygame.time.Clock')
+    def test_main_function_runs(mock_clock, mock_event_get, mock_flip, mock_display_mode, mock_quit, mock_init):
+        """Test that the main function can run without errors."""
+        # Setup mocks
+        mock_event_get.return_value = [pygame.event.Event(pygame.QUIT)]
+        mock_display_mode.return_value = None
+        mock_clock.return_value.tick = lambda _: None
+    
+        # Try to import and run the main function
+        try:
+            from Main import main
+>           main()
+
+tests/test_main.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:23: in main
+    game = Game()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <python_snake_game.game.Game object at 0x7f28fed003d0>
+screen_width = 800, screen_height = 600, cell_size = 20
+initial_snake_length = 3
+
+    def __init__(self,
+                 screen_width: int = 800,
+                 screen_height: int = 600,
+                 cell_size: int = 20,
+                 initial_snake_length: int = 3) -> None:
+        """
+        Initialize the game with default parameters.
+    
+        Args:
+            screen_width: Width of the game window in pixels
+            screen_height: Height of the game window in pixels
+            cell_size: Size of each grid cell in pixels
+            initial_snake_length: Initial length of the snake in segments
+        """
+        # Game window setup
+        self._screen_width = screen_width
+        self._screen_height = screen_height
+        self._cell_size = cell_size
+    
+        # Calculate grid dimensions based on screen size and cell size
+        self._grid_width = screen_width // cell_size
+        self._grid_height = screen_height // cell_size
+        self._grid_size = (self._grid_width, self._grid_height)
+    
+        # Initialize game components
+        self._snake = Snake(
+            initial_position=(self._grid_width // 2, self._grid_height // 2),
+            initial_length=initial_snake_length
+        )
+        self._food = Food(self._grid_size, cell_size)
+    
+        # Game state
+        self._game_over = False
+        self._score = 0
+        self._clock = pygame.time.Clock()
+    
+        # Initialize pygame display
+        self._screen = pygame.display.set_mode((screen_width, screen_height))
+        pygame.display.set_caption("Snake Game")
+    
+        # Font for score display
+>       self._font = pygame.font.Font(None, 36)
+E       pygame.error: font not initialized
+
+python_snake_game/game.py:60: error
+
+During handling of the above exception, another exception occurred:
+
+mock_clock = <MagicMock name='Clock' id='139814072360656'>
+mock_event_get = <MagicMock name='get' id='139814072357776'>
+mock_flip = <MagicMock name='flip' id='139814071909104'>
+mock_display_mode = <MagicMock name='set_mode' id='139814071937072'>
+mock_quit = <MagicMock name='quit' id='139814071930544'>
+mock_init = <MagicMock name='init' id='139814071691072'>
+
+    @patch('pygame.init')
+    @patch('pygame.quit')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.display.flip')
+    @patch('pygame.event.get')
+    @patch('pygame.time.Clock')
+    def test_main_function_runs(mock_clock, mock_event_get, mock_flip, mock_display_mode, mock_quit, mock_init):
+        """Test that the main function can run without errors."""
+        # Setup mocks
+        mock_event_get.return_value = [pygame.event.Event(pygame.QUIT)]
+        mock_display_mode.return_value = None
+        mock_clock.return_value.tick = lambda _: None
+    
+        # Try to import and run the main function
+        try:
+            from Main import main
+            main()
+        except Exception as e:
+            # If we have a specific error, we want to know about it
+>           raise AssertionError(f"Main function failed with error: {e}")
+E           AssertionError: Main function failed with error: font not initialized
+
+tests/test_main.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_initialization - pygame.error: font not ...
+FAILED tests/test_main.py::test_game_over_conditions - pygame.error: font not...
+FAILED tests/test_main.py::test_main_function_runs - AssertionError: Main fun...
+3 failed, 3 passed in 0.35s

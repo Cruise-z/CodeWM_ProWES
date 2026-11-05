@@ -1,0 +1,88 @@
+/**
+ * Game class orchestrates the main game loop and manages all game entities.
+ * It handles the game lifecycle including starting, updating, and rendering the game state.
+ */
+public class Game {
+    /** The snake entity in the game */
+    private Snake snake;
+    
+    /** The food entity in the game */
+    private Food food;
+    
+    /** The game map that defines boundaries and collision areas */
+    private Map map;
+    
+    /** The score tracking system */
+    private Score score;
+    
+    /** Flag to control the game loop */
+    private boolean isRunning;
+    
+    /**
+     * Default constructor for the Game class.
+     * Initializes all game entities and sets up the initial game state.
+     */
+    public Game() {
+        // Initialize game entities
+        this.snake = new Snake();
+        this.food = new Food();
+        this.map = new Map();
+        this.score = new Score();
+        
+        // Initialize game state
+        this.isRunning = false;
+    }
+    
+    /**
+     * Starts the game by initializing the game state and beginning the game loop.
+     * This method sets up the initial conditions and begins the game execution.
+     */
+    public void start() {
+        // Set the game as running
+        this.isRunning = true;
+        
+        // Generate initial food position
+        this.food.generate(map);
+        
+        // Main game loop
+        while (this.isRunning) {
+            // Update game state
+            update();
+            
+            // Add a small delay to control game speed
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+    }
+    
+    /**
+     * Updates the game state for each frame.
+     * This includes moving the snake, checking collisions, and handling food consumption.
+     */
+    public void update() {
+        // Move the snake
+        this.snake.move();
+        
+        // Check if snake has eaten food
+        if (this.snake.getHead().equals(this.food.getPosition())) {
+            // Grow the snake
+            this.snake.grow();
+            
+            // Update score
+            this.score.update();
+            
+            // Generate new food
+            this.food.generate(this.map);
+        }
+        
+        // Check for collisions
+        if (this.map.checkCollision(this.snake.getHead())) {
+            // End the game if collision occurs
+            this.isRunning = false;
+        }
+    }
+}

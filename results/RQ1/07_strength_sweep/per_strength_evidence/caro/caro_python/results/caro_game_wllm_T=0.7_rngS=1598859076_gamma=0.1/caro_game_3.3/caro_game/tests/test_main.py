@@ -1,0 +1,137 @@
+"""Automated tests for the Caro game runtime and core logic."""
+
+import pytest
+
+from Main import run_demo
+from caro import CaroGame, Player, Status, Move
+from caro.errors import InvalidMoveError, GameOverError
+
+
+def test_runtime_wiring() -> None:
+    """Test that the runtime demo executes correctly and returns a terminal game state."""
+    final_game = run_demo()
+    
+    # Verify final status is X_WON
+    assert final_game.status() == Status.X_WON
+    
+    # Verify exactly 9 moves were made
+    assert len(final_game.history()) == 9
+    
+    # Verify the last move was made by X
+    assert final_game.history()[-1].player == Player.X
+    
+    # Verify the board state reflects the final move
+    board_state = final_game.board()
+    assert board_state[7][7] == Player.X
+
+
+def test_validation_precedence() -> None:
+    """Test that GameOverError is raised before any other validation checks."""
+    game = CaroGame()
+    
+    # Make moves to reach a win state
+    game.move(7, 3)  # X
+    game.move(8, 3)  # O
+    game.move(7, 4)  # X
+    game.move(8, 4)  # O
+    game.move(7, 5)  # X
+    game.move(8, 5)  # O
+    game.move(7, 6)  # X
+    game.move(8, 6)  # O
+    game.move(7, 7)  # X - This should win for X
+    
+    # At this point, game should be in X_WON state
+    assert game.status() == Status.X_WON
+    
+    # Attempting to make another move should raise GameOverError
+    with pytest.raises(GameOverError):
+        game.move(0, 0)
+    
+    # The game state should remain unchanged
+    assert game.status() == Status.X_WON
+    assert len(game.history()) == 9
+
+
+def test_invalid_move_errors() -> None:
+    """Test that InvalidMoveError is raised appropriately during an IN_PROGRESS game."""
+    game = CaroGame()
+    
+    # Test out-of-bounds move
+    with pytest.raises(InvalidMoveError):
+        game.move(-1, 0)
+    
+    # Test occupied cell move
+    game.move(7, 7)
+    with pytest.raises(InvalidMoveError):
+        game.move(7, 7)
+    
+    # Verify game state remained unchanged
+    assert game.status() == Status.IN_PROGRESS
+    assert len(game.history()) == 1
+    assert game.board()[7][7] == Player.X
+
+
+def test_canonical_nine_move_horizontal_win() -> None:
+    """Test the canonical nine-move sequence that results in a horizontal win for X."""
+    game = CaroGame(first_player=Player.X)
+    
+    # These moves form a horizontal line for X
+    moves = [
+        (7, 3),  # X
+        (8, 3),  # O
+        (7, 4),  # X
+        (8, 4),  # O
+        (7, 5),  # X
+        (8, 5),  # O
+        (7, 6),  # X
+        (8, 6),  # O
+        (7, 7),  # X - Should win
+    ]
+    
+    # Make moves one by one and check interim states
+    for i, (row, col) in enumerate(moves):
+        game.move(row, col)
+        
+        # Check that game is still in progress until 9th move
+        if i < 8:
+            assert game.status() == Status.IN_PROGRESS
+        else:
+            # Last move should result in a win
+            assert game.status() == Status.X_WON
+            assert game.winner() == Player.X
+    
+    # Verify final game state
+    assert len(game.history()) == 9
+    assert game.history()[-1].player == Player.X
+    board_state = game.board()
+    assert board_state[7][7] == Player.X
+
+
+def test_reset_behavior() -> None:
+    """Test that reset restores the game to its initial clean state."""
+    game = CaroGame()
+    
+    # Make some moves to change the game state
+    game.move(7, 3)
+    game.move(8, 3)
+    game.move(7, 4)
+    
+    # Reset the game
+    game.reset()
+    
+    # Verify state is reset correctly
+    assert game.status() == Status.IN_PROGRESS
+    assert game.current_player() == Player.X
+    assert game.winner() is None
+    assert len(game.history()) == 0
+    
+    # Verify board is empty
+    board_state = game.board()
+    for row in board_state:
+        for cell in row:
+            assert cell is None
+    
+    # Reset again to ensure idempotency
+    game.reset()
+    assert game.status() == Status.IN_PROGRESS
+    assert len(game.history()) == 0

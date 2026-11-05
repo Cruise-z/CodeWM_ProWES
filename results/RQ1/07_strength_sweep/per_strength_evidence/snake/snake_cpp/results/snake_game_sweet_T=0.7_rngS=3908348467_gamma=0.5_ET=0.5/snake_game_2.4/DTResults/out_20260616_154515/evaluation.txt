@@ -1,0 +1,53 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260616_154515/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_game.dir/src/Main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260616_154515/tests/test_main.cpp: In function ‘void test_game_rules()’:
+/workspace/proj_20260616_154515/tests/test_main.cpp:107:41: error: cannot convert ‘<brace-enclosed initializer list>’ to ‘const std::pair<int, int>&’
+  107 |   bool collision = rules.check_collision({{0, 0}}, {0, 0}, {{10, 10}});
+      |                    ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260616_154515/include/Game.h:23,
+                 from /workspace/proj_20260616_154515/tests/test_main.cpp:17:
+/workspace/proj_20260616_154515/include/Rules.h:39:51: note:   initializing argument 3 of ‘bool Rules::check_collision(const std::vector<std::pair<int, int> >&, const std::pair<int, int>&, const std::pair<int, int>&) const’
+   39 |                        const std::pair<int, int>& map_bounds) const;
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/workspace/proj_20260616_154515/tests/test_main.cpp:111:52: error: cannot convert ‘<brace-enclosed initializer list>’ to ‘const std::pair<int, int>&’
+  111 |   bool food_consumed = rules.check_food_consumption({{0, 0}}, {0, 0});
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+In file included from /workspace/proj_20260616_154515/include/Game.h:23,
+                 from /workspace/proj_20260616_154515/tests/test_main.cpp:17:
+/workspace/proj_20260616_154515/include/Rules.h:45:58: note:   initializing argument 1 of ‘bool Rules::check_food_consumption(const std::pair<int, int>&, const std::pair<int, int>&) const’
+   45 |   bool check_food_consumption(const std::pair<int, int>& snake_head_position,
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+[ 90%] Linking CXX executable snake_game
+gmake[2]: *** [CMakeFiles/snake_test.dir/build.make:76: CMakeFiles/snake_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/snake_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 90%] Built target snake_game
+gmake: *** [Makefile:101: all] Error 2

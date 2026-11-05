@@ -1,0 +1,272 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_190609/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/src/Snake.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:29:23: error: ‘Map’ does not name a type
+   29 |   explicit Food(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:36:23: error: ‘Map’ does not name a type
+   36 |   void Generate(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:42:9: error: ‘Point’ does not name a type; did you mean ‘int’?
+   42 |   const Point& GetPosition() const;
+      |         ^~~~~
+      |         int
+/workspace/proj_20260618_190609/include/Food.h:45:26: error: ‘Point’ does not name a type; did you mean ‘int’?
+   45 |   void SetPosition(const Point& position);
+      |                          ^~~~~
+      |                          int
+/workspace/proj_20260618_190609/include/Food.h:49:3: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |   Point position_;
+      |   ^~~~~
+      |   int
+In file included from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/src/Snake.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:40:29: error: ‘Point’ does not name a type; did you mean ‘int’?
+   40 |   bool IsWithinBounds(const Point& point) const;
+      |                             ^~~~~
+      |                             int
+/workspace/proj_20260618_190609/include/Map.h:43:19: error: ‘Snake’ does not name a type
+   43 |   void Draw(const Snake& snake, const Food& food) const;
+      |                   ^~~~~
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:29:23: error: ‘Map’ does not name a type
+   29 |   explicit Food(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:36:23: error: ‘Map’ does not name a type
+   36 |   void Generate(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:42:9: error: ‘Point’ does not name a type; did you mean ‘int’?
+   42 |   const Point& GetPosition() const;
+      |         ^~~~~
+      |         int
+/workspace/proj_20260618_190609/include/Food.h:45:26: error: ‘Point’ does not name a type; did you mean ‘int’?
+   45 |   void SetPosition(const Point& position);
+      |                          ^~~~~
+      |                          int
+/workspace/proj_20260618_190609/include/Food.h:49:3: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |   Point position_;
+      |   ^~~~~
+      |   int
+In file included from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:40:29: error: ‘Point’ does not name a type; did you mean ‘int’?
+   40 |   bool IsWithinBounds(const Point& point) const;
+      |                             ^~~~~
+      |                             int
+/workspace/proj_20260618_190609/include/Map.h:43:19: error: ‘Snake’ does not name a type
+   43 |   void Draw(const Snake& snake, const Food& food) const;
+      |                   ^~~~~
+/workspace/proj_20260618_190609/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260618_190609/src/Rules.cpp:23:48: error: cannot convert ‘const Point’ to ‘const int&’
+   23 |   if (!map.IsWithinBounds(snake.GetHeadPosition())) {
+      |                           ~~~~~~~~~~~~~~~~~~~~~^~
+      |                                                |
+      |                                                const Point
+In file included from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:40:36: note:   initializing argument 1 of ‘bool Map::IsWithinBounds(const int&) const’
+   40 |   bool IsWithinBounds(const Point& point) const;
+      |                       ~~~~~~~~~~~~~^~~~~
+/workspace/proj_20260618_190609/src/Rules.cpp: In member function ‘bool Rules::CheckFoodConsumption(const Snake&, const Food&) const’:
+/workspace/proj_20260618_190609/src/Rules.cpp:33:32: error: ‘const class Food’ has no member named ‘GetPosition’; did you mean ‘SetPosition’?
+   33 |   const Point& food_pos = food.GetPosition();
+      |                                ^~~~~~~~~~~
+      |                                SetPosition
+/workspace/proj_20260618_190609/src/Rules.cpp: In member function ‘bool Rules::CheckSelfCollision(const Snake&) const’:
+/workspace/proj_20260618_190609/src/Rules.cpp:47:8: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   47 |   for (size_t i = 1; i < snake.segments_.size(); ++i) {
+      |        ^~~~~~
+      |        std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260618_190609/include/Snake.h:20,
+                 from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+/workspace/proj_20260618_190609/src/Rules.cpp:47:22: error: ‘i’ was not declared in this scope
+   47 |   for (size_t i = 1; i < snake.segments_.size(); ++i) {
+      |                      ^
+/workspace/proj_20260618_190609/src/Rules.cpp:47:32: error: ‘std::vector<Point> Snake::segments_’ is private within this context
+   47 |   for (size_t i = 1; i < snake.segments_.size(); ++i) {
+      |                                ^~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Snake.h:69:22: note: declared private here
+   69 |   std::vector<Point> segments_;
+      |                      ^~~~~~~~~
+/workspace/proj_20260618_190609/src/Rules.cpp:48:15: error: ‘std::vector<Point> Snake::segments_’ is private within this context
+   48 |     if (snake.segments_[i].x == head.x && snake.segments_[i].y == head.y) {
+      |               ^~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Snake.h:69:22: note: declared private here
+   69 |   std::vector<Point> segments_;
+      |                      ^~~~~~~~~
+/workspace/proj_20260618_190609/src/Rules.cpp:48:49: error: ‘std::vector<Point> Snake::segments_’ is private within this context
+   48 |     if (snake.segments_[i].x == head.x && snake.segments_[i].y == head.y) {
+      |                                                 ^~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Rules.h:20,
+                 from /workspace/proj_20260618_190609/src/Rules.cpp:17:
+/workspace/proj_20260618_190609/include/Snake.h:69:22: note: declared private here
+   69 |   std::vector<Point> segments_;
+      |                      ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/src/Map.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:29:23: error: ‘Map’ does not name a type
+   29 |   explicit Food(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:36:23: error: ‘Map’ does not name a type
+   36 |   void Generate(const Map& map);
+      |                       ^~~
+In file included from /workspace/proj_20260618_190609/include/Food.h:20,
+                 from /workspace/proj_20260618_190609/src/Food.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:43:39: error: ‘Food’ does not name a type
+   43 |   void Draw(const Snake& snake, const Food& food) const;
+      |                                       ^~~~
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:29:23: error: ‘Map’ does not name a type
+   29 |   explicit Food(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:36:23: error: ‘Map’ does not name a type
+   36 |   void Generate(const Map& map);
+      |                       ^~~
+/workspace/proj_20260618_190609/include/Food.h:42:9: error: ‘Point’ does not name a type; did you mean ‘int’?
+   42 |   const Point& GetPosition() const;
+      |         ^~~~~
+      |         int
+/workspace/proj_20260618_190609/include/Food.h:45:26: error: ‘Point’ does not name a type; did you mean ‘int’?
+   45 |   void SetPosition(const Point& position);
+      |                          ^~~~~
+      |                          int
+/workspace/proj_20260618_190609/include/Food.h:49:3: error: ‘Point’ does not name a type; did you mean ‘int’?
+   49 |   Point position_;
+      |   ^~~~~
+      |   int
+In file included from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:40:29: error: ‘Point’ does not name a type; did you mean ‘int’?
+   40 |   bool IsWithinBounds(const Point& point) const;
+      |                             ^~~~~
+      |                             int
+/workspace/proj_20260618_190609/include/Map.h:43:19: error: ‘Snake’ does not name a type
+   43 |   void Draw(const Snake& snake, const Food& food) const;
+      |                   ^~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260618_190609/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_190609/src/Game.cpp:22:7: error: no matching function for call to ‘Food::Food(Map&)’
+   22 |       food_(map_),
+      |       ^~~~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:29:12: note: candidate: ‘Food::Food(const int&)’
+   29 |   explicit Food(const Map& map);
+      |            ^~~~
+/workspace/proj_20260618_190609/include/Food.h:29:28: note:   no known conversion for argument 1 from ‘Map’ to ‘const int&’
+   29 |   explicit Food(const Map& map);
+      |                 ~~~~~~~~~~~^~~
+/workspace/proj_20260618_190609/include/Food.h:26:3: note: candidate: ‘Food::Food()’
+   26 |   Food();
+      |   ^~~~
+/workspace/proj_20260618_190609/include/Food.h:26:3: note:   candidate expects 0 arguments, 1 provided
+/workspace/proj_20260618_190609/src/Game.cpp:27:18: error: cannot convert ‘Map’ to ‘const int&’
+   27 |   food_.Generate(map_);
+      |                  ^~~~
+      |                  |
+      |                  Map
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:36:28: note:   initializing argument 1 of ‘void Food::Generate(const int&)’
+   36 |   void Generate(const Map& map);
+      |                 ~~~~~~~~~~~^~~
+/workspace/proj_20260618_190609/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260618_190609/src/Game.cpp:33:15: error: cannot convert ‘Snake’ to ‘const int&’
+   33 |     map_.Draw(snake_, food_);
+      |               ^~~~~~
+      |               |
+      |               Snake
+In file included from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Map.h:43:26: note:   initializing argument 1 of ‘void Map::Draw(const int&, const Food&) const’
+   43 |   void Draw(const Snake& snake, const Food& food) const;
+      |             ~~~~~~~~~~~~~^~~~~
+/workspace/proj_20260618_190609/src/Game.cpp:51:22: error: cannot convert ‘Map’ to ‘const int&’
+   51 |       food_.Generate(map_);
+      |                      ^~~~
+      |                      |
+      |                      Map
+In file included from /workspace/proj_20260618_190609/include/Map.h:22,
+                 from /workspace/proj_20260618_190609/include/Snake.h:21,
+                 from /workspace/proj_20260618_190609/include/Game.h:21,
+                 from /workspace/proj_20260618_190609/src/Game.cpp:17:
+/workspace/proj_20260618_190609/include/Food.h:36:28: note:   initializing argument 1 of ‘void Food::Generate(const int&)’
+   36 |   void Generate(const Map& map);
+      |                 ~~~~~~~~~~~^~~
+/workspace/proj_20260618_190609/src/Game.cpp:62:7: error: ‘usleep’ was not declared in this scope
+   62 |       usleep(500000);
+      |       ^~~~~~
+/workspace/proj_20260618_190609/src/Map.cpp: In member function ‘void Map::Draw(const Snake&, const Food&) const’:
+/workspace/proj_20260618_190609/src/Map.cpp:40:32: error: ‘std::vector<Point> Snake::segments_’ is private within this context
+   40 |   for (size_t i = 0; i < snake.segments_.size(); ++i) {
+      |                                ^~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Map.h:21,
+                 from /workspace/proj_20260618_190609/src/Map.cpp:17:
+/workspace/proj_20260618_190609/include/Snake.h:69:22: note: declared private here
+   69 |   std::vector<Point> segments_;
+      |                      ^~~~~~~~~
+/workspace/proj_20260618_190609/src/Map.cpp:41:34: error: ‘std::vector<Point> Snake::segments_’ is private within this context
+   41 |     const Point& segment = snake.segments_[i];
+      |                                  ^~~~~~~~~
+In file included from /workspace/proj_20260618_190609/include/Map.h:21,
+                 from /workspace/proj_20260618_190609/src/Map.cpp:17:
+/workspace/proj_20260618_190609/include/Snake.h:69:22: note: declared private here
+   69 |   std::vector<Point> segments_;
+      |                      ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

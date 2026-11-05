@@ -1,0 +1,72 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FFF..                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring() -> None:
+        """Test basic runtime wiring: import and run canonical demo."""
+        # Import and run the demo function
+        final_game = run_demo()
+    
+        # Verify final state is X_WON
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f014bd30>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f014bd30>> = <caro.game.CaroGame object at 0x7f46f014bd30>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:27: AssertionError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Test the canonical nine-move horizontal win sequence."""
+        # Create fresh game
+        game = CaroGame()
+    
+        # Play the precise nine moves to form a horizontal win for X
+        moves = [(7, i) for i in range(9)]  # Horizontal win on row 7
+    
+        for i, (row, col) in enumerate(moves):
+            game.move(row, col)
+    
+            # Verify that no win occurs until the 9th move
+            if i < 8:
+                assert game.status() == Status.IN_PROGRESS
+            else:
+                # Ninth move should trigger X win
+>               assert game.status() == Status.X_WON
+E               AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E                +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f011fbe0>>()
+E                +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f011fbe0>> = <caro.game.CaroGame object at 0x7f46f011fbe0>.status
+E                +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:46: AssertionError
+__________________ test_validation_precedence_game_over_error __________________
+
+    def test_validation_precedence_game_over_error() -> None:
+        """Test validation precedence: GameOverError before other checks."""
+        game = CaroGame()
+    
+        # Play 9 moves to get an X win
+        moves = [(7, i) for i in range(9)]  # Horizontal win on row 7
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Verify the win happened and status is X_WON
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f0148610>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f46f0148610>> = <caro.game.CaroGame object at 0x7f46f0148610>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - AssertionError: assert <Stat...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+FAILED tests/test_main.py::test_validation_precedence_game_over_error - Asser...
+3 failed, 2 passed in 0.04s

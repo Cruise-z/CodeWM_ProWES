@@ -1,0 +1,96 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260601_235744/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/tankgame_core.dir/src/GameEngine.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_core.dir/src/Tank.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_core.dir/src/Projectile.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_core.dir/src/Score.cpp.o
+In file included from /workspace/proj_20260601_235744/include/Tank.h:23,
+                 from /workspace/proj_20260601_235744/src/Tank.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:37:30: error: ‘Tank’ does not name a type
+   37 |   bool check_collision(const Tank& tank) const;
+      |                              ^~~~
+/workspace/proj_20260601_235744/src/Tank.cpp: In member function ‘Projectile Tank::fire(int, int)’:
+/workspace/proj_20260601_235744/src/Tank.cpp:39:51: error: no matching function for call to ‘Projectile::Projectile(int&, int&, int&, int&)’
+   39 |   Projectile projectile(x_, y_, target_x, target_y);
+      |                                                   ^
+In file included from /workspace/proj_20260601_235744/include/Tank.h:23,
+                 from /workspace/proj_20260601_235744/src/Tank.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:29:3: note: candidate: ‘Projectile::Projectile()’
+   29 |   Projectile();
+      |   ^~~~~~~~~~
+/workspace/proj_20260601_235744/include/Projectile.h:29:3: note:   candidate expects 0 arguments, 4 provided
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note: candidate: ‘constexpr Projectile::Projectile(const Projectile&)’
+   26 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note:   candidate expects 1 argument, 4 provided
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note: candidate: ‘constexpr Projectile::Projectile(Projectile&&)’
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note:   candidate expects 1 argument, 4 provided
+gmake[2]: *** [CMakeFiles/tankgame_core.dir/build.make:90: CMakeFiles/tankgame_core.dir/src/Tank.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260601_235744/src/Projectile.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:37:30: error: ‘Tank’ does not name a type
+   37 |   bool check_collision(const Tank& tank) const;
+      |                              ^~~~
+/workspace/proj_20260601_235744/src/Projectile.cpp:31:1: error: no declaration matches ‘Projectile::Projectile(int, int, int, int)’
+   31 | Projectile::Projectile(int start_x, int start_y, int target_x, int target_y)
+      | ^~~~~~~~~~
+In file included from /workspace/proj_20260601_235744/src/Projectile.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note: candidates are: ‘constexpr Projectile::Projectile(Projectile&&)’
+   26 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note:                 ‘constexpr Projectile::Projectile(const Projectile&)’
+/workspace/proj_20260601_235744/src/Projectile.cpp:24:1: note:                 ‘Projectile::Projectile()’
+   24 | Projectile::Projectile() : x_(0), y_(0), target_x_(0), target_y_(0) {}
+      | ^~~~~~~~~~
+In file included from /workspace/proj_20260601_235744/src/Projectile.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:26:7: note: ‘class Projectile’ defined here
+   26 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260601_235744/src/Projectile.cpp:59:40: error: ‘Tank’ does not name a type
+   59 | bool Projectile::check_collision(const Tank& tank) const {
+      |                                        ^~~~
+/workspace/proj_20260601_235744/src/Projectile.cpp: In member function ‘bool Projectile::check_collision(const int&) const’:
+/workspace/proj_20260601_235744/src/Projectile.cpp:61:24: error: request for member ‘get_position’ in ‘tank’, which is of non-class type ‘const int’
+   61 |   auto tank_pos = tank.get_position();
+      |                        ^~~~~~~~~~~~
+In file included from /workspace/proj_20260601_235744/include/Tank.h:23,
+                 from /workspace/proj_20260601_235744/include/GameEngine.h:24,
+                 from /workspace/proj_20260601_235744/src/GameEngine.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:37:30: error: ‘Tank’ does not name a type
+   37 |   bool check_collision(const Tank& tank) const;
+      |                              ^~~~
+/workspace/proj_20260601_235744/src/GameEngine.cpp: In member function ‘void GameEngine::run()’:
+/workspace/proj_20260601_235744/src/GameEngine.cpp:37:35: error: cannot convert ‘Tank’ to ‘const int&’
+   37 |   if (projectile_.check_collision(tank_)) {
+      |                                   ^~~~~
+      |                                   |
+      |                                   Tank
+In file included from /workspace/proj_20260601_235744/include/Tank.h:23,
+                 from /workspace/proj_20260601_235744/include/GameEngine.h:24,
+                 from /workspace/proj_20260601_235744/src/GameEngine.cpp:20:
+/workspace/proj_20260601_235744/include/Projectile.h:37:36: note:   initializing argument 1 of ‘bool Projectile::check_collision(const int&) const’
+   37 |   bool check_collision(const Tank& tank) const;
+      |                        ~~~~~~~~~~~~^~~~
+gmake[2]: *** [CMakeFiles/tankgame_core.dir/build.make:76: CMakeFiles/tankgame_core.dir/src/GameEngine.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/tankgame_core.dir/build.make:104: CMakeFiles/tankgame_core.dir/src/Projectile.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tankgame_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

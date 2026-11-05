@@ -1,0 +1,34 @@
+#include "Map.h"
+#include <iostream>
+
+Map::Map(int width, int height) 
+    : width_(width), 
+      height_(height) {
+}
+
+int Map::getWidth() const {
+    return width_;
+}
+
+int Map::getHeight() const {
+    return height_;
+}
+
+bool Map::isInBounds(int x, int y) const {
+    return (x >= 0 && x < width_ && y >= 0 && y < height_);
+}
+
+void Map::draw() const {
+    // Create a simple grid representation
+    for (int y = 0; y < height_; ++y) {
+        for (int x = 0; x < width_; ++x) {
+            // Draw boundaries
+            if (x == 0 || y == 0 || x == width_ - 1 || y == height_ - 1) {
+                std::cout << "#";
+            } else {
+                std::cout << " ";
+            }
+        }
+        std::cout << "\n";
+    }
+}

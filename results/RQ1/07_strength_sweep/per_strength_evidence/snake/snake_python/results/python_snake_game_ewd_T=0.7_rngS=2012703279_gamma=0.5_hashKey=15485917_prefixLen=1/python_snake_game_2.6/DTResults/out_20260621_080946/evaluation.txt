@@ -1,0 +1,106 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+........F.FF                                                             [100%]
+=================================== FAILURES ===================================
+_____________________________ test_self_collision ______________________________
+
+    def test_self_collision():
+        """Test self collision detection."""
+        collision = Collision(10, 10)
+        snake_body = [(5, 5), (4, 5), (3, 5), (2, 5)]
+    
+        # Head collides with body
+>       assert collision.check_self_collision((5, 5), snake_body) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f47be17fcd0>>((5, 5), [(5, 5), (4, 5), (3, 5), (2, 5)])
+E        +    where <bound method Collision.check_self_collision of <python_snake_game.collision.Collision object at 0x7f47be17fcd0>> = <python_snake_game.collision.Collision object at 0x7f47be17fcd0>.check_self_collision
+
+tests/test_main.py:119: AssertionError
+____________________________ test_direction_change _____________________________
+
+    def test_direction_change():
+        """Test that the snake direction can be changed."""
+        snake = Snake((10, 7), 3)
+    
+        # Change direction to up
+        snake.change_direction((0, -1))
+        assert snake._direction == (0, -1)
+    
+        # Change direction to down
+        snake.change_direction((0, 1))
+>       assert snake._direction == (0, 1)
+E       assert (0, -1) == (0, 1)
+E         At index 1 diff: -1 != 1
+E         Use -v to get more diff
+
+tests/test_main.py:147: AssertionError
+________________________________ test_game_run _________________________________
+
+mock_pygame_quit = <MagicMock name='quit' id='139946108414528'>
+mock_display_flip = <MagicMock name='flip' id='139946108890528'>
+mock_event_get = <MagicMock name='get' id='139946108882704'>
+mock_clock = <MagicMock name='Clock' id='139946108637712'>
+mock_set_mode = <MagicMock name='set_mode' id='139946108619120'>
+mock_pygame_init = <MagicMock name='init' id='139946108617008'>
+
+    @patch('pygame.init')
+    @patch('pygame.display.set_mode')
+    @patch('pygame.time.Clock')
+    @patch('pygame.event.get')
+    @patch('pygame.display.flip')
+    @patch('pygame.quit')
+    def test_game_run(mock_pygame_quit, mock_display_flip, mock_event_get,
+                      mock_clock, mock_set_mode, mock_pygame_init):
+        """Test the basic game loop functionality."""
+        # Setup mocks
+        mock_event_get.return_value = [
+            pygame.event.Event(pygame.QUIT)
+        ]
+        mock_set_mode.return_value = MagicMock()
+        mock_clock.return_value = MagicMock()
+    
+        game = Game()
+    
+        # Run the game
+        result = game.run_game()
+    
+        # Game should end with "quit" result
+        assert result == "quit"
+    
+        # Verify pygame was initialized and quit
+>       mock_pygame_init.assert_called_once()
+
+tests/test_main.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='init' id='139946108617008'>
+
+    def assert_called_once(self):
+        """assert that the mock was called only once.
+        """
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to have been called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'init' to have been called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:908: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_self_collision - assert False is True
+FAILED tests/test_main.py::test_direction_change - assert (0, -1) == (0, 1)
+FAILED tests/test_main.py::test_game_run - AssertionError: Expected 'init' to...
+3 failed, 9 passed in 0.17s

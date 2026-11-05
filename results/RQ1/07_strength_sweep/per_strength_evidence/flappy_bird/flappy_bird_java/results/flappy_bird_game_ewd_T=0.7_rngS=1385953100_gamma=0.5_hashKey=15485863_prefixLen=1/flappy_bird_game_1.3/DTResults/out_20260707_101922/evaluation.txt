@@ -1,0 +1,28 @@
+[INFO] Detected protocol: java
+>>> Protocol detected: JAVA
+>>> Running Maven tests
+[INFO] Test timeout limit: 30s (kill-after 5s)
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.045 s <<< FAILURE! - in MainTest
+[ERROR] testBirdMovementPhysics(MainTest)  Time elapsed: 0.01 s  <<< FAILURE!
+java.lang.AssertionError: Bird y position should be affected by gravity expected:<253> but was:<256>
+	at MainTest.testBirdMovementPhysics(MainTest.java:59)
+
+[ERROR] testCollisionDetection(MainTest)  Time elapsed: 0.001 s  <<< FAILURE!
+java.lang.AssertionError: Collision should be detected when bird hits pipe
+	at MainTest.testCollisionDetection(MainTest.java:104)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testBirdMovementPhysics:59 Bird y position should be affected by gravity expected:<253> but was:<256>
+[ERROR]   MainTest.testCollisionDetection:104 Collision should be detected when bird hits pipe
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project flappy-bird: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20260707_101922/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

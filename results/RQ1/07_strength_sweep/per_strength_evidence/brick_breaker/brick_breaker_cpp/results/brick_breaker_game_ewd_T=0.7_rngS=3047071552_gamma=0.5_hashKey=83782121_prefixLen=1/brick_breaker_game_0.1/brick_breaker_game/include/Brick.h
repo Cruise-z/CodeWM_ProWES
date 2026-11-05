@@ -1,0 +1,87 @@
+#ifndef BRICK_H
+#define BRICK_H
+
+/**
+ * @brief Represents a brick in the game
+ * 
+ * This class encapsulates the brick's position, size, and state.
+ */
+class Brick {
+public:
+    /**
+     * @brief Construct a new Brick object
+     * 
+     * Initializes the brick with default position, size, and state.
+     */
+    Brick();
+
+    /**
+     * @brief Destroy the Brick object
+     */
+    ~Brick();
+
+    /**
+     * @brief Get the brick's x position
+     * 
+     * @return float The x coordinate of the brick's position
+     */
+    float getX() const;
+
+    /**
+     * @brief Get the brick's y position
+     * 
+     * @return float The y coordinate of the brick's position
+     */
+    float getY() const;
+
+    /**
+     * @brief Get the brick's width
+     * 
+     * @return float The width of the brick
+     */
+    float getWidth() const;
+
+    /**
+     * @brief Get the brick's height
+     * 
+     * @return float The height of the brick
+     */
+    float getHeight() const;
+
+    /**
+     * @brief Check if the brick is destroyed
+     * 
+     * @return bool True if the brick is destroyed, false otherwise
+     */
+    bool isDestroyed() const;
+
+    /**
+     * @brief Set the brick's position
+     * 
+     * @param x The new x coordinate
+     * @param y The new y coordinate
+     */
+    void setPosition(float x, float y);
+
+    /**
+     * @brief Destroy the brick
+     * 
+     * Marks the brick as destroyed. Once destroyed, the brick should not be rendered
+     * or participate in collision detection.
+     */
+    void destroy();
+
+private:
+    // Brick position
+    float x_;
+    float y_;
+
+    // Brick dimensions
+    float width_;
+    float height_;
+
+    // Brick state
+    bool destroyed_;
+};
+
+#endif // BRICK_H

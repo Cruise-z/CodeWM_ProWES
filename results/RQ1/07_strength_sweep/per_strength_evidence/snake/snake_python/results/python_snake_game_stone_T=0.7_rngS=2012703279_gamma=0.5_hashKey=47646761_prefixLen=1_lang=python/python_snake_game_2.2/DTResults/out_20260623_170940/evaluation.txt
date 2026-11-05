@@ -1,0 +1,51 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F...                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """
+        Test basic collision detection functionality.
+    
+        This tests one small core rule: collision checking between snake and boundaries.
+        """
+        # Create a game with a small grid
+        game = Game(grid_width=5, grid_height=5, cell_size=30)
+    
+        # Create a snake positioned at the edge of the grid
+        # This will cause a wall collision when moved
+        snake = Snake(initial_position=(0, 2), initial_length=1)
+    
+        # Create collision detector with same grid size
+        collision = Collision(grid_width=5, grid_height=5)
+    
+        # Verify no initial collision
+        assert collision.check_wall_collision(snake) is False
+    
+        # Move snake left (should cause wall collision)
+        snake.change_direction((-1, 0))
+        snake.move()
+    
+        # Verify wall collision now exists
+>       assert collision.check_wall_collision(snake) is True
+E       assert False is True
+E        +  where False = <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7fcc7417bc10>>(<python_snake_game.snake.Snake object at 0x7fcc741796f0>)
+E        +    where <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7fcc7417bc10>> = <python_snake_game.collision.Collision object at 0x7fcc7417bc10>.check_wall_collision
+
+tests/test_main.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+1 failed, 6 passed in 0.16s

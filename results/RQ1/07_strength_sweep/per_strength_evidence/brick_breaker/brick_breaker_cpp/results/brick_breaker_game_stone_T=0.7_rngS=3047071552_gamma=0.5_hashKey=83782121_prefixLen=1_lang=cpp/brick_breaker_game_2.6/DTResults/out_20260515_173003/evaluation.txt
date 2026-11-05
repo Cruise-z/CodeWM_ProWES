@@ -1,0 +1,104 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260515_173003/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+/workspace/proj_20260515_173003/src/Game.cpp: In constructor ‘Game::Game(Ball&, Paddle&, Brick&, Collision&, Score&)’:
+/workspace/proj_20260515_173003/src/Game.cpp:11:7: error: class ‘Game’ does not have any field named ‘ball_’
+   11 |     : ball_(ball), paddle_(paddle), brick_(brick), collision_(collision), score_(score) {}
+      |       ^~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:11:20: error: class ‘Game’ does not have any field named ‘paddle_’
+   11 |     : ball_(ball), paddle_(paddle), brick_(brick), collision_(collision), score_(score) {}
+      |                    ^~~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:11:37: error: class ‘Game’ does not have any field named ‘brick_’
+   11 |     : ball_(ball), paddle_(paddle), brick_(brick), collision_(collision), score_(score) {}
+      |                                     ^~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:11:52: error: class ‘Game’ does not have any field named ‘collision_’
+   11 |     : ball_(ball), paddle_(paddle), brick_(brick), collision_(collision), score_(score) {}
+      |                                                    ^~~~~~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:11:75: error: class ‘Game’ does not have any field named ‘score_’
+   11 |     : ball_(ball), paddle_(paddle), brick_(brick), collision_(collision), score_(score) {}
+      |                                                                           ^~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:10:1: error: uninitialized reference member in ‘class Ball&’ [-fpermissive]
+   10 | Game::Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score)
+      | ^~~~
+In file included from /workspace/proj_20260515_173003/src/Game.cpp:1:
+/workspace/proj_20260515_173003/include/Game.h:12:11: note: ‘Ball& Game::ball’ should be initialized
+   12 |     Ball& ball;
+      |           ^~~~
+/workspace/proj_20260515_173003/src/Game.cpp:10:1: error: uninitialized reference member in ‘class Paddle&’ [-fpermissive]
+   10 | Game::Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score)
+      | ^~~~
+In file included from /workspace/proj_20260515_173003/src/Game.cpp:1:
+/workspace/proj_20260515_173003/include/Game.h:13:13: note: ‘Paddle& Game::paddle’ should be initialized
+   13 |     Paddle& paddle;
+      |             ^~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:10:1: error: uninitialized reference member in ‘class Brick&’ [-fpermissive]
+   10 | Game::Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score)
+      | ^~~~
+In file included from /workspace/proj_20260515_173003/src/Game.cpp:1:
+/workspace/proj_20260515_173003/include/Game.h:14:12: note: ‘Brick& Game::brick’ should be initialized
+   14 |     Brick& brick;
+      |            ^~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:10:1: error: uninitialized reference member in ‘class Collision&’ [-fpermissive]
+   10 | Game::Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score)
+      | ^~~~
+In file included from /workspace/proj_20260515_173003/src/Game.cpp:1:
+/workspace/proj_20260515_173003/include/Game.h:15:16: note: ‘Collision& Game::collision’ should be initialized
+   15 |     Collision& collision;
+      |                ^~~~~~~~~
+/workspace/proj_20260515_173003/src/Game.cpp:10:1: error: uninitialized reference member in ‘class Score&’ [-fpermissive]
+   10 | Game::Game(Ball& ball, Paddle& paddle, Brick& brick, Collision& collision, Score& score)
+      | ^~~~
+In file included from /workspace/proj_20260515_173003/src/Game.cpp:1:
+/workspace/proj_20260515_173003/include/Game.h:16:12: note: ‘Score& Game::score’ should be initialized
+   16 |     Score& score;
+      |            ^~~~~
+/workspace/proj_20260515_173003/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260515_173003/src/Game.cpp:20:9: error: ‘ball_’ was not declared in this scope; did you mean ‘ball’?
+   20 |         ball_.move();
+      |         ^~~~~
+      |         ball
+/workspace/proj_20260515_173003/src/Game.cpp:23:38: error: ‘paddle_’ was not declared in this scope; did you mean ‘paddle’?
+   23 |         if (Collision::detect(ball_, paddle_)) {
+      |                                      ^~~~~~~
+      |                                      paddle
+/workspace/proj_20260515_173003/src/Game.cpp:30:38: error: ‘brick_’ was not declared in this scope; did you mean ‘brick’?
+   30 |         if (Collision::detect(ball_, brick_)) {
+      |                                      ^~~~~~
+      |                                      brick
+/workspace/proj_20260515_173003/src/Game.cpp:33:13: error: ‘score_’ was not declared in this scope; did you mean ‘score’?
+   33 |             score_.update(10);
+      |             ^~~~~~
+      |             score
+/workspace/proj_20260515_173003/src/Game.cpp:41:14: error: ‘brick_’ was not declared in this scope; did you mean ‘brick’?
+   41 |         if (!brick_.isAlive()) {
+      |              ^~~~~~
+      |              brick
+/workspace/proj_20260515_173003/src/Game.cpp:42:56: error: ‘score_’ was not declared in this scope; did you mean ‘score’?
+   42 |             std::cout << "Game over! Final score: " << score_.getPoints() << std::endl;
+      |                                                        ^~~~~~
+      |                                                        score
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

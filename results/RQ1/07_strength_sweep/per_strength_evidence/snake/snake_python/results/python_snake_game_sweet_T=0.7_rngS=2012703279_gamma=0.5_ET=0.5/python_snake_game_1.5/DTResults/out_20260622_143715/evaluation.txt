@@ -1,0 +1,55 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+________________________ test_core_rule_self_collision _________________________
+
+    def test_core_rule_self_collision():
+        """Test the core rule: snake collides with itself."""
+        # Create a snake that will collide with itself
+        # This creates a scenario where the head will be at the same position as a body segment
+        snake = Snake([(5, 5), (4, 5), (3, 5), (2, 5)])  # Horizontal line
+        snake.change_direction((1, 0))  # Move right
+        snake.move()  # Move so head goes to (6, 5)
+        snake.change_direction((0, 1))  # Turn down
+        snake.move()  # Move so head goes to (6, 6)
+        snake.change_direction((-1, 0))  # Turn left
+        snake.move()  # Move so head goes to (5, 6)
+        snake.change_direction((0, -1))  # Turn up
+        snake.move()  # Move so head goes to (5, 5) - this will cause self-collision
+    
+        # Check if collision occurs
+        collision_result = Collision.check_self_collision(snake)
+>       assert collision_result is True
+E       assert False is True
+
+tests/test_main.py:124: AssertionError
+______________________ test_core_rule_boundary_collision _______________________
+
+    def test_core_rule_boundary_collision():
+        """Test the core rule: snake hits boundaries."""
+        # Create a snake near the boundary
+        snake = Snake([(0, 5)])  # Head at left boundary
+    
+        # Test collision with left boundary
+        collision_result = Collision.check_boundary_collision(snake, 10, 10)
+>       assert collision_result is True
+E       assert False is True
+
+tests/test_main.py:139: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_self_collision - assert False is True
+FAILED tests/test_main.py::test_core_rule_boundary_collision - assert False i...
+2 failed, 2 passed in 0.42s

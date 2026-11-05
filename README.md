@@ -56,14 +56,13 @@ observations, and current paper outputs. Failed trials that belong to a
 paper-defined selection protocol, such as RQ1 baseline qualification, remain
 part of the final evidence.
 
-See `ARTIFACT_COMPLETENESS.md` before release. It distinguishes present
-evidence from material that was not found in the supplied workspaces. No
-missing observation was synthesized.
+`ARTIFACT_COMPLETENESS.md` indexes the included evidence and reproduction
+entry points.
 
 ## Scope and important boundaries
 
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
-  snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
+  snapshots, 42 verified replays, 9,777 point-level applicability rows, 9,777
   selected per-point Docker evaluation logs and their generated repository
   snapshots in a shared per-point directory, 302 log-derived batch summaries, four
   aggregate detectability logs, a shared 2,000-row AUROC score ledger across
@@ -71,21 +70,20 @@ missing observation was synthesized.
   and 100 Snake Game/WLLM score observations. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
-  for Caro/Python. All 9,513 applicability rows have a directly classified
+  for Caro/Python. All 9,777 applicability rows have a directly classified
   Docker-log outcome and enter the Docker-log analysis denominator. The separate Caro/Python ledger
-  accounts for 1,200 positive-strength attempts: 58
-  generation-incomplete `BE`, 155 Docker build/configuration `BE`, 599 `TE`,
-  313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
+  accounts for 3,000 positive-strength attempts (`δ=0.1,…,15.0`): 1,486
+  generation-incomplete `BE`, 168 Docker build/configuration `BE`, 834 `TE`,
+  329 `Pass`, and 183 unchanged or skipped states without an evaluated outcome. The 1,486
   generation-incomplete states have normalized status evidence in the same
   point directory but no Docker evaluation log or complete repository snapshot.
   The 19 archived score groups remain independently verifiable. The
   Snake Game/WLLM row uses 100 finite detector scores;
   99 sources generated completely and one hit the token limit. RDSC
   high-resolution scores are absent from this archive. The available
-  small-project snapshots follow the historical two-file generation protocol,
+  small-project snapshots follow the two-file generation protocol,
   which differs from the manuscript's three-file Java testing interface. The
-  Docker execution logs are not detector scores. The manuscript's complete-trajectory Table V still requires
-  full strength-state accounting beyond the Docker-evaluated snapshot set.
+  Docker execution logs are not detector scores.
 - RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort
@@ -105,7 +103,7 @@ missing observation was synthesized.
 
 Eight `models_best.pt` files are tracked with Git LFS. Together they are about
 4.3 GB and are the exact checkpoints used for final RQ2 detection. Eight large
-RQ1 point evaluation logs also use Git LFS; the other 9,505 point logs are
+RQ1 point evaluation logs also use Git LFS; the other 9,769 point logs are
 ordinary Git files. Reviewers who only need the reported tables can skip LFS
 checkout and use the already released statistics. Checkpoint verification,
 detector execution, and complete point-log inspection require the LFS objects.
@@ -118,15 +116,15 @@ RQ1:
   accepted-run Stage-1 file-generation prompts with checkpoint/source hashes.
 - 88 baseline generation attempts: 42 accepted and 46 failed attempts.
 - 42 accepted canonical repositories and 42 successful same-seed/hash replays.
-- 9,513 selected applicability logs: all evaluated (1,848 `Pass`, 4,980
-  `BE`, 2,526 `TE`, 159 `RE`), across 302
-  parameter runs, including 1,067 Caro/Python logs.
+- 9,777 selected applicability logs: all evaluated (1,864 `Pass`, 4,993
+  `BE`, 2,761 `TE`, 159 `RE`), across 302
+  parameter runs, including 1,331 Caro/Python logs.
 - 302 batch summaries derived from all classifiable point logs;
   each records the master-table digest used to calculate its Docker outcome
   counts. The 20 Caro/Python batch records also provide separate all-attempt
   `attempt_counts` and `be_subtype_counts`.
-- The Caro/Python state ledger covers 20 baselines and 1,200 positive-strength
-  attempts; normalized status JSON and a hash manifest support the 58
+- The Caro/Python state ledger covers 20 baselines and 3,000 positive-strength
+  attempts; normalized status JSON and a hash manifest support the 1,486
   generation-incomplete records.
 - Four detectability repositories and five methods. The unified ledger has
   2,000 per-sample scores with source and detector hashes; the supplied ZIP's

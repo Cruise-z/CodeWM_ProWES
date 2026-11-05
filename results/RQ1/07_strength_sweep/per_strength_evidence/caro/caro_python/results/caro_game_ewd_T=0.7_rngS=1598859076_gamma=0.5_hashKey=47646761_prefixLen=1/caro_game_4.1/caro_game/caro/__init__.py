@@ -1,0 +1,19 @@
+"""Public API for the Caro game package.
+
+This module exports all essential classes and exceptions
+that constitute the public interface of the Caro game.
+"""
+
+from .errors import GameOverError, InvalidMoveError
+from .game import CaroGame
+from .move import Move
+from .types import Player, Status
+
+__all__ = [
+    "CaroGame",
+    "Player",
+    "Status",
+    "Move",
+    "InvalidMoveError",
+    "GameOverError",
+]

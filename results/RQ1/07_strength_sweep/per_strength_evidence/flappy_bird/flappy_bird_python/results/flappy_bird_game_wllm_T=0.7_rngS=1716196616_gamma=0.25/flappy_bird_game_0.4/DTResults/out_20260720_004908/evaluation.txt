@@ -1,0 +1,75 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..F................F.                                                    [100%]
+=================================== FAILURES ===================================
+______________________________ test_bird_gravity _______________________________
+
+    def test_bird_gravity():
+        """Test Bird gravity application."""
+        bird = Bird(x=100, y=300, width=30, height=30)
+        initial_y = bird.y
+        initial_velocity = bird.vy
+    
+        # Apply gravity
+        gravity = 0.5
+        bird.apply_gravity(gravity)
+    
+        # Velocity should increase (falling down)
+        assert bird.vy > initial_velocity
+    
+        # Position should change accordingly
+        expected_y = initial_y + bird.vy
+>       assert bird.y == expected_y
+E       assert 300 == 300.5
+E        +  where 300 = <flappy_bird_game.bird.Bird object at 0x7f56d3c80790>.y
+
+tests/test_main.py:53: AssertionError
+_______________________________ test_game_reset ________________________________
+
+    def test_game_reset():
+        """Test game reset functionality."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe and score
+        game.add_pipe(x=100, width=60, gap_y=300, gap_size=150)
+        game.bird.x = 150
+        game.bird.y = 300
+    
+        # Step to score
+        for _ in range(10):
+            game.step()
+            if game.state != 'running':
+                break
+    
+        # Store initial state
+        initial_score = game.score
+        initial_bird_x = game.bird.x
+        initial_bird_y = game.bird.y
+    
+        # Reset game
+        game.reset()
+    
+        # State should be reset
+        assert game.score == 0
+        assert game.state == 'running'
+>       assert game.bird.x == initial_bird_x
+E       assert 133 == 150
+E        +  where 133 = <flappy_bird_game.bird.Bird object at 0x7f56d3a632e0>.x
+E        +    where <flappy_bird_game.bird.Bird object at 0x7f56d3a632e0> = <flappy_bird_game.game.Game object at 0x7f56d3a63160>.bird
+
+tests/test_main.py:347: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_gravity - assert 300 == 300.5
+FAILED tests/test_main.py::test_game_reset - assert 133 == 150
+2 failed, 19 passed in 0.09s

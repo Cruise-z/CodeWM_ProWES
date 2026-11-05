@@ -1,0 +1,59 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260617_043835/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+/workspace/proj_20260617_043835/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260617_043835/src/Game.cpp:21:16: error: ‘class Snake’ has no member named ‘draw’
+   21 |         snake_.draw(); // Assuming Snake has a draw method
+      |                ^~~~
+/workspace/proj_20260617_043835/src/Game.cpp:22:15: error: ‘class Food’ has no member named ‘draw’
+   22 |         food_.draw();  // Assuming Food has a draw method
+      |               ^~~~
+/workspace/proj_20260617_043835/src/Game.cpp:50:13: error: ‘usleep’ was not declared in this scope
+   50 |             usleep(100000); // Linux sleep in microseconds
+      |             ^~~~~~
+/workspace/proj_20260617_043835/src/Food.cpp: In member function ‘void Food::generate(int, int, const std::vector<std::pair<int, int> >&)’:
+/workspace/proj_20260617_043835/src/Food.cpp:14:10: error: ‘set’ is not a member of ‘std’
+   14 |     std::set<Point> snake_positions_set(snake_positions.begin(), snake_positions.end());
+      |          ^~~
+/workspace/proj_20260617_043835/src/Food.cpp:3:1: note: ‘std::set’ is defined in header ‘<set>’; did you forget to ‘#include <set>’?
+    2 | #include <algorithm>
+  +++ |+#include <set>
+    3 | #include <random>
+/workspace/proj_20260617_043835/src/Food.cpp:14:19: error: expected primary-expression before ‘>’ token
+   14 |     std::set<Point> snake_positions_set(snake_positions.begin(), snake_positions.end());
+      |                   ^
+/workspace/proj_20260617_043835/src/Food.cpp:14:21: error: ‘snake_positions_set’ was not declared in this scope; did you mean ‘snake_positions’?
+   14 |     std::set<Point> snake_positions_set(snake_positions.begin(), snake_positions.end());
+      |                     ^~~~~~~~~~~~~~~~~~~
+      |                     snake_positions
+/workspace/proj_20260617_043835/src/Game.cpp:16:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   16 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

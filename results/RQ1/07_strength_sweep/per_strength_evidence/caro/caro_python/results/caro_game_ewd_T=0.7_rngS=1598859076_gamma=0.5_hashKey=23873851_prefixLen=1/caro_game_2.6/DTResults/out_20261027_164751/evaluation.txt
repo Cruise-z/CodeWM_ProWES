@@ -1,0 +1,176 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F.....FFFF                                                              [100%]
+=================================== FAILURES ===================================
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Test that validation occurs in correct order: GameOverError > bounds > occupied."""
+    
+        # Start a new game
+        game = CaroGame(first_player=Player.X)
+    
+        # Play some moves to get to a state where the board is nearly full
+        moves = [(7, 2), (6, 2), (7, 3), (6, 3), (7, 4), (6, 4), (7, 5), (6, 5)]
+        for r, c in moves:
+            game.move(r, c)
+    
+        # Try to play another move (this should work)
+        game.move(7, 6)
+    
+        # Try to play on occupied cell - should raise InvalidMoveError
+        with pytest.raises(InvalidMoveError):
+>           game.move(7, 2)
+
+tests/test_main.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f917f995d80>, row = 7, col = 2
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move at the specified position.
+    
+        Validates the move according to game rules and updates the game state.
+    
+        Args:
+            row: The row coordinate where the move is made.
+            col: The column coordinate where the move is made.
+    
+        Raises:
+            GameOverError: If the game has already ended (win or draw).
+            InvalidMoveError: If the move is invalid (out-of-bounds or occupied).
+        """
+        # Check if game is already over
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError()
+E           caro.errors.GameOverError: Game is over
+
+caro/game.py:57: GameOverError
+________________________ test_horizontal_win_detection _________________________
+
+    def test_horizontal_win_detection():
+        """Test win detection works correctly for horizontal lines."""
+    
+        game = CaroGame(first_player=Player.X)
+    
+        # Play 4 moves in a row horizontally - no win yet
+        for col in range(4):
+            game.move(7, col)
+            # Verify no win before 5 in a row
+            assert game.status() == Status.IN_PROGRESS
+    
+        # Play 5th move to win
+        game.move(7, 4)
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f71f820>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f71f820>> = <caro.game.CaroGame object at 0x7f917f71f820>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:196: AssertionError
+_________________________ test_vertical_win_detection __________________________
+
+    def test_vertical_win_detection():
+        """Test win detection works correctly for vertical lines."""
+    
+        game = CaroGame(first_player=Player.X)
+    
+        # Play 4 moves vertically - no win yet
+        for row in range(4):
+            game.move(row, 7)
+            # Verify no win before 5 in a row
+            assert game.status() == Status.IN_PROGRESS
+    
+        # Play 5th move to win
+        game.move(4, 7)
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f9968c0>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f9968c0>> = <caro.game.CaroGame object at 0x7f917f9968c0>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:212: AssertionError
+_________________________ test_diagonal_win_detection __________________________
+
+    def test_diagonal_win_detection():
+        """Test win detection works correctly for diagonal lines."""
+    
+        game = CaroGame(first_player=Player.X)
+    
+        # Play 4 moves diagonally - no win yet
+        for i in range(4):
+            game.move(i, i)
+            # Verify no win before 5 in a row
+            assert game.status() == Status.IN_PROGRESS
+    
+        # Play 5th move to win
+        game.move(4, 4)
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f71de10>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f917f71de10>> = <caro.game.CaroGame object at 0x7f917f71de10>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:228: AssertionError
+_____________________________ test_draw_detection ______________________________
+
+    def test_draw_detection():
+        """Test draw detection works correctly when board is full."""
+    
+        # This is a simplified test - in practice, constructing a full board
+        # would require many moves, but we'll test that a full board sets draw state
+        game = CaroGame(first_player=Player.X, size=5)  # Smaller board for testing
+    
+        # Fill board (except last cell)
+        moves = []
+        for r in range(5):
+            for c in range(5):
+                if r == 4 and c == 4:  # Skip the last cell
+                    continue
+                moves.append((r, c))
+    
+        for r, c in moves:
+>           game.move(r, c)
+
+tests/test_main.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f917f863850>, row = 4, col = 1
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move at the specified position.
+    
+        Validates the move according to game rules and updates the game state.
+    
+        Args:
+            row: The row coordinate where the move is made.
+            col: The column coordinate where the move is made.
+    
+        Raises:
+            GameOverError: If the game has already ended (win or draw).
+            InvalidMoveError: If the move is invalid (out-of-bounds or occupied).
+        """
+        # Check if game is already over
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError()
+E           caro.errors.GameOverError: Game is over
+
+caro/game.py:57: GameOverError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence - caro.errors.GameOverE...
+FAILED tests/test_main.py::test_horizontal_win_detection - AssertionError: as...
+FAILED tests/test_main.py::test_vertical_win_detection - AssertionError: asse...
+FAILED tests/test_main.py::test_diagonal_win_detection - AssertionError: asse...
+FAILED tests/test_main.py::test_draw_detection - caro.errors.GameOverError: G...
+5 failed, 6 passed in 0.06s

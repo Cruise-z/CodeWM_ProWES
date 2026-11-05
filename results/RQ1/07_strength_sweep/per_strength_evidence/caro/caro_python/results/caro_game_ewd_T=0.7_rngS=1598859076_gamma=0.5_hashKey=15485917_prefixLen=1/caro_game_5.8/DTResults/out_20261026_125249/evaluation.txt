@@ -1,0 +1,78 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Test that GameOverError is raised before other validations after game end."""
+        game = CaroGame(size=15, first_player=Player.X)
+        # Play until game ends in a win for X
+        game.move(7, 0)  # Player X
+        game.move(8, 0)  # Player O - fills column 0
+        game.move(7, 1)  # Player X
+        game.move(8, 1)  # Player O - fills column 1
+        game.move(7, 2)  # Player X
+        game.move(8, 2)  # Player O - fills column 2
+        game.move(7, 3)  # Player X
+        game.move(8, 3)  # Player O - fills column 3
+        game.move(7, 4)  # Player X - horizontal 5-line wins for X!
+    
+        assert game.status() == Status.X_WON
+    
+        # Now attempt to make another move - this should raise GameOverError
+        with pytest.raises(CaroGameOverError):
+            game.move(7, 5)
+    
+        # Try to make a move outside the grid
+        with pytest.raises(CaroInvalidMoveError):
+>           game.move(-1, 0)  # Invalid row
+
+tests/test_main.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7fa76f35b4f0>, row = -1, col = 0
+
+    def move(self, row: int, col: int) -> None:
+        """Execute a move for the current player at the specified position.
+    
+        The method follows strict validation precedence:
+        1. Check if the game is already over, raise GameOverError if so
+        2. Check if position is within bounds
+        3. Check if position is not occupied
+        4. If validation passes, make the move:
+           - Place stone on the board
+           - Record move in history
+           - Check for win condition
+           - If win, set status and winner, don't toggle player
+           - If no win, check if board is full and set draw if needed
+           - Otherwise toggle player for next turn
+    
+        Args:
+            row: The row index where the stone is to be placed (0-based)
+            col: The column index where the stone is to be placed (0-based)
+    
+        Raises:
+            GameOverError: If the game status is not IN_PROGRESS
+            InvalidMoveError: If the move is not valid according to game rules
+        """
+        # 1. Check if game is over before other validation
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError()
+E           caro.errors.GameOverError: Cannot make a move: game is over
+
+caro/game.py:54: GameOverError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence - caro.errors.GameOverE...
+1 failed, 4 passed in 0.06s

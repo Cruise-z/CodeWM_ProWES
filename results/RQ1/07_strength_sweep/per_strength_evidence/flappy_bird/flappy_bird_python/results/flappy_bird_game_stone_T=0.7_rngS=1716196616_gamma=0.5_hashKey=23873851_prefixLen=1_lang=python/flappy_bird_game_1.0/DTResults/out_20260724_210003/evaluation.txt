@@ -1,0 +1,133 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F........F...FFFF.                                                      [100%]
+=================================== FAILURES ===================================
+________________________________ test_bird_flap ________________________________
+
+    def test_bird_flap():
+        """Test Bird flap functionality and velocity change."""
+        bird = Bird(x=100, y=300, width=30, height=20)
+        initial_velocity = bird.vy
+    
+        bird.flap()
+    
+        # Flap should apply positive impulse (upward force)
+>       assert bird.vy > initial_velocity
+E       assert -8.0 > 0.0
+E        +  where -8.0 = <flappy_bird_game.bird.Bird object at 0x7f6cea771bd0>.vy
+
+tests/test_main.py:38: AssertionError
+______________________ test_collision_detection_bird_pipe ______________________
+
+    def test_collision_detection_bird_pipe():
+        """Test Bird-Pipe collision detection."""
+        # Create a bird and a pipe
+        bird = Bird(x=320, y=250, width=30, height=20)
+        pipe = Pipe(x=300, width=60, gap_y=200, gap_size=150)
+    
+        # Bird should collide with pipe body
+>       assert bird_hits_pipe(bird, pipe, 600) is True
+E       assert False is True
+E        +  where False = bird_hits_pipe(<flappy_bird_game.bird.Bird object at 0x7f6cea3e7a00>, <flappy_bird_game.pipe.Pipe object at 0x7f6cea3e7a60>, 600)
+
+tests/test_main.py:159: AssertionError
+________________________________ test_game_flap ________________________________
+
+    def test_game_flap():
+        """Test flap action in game."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Initial velocity
+        initial_velocity = game.bird.vy
+    
+        # Flap
+        game.flap()
+    
+        # Velocity should increase (positive impulse)
+>       assert game.bird.vy > initial_velocity
+E       assert -8.0 > 0.0
+E        +  where -8.0 = <flappy_bird_game.bird.Bird object at 0x7f6cea62ba30>.vy
+E        +    where <flappy_bird_game.bird.Bird object at 0x7f6cea62ba30> = <flappy_bird_game.game.Game object at 0x7f6cea62ba90>.bird
+
+tests/test_main.py:238: AssertionError
+______________________________ test_game_scoring _______________________________
+
+    def test_game_scoring():
+        """Test scoring when bird passes pipes."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe
+        pipe = game.add_pipe(x=300, width=60, gap_y=200, gap_size=150)
+    
+        # Move bird past the pipe
+        game.bird.x = 350  # Past pipe's right edge
+        game.bird.y = 200  # In gap
+    
+        # Step to trigger scoring
+        game.step()
+    
+        # Check score increased
+>       assert game.score == 1
+E       assert 0 == 1
+E        +  where 0 = <flappy_bird_game.game.Game object at 0x7f6cea62c580>.score
+
+tests/test_main.py:256: AssertionError
+________________________ test_game_collision_detection _________________________
+
+    def test_game_collision_detection():
+        """Test game collision detection with boundaries and pipes."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe that bird will hit
+        game.add_pipe(x=300, width=60, gap_y=200, gap_size=150)
+    
+        # Position bird to hit pipe
+        game.bird.x = 320
+        game.bird.y = 250
+    
+        # Step to trigger collision
+        game.step()
+    
+        # Game should be over
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:275: AssertionError
+_______________________________ test_game_reset ________________________________
+
+    def test_game_reset():
+        """Test game reset functionality."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Add a pipe and score
+        game.add_pipe(x=300, width=60, gap_y=200, gap_size=150)
+        game.bird.x = 350  # Past pipe
+        game.step()  # Trigger scoring
+    
+        # Verify game has state before reset
+>       assert game.score == 1
+E       assert 0 == 1
+E        +  where 0 = <flappy_bird_game.game.Game object at 0x7f6cea62ce50>.score
+
+tests/test_main.py:289: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_flap - assert -8.0 > 0.0
+FAILED tests/test_main.py::test_collision_detection_bird_pipe - assert False ...
+FAILED tests/test_main.py::test_game_flap - assert -8.0 > 0.0
+FAILED tests/test_main.py::test_game_scoring - assert 0 == 1
+FAILED tests/test_main.py::test_game_collision_detection - AssertionError: as...
+FAILED tests/test_main.py::test_game_reset - assert 0 == 1
+6 failed, 13 passed in 0.12s

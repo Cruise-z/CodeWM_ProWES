@@ -1,0 +1,150 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_202642/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260615_202642/src/Map.cpp:1:
+/workspace/proj_20260615_202642/include/Map.h:48:32: error: ‘Position’ does not name a type
+   48 |     bool isValidPosition(const Position& pos) const;
+      |                                ^~~~~~~~
+/workspace/proj_20260615_202642/src/Map.cpp:20:33: error: ‘Position’ does not name a type
+   20 | bool Map::isValidPosition(const Position& pos) const {
+      |                                 ^~~~~~~~
+/workspace/proj_20260615_202642/src/Map.cpp: In member function ‘bool Map::isValidPosition(const int&) const’:
+/workspace/proj_20260615_202642/src/Map.cpp:21:32: error: request for member ‘x’ in ‘pos’, which is of non-class type ‘const int’
+   21 |     return isValidPosition(pos.x, pos.y);
+      |                                ^
+/workspace/proj_20260615_202642/src/Map.cpp:21:39: error: request for member ‘y’ in ‘pos’, which is of non-class type ‘const int’
+   21 |     return isValidPosition(pos.x, pos.y);
+      |                                       ^
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260615_202642/include/Rules.h:6,
+                 from /workspace/proj_20260615_202642/src/Rules.cpp:1:
+/workspace/proj_20260615_202642/include/Food.h:15:8: error: redefinition of ‘struct Position’
+   15 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260615_202642/include/Rules.h:5,
+                 from /workspace/proj_20260615_202642/src/Rules.cpp:1:
+/workspace/proj_20260615_202642/include/Snake.h:17:8: note: previous definition of ‘struct Position’
+   17 | struct Position {
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+In file included from /workspace/proj_20260615_202642/include/Food.h:5,
+                 from /workspace/proj_20260615_202642/src/Food.cpp:1:
+/workspace/proj_20260615_202642/include/Map.h:48:32: error: ‘Position’ does not name a type
+   48 |     bool isValidPosition(const Position& pos) const;
+      |                                ^~~~~~~~
+In file included from /workspace/proj_20260615_202642/src/Food.cpp:1:
+/workspace/proj_20260615_202642/include/Food.h:33:30: error: ‘vector’ in namespace ‘std’ does not name a template type
+   33 |     void generate(const std::vector<Position>& exclude_positions = {});
+      |                              ^~~~~~
+/workspace/proj_20260615_202642/include/Food.h:6:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+    5 | #include "Map.h"
+  +++ |+#include <vector>
+    6 | 
+/workspace/proj_20260615_202642/include/Food.h:33:36: error: expected ‘,’ or ‘...’ before ‘<’ token
+   33 |     void generate(const std::vector<Position>& exclude_positions = {});
+      |                                    ^
+In file included from /workspace/proj_20260615_202642/include/Game.h:6,
+                 from /workspace/proj_20260615_202642/src/Game.cpp:1:
+/workspace/proj_20260615_202642/include/Food.h:15:8: error: redefinition of ‘struct Position’
+   15 | struct Position {
+      |        ^~~~~~~~
+In file included from /workspace/proj_20260615_202642/include/Game.h:5,
+                 from /workspace/proj_20260615_202642/src/Game.cpp:1:
+/workspace/proj_20260615_202642/include/Snake.h:17:8: note: previous definition of ‘struct Position’
+   17 | struct Position {
+      |        ^~~~~~~~
+/workspace/proj_20260615_202642/src/Food.cpp:12:6: error: no declaration matches ‘void Food::generate(const std::vector<Position>&)’
+   12 | void Food::generate(const std::vector<Position>& exclude_positions) {
+      |      ^~~~
+In file included from /workspace/proj_20260615_202642/src/Food.cpp:1:
+/workspace/proj_20260615_202642/include/Food.h:33:10: note: candidate is: ‘void Food::generate(int)’
+   33 |     void generate(const std::vector<Position>& exclude_positions = {});
+      |          ^~~~~~~~
+/workspace/proj_20260615_202642/include/Food.h:24:7: note: ‘class Food’ defined here
+   24 | class Food {
+      |       ^~~~
+/workspace/proj_20260615_202642/src/Food.cpp: In member function ‘void Food::setPosition(const Position&)’:
+/workspace/proj_20260615_202642/src/Food.cpp:53:30: error: no matching function for call to ‘Map::isValidPosition(const Position&) const’
+   53 |     if (!map_.isValidPosition(pos)) {
+      |          ~~~~~~~~~~~~~~~~~~~~^~~~~
+In file included from /workspace/proj_20260615_202642/include/Food.h:5,
+                 from /workspace/proj_20260615_202642/src/Food.cpp:1:
+/workspace/proj_20260615_202642/include/Map.h:41:10: note: candidate: ‘bool Map::isValidPosition(int32_t, int32_t) const’
+   41 |     bool isValidPosition(std::int32_t x, std::int32_t y) const;
+      |          ^~~~~~~~~~~~~~~
+/workspace/proj_20260615_202642/include/Map.h:41:10: note:   candidate expects 2 arguments, 1 provided
+/workspace/proj_20260615_202642/include/Map.h:48:10: note: candidate: ‘bool Map::isValidPosition(const int&) const’
+   48 |     bool isValidPosition(const Position& pos) const;
+      |          ^~~~~~~~~~~~~~~
+/workspace/proj_20260615_202642/include/Map.h:48:42: note:   no known conversion for argument 1 from ‘const Position’ to ‘const int&’
+   48 |     bool isValidPosition(const Position& pos) const;
+      |                          ~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260615_202642/src/Food.cpp:54:20: error: ‘invalid_argument’ is not a member of ‘std’
+   54 |         throw std::invalid_argument("Position is outside map boundaries");
+      |                    ^~~~~~~~~~~~~~~~
+/workspace/proj_20260615_202642/src/Food.cpp: In member function ‘bool Food::isValidPosition(const Position&) const’:
+/workspace/proj_20260615_202642/src/Food.cpp:68:32: error: no matching function for call to ‘Map::isValidPosition(const Position&) const’
+   68 |     return map_.isValidPosition(pos);
+      |            ~~~~~~~~~~~~~~~~~~~~^~~~~
+In file included from /workspace/proj_20260615_202642/include/Food.h:5,
+                 from /workspace/proj_20260615_202642/src/Food.cpp:1:
+/workspace/proj_20260615_202642/include/Map.h:41:10: note: candidate: ‘bool Map::isValidPosition(int32_t, int32_t) const’
+   41 |     bool isValidPosition(std::int32_t x, std::int32_t y) const;
+      |          ^~~~~~~~~~~~~~~
+/workspace/proj_20260615_202642/include/Map.h:41:10: note:   candidate expects 2 arguments, 1 provided
+/workspace/proj_20260615_202642/include/Map.h:48:10: note: candidate: ‘bool Map::isValidPosition(const int&) const’
+   48 |     bool isValidPosition(const Position& pos) const;
+      |          ^~~~~~~~~~~~~~~
+/workspace/proj_20260615_202642/include/Map.h:48:42: note:   no known conversion for argument 1 from ‘const Position’ to ‘const int&’
+   48 |     bool isValidPosition(const Position& pos) const;
+      |                          ~~~~~~~~~~~~~~~~^~~
+/workspace/proj_20260615_202642/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260615_202642/src/Game.cpp:9:18: error: no matching function for call to ‘Map::Map()’
+    9 |       rules_(map_) {
+      |                  ^
+In file included from /workspace/proj_20260615_202642/include/Food.h:5,
+                 from /workspace/proj_20260615_202642/include/Game.h:6,
+                 from /workspace/proj_20260615_202642/src/Game.cpp:1:
+/workspace/proj_20260615_202642/include/Map.h:16:5: note: candidate: ‘Map::Map(uint32_t, uint32_t)’
+   16 |     Map(std::uint32_t width, std::uint32_t height);
+      |     ^~~
+/workspace/proj_20260615_202642/include/Map.h:16:5: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260615_202642/include/Map.h:9:7: note: candidate: ‘constexpr Map::Map(const Map&)’
+    9 | class Map {
+      |       ^~~
+/workspace/proj_20260615_202642/include/Map.h:9:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260615_202642/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260615_202642/src/Game.cpp:26:14: error: ‘class Map’ has no member named ‘draw’
+   26 |         map_.draw(snake_, food_);
+      |              ^~~~
+/workspace/proj_20260615_202642/src/Game.cpp:22:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   22 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:76: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

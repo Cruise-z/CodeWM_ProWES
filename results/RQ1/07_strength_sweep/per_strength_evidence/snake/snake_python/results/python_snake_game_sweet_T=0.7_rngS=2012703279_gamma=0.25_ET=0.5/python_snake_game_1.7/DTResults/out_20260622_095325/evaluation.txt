@@ -1,0 +1,68 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.0 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.0->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.0->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F.F.....                                                                [100%]
+=================================== FAILURES ===================================
+________________________ test_core_rule_snake_movement _________________________
+
+    def test_core_rule_snake_movement():
+        """Test the basic snake movement functionality."""
+        # Create a snake with a known initial position
+        initial_position = [(5, 10), (4, 10), (3, 10)]
+        snake = Snake(initial_position)
+    
+        # Verify initial state
+        assert snake.segments == initial_position
+        assert snake.head == (5, 10)
+        assert snake.get_direction() == (1, 0)  # Moving right
+    
+        # Move the snake
+        result = snake.move()
+    
+        # Verify movement result
+        assert result == "Snake moved successfully"
+    
+        # Verify new head position (should be one step to the right)
+        expected_new_head = (6, 10)
+        assert snake.head == expected_new_head
+    
+        # Verify that the rest of the segments shifted
+        expected_segments = [expected_new_head, (5, 10), (4, 10)]
+>       assert snake.segments == expected_segments
+E       assert [(6, 10), (5,... 10), (3, 10)] == [(6, 10), (5, 10), (4, 10)]
+E         Left contains one more item: (3, 10)
+E         Use -v to get more diff
+
+tests/test_main.py:56: AssertionError
+______________________ test_core_rule_collision_detection ______________________
+
+    def test_core_rule_collision_detection():
+        """Test basic collision detection functionality."""
+        # Create game components
+        grid_width = 10
+        grid_height = 8
+        collision = Collision(grid_width, grid_height)
+    
+        # Test wall collision - snake at boundary
+        snake_at_boundary = Snake([(grid_width - 1, 0)])  # Head at right edge
+>       assert collision.check_wall_collision(snake_at_boundary) == True
+E       assert False == True
+E        +  where False = <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7f0392a0fbb0>>(<python_snake_game.snake.Snake object at 0x7f0392a0fb20>)
+E        +    where <bound method Collision.check_wall_collision of <python_snake_game.collision.Collision object at 0x7f0392a0fbb0>> = <python_snake_game.collision.Collision object at 0x7f0392a0fbb0>.check_wall_collision
+
+tests/test_main.py:96: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_core_rule_snake_movement - assert [(6, 10), (...
+FAILED tests/test_main.py::test_core_rule_collision_detection - assert False ...
+2 failed, 7 passed in 0.07s

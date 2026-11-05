@@ -1,0 +1,50 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.2->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.2->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...FF...                                                                 [100%]
+=================================== FAILURES ===================================
+_____________________________ test_food_generation _____________________________
+
+    def test_food_generation():
+        """Test that food generates correctly within valid bounds."""
+        food = Food(screen_width=800, screen_height=600, segment_size=20)
+    
+        # Check that food position is set
+        position = food.get_position()
+>       assert isinstance(position, type(MagicMock().rect))
+E       AssertionError: assert False
+E        +  where False = isinstance(<rect(40, 400, 20, 20)>, <class 'unittest.mock.MagicMock'>)
+E        +    where <class 'unittest.mock.MagicMock'> = type(<MagicMock name='mock.rect' id='140037898952496'>)
+E        +      where <MagicMock name='mock.rect' id='140037898952496'> = <MagicMock id='140037930587024'>.rect
+E        +        where <MagicMock id='140037930587024'> = MagicMock()
+
+tests/test_main.py:81: AssertionError
+________________________ test_wall_collision_detection _________________________
+
+    def test_wall_collision_detection():
+        """Test wall collision detection logic."""
+        # Create a snake near the edge
+        snake = Snake(initial_position=(0, 100), segment_size=20, initial_length=1)
+    
+        # Check collision with left wall
+        head = snake.get_head()
+        result = Collision.check_wall_collision(head, 800, 600, 20)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_food_generation - AssertionError: assert False
+FAILED tests/test_main.py::test_wall_collision_detection - assert False is True
+2 failed, 6 passed in 0.32s

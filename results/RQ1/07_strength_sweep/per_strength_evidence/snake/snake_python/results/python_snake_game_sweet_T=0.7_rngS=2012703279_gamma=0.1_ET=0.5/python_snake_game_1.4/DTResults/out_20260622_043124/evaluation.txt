@@ -1,0 +1,123 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF...FFF                                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_snake_movement ______________________________
+
+    def test_snake_movement():
+        """Test basic snake movement functionality."""
+        initial_position = [(5, 5)]
+        snake = Snake(initial_position)
+    
+        # Test initial state
+        assert snake.head == (5, 5)
+        assert snake.body == [(5, 5)]
+    
+        # Move snake right
+        snake.change_direction(Direction.RIGHT)
+        snake.move()
+    
+        # Check that snake moved correctly
+        assert snake.head == (6, 5)
+        assert snake.body == [(6, 5)]
+    
+        # Move snake down
+        snake.change_direction(Direction.DOWN)
+        snake.move()
+    
+        # Check that snake moved correctly
+        assert snake.head == (6, 6)
+>       assert snake.body == [(6, 6), (6, 5)]
+E       assert [(6, 6)] == [(6, 6), (6, 5)]
+E         Right contains one more item: (6, 5)
+E         Use -v to get more diff
+
+tests/test_main.py:63: AssertionError
+______________________________ test_snake_growth _______________________________
+
+    def test_snake_growth():
+        """Test snake growth when eating food."""
+        initial_position = [(5, 5)]
+        snake = Snake(initial_position)
+    
+        # Grow the snake
+        snake.grow()
+        snake.move()  # This should add a segment without removing the tail
+    
+        # Check that snake grew
+        assert snake.length() == 2
+        assert snake.body == [(6, 5), (5, 5)]
+    
+        # Move again to see if it maintains both segments
+        snake.move()
+>       assert snake.length() == 3
+E       assert 2 == 3
+E        +  where 2 = <bound method Snake.length of <python_snake_game.snake.Snake object at 0x7fb19bdc74f0>>()
+E        +    where <bound method Snake.length of <python_snake_game.snake.Snake object at 0x7fb19bdc74f0>> = <python_snake_game.snake.Snake object at 0x7fb19bdc74f0>.length
+
+tests/test_main.py:81: AssertionError
+__________________________ test_game_over_conditions ___________________________
+
+    def test_game_over_conditions():
+        """Test that game over conditions are detected correctly."""
+        game = Game()
+    
+        # Test wall collision
+        game._snake = Snake([(-1, 5)])  # Snake head at left boundary
+        game._update_game_state()
+>       assert game.game_over is True
+E       assert False is True
+E        +  where False = <python_snake_game.game.Game object at 0x7fb19bdd7670>.game_over
+
+tests/test_main.py:147: AssertionError
+_____________________________ test_score_tracking ______________________________
+
+    def test_score_tracking():
+        """Test that score increases when food is eaten."""
+        game = Game()
+    
+        # Initially score should be zero
+        assert game.score == 0
+    
+        # Simulate eating food
+        game._snake = Snake([game._food.position])  # Snake at food position
+        game._update_game_state()
+    
+        # Score should increase
+>       assert game.score == 1
+E       assert 0 == 1
+E        +  where 0 = <python_snake_game.game.Game object at 0x7fb19bdc7be0>.score
+
+tests/test_main.py:170: AssertionError
+______________________ test_main_function_runtime_wiring _______________________
+
+    def test_main_function_runtime_wiring():
+        """Test that main function can be called without errors."""
+        # Mock pygame to avoid actual display initialization
+        with patch('pygame.init') as mock_init, \
+             patch('pygame.display.set_mode') as mock_display, \
+             patch('pygame.time.Clock') as mock_clock, \
+             patch('pygame.quit') as mock_quit, \
+>            patch('pygame.event.get', return_value=[MagicMock(type=pygame.QUIT)]):
+E            NameError: name 'pygame' is not defined
+
+tests/test_main.py:180: NameError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_snake_movement - assert [(6, 6)] == [(6, 6), ...
+FAILED tests/test_main.py::test_snake_growth - assert 2 == 3
+FAILED tests/test_main.py::test_game_over_conditions - assert False is True
+FAILED tests/test_main.py::test_score_tracking - assert 0 == 1
+FAILED tests/test_main.py::test_main_function_runtime_wiring - NameError: nam...
+5 failed, 4 passed in 0.13s

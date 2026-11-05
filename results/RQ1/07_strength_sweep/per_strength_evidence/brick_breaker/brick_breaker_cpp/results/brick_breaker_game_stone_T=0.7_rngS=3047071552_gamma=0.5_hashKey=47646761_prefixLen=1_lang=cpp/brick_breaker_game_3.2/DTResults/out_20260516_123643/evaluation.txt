@@ -1,0 +1,91 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260516_123643/build
+>>> Building C++ project
+[  9%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 45%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+In file included from /workspace/proj_20260516_123643/src/Score.cpp:17:
+/workspace/proj_20260516_123643/include/Score.h:28:21: error: ‘Brick’ does not name a type
+   28 |   void update(const Brick& brick);
+      |                     ^~~~~
+/workspace/proj_20260516_123643/src/Score.cpp:22:26: error: ‘Brick’ does not name a type
+   22 | void Score::update(const Brick& brick) {
+      |                          ^~~~~
+/workspace/proj_20260516_123643/src/Score.cpp: In member function ‘void Score::update(const int&)’:
+/workspace/proj_20260516_123643/src/Score.cpp:24:13: error: request for member ‘isDestroyed’ in ‘brick’, which is of non-class type ‘const int’
+   24 |   if (brick.isDestroyed()) {
+      |             ^~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:146: CMakeFiles/pong_core.dir/src/Score.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260516_123643/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260516_123643/src/Collision.cpp:33:73: error: ‘constexpr const int Paddle::kWidth’ is private within this context
+   33 |   bool x_collision = (ball_x >= paddle_x && ball_x <= paddle_x + paddle.kWidth);
+      |                                                                         ^~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:48:24: note: declared private here
+   48 |   static constexpr int kWidth = 60;
+      |                        ^~~~~~
+/workspace/proj_20260516_123643/src/Collision.cpp:36:73: error: ‘constexpr const int Paddle::kHeight’ is private within this context
+   36 |   bool y_collision = (ball_y >= paddle_y && ball_y <= paddle_y + paddle.kHeight);
+      |                                                                         ^~~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:51:24: note: declared private here
+   51 |   static constexpr int kHeight = 10;
+      |                        ^~~~~~~
+/workspace/proj_20260516_123643/src/Collision.cpp: In member function ‘bool Collision::detect(const Paddle&, const Brick&) const’:
+/workspace/proj_20260516_123643/src/Collision.cpp:73:41: error: ‘constexpr const int Paddle::kWidth’ is private within this context
+   73 |                      (paddle_x + paddle.kWidth >= brick_x && paddle_x + paddle.kWidth <= brick_x + 50);
+      |                                         ^~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:48:24: note: declared private here
+   48 |   static constexpr int kWidth = 60;
+      |                        ^~~~~~
+/workspace/proj_20260516_123643/src/Collision.cpp:73:80: error: ‘constexpr const int Paddle::kWidth’ is private within this context
+   73 |                      (paddle_x + paddle.kWidth >= brick_x && paddle_x + paddle.kWidth <= brick_x + 50);
+      |                                                                                ^~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:48:24: note: declared private here
+   48 |   static constexpr int kWidth = 60;
+      |                        ^~~~~~
+/workspace/proj_20260516_123643/src/Collision.cpp:77:41: error: ‘constexpr const int Paddle::kHeight’ is private within this context
+   77 |                      (paddle_y + paddle.kHeight >= brick_y && paddle_y + paddle.kHeight <= brick_y + 20);
+      |                                         ^~~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:51:24: note: declared private here
+   51 |   static constexpr int kHeight = 10;
+      |                        ^~~~~~~
+/workspace/proj_20260516_123643/src/Collision.cpp:77:81: error: ‘constexpr const int Paddle::kHeight’ is private within this context
+   77 |                      (paddle_y + paddle.kHeight >= brick_y && paddle_y + paddle.kHeight <= brick_y + 20);
+      |                                                                                 ^~~~~~~
+In file included from /workspace/proj_20260516_123643/include/Collision.h:21,
+                 from /workspace/proj_20260516_123643/src/Collision.cpp:17:
+/workspace/proj_20260516_123643/include/Paddle.h:51:24: note: declared private here
+   51 |   static constexpr int kHeight = 10;
+      |                        ^~~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

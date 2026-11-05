@@ -1,0 +1,82 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FF.F.                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_demo_runtime_wiring ___________________________
+
+    def test_demo_runtime_wiring():
+        """Verify that running the demo creates a properly configured game."""
+        # Act
+        final_game = Main.run_demo()
+    
+        # Assert
+        assert isinstance(final_game, CaroGame)
+>       assert final_game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe889f034f0>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe889f034f0>> = <caro.game.CaroGame object at 0x7fe889f034f0>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:15: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Status: IN_PROGRESS
+__________________ test_validation_precedence_gameover_error ___________________
+
+    def test_validation_precedence_gameover_error():
+        """Verify GameOverError is raised before any other validation on ended games."""
+        # Arrange
+        game = CaroGame(first_player=Player.X)
+    
+        # Make moves to end the game
+        moves_to_end = [
+            (7, 0),  # X
+            (7, 1),  # O
+            (7, 2),  # X
+            (7, 3),  # O
+            (7, 4),  # X (win)
+        ]
+        for row, col in moves_to_end:
+            game.move(row, col)
+    
+        # Ensure game is ended
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe889f7c940>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe889f7c940>> = <caro.game.CaroGame object at 0x7fe889f7c940>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:36: AssertionError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win():
+        """Verify that playing the canonical nine moves results in an X win exactly on the ninth move."""
+        # Act
+        final_game = Main.run_demo()
+    
+        # Assert: Check the final game conditions
+>       assert final_game.status() == Status.X_WON, "Game should have ended in X_WON"
+E       AssertionError: Game should have ended in X_WON
+E       assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe88a0768c0>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fe88a0768c0>> = <caro.game.CaroGame object at 0x7fe88a0768c0>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:94: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Status: IN_PROGRESS
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_demo_runtime_wiring - AssertionError: assert ...
+FAILED tests/test_main.py::test_validation_precedence_gameover_error - Assert...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+3 failed, 2 passed in 0.04s

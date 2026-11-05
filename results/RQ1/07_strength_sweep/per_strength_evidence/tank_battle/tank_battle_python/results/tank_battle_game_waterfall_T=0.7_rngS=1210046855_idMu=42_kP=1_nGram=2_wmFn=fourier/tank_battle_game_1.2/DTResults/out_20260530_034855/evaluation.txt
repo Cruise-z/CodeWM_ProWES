@@ -1,0 +1,36 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (9.0.3)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=22 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest>=6.2.5->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.....F..                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_collision_detection_with_projectile_tank _________________
+
+    def test_collision_detection_with_projectile_tank():
+        """Test collision detection between projectile and tank."""
+        collision_detector = Collision()
+    
+        # Create a projectile and tank that should collide
+        projectile = Projectile(x=0.0, y=0.0, direction=0.0)
+        tank = Tank(x=15.0, y=15.0, direction=0.0)
+    
+        # Check collision (distance is about 21.21, which is greater than 2*20=40)
+        # So they shouldn't collide with default settings
+        result = collision_detector.detect_projectile_tank_collision(projectile, tank)
+>       assert result is False
+E       assert True is False
+
+tests/test_main.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_with_projectile_tank - as...
+1 failed, 7 passed in 0.06s

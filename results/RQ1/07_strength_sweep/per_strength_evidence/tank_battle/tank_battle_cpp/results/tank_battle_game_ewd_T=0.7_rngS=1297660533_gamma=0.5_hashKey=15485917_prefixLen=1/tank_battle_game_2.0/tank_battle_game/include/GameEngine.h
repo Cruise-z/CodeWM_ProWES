@@ -1,0 +1,47 @@
+/*
+ * GameEngine.h
+ * 
+ * This file declares the GameEngine class which orchestrates the main game loop
+ * and manages the interaction between game entities.
+ */
+
+#ifndef GAMEENGINE_H
+#define GAMEENGINE_H
+
+#include <memory>
+#include "Tank.h"
+#include "Projectile.h"
+#include "Score.h"
+
+/**
+ * @brief The main game engine that orchestrates the game loop and manages
+ *        the interaction between game entities.
+ */
+class GameEngine {
+public:
+    /**
+     * @brief Construct a new GameEngine object
+     */
+    GameEngine();
+
+    /**
+     * @brief Destroy the GameEngine object
+     */
+    ~GameEngine();
+
+    /**
+     * @brief Run the main game loop
+     * 
+     * This method initializes the game state and runs the main game loop
+     * until the game ends.
+     */
+    void run();
+
+private:
+    // Game entities
+    std::unique_ptr<Tank> tank_;
+    std::unique_ptr<Projectile> projectile_;
+    std::unique_ptr<Score> score_;
+};
+
+#endif // GAMEENGINE_H

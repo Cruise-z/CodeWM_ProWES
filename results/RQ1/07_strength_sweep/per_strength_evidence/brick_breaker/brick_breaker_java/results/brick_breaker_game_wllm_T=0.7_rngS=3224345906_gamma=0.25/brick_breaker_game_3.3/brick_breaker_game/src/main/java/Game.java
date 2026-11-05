@@ -1,0 +1,62 @@
+/**
+ * Game class represents the main game logic for the Brick Breaker game.
+ * It manages the game state, including the paddle, ball, and bricks.
+ */
+public class Game {
+    /** The paddle object controlled by the player. */
+    private Paddle paddle;
+    
+    /** The ball object that bounces around the game area. */
+    private Ball ball;
+    
+    /** Array of bricks that the player needs to break. */
+    private Brick[] bricks;
+
+    /**
+     * Initializes the game components.
+     * Sets up the paddle, ball, and bricks at their initial positions.
+     */
+    public Game() {
+        // Initialize the paddle
+        this.paddle = new Paddle();
+        
+        // Initialize the ball
+        this.ball = new Ball();
+        
+        // Initialize bricks
+        this.bricks = new Brick[10];
+        for (int i = 0; i < this.bricks.length; i++) {
+            this.bricks[i] = new Brick();
+        }
+    }
+
+    /**
+     * Starts the game loop.
+     * This method would typically contain the main game loop,
+     * but for this implementation we just call update once.
+     */
+    public void start() {
+        update();
+    }
+
+    /**
+     * Updates the game state.
+     * This method handles the game logic including updating positions
+     * and checking for collisions.
+     */
+    public void update() {
+        // Move the paddle
+        paddle.move();
+        
+        // Move the ball
+        ball.move();
+        
+        // Check for ball bouncing off walls
+        ball.bounce();
+        
+        // Check for brick destruction
+        for (Brick brick : bricks) {
+            brick.destroy();
+        }
+    }
+}

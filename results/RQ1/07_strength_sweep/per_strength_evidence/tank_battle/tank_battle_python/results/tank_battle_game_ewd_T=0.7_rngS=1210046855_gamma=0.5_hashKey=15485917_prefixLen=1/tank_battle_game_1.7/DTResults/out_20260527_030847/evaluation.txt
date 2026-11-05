@@ -1,0 +1,47 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+........F                                                                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring():
+        """Test basic runtime wiring by importing and using all modules."""
+        # Import all modules to ensure they can be imported and used
+        from tank_battle_game.game import Game
+        from tank_battle_game.tank import Tank
+        from tank_battle_game.projectile import Projectile
+        from tank_battle_game.collision import Collision
+        from tank_battle_game.state import State
+    
+        # Create instances to ensure everything works together
+        game = Game()
+        tank = Tank()
+        projectile = Projectile()
+        collision = Collision()
+        state = State()
+    
+        # Verify all components are properly created
+        assert isinstance(game, Game)
+        assert isinstance(tank, Tank)
+        assert isinstance(projectile, Projectile)
+        assert isinstance(collision, Collision)
+        assert isinstance(state, State)
+    
+        # Verify that the game components are correctly linked
+>       assert game.tank is tank
+E       assert <tank_battle_game.tank.Tank object at 0x7f340f42ae30> is <tank_battle_game.tank.Tank object at 0x7f340f42a6b0>
+E        +  where <tank_battle_game.tank.Tank object at 0x7f340f42ae30> = <tank_battle_game.game.Game object at 0x7f340f42add0>.tank
+
+tests/test_main.py:138: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - assert <tank_battle_game.tan...
+1 failed, 8 passed in 0.04s

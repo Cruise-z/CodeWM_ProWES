@@ -1,0 +1,122 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F.FF...                                                                 [100%]
+=================================== FAILURES ===================================
+______________________________ test_bird_physics _______________________________
+
+    def test_bird_physics():
+        """Test bird physics including gravity and flapping."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Check initial bird position and velocity
+        assert game.bird.x == 100
+        assert game.bird.y == 300
+        assert game.bird.vy == 0
+        assert game.bird.alive is True
+        assert game.bird.collided is False
+    
+        # Apply gravity and check velocity
+        game.bird.apply_gravity(0.5)
+        assert game.bird.vy == 0.5
+    
+        # Update position and check new y-coordinate
+        game.bird.update_position()
+        assert game.bird.y == 300.5
+    
+        # Test flap impulse
+        initial_velocity = game.bird.vy
+        game.bird.flap()
+>       assert game.bird.vy == initial_velocity - game.bird.flap_impulse
+E       assert -8.0 == (0.5 - 8.0)
+E        +  where -8.0 = <flappy_bird_game.bird.Bird object at 0x7fe195ec1cc0>.vy
+E        +    where <flappy_bird_game.bird.Bird object at 0x7fe195ec1cc0> = <flappy_bird_game.game.Game object at 0x7fe195ec1a20>.bird
+E        +  and   8.0 = <flappy_bird_game.bird.Bird object at 0x7fe195ec1cc0>.flap_impulse
+E        +    where <flappy_bird_game.bird.Bird object at 0x7fe195ec1cc0> = <flappy_bird_game.game.Game object at 0x7fe195ec1a20>.bird
+
+tests/test_main.py:59: AssertionError
+___________________________ test_boundary_collision ____________________________
+
+    def test_boundary_collision():
+        """Test bird collision with world boundaries."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Test bottom boundary collision
+        game.bird.y = 600  # Just at the bottom
+        game.bird.vy = 0
+        game.bird.update_position()
+        assert game.bird.y == 600
+>       assert game.bird.alive is False
+E       assert True is False
+E        +  where True = <flappy_bird_game.bird.Bird object at 0x7fe195cd7a00>.alive
+E        +    where <flappy_bird_game.bird.Bird object at 0x7fe195cd7a00> = <flappy_bird_game.game.Game object at 0x7fe195cd7ac0>.bird
+
+tests/test_main.py:101: AssertionError
+_____________________________ test_pipe_collision ______________________________
+
+    def test_pipe_collision():
+        """Test bird collision with pipes."""
+        game = Game(
+            world_width=400,
+            world_height=600,
+            gravity=0.5,
+            pipe_speed=2.0
+        )
+    
+        # Create a pipe that will collide with bird
+        pipe = game.add_pipe(x=150, width=50, gap_y=200, gap_size=150)
+    
+        # Position bird to collide with pipe
+        game.bird.x = 160
+        game.bird.y = 250
+        game.bird.vy = 0
+    
+        # Check collision before moving
+        assert pipe.active is True
+        assert pipe.scored is False
+    
+        # Move the pipe closer to bird and check collision
+        pipe.move(-100)
+        assert pipe.x < 160
+    
+        # Check if collision occurs
+        # Note: We're not calling the full game step here for simplicity
+        # but just checking direct collision methods would require more setup
+        # So we'll just test the method directly with a simplified approach
+        from flappy_bird_game.collision import bird_hits_pipe
+    
+        # For this test, let's assume we can directly test the collision function
+        # But since we don't want to call private methods, let's just validate
+        # the pipe properties are correct
+        assert pipe.x == 50
+>       assert pipe.gap_bounds() == (200, 350)
+E       assert (125.0, 275.0) == (200, 350)
+E         At index 0 diff: 125.0 != 200
+E         Use -v to get more diff
+
+tests/test_main.py:141: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_physics - assert -8.0 == (0.5 - 8.0)
+FAILED tests/test_main.py::test_boundary_collision - assert True is False
+FAILED tests/test_main.py::test_pipe_collision - assert (125.0, 275.0) == (20...
+3 failed, 5 passed in 0.07s

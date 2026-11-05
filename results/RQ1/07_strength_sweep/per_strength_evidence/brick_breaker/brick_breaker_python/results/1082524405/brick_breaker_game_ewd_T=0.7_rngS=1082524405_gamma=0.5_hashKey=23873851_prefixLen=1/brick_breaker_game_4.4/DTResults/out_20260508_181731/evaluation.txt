@@ -1,0 +1,117 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+.F.F                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_game_run_returns_string _________________________
+
+    def test_game_run_returns_string():
+        """Test that the Game.run() method returns a string."""
+        # We're doing a basic test here since we don't want to run the full game loop
+        # in our test environment
+        game = Game()
+    
+        # Mock the pygame display to avoid opening a window
+        with patch('pygame.display.set_mode') as mock_display:
+            mock_display.return_value = Mock()
+    
+            # Mock other pygame dependencies
+            with patch('pygame.init'):
+                with patch('pygame.time.Clock') as mock_clock:
+                    mock_clock_instance = Mock()
+                    mock_clock.return_value = mock_clock_instance
+    
+                    # Mock event handling to avoid hanging
+                    with patch('pygame.event.get') as mock_events:
+                        mock_events.return_value = []
+    
+                        # Mock the main game loop to exit immediately
+                        with patch.object(game, '_update_game_state') as mock_update:
+                            mock_update.return_value = False  # Exit condition
+    
+>                           result = game.run()
+
+tests/test_main.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <brick_breaker.game.Game object at 0x7f7846c1d3f0>
+
+    def run(self) -> str:
+        """Run the main game loop.
+    
+        Returns:
+            A string describing the outcome of the game.
+        """
+        # Initialize pygame
+        pygame.init()
+        screen = pygame.display.set_mode((self._screen_width, self._screen_height))
+        pygame.display.set_caption("Brick Breaker")
+        clock = pygame.time.Clock()
+    
+        # Main game loop
+        running = True
+        while running:
+            # Handle events
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    running = False
+    
+            # Get pressed keys for paddle movement
+>           keys = pygame.key.get_pressed()
+E           pygame.error: video system not initialized
+
+brick_breaker/game.py:151: error
+_________________________ test_protocol_runtime_wiring _________________________
+
+    def test_protocol_runtime_wiring():
+        """Test that the runtime entry point works correctly."""
+        # This tests that the main function properly instantiates and runs the game
+        with patch('sys.exit') as mock_exit:
+            with patch('brick_breaker.game.Game') as mock_game_class:
+                # Setup mock game instance
+                mock_game_instance = Mock()
+                mock_game_instance.run.return_value = "success"
+                mock_game_class.return_value = mock_game_instance
+    
+                # Import and run main function
+                from Main import main
+                result = main()
+    
+                # Verify the correct calls were made
+                assert result == "success"
+                mock_game_class.assert_called_once()
+                mock_game_instance.run.assert_called_once()
+>               mock_exit.assert_called_once_with(0)
+
+tests/test_main.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='exit' id='140154517702832'>, args = (0,), kwargs = {}
+msg = "Expected 'exit' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'exit' to be called once. Called 0 times.
+
+/usr/lib/python3.10/unittest/mock.py:940: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_run_returns_string - pygame.error: video...
+FAILED tests/test_main.py::test_protocol_runtime_wiring - AssertionError: Exp...
+2 failed, 2 passed in 0.14s

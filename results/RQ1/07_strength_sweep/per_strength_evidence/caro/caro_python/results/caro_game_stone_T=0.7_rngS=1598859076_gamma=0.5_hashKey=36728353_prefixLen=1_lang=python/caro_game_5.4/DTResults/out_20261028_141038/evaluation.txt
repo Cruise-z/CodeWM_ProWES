@@ -1,0 +1,102 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF...                                                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence() -> None:
+        """Test validation precedence: GameOverError before other checks."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Play until game is won by X
+        moves = [
+            (7, 6), (6, 6), (7, 7), (6, 7), (7, 8),
+            (6, 8), (7, 9), (6, 9), (7, 10)
+        ]
+        for row, col in moves:
+            game.move(row, col)
+    
+        # Game should now be in X_WON status
+        assert game.status() == Status.X_WON
+        assert game.winner() == Player.X
+    
+        # Attempting another move should raise GameOverError
+        try:
+            game.move(0, 0)
+            assert False, "Should have raised GameOverError"
+        except GameOverError:
+            pass  # Expected
+    
+        # Test that bounds checking still works even after game over
+        try:
+>           game.move(20, 20)  # Out of bounds
+
+tests/test_main.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f3f09e93160>, row = 20, col = 20
+
+    def move(self, row: int, col: int) -> None:
+        """Execute a move for the current player.
+    
+        Args:
+            row: The row coordinate of the move.
+            col: The column coordinate of the move.
+    
+        Raises:
+            GameOverError: If the game has already ended (won or drawn).
+            InvalidMoveError: If the move is invalid (out of bounds or occupied).
+        """
+        # Step 1: Check if the game is already over
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError("Cannot make a move in a completed game.")
+E           caro.errors.GameOverError: Cannot make a move in a completed game.
+
+caro/game.py:50: GameOverError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Test the canonical nine-move horizontal win sequence."""
+        game = CaroGame(first_player=Player.X)
+    
+        # Play the first 8 moves - no wins should occur
+        moves = [
+            (7, 6), (6, 6), (7, 7), (6, 7), (7, 8),
+            (6, 8), (7, 9), (6, 9)
+        ]
+        for i, (row, col) in enumerate(moves):
+            game.move(row, col)
+            # After each move, status should be IN_PROGRESS
+            assert game.status() == Status.IN_PROGRESS
+            # Winner should remain None
+            assert game.winner() is None
+            # Player should alternate correctly
+            expected_player = Player.O if i % 2 == 0 else Player.X
+            assert game.current_player() == expected_player
+    
+            # Verify move history reflects the last move
+            history = game.history()
+            assert len(history) == i + 1
+            last_move = history[-1]
+            assert last_move.row == row
+            assert last_move.col == col
+>           assert last_move.player == expected_player
+E           AssertionError: assert <Player.X: 'X'> == <Player.O: 'O'>
+E            +  where <Player.X: 'X'> = Move(row=7, col=6, player=X).player
+
+tests/test_main.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence - caro.errors.GameOverE...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+2 failed, 4 passed in 0.05s

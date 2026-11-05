@@ -1,0 +1,130 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+......F..F..FF.F                                                         [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test collision detection functions."""
+        from flappy_bird_game.collision import (
+            bird_hits_boundary,
+            bird_hits_pipe,
+            rects_intersect
+        )
+    
+        # Test boundary collision
+        bird = Bird(x=100, y=0, width=30, height=20)
+>       assert bird_hits_boundary(bird, 600) is True
+E       assert False is True
+E        +  where False = <function bird_hits_boundary at 0x7feb45ce0280>(<flappy_bird_game.bird.Bird object at 0x7feb45c989a0>, 600)
+
+tests/test_main.py:100: AssertionError
+_________________________ test_game_step_with_no_pipes _________________________
+
+    def test_game_step_with_no_pipes():
+        """Test stepping through a game with no pipes."""
+        game = Game(400, 600, 0.5, 3.0)
+        initial_score = game.score
+        initial_state = game.state
+        game.step()
+        assert game.score == initial_score
+>       assert game.state == initial_state
+E       AssertionError: assert 'completed' == 'running'
+E         - running
+E         + completed
+
+tests/test_main.py:161: AssertionError
+____________________________ test_scoring_mechanics ____________________________
+
+    def test_scoring_mechanics():
+        """Test scoring when bird passes pipes."""
+        game = Game(400, 600, 0.5, 3.0)
+        bird = game.bird
+        bird.y = 300
+        pipe = game.add_pipe(x=300, width=60, gap_y=300, gap_size=150)
+    
+        # Move pipe so it's behind bird
+        pipe.x = 200
+        pipe.active = True
+        pipe.scored = False
+    
+        # Step to trigger scoring
+        game.step()
+    
+        # Scoring should happen if pipe is passed and not yet scored
+        assert game.score == 0  # Not scored because bird hasn't passed
+    
+        # Move bird into the gap
+        bird.y = 300
+        bird.x = 330  # Just after pipe
+        game.step()
+>       assert game.score == 0  # Still not scored
+E       assert 1 == 0
+E        +  where 1 = <flappy_bird_game.game.Game object at 0x7feb45c99450>.score
+
+tests/test_main.py:212: AssertionError
+___________________________ test_game_over_collision ___________________________
+
+    def test_game_over_collision():
+        """Test game over when bird collides with pipe."""
+        game = Game(400, 600, 0.5, 3.0)
+        bird = game.bird
+        bird.y = 300
+        bird.x = 320  # Position where it hits the pipe
+        pipe = game.add_pipe(x=300, width=60, gap_y=300, gap_size=150)
+    
+        # Step to trigger collision
+        game.step()
+    
+        # Game should be over
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:227: AssertionError
+___________________________ test_complete_game_flow ____________________________
+
+    def test_complete_game_flow():
+        """Test a complete game flow with multiple steps."""
+        game = Game(400, 600, 0.5, 3.0)
+    
+        # Add pipes
+        game.add_pipe(x=300, width=60, gap_y=250, gap_size=150)
+        game.add_pipe(x=500, width=60, gap_y=300, gap_size=150)
+    
+        # Initial state
+        initial_state = game.get_state()
+        assert initial_state['state'] == 'running'
+        assert initial_state['score'] == 0
+    
+        # Step several times
+        for _ in range(20):
+            game.step()
+            if game.state == 'game_over':
+                break
+    
+        # Final state should be either completed or game over
+        final_state = game.get_state()
+>       assert final_state['state'] in ['completed', 'game_over']
+E       AssertionError: assert 'running' in ['completed', 'game_over']
+
+tests/test_main.py:278: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+FAILED tests/test_main.py::test_game_step_with_no_pipes - AssertionError: ass...
+FAILED tests/test_main.py::test_scoring_mechanics - assert 1 == 0
+FAILED tests/test_main.py::test_game_over_collision - AssertionError: assert ...
+FAILED tests/test_main.py::test_complete_game_flow - AssertionError: assert '...
+5 failed, 11 passed in 0.10s

@@ -1,0 +1,60 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260513_030155/build
+>>> Building C++ project
+[ 18%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+In file included from /workspace/proj_20260513_030155/src/Game.cpp:20:
+/workspace/proj_20260513_030155/include/Game.h:41:14: error: field ‘ball_’ has incomplete type ‘Ball’
+   41 |   class Ball ball_;
+      |              ^~~~~
+/workspace/proj_20260513_030155/include/Game.h:41:9: note: forward declaration of ‘class Ball’
+   41 |   class Ball ball_;
+      |         ^~~~
+/workspace/proj_20260513_030155/include/Game.h:42:16: error: field ‘paddle_’ has incomplete type ‘Paddle’
+   42 |   class Paddle paddle_;
+      |                ^~~~~~~
+/workspace/proj_20260513_030155/include/Game.h:42:9: note: forward declaration of ‘class Paddle’
+   42 |   class Paddle paddle_;
+      |         ^~~~~~
+/workspace/proj_20260513_030155/include/Game.h:43:15: error: field ‘brick_’ has incomplete type ‘Brick’
+   43 |   class Brick brick_;
+      |               ^~~~~~
+/workspace/proj_20260513_030155/include/Game.h:43:9: note: forward declaration of ‘class Brick’
+   43 |   class Brick brick_;
+      |         ^~~~~
+/workspace/proj_20260513_030155/include/Game.h:44:19: error: field ‘collision_’ has incomplete type ‘Collision’
+   44 |   class Collision collision_;
+      |                   ^~~~~~~~~~
+/workspace/proj_20260513_030155/include/Game.h:44:9: note: forward declaration of ‘class Collision’
+   44 |   class Collision collision_;
+      |         ^~~~~~~~~
+/workspace/proj_20260513_030155/include/Game.h:45:15: error: field ‘score_’ has incomplete type ‘Score’
+   45 |   class Score score_;
+      |               ^~~~~~
+/workspace/proj_20260513_030155/include/Game.h:45:9: note: forward declaration of ‘class Score’
+   45 |   class Score score_;
+      |         ^~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:76: CMakeFiles/pong_core.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

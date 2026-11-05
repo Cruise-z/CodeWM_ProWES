@@ -1,0 +1,85 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_game_invalid_move_errors_during_in_progress _______________
+
+    def test_game_invalid_move_errors_during_in_progress() -> None:
+        """Validate that InvalidMoveError properly raised for out of bound or occupied cells during IN_PROGRESS."""
+        game = CaroGame(first_player=Player.X)
+        game.move(7, 0) # Valid: first move X in center
+>       game.move(7, 0) # Invalid attempt: duplicate position
+
+tests/test_main.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7fd8b1cf7fa0>, row = 7, col = 0
+
+    def move(self, row: int, col: int) -> None:
+        """Make a move at the specified coordinates.
+    
+        Args:
+            row: The row coordinate where the move is made
+            col: The column coordinate where the move is made
+    
+        Raises:
+            GameOverError: If the game has already ended (won or drawn)
+            InvalidMoveError: If the move is out of bounds or on an occupied cell
+        """
+        # Validate that the game is still in progress
+        if self._status != Status.IN_PROGRESS:
+            raise GameOverError()
+    
+        # Validate that coordinates are within the board boundaries
+        if not self._board.in_bounds(row, col):
+            raise InvalidMoveError()
+    
+        # Validate that the cell is currently empty
+        if not self._board.is_empty(row, col):
+>           raise InvalidMoveError()
+E           caro.errors.InvalidMoveError
+
+caro/game.py:52: InvalidMoveError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Ensure the canonical move sequence leads to win exactly on the ninth (9th) move."""
+        game = CaroGame(first_player=Player.X)
+        win_move_idx = 8  # The index for X's 9th move which triggers victory
+    
+        for i in range(1, win_move_idx +1): # Iterate through all moves leading to win
+            row, col = [(7, 0), # Move 1 by X
+                       (8, 0), # Move 2 by O
+                       (7, 1), # Move 3 by X
+                       (8, 1), # Move 4 by O
+                       (7, 2), # Move 5 by X
+                       (8, 2), # Move 6 by O
+                       (7, 3), # Move 7 by X
+                       (8, 3), # Move 8 by O
+                       (7, 4)] [i - 1] # Move 9 by X - winning one
+    
+            game.move(row, col)
+    
+>       assert game.status() == Status.X_WON, f"After 9 moves, game should be in X_WIN status but was {game.status()}"
+E       AssertionError: After 9 moves, game should be in X_WIN status but was Status.IN_PROGRESS
+E       assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fd8b1cf7a60>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7fd8b1cf7a60>> = <caro.game.CaroGame object at 0x7fd8b1cf7a60>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_game_invalid_move_errors_during_in_progress
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Assertio...
+2 failed, 3 passed in 0.06s

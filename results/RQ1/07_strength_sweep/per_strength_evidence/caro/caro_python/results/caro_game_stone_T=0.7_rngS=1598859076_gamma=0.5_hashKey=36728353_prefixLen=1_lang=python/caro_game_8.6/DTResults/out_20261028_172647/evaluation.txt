@@ -1,0 +1,213 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_runtime_wiring ______________________________
+
+    def test_runtime_wiring() -> None:
+        """Test that run_demo executes correctly and returns a terminal game state."""
+        # Capture output from the demo
+        original_stdout = sys.stdout
+        import io
+        captured_output = io.StringIO()
+        sys.stdout = captured_output
+    
+        try:
+>           run_demo()
+
+tests/test_main.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Main.py:23: in run_demo
+    game.move(row, col)
+caro/game.py:55: in move
+    if not self._board.is_empty(row, col):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.board.Board object at 0x7f3a62d98ca0>, row = 7, col = 5
+
+    def is_empty(self, row: int, col: int) -> bool:
+        """Check if a given cell is empty.
+    
+        Args:
+            row: Row index (0-based) to check.
+            col: Column index (0-based) to check.
+    
+        Returns:
+            True if the specified coordinate is valid and empty, False otherwise.
+    
+        Raises:
+            IndexError: If the specified coordinates are invalid.
+        """
+>       if not self.in_bound(row, col):
+E       AttributeError: 'Board' object has no attribute 'in_bound'. Did you mean: 'in_bounds'?
+
+caro/board.py:74: AttributeError
+___________________ test_canonical_nine_move_horizontal_win ____________________
+
+    def test_canonical_nine_move_horizontal_win() -> None:
+        """Test the exact nine-move scenario that leads to an X win on ninth move."""
+        game = CaroGame(first_player=Player.X)
+    
+        moves = [
+            (7, 5), (6, 5), (7, 6),
+            (6, 6), (7, 7), (6, 7),
+            (7, 8), (6, 8), (7, 9)
+        ]
+    
+        for i, (row, col) in enumerate(moves):
+>           game.move(row, col)
+
+tests/test_main.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:55: in move
+    if not self._board.is_empty(row, col):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.board.Board object at 0x7f3a62d230a0>, row = 7, col = 5
+
+    def is_empty(self, row: int, col: int) -> bool:
+        """Check if a given cell is empty.
+    
+        Args:
+            row: Row index (0-based) to check.
+            col: Column index (0-based) to check.
+    
+        Returns:
+            True if the specified coordinate is valid and empty, False otherwise.
+    
+        Raises:
+            IndexError: If the specified coordinates are invalid.
+        """
+>       if not self.in_bound(row, col):
+E       AttributeError: 'Board' object has no attribute 'in_bound'. Did you mean: 'in_bounds'?
+
+caro/board.py:74: AttributeError
+__________________ test_validation_precedence_game_over_error __________________
+
+    def test_validation_precedence_game_over_error() -> None:
+        """Test that GameOverError is thrown before other validation for completed games."""
+        game = CaroGame(first_player=Player.X)
+    
+        moves = [
+            (7, 5), (6, 5), (7, 6),
+            (6, 6), (7, 7), (6, 7),
+            (7, 8), (6, 8), (7, 9)
+        ]
+    
+        for row, col in moves:
+>           game.move(row, col)
+
+tests/test_main.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:55: in move
+    if not self._board.is_empty(row, col):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.board.Board object at 0x7f3a62e95420>, row = 7, col = 5
+
+    def is_empty(self, row: int, col: int) -> bool:
+        """Check if a given cell is empty.
+    
+        Args:
+            row: Row index (0-based) to check.
+            col: Column index (0-based) to check.
+    
+        Returns:
+            True if the specified coordinate is valid and empty, False otherwise.
+    
+        Raises:
+            IndexError: If the specified coordinates are invalid.
+        """
+>       if not self.in_bound(row, col):
+E       AttributeError: 'Board' object has no attribute 'in_bound'. Did you mean: 'in_bounds'?
+
+caro/board.py:74: AttributeError
+_____ test_validation_precedence_invalid_moves_still_no_change_in_progress _____
+
+    def test_validation_precedence_invalid_moves_still_no_change_in_progress() -> None:
+        """Test InvalidMoveError for various invalid scenarios in an ongoing IN_PROGRESS match."""
+        game = CaroGame(first_player=Player.X)
+    
+        moves = [(0, 0)]  # First legal move
+        for m in moves:
+>           game.move(m[0], m[1])
+
+tests/test_main.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:55: in move
+    if not self._board.is_empty(row, col):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.board.Board object at 0x7f3a62d64c10>, row = 0, col = 0
+
+    def is_empty(self, row: int, col: int) -> bool:
+        """Check if a given cell is empty.
+    
+        Args:
+            row: Row index (0-based) to check.
+            col: Column index (0-based) to check.
+    
+        Returns:
+            True if the specified coordinate is valid and empty, False otherwise.
+    
+        Raises:
+            IndexError: If the specified coordinates are invalid.
+        """
+>       if not self.in_bound(row, col):
+E       AttributeError: 'Board' object has no attribute 'in_bound'. Did you mean: 'in_bounds'?
+
+caro/board.py:74: AttributeError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test the functionality of the Game's reset method returns clean initial state."""
+        original_size = 15
+        original_first_player = Player.O
+    
+        initial_state = CaroGame(size=original_size, first_player=original_first_player)
+    
+        moves = [
+            (7, 5), (7, 6),
+            (5, 5), (5, 6),
+            (9, 9)
+        ]
+    
+        for m in moves:
+>           initial_state.move(m[0], m[1])
+
+tests/test_main.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+caro/game.py:55: in move
+    if not self._board.is_empty(row, col):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.board.Board object at 0x7f3a62d99c30>, row = 7, col = 5
+
+    def is_empty(self, row: int, col: int) -> bool:
+        """Check if a given cell is empty.
+    
+        Args:
+            row: Row index (0-based) to check.
+            col: Column index (0-based) to check.
+    
+        Returns:
+            True if the specified coordinate is valid and empty, False otherwise.
+    
+        Raises:
+            IndexError: If the specified coordinates are invalid.
+        """
+>       if not self.in_bound(row, col):
+E       AttributeError: 'Board' object has no attribute 'in_bound'. Did you mean: 'in_bounds'?
+
+caro/board.py:74: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring - AttributeError: 'Board' obje...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win - Attribut...
+FAILED tests/test_main.py::test_validation_precedence_game_over_error - Attri...
+FAILED tests/test_main.py::test_validation_precedence_invalid_moves_still_no_change_in_progress
+FAILED tests/test_main.py::test_reset_behavior - AttributeError: 'Board' obje...
+5 failed in 0.07s

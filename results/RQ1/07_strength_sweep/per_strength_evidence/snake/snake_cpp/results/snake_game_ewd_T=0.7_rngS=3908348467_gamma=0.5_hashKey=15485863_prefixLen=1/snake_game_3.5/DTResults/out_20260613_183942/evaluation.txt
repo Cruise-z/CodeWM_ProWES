@@ -1,0 +1,53 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260613_183942/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+/workspace/proj_20260613_183942/src/Rules.cpp: In member function ‘bool Rules::checkCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260613_183942/src/Rules.cpp:32:10: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   32 |     for (size_t i = 1; i < body.size(); ++i) {
+      |          ^~~~~~
+      |          std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260613_183942/include/Snake.h:4,
+                 from /workspace/proj_20260613_183942/src/Rules.cpp:2:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+/workspace/proj_20260613_183942/src/Rules.cpp:32:24: error: ‘i’ was not declared in this scope
+   32 |     for (size_t i = 1; i < body.size(); ++i) {
+      |                        ^
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260613_183942/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260613_183942/src/Game.cpp:56:13: error: ‘usleep’ was not declared in this scope
+   56 |             usleep(100000); // Linux sleep in microseconds
+      |             ^~~~~~
+/workspace/proj_20260613_183942/src/Game.cpp:31:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   31 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:132: CMakeFiles/snake_core.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

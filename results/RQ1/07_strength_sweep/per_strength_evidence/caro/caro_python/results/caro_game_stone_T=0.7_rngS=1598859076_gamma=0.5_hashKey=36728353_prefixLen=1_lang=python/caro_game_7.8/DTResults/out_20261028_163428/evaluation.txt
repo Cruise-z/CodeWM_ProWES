@@ -1,0 +1,91 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+F...FF                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_runtime_wiring_and_demo_execution ____________________
+
+    def test_runtime_wiring_and_demo_execution() -> None:
+        """Test that the demo runs and ends with X_WON status after nine moves."""
+        game = run_demo()
+    
+        # Verify final state
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f44c35c6920>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f44c35c6920>> = <caro.game.CaroGame object at 0x7f44c35c6920>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:23: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Status: IN_PROGRESS
+_______________ test_canonical_nine_move_horizontal_win_on_ninth _______________
+
+    def test_canonical_nine_move_horizontal_win_on_ninth() -> None:
+        """Test the precise canonical sequence results in win on ninth move."""
+        moves = [
+            (0, 0),
+            (0, 1),
+            (0, 2),
+            (0, 3),  # After 4 moves, not a winning move yet
+            (0, 4),  # Still not a winning move
+            (1, 0),
+            (1, 1),
+            (1, 2),
+            (1, 3),  # After 9 moves, horizontal win for first row
+        ]
+    
+        game = CaroGame()
+    
+        for i, (r, c) in enumerate(moves[:-1]):
+            game.move(r, c)
+            if i == 3:  # After 4th move, status must still be in progress
+                assert game.status() == Status.IN_PROGRESS
+            elif i == 4:  # After 5th move, still in progress
+                assert game.status() == Status.IN_PROGRESS
+    
+       # Ninth and final move triggers win
+        game.move(1, 4)
+>       assert game.status() == Status.X_WON
+E       AssertionError: assert <Status.IN_PROGRESS: 'IN_PROGRESS'> == <Status.X_WON: 'X_WON'>
+E        +  where <Status.IN_PROGRESS: 'IN_PROGRESS'> = <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f44c35f7880>>()
+E        +    where <bound method CaroGame.status of <caro.game.CaroGame object at 0x7f44c35f7880>> = <caro.game.CaroGame object at 0x7f44c35f7880>.status
+E        +  and   <Status.X_WON: 'X_WON'> = Status.X_WON
+
+tests/test_main.py:113: AssertionError
+_____________________________ test_reset_behavior ______________________________
+
+    def test_reset_behavior() -> None:
+        """Test the reset method properly resets game to initial state."""
+        original_game = CaroGame(first_player=Player.O)
+    
+        moves = [(0, 0),(0, 1),(0, 3),(0, 4)]
+        for r, c in moves:
+            original_game.move(r, c)
+    
+        original_history_length = len(original_game.history())
+        original_board = [[cell for cell in row] for row in original_game.board()];
+    
+        original_game.reset()  # Reset should clear board/histor, restore initial state
+    
+        # Verify the board is completely cleared
+        board = [[cell for cell in row] for row in original_game.board()];
+        for y in range(15):
+            for x in range(15):
+                assert board[y][x] is None
+    
+        # Verify that the board content matches the empty state
+        for y in range(15):
+            for x in range(15):
+>               assert original_board[y][x] is None
+E               AssertionError: assert <Player.O: 'O'> is None
+
+tests/test_main.py:139: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_runtime_wiring_and_demo_execution - Assertion...
+FAILED tests/test_main.py::test_canonical_nine_move_horizontal_win_on_ninth
+FAILED tests/test_main.py::test_reset_behavior - AssertionError: assert <Play...
+3 failed, 3 passed in 0.04s

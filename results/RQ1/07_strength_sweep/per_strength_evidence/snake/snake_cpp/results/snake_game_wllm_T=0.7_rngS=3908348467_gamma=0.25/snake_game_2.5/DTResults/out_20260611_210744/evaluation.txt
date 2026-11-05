@@ -1,0 +1,139 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_210744/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260611_210744/src/Map.cpp:17:
+/workspace/proj_20260611_210744/include/Map.h:55:29: error: ‘Point’ does not name a type; did you mean ‘int’?
+   55 |   bool IsWithinBounds(const Point& point) const;
+      |                             ^~~~~
+      |                             int
+/workspace/proj_20260611_210744/include/Map.h:60:23: error: ‘Point’ does not name a type; did you mean ‘int’?
+   60 |   bool IsAtEdge(const Point& point) const;
+      |                       ^~~~~
+      |                       int
+In file included from /workspace/proj_20260611_210744/src/Snake.cpp:17:
+/workspace/proj_20260611_210744/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_210744/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <vector>
+  +++ |+#include <cstddef>
+   21 | 
+In file included from /workspace/proj_20260611_210744/include/Rules.h:20,
+                 from /workspace/proj_20260611_210744/src/Rules.cpp:17:
+/workspace/proj_20260611_210744/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_210744/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <vector>
+  +++ |+#include <cstddef>
+   21 | 
+In file included from /workspace/proj_20260611_210744/include/Food.h:20,
+                 from /workspace/proj_20260611_210744/src/Food.cpp:17:
+/workspace/proj_20260611_210744/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_210744/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <vector>
+  +++ |+#include <cstddef>
+   21 | 
+In file included from /workspace/proj_20260611_210744/include/Game.h:20,
+                 from /workspace/proj_20260611_210744/src/Game.cpp:17:
+/workspace/proj_20260611_210744/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260611_210744/include/Snake.h:21:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   20 | #include <vector>
+  +++ |+#include <cstddef>
+   21 | 
+/workspace/proj_20260611_210744/src/Snake.cpp:59:8: error: no declaration matches ‘size_t Snake::GetLength() const’
+   59 | size_t Snake::GetLength() const {
+      |        ^~~~~
+/workspace/proj_20260611_210744/src/Snake.cpp:59:8: note: no functions named ‘size_t Snake::GetLength() const’
+In file included from /workspace/proj_20260611_210744/src/Snake.cpp:17:
+/workspace/proj_20260611_210744/include/Snake.h:43:7: note: ‘class Snake’ defined here
+   43 | class Snake {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260611_210744/src/Map.cpp:54:32: error: ‘Point’ does not name a type
+   54 | bool Map::IsWithinBounds(const Point& point) const {
+      |                                ^~~~~
+/workspace/proj_20260611_210744/src/Map.cpp: In member function ‘bool Map::IsWithinBounds(const int&) const’:
+/workspace/proj_20260611_210744/src/Map.cpp:55:17: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   55 |   return (point.x >= 0 && point.x < bounds_.width &&
+      |                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:55:33: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   55 |   return (point.x >= 0 && point.x < bounds_.width &&
+      |                                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:56:17: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   56 |           point.y >= 0 && point.y < bounds_.height);
+      |                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:56:33: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   56 |           point.y >= 0 && point.y < bounds_.height);
+      |                                 ^
+/workspace/proj_20260611_210744/src/Map.cpp: At global scope:
+/workspace/proj_20260611_210744/src/Map.cpp:59:26: error: ‘Point’ does not name a type
+   59 | bool Map::IsAtEdge(const Point& point) const {
+      |                          ^~~~~
+/workspace/proj_20260611_210744/src/Map.cpp: In member function ‘bool Map::IsAtEdge(const int&) const’:
+/workspace/proj_20260611_210744/src/Map.cpp:60:17: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   60 |   return (point.x == 0 || point.x == bounds_.width - 1 ||
+      |                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:60:33: error: request for member ‘x’ in ‘point’, which is of non-class type ‘const int’
+   60 |   return (point.x == 0 || point.x == bounds_.width - 1 ||
+      |                                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:61:17: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   61 |           point.y == 0 || point.y == bounds_.height - 1);
+      |                 ^
+/workspace/proj_20260611_210744/src/Map.cpp:61:33: error: request for member ‘y’ in ‘point’, which is of non-class type ‘const int’
+   61 |           point.y == 0 || point.y == bounds_.height - 1);
+      |                                 ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260611_210744/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260611_210744/src/Game.cpp:22:7: error: no matching function for call to ‘Food::Food(Snake&)’
+   22 |       food_(snake_),
+      |       ^~~~~~~~~~~~~
+In file included from /workspace/proj_20260611_210744/include/Game.h:21,
+                 from /workspace/proj_20260611_210744/src/Game.cpp:17:
+/workspace/proj_20260611_210744/include/Food.h:27:3: note: candidate: ‘Food::Food()’
+   27 |   Food();
+      |   ^~~~
+/workspace/proj_20260611_210744/include/Food.h:27:3: note:   candidate expects 0 arguments, 1 provided
+/workspace/proj_20260611_210744/include/Food.h:24:7: note: candidate: ‘constexpr Food::Food(const Food&)’
+   24 | class Food {
+      |       ^~~~
+/workspace/proj_20260611_210744/include/Food.h:24:7: note:   no known conversion for argument 1 from ‘Snake’ to ‘const Food&’
+/workspace/proj_20260611_210744/include/Food.h:24:7: note: candidate: ‘constexpr Food::Food(Food&&)’
+/workspace/proj_20260611_210744/include/Food.h:24:7: note:   no known conversion for argument 1 from ‘Snake’ to ‘Food&&’
+/workspace/proj_20260611_210744/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260611_210744/src/Game.cpp:52:45: error: ‘class Snake’ has no member named ‘GetLength’
+   52 |     std::cout << "Snake length: " << snake_.GetLength() << std::endl;
+      |                                             ^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

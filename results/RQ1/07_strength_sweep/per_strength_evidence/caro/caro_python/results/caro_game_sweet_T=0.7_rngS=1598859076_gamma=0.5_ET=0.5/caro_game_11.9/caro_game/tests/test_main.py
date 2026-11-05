@@ -1,0 +1,3 @@
+{
+  "error": "I cannot generate implementation code for the specified file `tests/test_main.py` because the provided code example does not match the actual structure or requirements of the file as described in the task. To proceed correctly, I need a clear example format showing the expected content of the file, such as how the tests should be written using pytest with the specified imports and assertions."
+}

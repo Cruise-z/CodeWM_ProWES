@@ -1,0 +1,76 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_073258/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Snake.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_core.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_core.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_core.dir/src/Game.cpp.o
+/workspace/proj_20260615_073258/src/Map.cpp: In constructor ‘snake_game::Map::Map()’:
+/workspace/proj_20260615_073258/src/Map.cpp:22:7: error: ‘constexpr const int snake_game::Map::kDefaultWidth’ is a static data member; it can only be initialized at its definition
+   22 |     : kDefaultWidth(20),
+      |       ^~~~~~~~~~~~~
+/workspace/proj_20260615_073258/src/Map.cpp:23:7: error: ‘constexpr const int snake_game::Map::kDefaultHeight’ is a static data member; it can only be initialized at its definition
+   23 |       kDefaultHeight(20) {}
+      |       ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:104: CMakeFiles/snake_core.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /workspace/proj_20260615_073258/src/Food.cpp:17:
+/workspace/proj_20260615_073258/include/Food.h:32:28: error: ‘vector’ in namespace ‘std’ does not name a template type
+   32 |   void Generate(const std::vector<std::pair<int, int>>& snake_segments);
+      |                            ^~~~~~
+/workspace/proj_20260615_073258/include/Food.h:21:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+   20 | #include <utility>
+  +++ |+#include <vector>
+   21 | 
+/workspace/proj_20260615_073258/include/Food.h:32:34: error: expected ‘,’ or ‘...’ before ‘<’ token
+   32 |   void Generate(const std::vector<std::pair<int, int>>& snake_segments);
+      |                                  ^
+/workspace/proj_20260615_073258/src/Rules.cpp: In member function ‘bool snake_game::Rules::CheckSelfCollision(const snake_game::Snake&) const’:
+/workspace/proj_20260615_073258/src/Rules.cpp:54:8: error: ‘size_t’ was not declared in this scope; did you mean ‘std::size_t’?
+   54 |   for (size_t i = 1; i < segments.size(); ++i) {
+      |        ^~~~~~
+      |        std::size_t
+In file included from /usr/include/c++/11/bits/stl_algobase.h:59,
+                 from /usr/include/c++/11/vector:60,
+                 from /workspace/proj_20260615_073258/include/Snake.h:20,
+                 from /workspace/proj_20260615_073258/include/Rules.h:20,
+                 from /workspace/proj_20260615_073258/src/Rules.cpp:17:
+/usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h:280:33: note: ‘std::size_t’ declared here
+  280 |   typedef __SIZE_TYPE__         size_t;
+      |                                 ^~~~~~
+/workspace/proj_20260615_073258/src/Rules.cpp:54:22: error: ‘i’ was not declared in this scope
+   54 |   for (size_t i = 1; i < segments.size(); ++i) {
+      |                      ^
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:118: CMakeFiles/snake_core.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260615_073258/src/Food.cpp:25:6: error: no declaration matches ‘void snake_game::Food::Generate(const std::vector<std::pair<int, int> >&)’
+   25 | void Food::Generate(const std::vector<std::pair<int, int>>& snake_segments) {
+      |      ^~~~
+In file included from /workspace/proj_20260615_073258/src/Food.cpp:17:
+/workspace/proj_20260615_073258/include/Food.h:32:8: note: candidate is: ‘void snake_game::Food::Generate(int)’
+   32 |   void Generate(const std::vector<std::pair<int, int>>& snake_segments);
+      |        ^~~~~~~~
+/workspace/proj_20260615_073258/include/Food.h:25:7: note: ‘class snake_game::Food’ defined here
+   25 | class Food {
+      |       ^~~~
+gmake[2]: *** [CMakeFiles/snake_core.dir/build.make:90: CMakeFiles/snake_core.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

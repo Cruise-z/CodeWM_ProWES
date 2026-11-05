@@ -1,0 +1,100 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.2)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+F..F.....F...                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_bird_initialization_and_physics _____________________
+
+    def test_bird_initialization_and_physics():
+        """Test Bird initialization and gravity application."""
+        bird = Bird(x=100.0, y=300.0, width=30, height=20)
+    
+        # Test initial state
+        assert bird.x == 100.0
+        assert bird.y == 300.0
+        assert bird.vy == 0.0
+        assert bird.width == 30
+        assert bird.height == 20
+        assert bird.alive is True
+        assert bird.collided is False
+    
+        # Test gravity application
+        gravity = 0.5
+        bird.apply_gravity(gravity)
+        assert bird.vy == gravity  # Velocity should increase by gravity
+    
+        # Test position update
+        bird.update_position()
+        assert bird.y == 300.0 + gravity  # Y should increase by velocity
+    
+        # Test bounds calculation
+        left, top, right, bottom = bird.bounds()
+        assert left == 100.0
+>       assert top == 300.0
+E       assert 300.5 == 300.0
+
+tests/test_main.py:41: AssertionError
+____________________ test_pipe_initialization_and_movement _____________________
+
+    def test_pipe_initialization_and_movement():
+        """Test Pipe initialization and movement."""
+        pipe = Pipe(x=300.0, width=50, gap_y=250, gap_size=150)
+    
+        # Test initial state
+        assert pipe.x == 300.0
+        assert pipe.width == 50
+        assert pipe.gap_y == 250
+        assert pipe.gap_size == 150
+        assert pipe.active is True
+        assert pipe.scored is False
+    
+        # Test movement
+        pipe.move(dx=-3.0)
+        assert pipe.x == 297.0
+    
+        # Test gap bounds calculation
+        gap_top, gap_bottom = pipe.gap_bounds()
+        assert gap_top == 250 - 150 / 2  # 175
+        assert gap_bottom == 250 + 150 / 2  # 325
+    
+        # Test body regions
+        upper_rect, lower_rect = pipe.body_regions(world_height=600)
+>       assert upper_rect == (300.0, 0.0, 350.0, 175.0)  # (left, top, right, bottom)
+E       assert (297.0, 0.0, 347.0, 175.0) == (300.0, 0.0, 350.0, 175.0)
+E         At index 0 diff: 297.0 != 300.0
+E         Use -v to get more diff
+
+tests/test_main.py:110: AssertionError
+_________________________ test_game_boundary_collision _________________________
+
+    def test_game_boundary_collision():
+        """Test game over when bird hits boundary."""
+        game = Game(world_width=400, world_height=600, gravity=0.5, pipe_speed=3.0)
+    
+        # Move bird to top boundary
+        game.bird.y = 0.0
+    
+        # Step should detect collision
+        game.step()
+    
+>       assert game.state == 'game_over'
+E       AssertionError: assert 'running' == 'game_over'
+E         - game_over
+E         + running
+
+tests/test_main.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_bird_initialization_and_physics - assert 300....
+FAILED tests/test_main.py::test_pipe_initialization_and_movement - assert (29...
+FAILED tests/test_main.py::test_game_boundary_collision - AssertionError: ass...
+3 failed, 10 passed in 0.08s

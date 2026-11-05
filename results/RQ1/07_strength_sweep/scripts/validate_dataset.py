@@ -27,6 +27,7 @@ REQUIRED_COLUMNS = (
 OUTCOMES = {"Pass", "BE", "TE", "RE"}
 VALID_CATEGORIES = OUTCOMES
 VALID_SOURCES = {"direct_log"}
+MAX_STRENGTH = Decimal("15.0")
 RNG_SEED_RE = re.compile(r"(?:^|_)rngS=([^_]+)")
 PROJECT_NAME_RE = re.compile(r"^(.+)_(?:codeip|ewd|stone|sweet|waterfall|wllm)_T=")
 BATCH_LABELS = {
@@ -68,7 +69,7 @@ def main():
     parser = argparse.ArgumentParser(description="Validate the released master watermark table.")
     parser.add_argument("--input", type=Path, default=package_root / "data" / "watermark_points.csv")
     parser.add_argument("--metadata", type=Path, default=package_root / "metadata.json")
-    parser.add_argument("--manifest", type=Path, default=package_root / "point_logs_txt" / "manifest.csv")
+    parser.add_argument("--manifest", type=Path, default=package_root / "per_strength_evidence" / "manifest.csv")
     parser.add_argument("--audit", type=Path, default=package_root / "audit" / "classification_audit.csv")
     parser.add_argument("--verify-log-sha256", action="store_true",
                         help="Hash every standalone execution log (about 1.27 GB)")
@@ -164,7 +165,7 @@ def main():
             errors.append(f"classification audit mismatch at CSV line {line_number}")
         elif json.loads(classified["evidence_json"])["log_sha256"] != entry["sha256"]:
             errors.append(f"classification audit hash mismatch at CSV line {line_number}")
-        path = package_root / "point_logs_txt" / expected
+        path = package_root / "per_strength_evidence" / expected
         if not path.is_file():
             errors.append(f"standalone log missing at CSV line {line_number}")
         elif args.verify_log_sha256 and sha256(path) != entry["sha256"]:
@@ -211,14 +212,18 @@ def main():
     state_keys = [(state["method_config"], state["strength"]) for state in states]
     if len(state_keys) != len(set(state_keys)):
         errors.append("Duplicate Caro/Python strength state")
+    states_by_strength = {
+        (state["method_config"], Decimal(state["strength"])): state
+        for state in states
+    }
     state_configs = Counter(state["method_config"] for state in states)
-    if len(state_configs) != 20 or set(state_configs.values()) != {61}:
-        errors.append("Caro/Python state grid is not 20 configurations by 61 strengths")
-    expected_grid = {Decimal(index) / 10 for index in range(61)}
+    if len(state_configs) != 20 or set(state_configs.values()) != {151}:
+        errors.append("Caro/Python state grid is not 20 configurations by 151 strengths")
+    expected_grid = {Decimal(index) / 10 for index in range(151)}
     for config in state_configs:
         actual_grid = {Decimal(state["strength"]) for state in states if state["method_config"] == config}
         if actual_grid != expected_grid:
-            errors.append(f"Caro/Python strength grid differs from 0.0–6.0: {config}")
+            errors.append(f"Caro/Python strength grid differs from 0.0–15.0: {config}")
     positive_states = [state for state in states if state["positive"] == "True"]
     if len(positive_states) != state_meta["positive_strength_states"]:
         errors.append("Caro/Python positive strength-state count differs from metadata")
@@ -241,8 +246,9 @@ def main():
         row["evaluation_log"]: row for row in rows
         if row["project"] == "caro" and row["language"] == "python"
     }
-    if any(Decimal(row["strength"]) > 6 for row in caro_points.values()):
-        errors.append("Caro/Python point table contains strength above 6.0")
+    if any(not Decimal("0") < Decimal(row["strength"]) <= MAX_STRENGTH
+           for row in caro_points.values()):
+        errors.append("Caro/Python point table contains a strength outside (0, 15.0]")
     tested_states = [
         state for state in states
         if state["positive"] == "True" and state["tested"] == "True"
@@ -263,7 +269,7 @@ def main():
             errors.append(f"Invalid tested BE subtype: {state['method_config']} {state['strength']}")
         if state["evaluation_log"]:
             point_directory = state["evaluation_log"].split("/DTResults/", 1)[0]
-            repository = package_root / "point_logs_txt" / point_directory / "caro_game"
+            repository = package_root / "per_strength_evidence" / point_directory / "caro_game"
             if code_snapshot_hash(repository) != state["source_snapshot_hash"]:
                 errors.append(f"Caro/Python generated-source hash differs: {state['method_config']} {state['strength']}")
 
@@ -278,6 +284,12 @@ def main():
                 or state["generation_complete"] != "True" or state["be_subtype"]
                 or state["generation_evidence_json"] or state["evaluation_log"]):
             errors.append(f"Invalid skipped state: {state['method_config']} {state['strength']}")
+        previous = states_by_strength.get((
+            state["method_config"], Decimal(state["strength"]) - Decimal("0.1")
+        ))
+        if (previous is None or not state["source_snapshot_hash"]
+                or state["source_snapshot_hash"] != previous["source_snapshot_hash"]):
+            errors.append(f"Skipped Caro/Python source differs from preceding strength: {state['method_config']} {state['strength']}")
 
     evidence_manifest_path = package_root / state_meta["generation_status_manifest"]
     if sha256(evidence_manifest_path) != state_meta["generation_status_manifest_sha256"]:
@@ -293,7 +305,7 @@ def main():
         errors.append("Generation-incomplete states do not match evidence manifest")
     actual_evidence_paths = {
         path.relative_to(package_root).as_posix()
-        for path in (package_root / "point_logs_txt").rglob("generation_status.json")
+        for path in (package_root / "per_strength_evidence").rglob("generation_status.json")
     }
     if actual_evidence_paths != set(evidence_by_path):
         errors.append("Packaged generation-status files do not match evidence manifest")

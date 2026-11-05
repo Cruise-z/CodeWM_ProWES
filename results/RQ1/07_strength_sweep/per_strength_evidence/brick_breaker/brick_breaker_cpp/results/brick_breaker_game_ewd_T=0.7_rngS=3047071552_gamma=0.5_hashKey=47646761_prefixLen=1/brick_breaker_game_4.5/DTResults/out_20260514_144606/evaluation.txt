@@ -1,0 +1,157 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260514_144606/build
+>>> Building C++ project
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Brick.cpp.o
+[ 27%] Building CXX object CMakeFiles/pong_core.dir/src/Paddle.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Game.cpp.o
+[ 36%] Building CXX object CMakeFiles/pong_core.dir/src/Collision.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Score.cpp.o
+[ 54%] Building CXX object CMakeFiles/pong_core.dir/src/Ball.cpp.o
+In file included from /workspace/proj_20260514_144606/src/Paddle.cpp:17:
+/workspace/proj_20260514_144606/include/Paddle.h:43:8: error: ‘string’ in namespace ‘std’ does not name a type
+   43 |   std::string move(float delta_x);
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Paddle.h:21:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   20 | #include <utility>
+  +++ |+#include <string>
+   21 | 
+In file included from /workspace/proj_20260514_144606/src/Ball.cpp:17:
+/workspace/proj_20260514_144606/include/Ball.h:42:8: error: ‘string’ in namespace ‘std’ does not name a type
+   42 |   std::string move();
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Ball.h:21:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   20 | #include <utility>
+  +++ |+#include <string>
+   21 | 
+/workspace/proj_20260514_144606/src/Paddle.cpp:26:6: error: ‘string’ in namespace ‘std’ does not name a type
+   26 | std::string Paddle::move(float delta_x) {
+      |      ^~~~~~
+/workspace/proj_20260514_144606/src/Paddle.cpp:18:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   17 | #include "Paddle.h"
+  +++ |+#include <string>
+   18 | 
+/workspace/proj_20260514_144606/src/Ball.cpp:25:6: error: ‘string’ in namespace ‘std’ does not name a type
+   25 | std::string Ball::move() {
+      |      ^~~~~~
+/workspace/proj_20260514_144606/src/Ball.cpp:18:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   17 | #include "Ball.h"
+  +++ |+#include <string>
+   18 | 
+In file included from /workspace/proj_20260514_144606/src/Brick.cpp:17:
+/workspace/proj_20260514_144606/include/Brick.h:42:8: error: ‘string’ in namespace ‘std’ does not name a type
+   42 |   std::string destroy();
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Brick.h:21:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   20 | #include <utility>
+  +++ |+#include <string>
+   21 | 
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:104: CMakeFiles/pong_core.dir/src/Paddle.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:90: CMakeFiles/pong_core.dir/src/Ball.cpp.o] Error 1
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:18:
+/workspace/proj_20260514_144606/include/Ball.h:42:8: error: ‘string’ in namespace ‘std’ does not name a type
+   42 |   std::string move();
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Ball.h:1:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+  +++ |+#include <string>
+    1 | /*
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:19:
+/workspace/proj_20260514_144606/include/Paddle.h:43:8: error: ‘string’ in namespace ‘std’ does not name a type
+   43 |   std::string move(float delta_x);
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Paddle.h:1:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+  +++ |+#include <string>
+    1 | /*
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:42:8: error: ‘string’ in namespace ‘std’ does not name a type
+   42 |   std::string destroy();
+      |        ^~~~~~
+/workspace/proj_20260514_144606/include/Brick.h:1:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+  +++ |+#include <string>
+    1 | /*
+/workspace/proj_20260514_144606/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Paddle&) const’:
+/workspace/proj_20260514_144606/src/Collision.cpp:33:75: error: ‘float Paddle::height_’ is private within this context
+   33 |       ball_pos.second - kCollisionThreshold <= paddle_pos.second + paddle.height_) {
+      |                                                                           ^~~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:19:
+/workspace/proj_20260514_144606/include/Paddle.h:62:9: note: declared private here
+   62 |   float height_;
+      |         ^~~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp:37:75: error: ‘float Paddle::width_’ is private within this context
+   37 |         ball_pos.first - kCollisionThreshold <= paddle_pos.first + paddle.width_) {
+      |                                                                           ^~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:19:
+/workspace/proj_20260514_144606/include/Paddle.h:61:9: note: declared private here
+   61 |   float width_;
+      |         ^~~~~~
+/workspace/proj_20260514_144606/src/Brick.cpp:27:6: error: ‘string’ in namespace ‘std’ does not name a type
+   27 | std::string Brick::destroy() {
+      |      ^~~~~~
+/workspace/proj_20260514_144606/src/Brick.cpp:18:1: note: ‘std::string’ is defined in header ‘<string>’; did you forget to ‘#include <string>’?
+   17 | #include "Brick.h"
+  +++ |+#include <string>
+   18 | 
+/workspace/proj_20260514_144606/src/Collision.cpp: In member function ‘bool Collision::detect(const Ball&, const Brick&) const’:
+/workspace/proj_20260514_144606/src/Collision.cpp:52:73: error: ‘float Brick::height_’ is private within this context
+   52 |       ball_pos.second - kCollisionThreshold <= brick_pos.second + brick.height_) {
+      |                                                                         ^~~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:67:9: note: declared private here
+   67 |   float height_;
+      |         ^~~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp:56:73: error: ‘float Brick::width_’ is private within this context
+   56 |         ball_pos.first - kCollisionThreshold <= brick_pos.first + brick.width_) {
+      |                                                                         ^~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:66:9: note: declared private here
+   66 |   float width_;
+      |         ^~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp: In member function ‘bool Collision::detect(const Brick&, const Brick&) const’:
+/workspace/proj_20260514_144606/src/Collision.cpp:70:28: error: ‘float Brick::height_’ is private within this context
+   70 |   if (pos1.second + brick1.height_ >= pos2.second &&
+      |                            ^~~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:67:9: note: declared private here
+   67 |   float height_;
+      |         ^~~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp:71:43: error: ‘float Brick::height_’ is private within this context
+   71 |       pos1.second <= pos2.second + brick2.height_) {
+      |                                           ^~~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:67:9: note: declared private here
+   67 |   float height_;
+      |         ^~~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp:74:29: error: ‘float Brick::width_’ is private within this context
+   74 |     if (pos1.first + brick1.width_ >= pos2.first &&
+      |                             ^~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:66:9: note: declared private here
+   66 |   float width_;
+      |         ^~~~~~
+/workspace/proj_20260514_144606/src/Collision.cpp:75:43: error: ‘float Brick::width_’ is private within this context
+   75 |         pos1.first <= pos2.first + brick2.width_) {
+      |                                           ^~~~~~
+In file included from /workspace/proj_20260514_144606/src/Collision.cpp:20:
+/workspace/proj_20260514_144606/include/Brick.h:66:9: note: declared private here
+   66 |   float width_;
+      |         ^~~~~~
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:118: CMakeFiles/pong_core.dir/src/Brick.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/pong_core.dir/build.make:132: CMakeFiles/pong_core.dir/src/Collision.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/pong_core.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

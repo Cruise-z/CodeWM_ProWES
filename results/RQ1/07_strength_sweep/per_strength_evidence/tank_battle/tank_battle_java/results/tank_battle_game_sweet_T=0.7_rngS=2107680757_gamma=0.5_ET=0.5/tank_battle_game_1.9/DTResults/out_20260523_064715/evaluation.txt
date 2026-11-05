@@ -1,0 +1,22 @@
+[INFO] Detected protocol: java
+>>> Protocol detected: JAVA
+>>> Running Maven tests
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.03 s <<< FAILURE! - in MainTest
+[ERROR] testGameRunningState(MainTest)  Time elapsed: 0.008 s  <<< FAILURE!
+java.lang.AssertionError: Game should not be running initially
+	at MainTest.testGameRunningState(MainTest.java:78)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testGameRunningState:78 Game should not be running initially
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project tank-game: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20260523_064715/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

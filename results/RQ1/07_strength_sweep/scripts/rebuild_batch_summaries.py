@@ -72,8 +72,8 @@ def main() -> None:
         else:
             raise ValueError(f"Unhandled attempt state: {config} {state['strength']}")
         attempts[config][category] += 1
-    if len(attempts) != 20 or any(sum(counts[category] for category in (*LABELS, "NotEvaluated")) != 60 for counts in attempts.values()):
-        raise ValueError("Expected 20 Caro/Python configurations with 60 positive strengths each")
+    if len(attempts) != 20 or any(sum(counts[category] for category in (*LABELS, "NotEvaluated")) != 150 for counts in attempts.values()):
+        raise ValueError("Expected 20 Caro/Python configurations with 150 positive strengths each")
 
     batch_paths = sorted(args.data.rglob("*batch_summary_rngS=*.json"))
     if len(grouped) != 302:

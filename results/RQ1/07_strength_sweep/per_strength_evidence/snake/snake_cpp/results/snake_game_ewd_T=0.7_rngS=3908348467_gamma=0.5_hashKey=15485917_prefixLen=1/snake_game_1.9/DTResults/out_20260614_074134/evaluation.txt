@@ -1,0 +1,84 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260614_074134/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+In file included from /workspace/proj_20260614_074134/src/Rules.cpp:17:
+/workspace/proj_20260614_074134/include/Rules.h:54:34: error: ‘vector’ in namespace ‘std’ does not name a template type
+   54 |                       const std::vector<std::pair<int, int>>& snake_body) const;
+      |                                  ^~~~~~
+/workspace/proj_20260614_074134/include/Rules.h:22:1: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+   21 | #include "Map.h"
+  +++ |+#include <vector>
+   22 | 
+/workspace/proj_20260614_074134/include/Rules.h:54:40: error: expected ‘,’ or ‘...’ before ‘<’ token
+   54 |                       const std::vector<std::pair<int, int>>& snake_body) const;
+      |                                        ^
+/workspace/proj_20260614_074134/include/Rules.h:83:35: error: ‘vector’ in namespace ‘std’ does not name a template type
+   83 |                        const std::vector<std::pair<int, int>>& snake_body,
+      |                                   ^~~~~~
+/workspace/proj_20260614_074134/include/Rules.h:83:30: note: ‘std::vector’ is defined in header ‘<vector>’; did you forget to ‘#include <vector>’?
+   83 |                        const std::vector<std::pair<int, int>>& snake_body,
+      |                              ^~~
+/workspace/proj_20260614_074134/include/Rules.h:83:41: error: expected ‘,’ or ‘...’ before ‘<’ token
+   83 |                        const std::vector<std::pair<int, int>>& snake_body,
+      |                                         ^
+/workspace/proj_20260614_074134/src/Rules.cpp:42:6: error: no declaration matches ‘bool Rules::checkCollision(const std::pair<int, int>&, const std::vector<std::pair<int, int> >&) const’
+   42 | bool Rules::checkCollision(const std::pair<int, int>& snake_head,
+      |      ^~~~~
+In file included from /workspace/proj_20260614_074134/src/Rules.cpp:17:
+/workspace/proj_20260614_074134/include/Rules.h:53:8: note: candidate is: ‘bool Rules::checkCollision(const std::pair<int, int>&, int) const’
+   53 |   bool checkCollision(const std::pair<int, int>& snake_head,
+      |        ^~~~~~~~~~~~~~
+/workspace/proj_20260614_074134/include/Rules.h:31:7: note: ‘class Rules’ defined here
+   31 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260614_074134/src/Rules.cpp:87:6: error: no declaration matches ‘bool Rules::updateGameState(const std::pair<int, int>&, const std::vector<std::pair<int, int> >&, const std::pair<int, int>&, bool*, bool*) const’
+   87 | bool Rules::updateGameState(const std::pair<int, int>& snake_head,
+      |      ^~~~~
+In file included from /workspace/proj_20260614_074134/src/Rules.cpp:17:
+/workspace/proj_20260614_074134/include/Rules.h:82:8: note: candidate is: ‘bool Rules::updateGameState(const std::pair<int, int>&, int) const’
+   82 |   bool updateGameState(const std::pair<int, int>& snake_head,
+      |        ^~~~~~~~~~~~~~~
+/workspace/proj_20260614_074134/include/Rules.h:31:7: note: ‘class Rules’ defined here
+   31 | class Rules {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260614_074134/src/Snake.cpp:133:34: error: no declaration matches ‘std::vector<std::pair<int, int> > Snake::getBody() const’
+  133 | std::vector<std::pair<int, int>> Snake::getBody() const {
+      |                                  ^~~~~
+/workspace/proj_20260614_074134/src/Snake.cpp:133:34: note: no functions named ‘std::vector<std::pair<int, int> > Snake::getBody() const’
+In file included from /workspace/proj_20260614_074134/src/Snake.cpp:17:
+/workspace/proj_20260614_074134/include/Snake.h:29:7: note: ‘class Snake’ defined here
+   29 | class Snake {
+      |       ^~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+/workspace/proj_20260614_074134/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260614_074134/src/Game.cpp:60:24: error: ‘class Snake’ has no member named ‘getBody’
+   60 |                 snake_.getBody(),  // Assuming Snake has a getBody() method
+      |                        ^~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

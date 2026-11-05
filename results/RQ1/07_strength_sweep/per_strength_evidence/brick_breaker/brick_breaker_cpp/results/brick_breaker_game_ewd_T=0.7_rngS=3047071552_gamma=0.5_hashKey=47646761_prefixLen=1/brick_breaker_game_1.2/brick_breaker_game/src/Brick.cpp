@@ -1,0 +1,38 @@
+#include "Brick.h"
+
+// Constructor implementation with default values
+Brick::Brick(int x, int y, int width, int height)
+    : x_(x), y_(y), width_(width), height_(height), destroyed_(false) {}
+
+// Getter implementations
+int Brick::getX() const {
+    return x_;
+}
+
+int Brick::getY() const {
+    return y_;
+}
+
+int Brick::getWidth() const {
+    return width_;
+}
+
+int Brick::getHeight() const {
+    return height_;
+}
+
+bool Brick::isDestroyed() const {
+    return destroyed_;
+}
+
+// Destroy the brick
+void Brick::destroy() {
+    destroyed_ = true;
+}
+
+// Reset brick position and state
+void Brick::reset(int x, int y) {
+    x_ = x;
+    y_ = y;
+    destroyed_ = false;
+}

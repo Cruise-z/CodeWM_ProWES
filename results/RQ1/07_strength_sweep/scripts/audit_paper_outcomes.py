@@ -22,7 +22,7 @@ import sys
 
 SWEEP = Path(__file__).resolve().parents[1]
 MASTER = SWEEP / "data/watermark_points.csv"
-LOGS = SWEEP / "point_logs_txt"
+LOGS = SWEEP / "per_strength_evidence"
 MANIFEST = LOGS / "manifest.csv"
 
 COLLECTION_HEADER = re.compile(rb"^\s*_{3,}\s*ERROR collecting\b", re.I)

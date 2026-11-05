@@ -1,0 +1,66 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260618_005857/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 30%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+/workspace/proj_20260618_005857/src/Rules.cpp: In member function ‘bool Rules::update_game_state(Snake&, Food&, const Map&, bool&) const’:
+/workspace/proj_20260618_005857/src/Rules.cpp:111:41: error: cannot convert ‘const std::vector<int>’ to ‘const std::vector<std::vector<int> >&’
+  111 |         food.generate(snake.get_position(), map.get_width(), map.get_height());
+      |                       ~~~~~~~~~~~~~~~~~~^~
+      |                                         |
+      |                                         const std::vector<int>
+In file included from /workspace/proj_20260618_005857/src/Rules.cpp:19:
+/workspace/proj_20260618_005857/include/Food.h:48:63: note:   initializing argument 1 of ‘void Food::generate(const std::vector<std::vector<int> >&, int32_t, int32_t)’
+   48 |   void generate(const std::vector<std::vector<std::int32_t>>& snake_body,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+/workspace/proj_20260618_005857/src/Game.cpp: In constructor ‘Game::Game()’:
+/workspace/proj_20260618_005857/src/Game.cpp:34:39: error: cannot convert ‘const std::vector<int>’ to ‘const std::vector<std::vector<int> >&’
+   34 |     food_.generate(snake_.get_position(), map_.get_width(), map_.get_height());
+      |                    ~~~~~~~~~~~~~~~~~~~^~
+      |                                       |
+      |                                       const std::vector<int>
+In file included from /workspace/proj_20260618_005857/include/Game.h:22,
+                 from /workspace/proj_20260618_005857/src/Game.cpp:17:
+/workspace/proj_20260618_005857/include/Food.h:48:63: note:   initializing argument 1 of ‘void Food::generate(const std::vector<std::vector<int> >&, int32_t, int32_t)’
+   48 |   void generate(const std::vector<std::vector<std::int32_t>>& snake_body,
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/workspace/proj_20260618_005857/src/Game.cpp: In member function ‘void Game::run()’:
+/workspace/proj_20260618_005857/src/Game.cpp:54:38: error: cannot convert ‘const std::vector<int>’ to ‘const std::vector<std::vector<int> >&’
+   54 |         map_.draw(snake_.get_position(), food_.get_position());
+      |                   ~~~~~~~~~~~~~~~~~~~^~
+      |                                      |
+      |                                      const std::vector<int>
+In file included from /workspace/proj_20260618_005857/include/Game.h:23,
+                 from /workspace/proj_20260618_005857/src/Game.cpp:17:
+/workspace/proj_20260618_005857/include/Map.h:46:59: note:   initializing argument 1 of ‘void Map::draw(const std::vector<std::vector<int> >&, const std::vector<int>&) const’
+   46 |   void draw(const std::vector<std::vector<std::int32_t>>& snake_body,
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/workspace/proj_20260618_005857/src/Game.cpp:50:19: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   50 |             system("clear");
+      |             ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,39 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260602_131546/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 22%] Building CXX object CMakeFiles/tankgame_lib.dir/src/GameEngine.cpp.o
+[ 22%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Tank.cpp.o
+[ 33%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Score.cpp.o
+[ 44%] Building CXX object CMakeFiles/tankgame_lib.dir/src/Projectile.cpp.o
+/workspace/proj_20260602_131546/src/GameEngine.cpp: In constructor ‘GameEngine::GameEngine()’:
+/workspace/proj_20260602_131546/src/GameEngine.cpp:27:35: error: cannot convert ‘std::_MakeUniq<Tank>::__single_object’ {aka ‘std::unique_ptr<Tank, std::default_delete<Tank> >’} to ‘Tank*’ in initialization
+   27 |     : tank_(std::make_unique<Tank>(0.0f, 0.0f)),
+      |             ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+      |                                   |
+      |                                   std::_MakeUniq<Tank>::__single_object {aka std::unique_ptr<Tank, std::default_delete<Tank> >}
+/workspace/proj_20260602_131546/src/GameEngine.cpp:29:37: error: cannot convert ‘std::_MakeUniq<Score>::__single_object’ {aka ‘std::unique_ptr<Score, std::default_delete<Score> >’} to ‘Score*’ in initialization
+   29 |       score_(std::make_unique<Score>()) {}
+      |              ~~~~~~~~~~~~~~~~~~~~~~~^~
+      |                                     |
+      |                                     std::_MakeUniq<Score>::__single_object {aka std::unique_ptr<Score, std::default_delete<Score> >}
+gmake[2]: *** [CMakeFiles/tankgame_lib.dir/build.make:76: CMakeFiles/tankgame_lib.dir/src/GameEngine.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/tankgame_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

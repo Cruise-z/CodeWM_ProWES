@@ -1,0 +1,103 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest>=6.2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (6.2.5)
+Requirement already satisfied: attrs>=19.2.0 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.1.0)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: py>=1.8.2 in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (1.11.0)
+Requirement already satisfied: toml in /usr/local/lib/python3.10/dist-packages (from pytest>=6.2.5->-r requirements.txt (line 1)) (0.10.2)
+>>> Running pytest
+.....F.F                                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection():
+        """Test basic collision detection functionality."""
+        tank = Tank(position=(0.0, 0.0))
+        projectile = Projectile(position=(10.0, 0.0))
+    
+        # Create collision detector
+        collision = Collision()
+    
+        # Check for collision - should be false since distance > collision radius
+        result = collision.detect(tank, projectile)
+>       assert result is False
+E       assert True is False
+
+tests/test_main.py:101: AssertionError
+_________________________ test_game_run_method_exists __________________________
+
+    def test_game_run_method_exists():
+        """Test that the Game.run method exists and can be called."""
+        game = Game()
+    
+        # This should not raise an exception
+        # Note: The run method contains a break statement for testing,
+        # so it will exit immediately
+        try:
+>           game.run()
+
+tests/test_main.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tank_battle_game.game.Game object at 0x7efeebb92890>
+
+    def run(self) -> None:
+        """
+        Run the main game loop.
+    
+        This method executes the core game logic including:
+        - Tank movement
+        - Tank firing
+        - Projectile movement
+        - Projectile interaction
+        - Collision detection
+        - Game state updates
+        """
+        # Initialize game state
+        self._state.update()
+    
+        # Main game loop
+        while True:
+            # Handle tank movement
+            self._tank.move()
+    
+            # Handle tank firing
+            self._tank.fire()
+    
+            # Handle projectile movement
+            self._projectile.move()
+    
+            # Handle projectile interaction
+>           self._projectile.interact()
+E           TypeError: Projectile.interact() missing 1 required positional argument: 'other_objects'
+
+tank_battle_game/game.py:56: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_game_run_method_exists():
+        """Test that the Game.run method exists and can be called."""
+        game = Game()
+    
+        # This should not raise an exception
+        # Note: The run method contains a break statement for testing,
+        # so it will exit immediately
+        try:
+            game.run()
+        except Exception as e:
+            # If an exception occurs, it should be related to the break condition
+            # rather than a missing method or attribute error
+>           assert "break" in str(e) or "StopIteration" in str(e) or "SystemExit" in str(e)
+E           assert ('break' in "Projectile.interact() missing 1 required positional argument: 'other_objects'" or 'StopIteration' in "Projectile.interact() missing 1 required positional argument: 'other_objects'" or 'SystemExit' in "Projectile.interact() missing 1 required positional argument: 'other_objects'")
+E            +  where "Projectile.interact() missing 1 required positional argument: 'other_objects'" = str(TypeError("Projectile.interact() missing 1 required positional argument: 'other_objects'"))
+E            +  and   "Projectile.interact() missing 1 required positional argument: 'other_objects'" = str(TypeError("Projectile.interact() missing 1 required positional argument: 'other_objects'"))
+E            +  and   "Projectile.interact() missing 1 required positional argument: 'other_objects'" = str(TypeError("Projectile.interact() missing 1 required positional argument: 'other_objects'"))
+
+tests/test_main.py:141: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert True is False
+FAILED tests/test_main.py::test_game_run_method_exists - assert ('break' in "...
+2 failed, 6 passed in 0.05s

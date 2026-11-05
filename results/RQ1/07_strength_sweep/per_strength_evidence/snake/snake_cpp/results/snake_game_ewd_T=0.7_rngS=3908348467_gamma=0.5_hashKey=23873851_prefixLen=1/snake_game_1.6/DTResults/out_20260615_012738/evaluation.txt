@@ -1,0 +1,116 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_012738/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+In file included from /workspace/proj_20260615_012738/src/Map.cpp:17:
+/workspace/proj_20260615_012738/include/Map.h:41:29: error: ‘Position’ does not name a type
+   41 |   bool IsWithinBounds(const Position& position) const;
+      |                             ^~~~~~~~
+In file included from /workspace/proj_20260615_012738/src/Snake.cpp:17:
+/workspace/proj_20260615_012738/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260615_012738/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <cstdint>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260615_012738/include/Rules.h:20,
+                 from /workspace/proj_20260615_012738/src/Rules.cpp:17:
+/workspace/proj_20260615_012738/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260615_012738/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <cstdint>
+  +++ |+#include <cstddef>
+   22 | 
+In file included from /workspace/proj_20260615_012738/include/Food.h:20,
+                 from /workspace/proj_20260615_012738/src/Food.cpp:17:
+/workspace/proj_20260615_012738/include/Snake.h:61:3: error: ‘size_t’ does not name a type
+   61 |   size_t GetLength() const;
+      |   ^~~~~~
+/workspace/proj_20260615_012738/include/Snake.h:22:1: note: ‘size_t’ is defined in header ‘<cstddef>’; did you forget to ‘#include <cstddef>’?
+   21 | #include <cstdint>
+  +++ |+#include <cstddef>
+   22 | 
+/workspace/proj_20260615_012738/src/Snake.cpp:65:8: error: no declaration matches ‘size_t Snake::GetLength() const’
+   65 | size_t Snake::GetLength() const {
+      |        ^~~~~
+/workspace/proj_20260615_012738/src/Snake.cpp:65:8: note: no functions named ‘size_t Snake::GetLength() const’
+In file included from /workspace/proj_20260615_012738/src/Snake.cpp:17:
+/workspace/proj_20260615_012738/include/Snake.h:43:7: note: ‘class Snake’ defined here
+   43 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260615_012738/src/Map.cpp:31:32: error: ‘Position’ does not name a type
+   31 | bool Map::IsWithinBounds(const Position& position) const {
+      |                                ^~~~~~~~
+/workspace/proj_20260615_012738/src/Map.cpp: In member function ‘bool Map::IsWithinBounds(const int&) const’:
+/workspace/proj_20260615_012738/src/Map.cpp:32:20: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   32 |   return (position.x >= 0 && position.x < width_ &&
+      |                    ^
+/workspace/proj_20260615_012738/src/Map.cpp:32:39: error: request for member ‘x’ in ‘position’, which is of non-class type ‘const int’
+   32 |   return (position.x >= 0 && position.x < width_ &&
+      |                                       ^
+/workspace/proj_20260615_012738/src/Map.cpp:33:20: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   33 |           position.y >= 0 && position.y < height_);
+      |                    ^
+/workspace/proj_20260615_012738/src/Map.cpp:33:39: error: request for member ‘y’ in ‘position’, which is of non-class type ‘const int’
+   33 |           position.y >= 0 && position.y < height_);
+      |                                       ^
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Snake.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+/workspace/proj_20260615_012738/src/Food.cpp: In member function ‘void Food::Generate(const Map&, const Snake&)’:
+/workspace/proj_20260615_012738/src/Food.cpp:42:38: error: ‘const class Snake’ has no member named ‘GetBody’
+   42 |     for (const auto& segment : snake.GetBody()) {
+      |                                      ^~~~~~~
+/workspace/proj_20260615_012738/src/Game.cpp:22:1: note: ‘Game::Game()’ is implicitly deleted because the default definition would be ill-formed:
+   22 | Game::Game() = default;
+      | ^~~~
+/workspace/proj_20260615_012738/src/Game.cpp:22:1: error: no matching function for call to ‘Rules::Rules()’
+In file included from /workspace/proj_20260615_012738/include/Game.h:24,
+                 from /workspace/proj_20260615_012738/src/Game.cpp:17:
+/workspace/proj_20260615_012738/include/Rules.h:30:12: note: candidate: ‘Rules::Rules(const Map&)’
+   30 |   explicit Rules(const Map& map);
+      |            ^~~~~
+/workspace/proj_20260615_012738/include/Rules.h:30:12: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260615_012738/include/Rules.h:26:7: note: candidate: ‘constexpr Rules::Rules(const Rules&)’
+   26 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260615_012738/include/Rules.h:26:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260615_012738/include/Rules.h:26:7: note: candidate: ‘constexpr Rules::Rules(Rules&&)’
+/workspace/proj_20260615_012738/include/Rules.h:26:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260615_012738/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260615_012738/src/Game.cpp:41:17: error: ‘direction_’ was not declared in this scope; did you mean ‘Direction’?
+   41 |     snake_.Move(direction_);
+      |                 ^~~~~~~~~~
+      |                 Direction
+/workspace/proj_20260615_012738/src/Game.cpp:36:13: warning: ignoring return value of ‘int system(const char*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   36 |       system("clear");
+      |       ~~~~~~^~~~~~~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:90: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

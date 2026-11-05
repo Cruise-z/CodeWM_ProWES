@@ -1,0 +1,60 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pytest<8,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (7.4.4)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest<8,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest<8,>=7->-r requirements.txt (line 1)) (4.16.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_validation_precedence __________________________
+
+    def test_validation_precedence():
+        """Test that GameOverError is raised before any other validation checks."""
+        game = CaroGame()
+    
+        # First, make a move to put the game in progress
+        game.move(7, 7)
+    
+        # Now win the game
+        game.move(7, 6)  # O places at (7,6)
+        game.move(7, 8)  # X places at (7,8)
+        game.move(7, 5)  # O places at (7,5)
+        game.move(7, 9)  # X places at (7,9)
+        game.move(7, 4)  # O places at (7,4)
+        game.move(7, 10)  # X places at (7,10) - This should result in X winning
+        game.move(7, 3)  # O places at (7,3)
+        game.move(7, 11)  # X places at (7,11) - This should result in X winning
+>       game.move(7, 2)  # O places at (7,2)
+
+tests/test_main.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <caro.game.CaroGame object at 0x7f3dfec426b0>, row = 7, col = 2
+
+    def move(self, row: int, col: int) -> None:
+        """Execute a move for the current player at the given position.
+    
+        Args:
+            row: The row index of the move.
+            col: The column index of the move.
+    
+        Raises:
+            GameOverError: If the game has already ended (won or drawn).
+            InvalidMoveError: If the move is out-of-bounds or on an occupied cell.
+        """
+        # Check if game is over
+        if self._status != Status.IN_PROGRESS:
+>           raise GameOverError()
+E           caro.errors.GameOverError: Game is over
+
+caro/game.py:41: GameOverError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_validation_precedence - caro.errors.GameOverE...
+1 failed, 4 passed in 0.05s

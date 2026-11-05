@@ -1,0 +1,36 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260716_103749/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Bird.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Score.cpp.o
+[ 33%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o
+[ 44%] Building CXX object CMakeFiles/flappybird_lib.dir/src/Game.cpp.o
+/workspace/proj_20260716_103749/src/Pipe.cpp: In static member function ‘static Pipe Pipe::generate()’:
+/workspace/proj_20260716_103749/src/Pipe.cpp:19:60: error: ‘rand’ was not declared in this scope
+   19 |     float top_height = min_top_height + static_cast<float>(rand()) /
+      |                                                            ^~~~
+/workspace/proj_20260716_103749/src/Pipe.cpp:20:43: error: ‘RAND_MAX’ was not declared in this scope
+   20 |                       (static_cast<float>(RAND_MAX / (max_top_height - min_top_height)));
+      |                                           ^~~~~~~~
+gmake[2]: *** [CMakeFiles/flappybird_lib.dir/build.make:104: CMakeFiles/flappybird_lib.dir/src/Pipe.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/flappybird_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

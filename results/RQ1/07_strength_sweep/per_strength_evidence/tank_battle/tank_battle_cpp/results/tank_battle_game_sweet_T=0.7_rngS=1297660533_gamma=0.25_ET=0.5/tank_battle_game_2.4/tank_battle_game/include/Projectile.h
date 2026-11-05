@@ -1,0 +1,66 @@
+#ifndef PROJECTILE_H
+#define PROJECTILE_H
+
+/**
+ * @brief Represents a projectile entity in the game
+ * 
+ * This class encapsulates the behavior of a projectile including movement and collision detection.
+ */
+class Projectile {
+public:
+    /**
+     * @brief Construct a new Projectile object at default position (0, 0) with default velocity (0, 0)
+     */
+    Projectile();
+
+    /**
+     * @brief Construct a new Projectile object at specified position with specified velocity
+     * 
+     * @param x Initial x coordinate
+     * @param y Initial y coordinate
+     * @param vx Velocity in x direction
+     * @param vy Velocity in y direction
+     */
+    Projectile(float x, float y, float vx, float vy);
+
+    /**
+     * @brief Destroy the Projectile object
+     */
+    ~Projectile();
+
+    /**
+     * @brief Move the projectile according to its velocity
+     */
+    void move();
+
+    /**
+     * @brief Check if this projectile collides with another projectile
+     * 
+     * @param other The other projectile to check collision with
+     * @return true if projectiles collide
+     * @return false if projectiles don't collide
+     */
+    bool check_collision(const Projectile& other) const;
+
+    /**
+     * @brief Get the current x coordinate of the projectile
+     * 
+     * @return float Current x coordinate
+     */
+    float get_x() const;
+
+    /**
+     * @brief Get the current y coordinate of the projectile
+     * 
+     * @return float Current y coordinate
+     */
+    float get_y() const;
+
+private:
+    float x_;   ///< Current x coordinate of the projectile
+    float y_;   ///< Current y coordinate of the projectile
+    float vx_;  ///< Velocity in x direction
+    float vy_;  ///< Velocity in y direction
+};
+
+#endif // PROJECTILE_H

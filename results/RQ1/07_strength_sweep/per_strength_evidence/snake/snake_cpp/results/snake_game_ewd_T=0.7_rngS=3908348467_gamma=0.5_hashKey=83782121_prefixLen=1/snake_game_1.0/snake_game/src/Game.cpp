@@ -1,0 +1,59 @@
+/*
+ * Copyright 2023 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "Game.h"
+#include <iostream>
+
+/**
+ * @brief Constructs a new Game instance.
+ * 
+ * Initializes all game components including the snake, food, map, and rules.
+ */
+Game::Game() {}
+
+/**
+ * @brief Runs the main game loop.
+ * 
+ * This method orchestrates the game flow by updating game state,
+ * checking for collisions, handling food consumption, and rendering
+ * the game components.
+ */
+void Game::Run() {
+  // Main game loop
+  while (rules_.UpdateGameState(snake_, food_, map_)) {
+    // Move the snake
+    snake_.Move();
+    
+    // Generate new food if needed
+    if (!food_.IsAvailable()) {
+      food_.Generate();
+    }
+    
+    // Draw the game state
+    map_.Draw();
+    
+    // For demonstration purposes, we'll add a small delay
+    // In a real implementation, this would be replaced with proper timing
+    // For now, we just print a simple indicator
+    std::cout << "Snake position: (" << snake_.GetPosition().first 
+              << ", " << snake_.GetPosition().second << ")" << std::endl;
+    std::cout << "Food position: (" << food_.GetPosition().first 
+              << ", " << food_.GetPosition().second << ")" << std::endl;
+    std::cout << "---" << std::endl;
+  }
+  
+  std::cout << "Game Over!" << std::endl;
+}

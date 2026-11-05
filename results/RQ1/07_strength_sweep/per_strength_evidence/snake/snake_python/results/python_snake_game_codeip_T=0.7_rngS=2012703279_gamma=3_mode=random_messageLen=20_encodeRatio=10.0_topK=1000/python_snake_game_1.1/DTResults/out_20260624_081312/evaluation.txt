@@ -1,0 +1,153 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+.FF.F...F..                                                              [100%]
+=================================== FAILURES ===================================
+________________________ test_basic_movement_and_growth ________________________
+
+    def test_basic_movement_and_growth():
+        """Test basic snake movement and growth functionality."""
+        # Create a snake at position (10, 10)
+        snake = Snake(Position(10, 10))
+    
+        # Verify initial state
+        assert len(snake.body) == 1
+        assert snake.head.x == 10
+        assert snake.head.y == 10
+    
+        # Move the snake
+        snake.move()
+    
+        # After moving, head should be at (11, 10) since default direction is right
+        assert snake.head.x == 11
+        assert snake.head.y == 10
+    
+        # Grow the snake
+        snake.grow()
+    
+        # Body should now have 2 segments
+        assert len(snake.body) == 2
+    
+        # The new segment should be at the previous tail position (10, 10)
+>       assert snake.body[1].x == 10
+E       assert 11 == 10
+E        +  where 11 = Position(x=11, y=10).x
+
+tests/test_main.py:64: AssertionError
+_____________________________ test_food_generation _____________________________
+
+    def test_food_generation():
+        """Test food generation functionality."""
+        food = Food(20, 20)
+    
+        # Get initial food position
+        initial_position = food.get_position()
+    
+        # Generate new food
+        new_position = food.generate_food()
+    
+        # New position should be different from initial (very unlikely to be same)
+        # But we're mainly checking it returns a valid position
+>       assert isinstance(new_position, Position)
+E       assert False
+E        +  where False = isinstance(Position(x=12, y=13), Position)
+
+tests/test_main.py:80: AssertionError
+___________________________ test_boundary_collision ____________________________
+
+    def test_boundary_collision():
+        """Test boundary collision detection."""
+        # Create a snake near the boundary
+        snake = Snake(Position(0, 10))  # At left boundary
+        food = Food(20, 20)
+    
+        # Test collision with left boundary
+        collision_result = Collision.check_collision(snake, food, 20, 20)
+>       assert collision_result is True
+E       assert False is True
+
+tests/test_main.py:112: AssertionError
+__________________________ test_game_score_and_state ___________________________
+
+    def test_game_score_and_state():
+        """Test game score and state management."""
+        game = Game()
+    
+        # Initially score should be 0
+        assert game.get_score() == 0
+        assert game.is_game_over() is False
+    
+        # Simulate eating food
+        # We'll mock the food eating behavior
+        original_check_food_collision = Collision.check_food_collision
+        original_generate_food = Food.generate_food
+    
+        def mock_check_food_collision(snake, food):
+            return True
+    
+        def mock_generate_food(self):
+            return Position(5, 5)
+    
+        # Patch methods temporarily
+        with patch.object(Collision, 'check_food_collision', side_effect=mock_check_food_collision):
+            with patch.object(Food, 'generate_food', side_effect=mock_generate_food):
+                # Call update to simulate game logic
+>               game._update()
+
+tests/test_main.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+python_snake_game/game.py:112: in _update
+    self._food.generate_food()
+/usr/lib/python3.10/unittest/mock.py:1114: in __call__
+    return self._mock_call(*args, **kwargs)
+/usr/lib/python3.10/unittest/mock.py:1118: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='generate_food' id='139635925615808'>, args = ()
+kwargs = {}
+effect = <function test_game_score_and_state.<locals>.mock_generate_food at 0x7eff85f2f010>
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+                raise effect
+            elif not _callable(effect):
+                result = next(effect)
+                if _is_exception(result):
+                    raise result
+            else:
+>               result = effect(*args, **kwargs)
+E               TypeError: test_game_score_and_state.<locals>.mock_generate_food() missing 1 required positional argument: 'self'
+
+/usr/lib/python3.10/unittest/mock.py:1179: TypeError
+----------------------------- Captured stderr call -----------------------------
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5178:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5701:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_basic_movement_and_growth - assert 11 == 10
+FAILED tests/test_main.py::test_food_generation - assert False
+FAILED tests/test_main.py::test_boundary_collision - assert False is True
+FAILED tests/test_main.py::test_game_score_and_state - TypeError: test_game_s...
+4 failed, 7 passed in 0.92s

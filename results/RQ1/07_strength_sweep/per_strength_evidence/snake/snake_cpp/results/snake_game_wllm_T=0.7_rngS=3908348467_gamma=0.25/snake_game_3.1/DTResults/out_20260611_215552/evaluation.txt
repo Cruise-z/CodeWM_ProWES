@@ -1,0 +1,117 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260611_215552/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 40%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+In file included from /workspace/proj_20260611_215552/include/Food.h:21,
+                 from /workspace/proj_20260611_215552/src/Food.cpp:17:
+/workspace/proj_20260611_215552/include/Map.h:38:39: error: ‘Food’ does not name a type
+   38 |   void Draw(const Snake& snake, const Food& food) const;
+      |                                       ^~~~
+In file included from /workspace/proj_20260611_215552/include/Food.h:21,
+                 from /workspace/proj_20260611_215552/include/Rules.h:21,
+                 from /workspace/proj_20260611_215552/src/Rules.cpp:17:
+/workspace/proj_20260611_215552/include/Map.h:38:39: error: ‘Food’ does not name a type
+   38 |   void Draw(const Snake& snake, const Food& food) const;
+      |                                       ^~~~
+In file included from /workspace/proj_20260611_215552/include/Food.h:21,
+                 from /workspace/proj_20260611_215552/include/Game.h:21,
+                 from /workspace/proj_20260611_215552/src/Game.cpp:17:
+/workspace/proj_20260611_215552/include/Map.h:38:39: error: ‘Food’ does not name a type
+   38 |   void Draw(const Snake& snake, const Food& food) const;
+      |                                       ^~~~
+In file included from /workspace/proj_20260611_215552/include/Map.h:21,
+                 from /workspace/proj_20260611_215552/src/Map.cpp:17:
+/workspace/proj_20260611_215552/include/Food.h:33:43: error: ‘Map’ does not name a type
+   33 |   void Generate(const Snake& snake, const Map& map);
+      |                                           ^~~
+/workspace/proj_20260611_215552/src/Map.cpp: In member function ‘void Map::Draw(const Snake&, const Food&) const’:
+/workspace/proj_20260611_215552/src/Map.cpp:31:32: error: ‘std::vector<Position> Snake::segments_’ is private within this context
+   31 |   for (size_t i = 0; i < snake.segments_.size(); ++i) {
+      |                                ^~~~~~~~~
+In file included from /workspace/proj_20260611_215552/include/Map.h:20,
+                 from /workspace/proj_20260611_215552/src/Map.cpp:17:
+/workspace/proj_20260611_215552/include/Snake.h:65:25: note: declared private here
+   65 |   std::vector<Position> segments_;
+      |                         ^~~~~~~~~
+/workspace/proj_20260611_215552/src/Map.cpp:32:33: error: ‘std::vector<Position> Snake::segments_’ is private within this context
+   32 |     const Position& seg = snake.segments_[i];
+      |                                 ^~~~~~~~~
+In file included from /workspace/proj_20260611_215552/include/Map.h:20,
+                 from /workspace/proj_20260611_215552/src/Map.cpp:17:
+/workspace/proj_20260611_215552/include/Snake.h:65:25: note: declared private here
+   65 |   std::vector<Position> segments_;
+      |                         ^~~~~~~~~
+/workspace/proj_20260611_215552/src/Rules.cpp: In member function ‘bool Rules::CheckCollision(const Snake&, const Map&) const’:
+/workspace/proj_20260611_215552/src/Rules.cpp:33:32: error: ‘std::vector<Position> Snake::segments_’ is private within this context
+   33 |   for (size_t i = 1; i < snake.segments_.size(); ++i) {
+      |                                ^~~~~~~~~
+In file included from /workspace/proj_20260611_215552/include/Rules.h:20,
+                 from /workspace/proj_20260611_215552/src/Rules.cpp:17:
+/workspace/proj_20260611_215552/include/Snake.h:65:25: note: declared private here
+   65 |   std::vector<Position> segments_;
+      |                         ^~~~~~~~~
+/workspace/proj_20260611_215552/src/Rules.cpp:34:15: error: ‘std::vector<Position> Snake::segments_’ is private within this context
+   34 |     if (snake.segments_[i] == head) {
+      |               ^~~~~~~~~
+In file included from /workspace/proj_20260611_215552/include/Rules.h:20,
+                 from /workspace/proj_20260611_215552/src/Rules.cpp:17:
+/workspace/proj_20260611_215552/include/Snake.h:65:25: note: declared private here
+   65 |   std::vector<Position> segments_;
+      |                         ^~~~~~~~~
+/workspace/proj_20260611_215552/src/Food.cpp: In member function ‘void Food::Generate(const Snake&, const Map&)’:
+/workspace/proj_20260611_215552/src/Food.cpp:33:20: warning: narrowing conversion of ‘x’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   33 |       Position pos{x, y};
+      |                    ^
+/workspace/proj_20260611_215552/src/Food.cpp:33:23: warning: narrowing conversion of ‘y’ from ‘uint32_t’ {aka ‘unsigned int’} to ‘int32_t’ {aka ‘int’} [-Wnarrowing]
+   33 |       Position pos{x, y};
+      |                       ^
+/workspace/proj_20260611_215552/src/Food.cpp: In lambda function:
+/workspace/proj_20260611_215552/src/Food.cpp:43:57: error: ‘std::vector<Position> Snake::segments_’ is private within this context
+   43 |                        for (const auto& segment : snake.segments_) {
+      |                                                         ^~~~~~~~~
+In file included from /workspace/proj_20260611_215552/include/Food.h:20,
+                 from /workspace/proj_20260611_215552/src/Food.cpp:17:
+/workspace/proj_20260611_215552/include/Snake.h:65:25: note: declared private here
+   65 |   std::vector<Position> segments_;
+      |                         ^~~~~~~~~
+/workspace/proj_20260611_215552/src/Game.cpp: In member function ‘void Game::Run()’:
+/workspace/proj_20260611_215552/src/Game.cpp:32:23: error: cannot convert ‘Food’ to ‘const int&’
+   32 |     map_.Draw(snake_, food_);
+      |                       ^~~~~
+      |                       |
+      |                       Food
+In file included from /workspace/proj_20260611_215552/include/Food.h:21,
+                 from /workspace/proj_20260611_215552/include/Game.h:21,
+                 from /workspace/proj_20260611_215552/src/Game.cpp:17:
+/workspace/proj_20260611_215552/include/Map.h:38:45: note:   initializing argument 2 of ‘void Map::Draw(const Snake&, const int&) const’
+   38 |   void Draw(const Snake& snake, const Food& food) const;
+      |                                 ~~~~~~~~~~~~^~~~
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:118: CMakeFiles/snake_lib.dir/src/Map.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:132: CMakeFiles/snake_lib.dir/src/Rules.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:76: CMakeFiles/snake_lib.dir/src/Game.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/snake_lib.dir/build.make:104: CMakeFiles/snake_lib.dir/src/Food.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/snake_lib.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

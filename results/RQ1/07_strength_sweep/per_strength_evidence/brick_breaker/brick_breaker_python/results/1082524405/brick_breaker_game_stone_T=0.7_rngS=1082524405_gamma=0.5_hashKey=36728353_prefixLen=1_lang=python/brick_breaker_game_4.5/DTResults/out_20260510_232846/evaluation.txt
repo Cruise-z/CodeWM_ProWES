@@ -1,0 +1,37 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_main_function_signature _________________________
+
+    def test_main_function_signature():
+        """Test that main function has correct signature."""
+        from Main import main
+    
+        # Verify main function exists
+        assert callable(main)
+    
+        # Verify it's properly typed
+        import inspect
+        sig = inspect.signature(main)
+>       assert sig.return_annotation == inspect.Parameter.empty
+E       AssertionError: assert typing.NoReturn == <class 'inspect._empty'>
+E        +  where typing.NoReturn = <Signature () -> NoReturn>.return_annotation
+E        +  and   <class 'inspect._empty'> = <class 'inspect.Parameter'>.empty
+E        +    where <class 'inspect.Parameter'> = <module 'inspect' from '/usr/lib/python3.10/inspect.py'>.Parameter
+
+tests/test_main.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_main_function_signature - AssertionError: ass...
+1 failed, 5 passed in 0.46s

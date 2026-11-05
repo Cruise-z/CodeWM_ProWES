@@ -1,0 +1,71 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260601_185722/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 11%] Building CXX object CMakeFiles/tank_game_lib.dir/src/GameEngine.cpp.o
+[ 22%] Building CXX object CMakeFiles/tank_game_lib.dir/src/Projectile.cpp.o
+[ 33%] Building CXX object CMakeFiles/tank_game_lib.dir/src/Tank.cpp.o
+[ 44%] Building CXX object CMakeFiles/tank_game_lib.dir/src/Score.cpp.o
+[ 55%] Linking CXX static library libtank_game_lib.a
+[ 55%] Built target tank_game_lib
+[ 66%] Building CXX object CMakeFiles/tank_game_runtime.dir/src/Main.cpp.o
+[ 77%] Building CXX object CMakeFiles/tank_game_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260601_185722/tests/test_main.cpp: In function ‘void test_runtime_wiring()’:
+/workspace/proj_20260601_185722/tests/test_main.cpp:17:16: error: no matching function for call to ‘Projectile::Projectile()’
+   17 |     Projectile projectile;
+      |                ^~~~~~~~~~
+In file included from /workspace/proj_20260601_185722/tests/test_main.cpp:3:
+/workspace/proj_20260601_185722/include/Projectile.h:44:5: note: candidate: ‘Projectile::Projectile(int, int)’
+   44 |     Projectile(int x_initial, int y_initial);
+      |     ^~~~~~~~~~
+/workspace/proj_20260601_185722/include/Projectile.h:44:5: note:   candidate expects 2 arguments, 0 provided
+/workspace/proj_20260601_185722/include/Projectile.h:15:7: note: candidate: ‘constexpr Projectile::Projectile(const Projectile&)’
+   15 | class Projectile {
+      |       ^~~~~~~~~~
+/workspace/proj_20260601_185722/include/Projectile.h:15:7: note:   candidate expects 1 argument, 0 provided
+/workspace/proj_20260601_185722/tests/test_main.cpp: In function ‘int main()’:
+/workspace/proj_20260601_185722/tests/test_main.cpp:70:14: error: ‘cout’ is not a member of ‘std’
+   70 |         std::cout << "All tests passed!" << std::endl;
+      |              ^~~~
+/workspace/proj_20260601_185722/tests/test_main.cpp:6:1: note: ‘std::cout’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+    5 | #include <cassert>
+  +++ |+#include <iostream>
+    6 | #include <memory>
+/workspace/proj_20260601_185722/tests/test_main.cpp:70:50: error: ‘endl’ is not a member of ‘std’
+   70 |         std::cout << "All tests passed!" << std::endl;
+      |                                                  ^~~~
+/workspace/proj_20260601_185722/tests/test_main.cpp:6:1: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+    5 | #include <cassert>
+  +++ |+#include <ostream>
+    6 | #include <memory>
+/workspace/proj_20260601_185722/tests/test_main.cpp:73:14: error: ‘cerr’ is not a member of ‘std’
+   73 |         std::cerr << "Test failed with exception: " << e.what() << std::endl;
+      |              ^~~~
+/workspace/proj_20260601_185722/tests/test_main.cpp:73:14: note: ‘std::cerr’ is defined in header ‘<iostream>’; did you forget to ‘#include <iostream>’?
+/workspace/proj_20260601_185722/tests/test_main.cpp:73:73: error: ‘endl’ is not a member of ‘std’
+   73 |         std::cerr << "Test failed with exception: " << e.what() << std::endl;
+      |                                                                         ^~~~
+/workspace/proj_20260601_185722/tests/test_main.cpp:73:73: note: ‘std::endl’ is defined in header ‘<ostream>’; did you forget to ‘#include <ostream>’?
+gmake[2]: *** [CMakeFiles/tank_game_test.dir/build.make:76: CMakeFiles/tank_game_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/tank_game_test.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 88%] Linking CXX executable tank_game_runtime
+[ 88%] Built target tank_game_runtime
+gmake: *** [Makefile:101: all] Error 2

@@ -1,0 +1,67 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+[INFO] Install timeout limit: 300s (kill-after 5s)
+Requirement already satisfied: pygame==2.5.2 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (2.5.2)
+Requirement already satisfied: pytest==7.4.3 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (7.4.3)
+Requirement already satisfied: iniconfig in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.3.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (26.2)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.6.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (1.3.1)
+Requirement already satisfied: tomli>=1.0.0 in /usr/local/lib/python3.10/dist-packages (from pytest==7.4.3->-r requirements.txt (line 2)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1.0.0rc8->pytest==7.4.3->-r requirements.txt (line 2)) (4.15.0)
+>>> Running pytest
+[INFO] Test timeout limit: 30s (kill-after 5s)
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_collision_detection ___________________________
+
+    def test_collision_detection() -> None:
+        """
+        Test basic collision detection functionality.
+    
+        This test verifies the core collision rules:
+        - Snake-food collision
+        - Boundary collision
+        - Self-collision
+        """
+        # Create collision detector
+        grid_size = (800, 600)
+        collision = Collision(grid_size, segment_size=20)
+    
+        # Test snake-food collision
+        snake_head = (100, 100)
+        food_position = (100, 100)
+        result = collision.check_collision(snake_head, food_position)
+        assert result is True
+    
+        # Test non-collision
+        food_position = (120, 100)
+        result = collision.check_collision(snake_head, food_position)
+        assert result is False
+    
+        # Test boundary collision - inside bounds
+        snake_head = (100, 100)
+        result = collision.check_boundary_collision(snake_head)
+        assert result is False
+    
+        # Test boundary collision - outside bounds
+        snake_head = (-20, 100)
+        result = collision.check_boundary_collision(snake_head)
+        assert result is True
+    
+        snake_head = (820, 100)
+        result = collision.check_boundary_collision(snake_head)
+        assert result is True
+    
+        # Test self-collision
+        segments = [(100, 100), (120, 100), (140, 100)]
+        snake_head = (100, 100)
+        result = collision.check_self_collision(snake_head, segments)
+>       assert result is True
+E       assert False is True
+
+tests/test_main.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection - assert False is True
+1 failed, 4 passed in 0.10s

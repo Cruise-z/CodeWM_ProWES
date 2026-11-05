@@ -1,0 +1,103 @@
+[INFO] Detected protocol: cpp
+>>> Protocol detected: C++
+>>> Configuring CMake project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/proj_20260615_025131/build
+>>> Building C++ project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ 10%] Building CXX object CMakeFiles/snake_lib.dir/src/Food.cpp.o
+[ 20%] Building CXX object CMakeFiles/snake_lib.dir/src/Snake.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Rules.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Game.cpp.o
+[ 50%] Building CXX object CMakeFiles/snake_lib.dir/src/Map.cpp.o
+[ 60%] Linking CXX static library libsnake_lib.a
+[ 60%] Built target snake_lib
+[ 70%] Building CXX object CMakeFiles/snake_runtime.dir/src/Main.cpp.o
+[ 80%] Building CXX object CMakeFiles/snake_test.dir/tests/test_main.cpp.o
+/workspace/proj_20260615_025131/src/Main.cpp: In function ‘int main()’:
+/workspace/proj_20260615_025131/src/Main.cpp:22:5: error: ‘Game’ was not declared in this scope; did you mean ‘snake_game::Game’?
+   22 |     Game game;
+      |     ^~~~
+      |     snake_game::Game
+In file included from /workspace/proj_20260615_025131/src/Main.cpp:17:
+/workspace/proj_20260615_025131/include/Game.h:29:7: note: ‘snake_game::Game’ declared here
+   29 | class Game {
+      |       ^~~~
+/workspace/proj_20260615_025131/src/Main.cpp:23:5: error: ‘game’ was not declared in this scope
+   23 |     game.run();
+      |     ^~~~
+/workspace/proj_20260615_025131/tests/test_main.cpp: In function ‘void test_game_initialization()’:
+/workspace/proj_20260615_025131/tests/test_main.cpp:27:3: error: ‘Game’ was not declared in this scope; did you mean ‘snake_game::Game’?
+   27 |   Game game;
+      |   ^~~~
+      |   snake_game::Game
+In file included from /workspace/proj_20260615_025131/tests/test_main.cpp:17:
+/workspace/proj_20260615_025131/include/Game.h:29:7: note: ‘snake_game::Game’ declared here
+   29 | class Game {
+      |       ^~~~
+/workspace/proj_20260615_025131/tests/test_main.cpp: In function ‘void test_snake_growth_on_food_consumption()’:
+/workspace/proj_20260615_025131/tests/test_main.cpp:35:3: error: ‘Snake’ was not declared in this scope; did you mean ‘snake_game::Snake’?
+   35 |   Snake snake({5, 5});
+      |   ^~~~~
+      |   snake_game::Snake
+In file included from /workspace/proj_20260615_025131/include/Game.h:20,
+                 from /workspace/proj_20260615_025131/tests/test_main.cpp:17:
+/workspace/proj_20260615_025131/include/Snake.h:26:7: note: ‘snake_game::Snake’ declared here
+   26 | class Snake {
+      |       ^~~~~
+/workspace/proj_20260615_025131/tests/test_main.cpp:35:21: error: expected primary-expression before ‘)’ token
+   35 |   Snake snake({5, 5});
+      |                     ^
+/workspace/proj_20260615_025131/tests/test_main.cpp:38:3: error: ‘Food’ was not declared in this scope; did you mean ‘snake_game::Food’?
+   38 |   Food food({5, 6});
+      |   ^~~~
+      |   snake_game::Food
+In file included from /workspace/proj_20260615_025131/include/Game.h:21,
+                 from /workspace/proj_20260615_025131/tests/test_main.cpp:17:
+/workspace/proj_20260615_025131/include/Food.h:25:7: note: ‘snake_game::Food’ declared here
+   25 | class Food {
+      |       ^~~~
+/workspace/proj_20260615_025131/tests/test_main.cpp:38:19: error: expected primary-expression before ‘)’ token
+   38 |   Food food({5, 6});
+      |                   ^
+/workspace/proj_20260615_025131/tests/test_main.cpp:41:3: error: ‘Map’ was not declared in this scope; did you mean ‘snake_game::Map’?
+   41 |   Map map(10, 10);
+      |   ^~~
+      |   snake_game::Map
+In file included from /workspace/proj_20260615_025131/include/Game.h:22,
+                 from /workspace/proj_20260615_025131/tests/test_main.cpp:17:
+/workspace/proj_20260615_025131/include/Map.h:25:7: note: ‘snake_game::Map’ declared here
+   25 | class Map {
+      |       ^~~
+/workspace/proj_20260615_025131/tests/test_main.cpp:44:3: error: ‘Rules’ was not declared in this scope; did you mean ‘snake_game::Rules’?
+   44 |   Rules rules;
+      |   ^~~~~
+      |   snake_game::Rules
+In file included from /workspace/proj_20260615_025131/include/Game.h:23,
+                 from /workspace/proj_20260615_025131/tests/test_main.cpp:17:
+/workspace/proj_20260615_025131/include/Rules.h:28:7: note: ‘snake_game::Rules’ declared here
+   28 | class Rules {
+      |       ^~~~~
+/workspace/proj_20260615_025131/tests/test_main.cpp:50:3: error: ‘snake’ was not declared in this scope
+   50 |   snake.grow();
+      |   ^~~~~
+gmake[2]: *** [CMakeFiles/snake_runtime.dir/build.make:76: CMakeFiles/snake_runtime.dir/src/Main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:113: CMakeFiles/snake_runtime.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/snake_test.dir/build.make:76: CMakeFiles/snake_test.dir/tests/test_main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:139: CMakeFiles/snake_test.dir/all] Error 2
+gmake: *** [Makefile:101: all] Error 2

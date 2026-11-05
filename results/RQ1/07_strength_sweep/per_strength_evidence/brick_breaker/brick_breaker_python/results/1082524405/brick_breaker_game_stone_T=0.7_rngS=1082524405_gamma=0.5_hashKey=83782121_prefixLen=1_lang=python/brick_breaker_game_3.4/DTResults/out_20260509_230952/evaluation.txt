@@ -1,0 +1,113 @@
+[INFO] Detected protocol: python
+>>> Protocol detected: PYTHON
+>>> Installing Python dependencies
+Requirement already satisfied: pytest<9,>=7 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 1)) (8.4.2)
+Requirement already satisfied: pygame<3,>=2.5 in /usr/local/lib/python3.10/dist-packages (from -r requirements.txt (line 2)) (2.6.1)
+Requirement already satisfied: exceptiongroup>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: iniconfig>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.3.0)
+Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (26.2)
+Requirement already satisfied: pluggy<2,>=1.5 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.20.0)
+Requirement already satisfied: tomli>=1 in /usr/local/lib/python3.10/dist-packages (from pytest<9,>=7->-r requirements.txt (line 1)) (2.4.1)
+Requirement already satisfied: typing-extensions>=4.6.0 in /usr/local/lib/python3.10/dist-packages (from exceptiongroup>=1->pytest<9,>=7->-r requirements.txt (line 1)) (4.15.0)
+>>> Running pytest
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_collision_detection_basic ________________________
+
+    def test_collision_detection_basic():
+        """Test basic collision detection functionality."""
+        # Create mock objects for testing
+        ball = Mock()
+        ball.x = 100
+        ball.y = 100
+        ball.radius = 10
+    
+        brick = Mock()
+        brick.x = 100
+        brick.y = 100
+        brick.width = 50
+        brick.height = 20
+    
+        # Test collision
+>       result = check_collision(ball, brick)
+
+tests/test_main.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ball = <Mock id='140095342265152'>, brick = <Mock id='140095342265104'>
+
+    def check_collision(ball: Ball, brick: Brick) -> bool:
+        """
+        Check if the ball collides with a brick.
+    
+        This function determines if the ball intersects with the brick's bounding box.
+    
+        Args:
+            ball (Ball): The ball object to check collision for.
+            brick (Brick): The brick object to check collision with.
+    
+        Returns:
+            bool: True if the ball and brick are colliding, False otherwise.
+        """
+        # Get ball and brick boundaries
+        ball_left = ball.x - ball.radius
+        ball_right = ball.x + ball.radius
+        ball_top = ball.y - ball.radius
+        ball_bottom = ball.y + ball.radius
+    
+>       brick_left, brick_top, brick_right, brick_bottom = brick.get_bounds()
+E       TypeError: cannot unpack non-iterable Mock object
+
+brick_breaker/collision.py:33: TypeError
+____________________ test_collision_detection_no_collision _____________________
+
+    def test_collision_detection_no_collision():
+        """Test collision detection when objects don't collide."""
+        # Create mock objects for testing
+        ball = Mock()
+        ball.x = 100
+        ball.y = 100
+        ball.radius = 10
+    
+        brick = Mock()
+        brick.x = 200
+        brick.y = 200
+        brick.width = 50
+        brick.height = 20
+    
+        # Test no collision
+>       result = check_collision(ball, brick)
+
+tests/test_main.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ball = <Mock id='140095342266160'>, brick = <Mock id='140095342266736'>
+
+    def check_collision(ball: Ball, brick: Brick) -> bool:
+        """
+        Check if the ball collides with a brick.
+    
+        This function determines if the ball intersects with the brick's bounding box.
+    
+        Args:
+            ball (Ball): The ball object to check collision for.
+            brick (Brick): The brick object to check collision with.
+    
+        Returns:
+            bool: True if the ball and brick are colliding, False otherwise.
+        """
+        # Get ball and brick boundaries
+        ball_left = ball.x - ball.radius
+        ball_right = ball.x + ball.radius
+        ball_top = ball.y - ball.radius
+        ball_bottom = ball.y + ball.radius
+    
+>       brick_left, brick_top, brick_right, brick_bottom = brick.get_bounds()
+E       TypeError: cannot unpack non-iterable Mock object
+
+brick_breaker/collision.py:33: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_main.py::test_collision_detection_basic - TypeError: cannot...
+FAILED tests/test_main.py::test_collision_detection_no_collision - TypeError:...
+2 failed, 3 passed in 0.59s
