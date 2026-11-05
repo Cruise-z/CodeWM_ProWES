@@ -35,7 +35,7 @@ python tools/artifact_manifest.py --verify
 
 The reproduction steps do not call an LLM or retrain a model. They rebuild
 paper outputs from released observations and statistical summaries. Full RQ2
-experiment-rerun commands are documented in `RQ2/source/README.md`.
+experiment reproduction commands are documented in `RQ2/source/README.md`.
 
 ## Layout
 
@@ -66,8 +66,9 @@ missing observation was synthesized.
   snapshots, 42 verified replays, 9,513 point-level applicability rows, 9,513
   selected per-point Docker evaluation logs and their generated repository
   snapshots in a shared per-point directory, 302 log-derived batch summaries, four
-  aggregate detectability logs, and 19 recovered complete AUROC score groups
-  with their original detector payloads and repository snapshots. The
+  aggregate detectability logs, a shared 2,000-row AUROC score ledger across
+  all 20 project-method groups, 11,869 extracted strength-snapshot files,
+  and 100 Snake Game/WLLM score observations. The
   applicability outputs include eight tables and 19 figures: six tables and
   18 figures from Docker-log points, plus two all-attempt tables and one figure
   for Caro/Python. All 9,513 applicability rows have a directly classified
@@ -77,11 +78,10 @@ missing observation was synthesized.
   313 `Pass`, and 75 unchanged or skipped states without an evaluated outcome. The 58
   generation-incomplete states have normalized status evidence in the same
   point directory but no Docker evaluation log or complete repository snapshot.
-  The historical detectability table is independently verifiable from recovered
-  per-sample scores for 19 of its 20 project-method groups. The original
-  Snake Game/WLLM score CSV and 30 point snapshots are missing, and its
-  remaining 70 detector payloads disagree with the historical aggregate log;
-  RDSC high-resolution scores are also absent from this archive. The recovered
+  The 19 archived score groups remain independently verifiable. The
+  Snake Game/WLLM row uses 100 finite detector scores;
+  99 sources generated completely and one hit the token limit. RDSC
+  high-resolution scores are absent from this archive. The available
   small-project snapshots follow the historical two-file generation protocol,
   which differs from the manuscript's three-file Java testing interface. The
   Docker execution logs are not detector scores. The manuscript's complete-trajectory Table V still requires
@@ -108,7 +108,7 @@ Eight `models_best.pt` files are tracked with Git LFS. Together they are about
 RQ1 point evaluation logs also use Git LFS; the other 9,505 point logs are
 ordinary Git files. Reviewers who only need the reported tables can skip LFS
 checkout and use the already released statistics. Checkpoint verification,
-detector reruns, and complete point-log inspection require the LFS objects.
+detector execution, and complete point-log inspection require the LFS objects.
 
 ## Facts checked by the verifiers
 
@@ -128,12 +128,11 @@ RQ1:
 - The Caro/Python state ledger covers 20 baselines and 1,200 positive-strength
   attempts; normalized status JSON and a hash manifest support the 58
   generation-incomplete records.
-- Four detectability repositories, five methods, 20 positive/20 negative
-  samples at each of four strengths, and 120 audited numeric table cells with
-  zero mismatches against the historical aggregate logs. Separately, 1,900
-  original per-sample scores and detector payloads verify 95 AUROC cells and
-  19 pooled FNR5 cells across 19 complete groups; Snake Game/WLLM remains
-  aggregate-only.
+- Four detectability repositories and five methods. The unified ledger has
+  2,000 per-sample scores with source and detector hashes; the supplied ZIP's
+  11,869 files are also available as extracted strength snapshots. The
+  Snake Game/WLLM pooled AUROC is 0.826875 and FNR5 is 0.425. One scored
+  positive source reached the output token limit.
 
 RQ2:
 

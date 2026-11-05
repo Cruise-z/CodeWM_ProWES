@@ -1,80 +1,56 @@
-# Detectability
+# RQ1 detectability evidence
 
-Reproducibility artifact for the per-strength watermark detectability table.
-The newly recovered original AUROC evidence is under
-[`original_auroc/`](original_auroc/README.md). It contains 19 complete
-project-method score groups with original per-sample CSVs, source ZIP snapshots,
-and a portable file-score ledger. Snake Game/WLLM remains partial and cannot
-be reconstructed from its saved raw points; see that directory's coverage
-report. The high-resolution RDSC raw sweep is not in this archive.
+This directory holds the four-project, five-method AUROC evidence in one result
+tree. The current score ledger is [`derived/per_sample_scores.csv`](derived/per_sample_scores.csv):
+20 project-method groups, 20 seeds, five strengths, and 2,000 finite scores.
+[`derived/metrics_with_uncertainty.csv`](derived/metrics_with_uncertainty.csv)
+contains the 100 project-method-scope metric rows. The table and plots are
+computed from these source records. High-resolution RDSC scores are unavailable.
 
-## Structure
+## Layout
 
-```text
-08_detectability/
-├── raw_logs/                 # Original supplied execution logs (unchanged)
-├── original_auroc/           # Recovered original AUROC source and score evidence
-├── scripts/
-│   ├── build_detectability_table.py
-│   └── import_original_auroc.py
-├── derived/
-│   ├── all_metrics_long.csv
-│   ├── detectability_values.csv
-│   └── audit_summary.json
-├── tables/
-│   └── table_per_strength_auroc.tex
-├── audit/
-│   ├── AUDIT_REPORT.md
-│   ├── reference_table_values.csv
-│   ├── table_verification.json
-│   ├── reproduction_stdout.txt
-│   └── reproduction_stderr.txt
-├── MANIFEST.json
-└── SHA256SUMS.txt
-```
+| Path | Content |
+| --- | --- |
+| [`auroc/strength_snapshots/`](auroc/strength_snapshots/) | The 11,869 extracted files in the supplied AUROC ZIP, preserving each archive member path. These include generated Java source, Maven files, and detector sidecars. |
+| [`auroc/strength_snapshots_manifest.csv`](auroc/strength_snapshots_manifest.csv) | ZIP member, extracted path, byte count, and SHA-256 for every extracted file. |
+| [`auroc/runs/`](auroc/runs/) | 102 saved run records with generated source, detector sidecars, and logs for the 100 scored Snake Game/WLLM states. |
+| [`auroc/`](auroc/) | The frozen plan, design, collected score/status CSVs, and model-service records for those runs. |
+| [`original_auroc/`](original_auroc/README.md) | Byte-faithful `AUROC.zip`, its 19 complete score CSV/JSON pairs, and archive coverage ledger. The ZIP is retained alongside its extracted files. |
+| [`raw_logs/`](raw_logs/) | Four aggregate execution logs. The current table uses their values for the 19 groups with complete archived score CSVs. |
+| [`derived/`](derived/) | The unified score and metric ledgers, 20-row table values, per-sample analysis, score distributions, uncertainty intervals, and sensitivity calculation. |
+| [`scripts/`](scripts/) | Import, source verification, score analysis, unified-ledger generation, and table generation scripts. |
+| [`tables/table_per_strength_auroc.tex`](tables/table_per_strength_auroc.tex) | Released per-strength AUROC and FNR₅ table. |
 
-## Reproduce
+The ZIP contains complete per-sample CSVs for 19 groups, or 1,900 scored
+samples. Its Snake Game/WLLM portion has 70 strength snapshots and no complete
+score CSV. The 100 Snake Game/WLLM scores used by the current table have their
+own run records under `auroc/runs/`. The unified score ledger identifies each
+row's source and points to its source file, detector result, and SHA-256.
 
-The historical aggregate table builder requires Python 3 only. The original
-score-distribution and bootstrap analysis additionally requires NumPy and
-Matplotlib.
+For the 100 Snake Game/WLLM states, 99 source generations completed. At
+`seed=115, strength=3`, the Java output reached the 4,096-token limit but has
+a finite detector score. The detector's score-only rule includes it in the
+main AUROC/FNR₅ calculation; `derived/exclude_truncated_sensitivity.csv`
+reports the estimate without that score. The available small-project detector
+inputs have one scored Java file per sample. They do not establish compliance
+with the manuscript's three-file Java testing protocol or functional Pass.
 
-```bash
-cd results/RQ1/08_detectability
-python scripts/build_detectability_table.py
-```
+## Recompute and verify
 
-The script parses the original logs, validates repository/method coverage and
-sample counts, checks pooled/per-strength AUROC consistency, computes FNR5, and
-regenerates the CSV and LaTeX table.
-
-To independently revalidate the recovered score files and raw detector
-payloads against the preserved ZIP, run from the artifact root:
+From this directory, with Python, NumPy, and Matplotlib available:
 
 ```bash
-python3 results/RQ1/08_detectability/scripts/import_original_auroc.py \
-  --source results/RQ1/08_detectability/original_auroc/source/AUROC.zip --verify
-```
-
-The original archive's 19 complete groups reproduce the existing table. The
-Snake Game/WLLM table row is still supported only by the earlier aggregate
-log; its remaining raw snapshots do not match that row. Do not treat the
-archive as evidence of the manuscript's three-file Java testing interface.
-
-The [original-score analysis](original_auroc/analysis/README.md) supplies
-per-sample score distributions, paired-seed uncertainty intervals, and exact
-historical FNR5 threshold values. It also provides an explicit per-file versus
-repository-mean/max table: each complete historical sample has one scored Java
-file, so those three aggregations coincide on this input. `paper_reproduction/reproduce_rq1.sh`
-regenerates and checks its CSV and JSON outputs against the released files.
-
-## Integrity
-
-Run:
-
-```bash
+export SOURCE_DATE_EPOCH=1789538134
+python3 scripts/import_original_auroc.py --source original_auroc/source/AUROC.zip --verify
+python3 scripts/recompute_historical_auroc.py --run-root . --artifact-root ../../.. --out derived
+python3 scripts/build_unified_auroc.py
+python3 scripts/build_detectability_table.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-The root `SHA256SUMS.txt` and `ARTIFACT_MANIFEST.*` cover this final expanded
-result tree.
+The fixed epoch makes the regenerated PDF bytes deterministic. The unified
+builder verifies all extracted snapshot hashes against the ZIP and checks
+source and detector hashes for the 100 run-record scores. The table builder
+uses the 19 archived groups and the Snake Game/WLLM per-sample scores. The
+top-level `paper_reproduction/reproduce_rq1.sh` also regenerates the analysis
+and compares all released values and figures.

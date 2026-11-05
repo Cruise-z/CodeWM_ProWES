@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Recompute historical AUROC evidence from the original per-sample CSVs.
 
-This analysis deliberately leaves Snake/WLLM blank: its complete CSV is not
-present in AUROC.zip, and its partial source snapshots disagree with the
-historical aggregate log. Historical FNR5 and the new negative-only threshold
+This analysis leaves Snake/WLLM blank because its complete CSV is not
+present in AUROC.zip. Historical FNR5 and the alternative negative-only threshold
 are separate columns; the latter is used for paired-seed bootstrap intervals.
 """
 
@@ -392,7 +391,7 @@ def analyze(path: Path, out: Path, replicates: int, seed: int) -> dict:
         "groups_expected": len(PROJECTS) * len(METHODS),
         "groups_complete": len(matrix_by_group),
         "missing_groups": [{"project": "tiny_snake_game", "method": "wllm",
-                            "reason": "CSV and summary JSON unavailable; 70 partial sidecars disagree with aggregate log"}],
+                            "reason": "CSV and summary JSON unavailable; 70 source sidecars are present"}],
         "sample_scores": len(score_rows),
         "scored_java_files_per_complete_sample": 1,
         "artifact_auroc_cells_reconciled": auc_cells,

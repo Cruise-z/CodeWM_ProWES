@@ -1,4 +1,4 @@
-# Historical AUROC score analysis
+# Archived AUROC score analysis
 
 Run from the artifact root:
 
@@ -6,12 +6,15 @@ Run from the artifact root:
 python3 results/RQ1/08_detectability/original_auroc/scripts/analyze_historical_auroc.py
 ```
 
-The script reads the original `source/AUROC.zip` and checks all 19 complete
+The script reads `source/AUROC.zip` and checks all 19 complete
 project-method CSVs against their saved summary JSONs. It also checks 95 AUROC
-cells and 19 pooled FNR5 cells against the existing rounded artifact table.
+cells and 19 pooled FNR5 cells against the rounded artifact table.
 The full 20-seed by five-strength grid is required for a group to enter the
-analysis. Snake Game/WLLM has no original per-sample CSV and is left blank;
-its partial sidecars disagree with the historical aggregate log.
+analysis. Snake Game/WLLM has no per-sample CSV in this archive and is left blank.
+The shared [`../../derived/metrics_with_uncertainty.csv`](../../derived/metrics_with_uncertainty.csv)
+contains all 20 project-method groups, including the 100 scored Snake Game/WLLM
+states. The shared score ledger is
+[`../../derived/per_sample_scores.csv`](../../derived/per_sample_scores.csv).
 
 Files in this directory:
 
@@ -26,9 +29,10 @@ Files in this directory:
   exactly one scored Java source file in the original archive, so all three
   aggregations coincide. This does not test signal dilution in multi-file code.
 - `macro_metrics_with_uncertainty.csv`: four-project equal-weight macro
-  results for methods with all four original score groups. WLLM remains blank.
+  results for methods with all four score groups in this archive. WLLM is blank
+  because its Snake score CSV is absent from this archive.
 - `figures/score_ecdf_*.pdf` and `.png`: per-method score distributions by
-  project and strength. The WLLM/Snake panel is explicitly blank.
+  project and strength. The WLLM/Snake panel has no archive score CSV.
 - `analysis_report.json`: input hash, coverage, threshold rules, and bootstrap
   settings.
 

@@ -22,8 +22,7 @@ results/RQ1/
 ```
 
 The failed attempts among the 88 rows are retained because baseline
-qualification is part of the final experimental protocol. Pre-final campaign
-epochs, interrupted migrations, and recovery utilities are not included.
+qualification is part of the experimental protocol.
 
 ## Strength sweep
 
@@ -47,17 +46,17 @@ figures.
 
 ## Detectability
 
-`08_detectability/` contains the four released aggregate logs and the final
-per-strength AUROC, pooled AUROC, and FNR@5% FPR derivation. The recovered
-original AUROC archive adds 1,900 per-sample scores across 19 complete
-project-method groups, their original detector payloads and repository
-snapshots, score-distribution plots, and paired-seed uncertainty intervals.
-All 1,900 recovered scores agree with the corresponding payloads. Snake
-Game/WLLM lacks its original score CSV and 30 snapshots; its remaining 70
-payloads disagree with the old aggregate log, so its historical metrics and
-the four-project WLLM macro-average cannot be fully verified from raw scores.
-The archive does not contain RDSC per-strength scores or three-file Java
-protocol tests.
+`08_detectability/` contains four aggregate logs and the final
+per-strength AUROC, pooled AUROC, and FNR@5% FPR derivation. Its shared
+`derived/per_sample_scores.csv` contains 2,000 finite scores across all 20
+project-method groups, with source and detector hashes. The supplied ZIP's
+11,869 files are extracted under `auroc/strength_snapshots/`; the 100
+Snake Game/WLLM score records are under `auroc/runs/`.
+For Snake Game/WLLM,
+99 sources generated fully, while one scored source reached the token limit.
+Its pooled AUROC is 0.826875 and FNR5 is 0.425. The four-project WLLM
+macro AUROC is 0.761875. The archive does not contain RDSC
+per-strength scores or three-file Java protocol tests.
 
 ## Reproduce and verify
 
@@ -68,16 +67,15 @@ python3 tools/verify_rq1_evidence.py
 ./paper_reproduction/reproduce_rq1.sh
 ```
 
-The expanded result trees are authoritative. Redundant source archives and
-superseded calculation packages are intentionally omitted.
+The result trees contain the released evidence and calculations.
 
 ## Scope boundary
 
 The baseline qualification chain is complete. The strength-sweep evidence
 contains generated repository snapshots for all 9,513 Docker-evaluated
 positive-strength points. It does not supply a complete repository-and-Docker
-pair for every other strength state. Nineteen of 20 historical detectability
-groups now have original per-sample scores and matching detector payloads; the
-Snake Game/WLLM group and RDSC raw trajectories remain incomplete. The Docker logs
-cannot be used as detector scores. These boundaries are not filled with
-inferred data.
+pair for every other strength state. Detectability has a unified 2,000-row
+score ledger and matching source evidence, including the extracted strength
+snapshots and 100 Snake Game/WLLM point records. RDSC raw trajectories remain absent.
+The Docker logs cannot be used as detector scores. These boundaries are not
+filled with inferred data.

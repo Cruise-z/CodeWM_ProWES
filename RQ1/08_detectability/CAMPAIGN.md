@@ -1,24 +1,22 @@
 # Small-project detector-score campaign
 
-This is an optional rerun procedure; its execution is currently paused. The
-recovered original AUROC archive under
-`../../results/RQ1/08_detectability/original_auroc/` supplies per-sample
-scores for 19 of 20 project-method groups. Its original CSVs confirm seeds
-`100..119` for those 19 groups; Snake Game/WLLM remains unverified.
+This is an optional experiment procedure. The
+AUROC data under `../../results/RQ1/08_detectability/` supplies per-sample
+scores for all 20 project-method groups. The shared ledger is
+`../../results/RQ1/08_detectability/derived/per_sample_scores.csv` and the
+strength snapshots are under
+`../../results/RQ1/08_detectability/auroc/strength_snapshots/`.
 
 `campaign_design.json` fixes the four original Java inputs, five continuous
 detector methods, their parameters and score fields, the seeds, both strength
-grids, and the Qwen2.5 model identity. A full new AUROC grid would have 2,000
+grids, and the Qwen2.5 model identity. The full AUROC grid has 2,000
 states (4 projects × 5 methods × 20 seeds × 5 strengths). The Flappy Bird
 RDSC grid would have 755 states (5 methods × 151 strengths).
 
 The scheduler lives at `../../tools/run_rq1_detection_campaign.py`. By
-default it stages full campaign outputs in
-`../rq1_detection_campaign_20261104`, **outside this artifact repository**.
-This keeps the artifact checksum ledgers stable while a multi-day experiment
-is in progress. Pass `--output-root PATH` consistently to use another staging
-directory. Generated evidence enters the artifact only after completion and
-verification.
+default it writes full campaign outputs to
+`../rq1_detection_campaign_20261104`. Pass `--output-root PATH`
+consistently to use another output directory.
 
 ## Plan and run
 
@@ -104,14 +102,14 @@ After both AUROC workers finish, run the same two worker commands with
 `--protocol rdsc`. Do not run AUROC and RDSC workers simultaneously against
 the same server. A worker can be restarted: completed states are skipped and
 failed states remain visible. The default is one attempt per state; to retry
-failed or incomplete states, rerun the corresponding shard with
+failed or incomplete states, execute the corresponding shard again with
 `--max-attempts 2`. Every attempt is retained. A `running` record whose
 recorded PID and process start time prove that its runner has exited is shown
 as `interrupted` and can be retried. An unidentifiable `running` record stays
 pending for manual inspection.
 
-`--max-new N` limits one invocation to N new attempts for a controlled start.
-The worker stops before a new sample if available disk space is below 5 GiB
+`--max-new N` limits one invocation to N additional attempts.
+The worker stops before a sample if available disk space is below 5 GiB
 (change with `--min-free-gib`). A worker returns success only when every state
 in its shard has a validated complete record. The global `status` command
 reports the two protocols separately and `--require-complete` fails until all
@@ -120,12 +118,9 @@ reports the two protocols separately and `--require-complete` fails until all
 The plan, input, runner, and isolated detector-server code hashes are checked
 when either worker starts. The small-project campaign uses the available frozen
 DT detector implementation in `historical_runtime/`, including its
-generation-cached SWEET entropy. The aggregate logs alone cannot prove that
-this was the exact January 2026 server revision. The medium-project runtime is
-a separate version.
-Changing the design or sample runner during the campaign therefore requires
-a new plan and explicit versioning; mixed code versions are not silently
-combined. Each worker writes append-only events and per-attempt output under
+generation-cached SWEET entropy. The aggregate logs do not identify the
+exact server binary used to create them. Each worker writes append-only events
+and per-attempt output under
 its protocol's `worker_logs/`; the sample runner writes the authoritative
 `runs/*/run_record.json` plus generated source and detector files.
 
@@ -160,7 +155,5 @@ python3 results/RQ1/08_detectability/scripts/analyze_rdsc.py \
 ```
 
 The analysis scripts leave metrics blank when planned states are missing or
-invalid. Only after status, per-file coverage, and model identity checks pass
-should the campaign data be copied to `results/RQ1/08_detectability/`. Re-run
-`collect` at that destination to refresh paths, then regenerate the artifact
-checksum and manifest ledgers.
+invalid. Check status, per-file coverage, and model identity before
+interpreting their outputs.

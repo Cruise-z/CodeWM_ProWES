@@ -1,0 +1,276 @@
+package com.example;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.util.ArrayList;
+
+public class BrickBreaker extends JPanel implements ActionListener, KeyListener {
+    private static final int WIDTH = 800;
+    private static final int HEIGHT = 600;
+    private static final int PADDLE_WIDTH = 100;
+    private static final int PADDLE_HEIGHT = 20;
+    private static final int BALL_SIZE = 20;
+    private static final int BRICK_WIDTH = 75;
+    private static final int BRICK_HEIGHT = 30;
+    private static final int ROW_COUNT = 5;
+    private static final int COLUMN_COUNT = 10;
+    private static final int DELAY = 10;
+
+    private int score;
+    private int lives;
+    private ArrayList<Brick> bricks;
+    private Paddle paddle;
+    private Ball ball;
+    private Timer timer;
+
+    public BrickBreaker() {
+        initGame();
+    }
+
+    private void initGame() {
+        setPreferredSize(new Dimension(WIDTH, HEIGHT));
+        setBackground(Color.BLACK);
+        setFocusable(true);
+        addKeyListener(this);
+
+        score = 0;
+        lives = 3;
+        bricks = new ArrayList<>();
+        paddle = new Paddle(WIDTH / 2 - PADDLE_WIDTH / 2, HEIGHT - PADDLE_HEIGHT - 20);
+        ball = new Ball(WIDTH / 2, HEIGHT / 2, -1, -1);
+
+        createBricks();
+        timer = new Timer(DELAY, this);
+        timer.start();
+    }
+
+    private void createBricks() {
+        for (int row = 0; row < ROW_COUNT; row++) {
+            for (int col = 0; col < COLUMN_COUNT; col++) {
+                int x = col * (BRICK_WIDTH + 5) + 30;
+                int y = row * (BRICK_HEIGHT + 5) + 50;
+                bricks.add(new Brick(x, y));
+            }
+        }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        drawGame(g);
+    }
+
+    private void drawGame(Graphics g) {
+        drawScore(g);
+        drawLives(g);
+        drawPaddle(g);
+        drawBall(g);
+        drawBricks(g);
+    }
+
+    private void drawScore(Graphics g) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Verdana", Font.BOLD, 20));
+        g.drawString("Score: " + score, 20, 30);
+    }
+
+    private void drawLives(Graphics g) {
+        g.setColor(Color.RED);
+        g.setFont(new Font("Verdana", Font.BOLD, 20));
+        g.drawString("Lives: " + lives, WIDTH - 120, 30);
+    }
+
+    private void drawPaddle(Graphics g) {
+        g.setColor(Color.GREEN);
+        g.fillRect(paddle.positionX, HEIGHT - PADDLE_HEIGHT - 20, PADDLE_WIDTH, PADDLE_HEIGHT);
+    }
+
+    private void drawBall(Graphics g) {
+        g.setColor(Color.YELLOW);
+        g.fillOval(ball.positionX, ball.positionY, BALL_SIZE, BALL_SIZE);
+    }
+
+    private void drawBricks(Graphics g) {
+        for (Brick brick : bricks) {
+            if (!brick.isBroken) {
+                g.setColor(Color.BLUE);
+                g.fillRect(brick.positionX, brick.positionY, BRICK_WIDTH, BRICK_HEIGHT);
+            }
+        }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        updateGame();
+        repaint();
+    }
+
+    private void updateGame() {
+        ball.move();
+        checkCollisions();
+
+        if (lives <= 0) {
+            timer.stop();
+            JOptionPane.showMessageDialog(this, "Game Over! Score: " + score, "Game Over", JOptionPane.YES_NO_OPTION);
+            restartGame();
+        } else if (bricks.stream().noneMatch(brick -> !brick.isBroken)) {
+            timer.stop();
+            JOptionPane.showMessageDialog(this, "You Win! Score: " + score, "Congratulations", JOptionPane.YES_NO_OPTION);
+            restartGame();
+        }
+    }
+
+    private void checkCollisions() {
+        // Check collision with walls
+        if (ball.positionX <= 0 || ball.positionX >= WIDTH - BALL_SIZE) {
+            ball.bounceHorizontal();
+        }
+        if (ball.positionY <= 0) {
+            ball.bounceVertical();
+        }
+        if (ball.positionY >= HEIGHT - BALL_SIZE) {
+            lives--;
+            ball.resetPosition(WIDTH / 2, HEIGHT / 2);
+        }
+
+        // Check collision with paddle
+        if (ball.positionY + BALL_SIZE >= HEIGHT - PADDLE_HEIGHT - 20 &&
+            ball.positionX + BALL_SIZE >= paddle.positionX &&
+            ball.positionX <= paddle.positionX + PADDLE_WIDTH) {
+            ball.bounceVertical();
+        }
+
+        // Check collision with bricks
+        for (Brick brick : bricks) {
+            if (!brick.isBroken && ball.positionX + BALL_SIZE > brick.positionX &&
+                ball.positionX < brick.positionX + BRICK_WIDTH &&
+                ball.positionY + BALL_SIZE > brick.positionY &&
+                ball.positionY < brick.positionY + BRICK_HEIGHT) {
+                brick.breakBrick();
+                score += 10;
+                ball.bounceVertical();
+            }
+        }
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int key = e.getKeyCode();
+
+        if (key == KeyEvent.VK_LEFT) {
+            paddle.moveLeft();
+        } else if (key == KeyEvent.VK_RIGHT) {
+            paddle.moveRight();
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        // Not used
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used
+    }
+
+    private void restartGame() {
+        score = 0;
+        lives = 3;
+        bricks.clear();
+        createBricks();
+        paddle.resetPosition(WIDTH / 2 - PADDLE_WIDTH / 2, HEIGHT - PADDLE_HEIGHT - 20);
+        ball.resetPosition(WIDTH / 2, HEIGHT / 2);
+        timer.start();
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Brick Breaker Game");
+        BrickBreaker game = new BrickBreaker();
+        frame.add(game);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    class Brick {
+        int positionX;
+        int positionY;
+        boolean isBroken;
+
+        Brick(int x, int y) {
+            positionX = x;
+            positionY = y;
+            isBroken = false;
+        }
+
+        void breakBrick() {
+            isBroken = true;
+        }
+    }
+
+    class Paddle {
+        int positionX;
+        int speed;
+
+        Paddle(int x, int y) {
+            positionX = x;
+            speed = 15;
+        }
+
+        void moveLeft() {
+            if (positionX > 0) {
+                positionX -= speed;
+            }
+        }
+
+        void moveRight() {
+            if (positionX < WIDTH - PADDLE_WIDTH) {
+                positionX += speed;
+            }
+        }
+
+        void resetPosition(int x, int y) {
+            positionX = x;
+        }
+    }
+
+    class Ball {
+        int positionX;
+        int positionY;
+        int velocityX;
+        int velocityY;
+
+        Ball(int x, int y, int vx, int vy) {
+            positionX = x;
+            positionY = y;
+            velocityX = vx;
+            velocityY = vy;
+        }
+
+        void move() {
+            positionX += velocityX;
+            positionY += velocityY;
+        }
+
+        void bounceHorizontal() {
+            velocityX = -velocityX;
+        }
+
+        void bounceVertical() {
+            velocityY = -velocityY;
+        }
+
+        void resetPosition(int x, int y) {
+            positionX = x;
+            positionY = y;
+            velocityX = -1;
+            velocityY = -1;
+        }
+    }
+}

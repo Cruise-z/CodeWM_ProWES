@@ -1,0 +1,11 @@
+
+sequenceDiagram
+    participant SG as SnakeGame
+    SG->>SG: main(args)
+    SG->>SG: startGame()
+    loop Game Loop
+        SG->>SG: updateGame()
+        SG->>SG: renderGame()
+        SG->>SG: checkCollision()
+    end
+    SG->>SG: selfTest()

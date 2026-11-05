@@ -1,0 +1,219 @@
+{
+  "attempt": 1,
+  "catalog_sha256": "efde4d31d957032689fdfdbeb531568bda69b05fdfc90e175179afe81660fcb6",
+  "codegen_sha256": "c54c6ac3ad8017b5994a4808f3ffeb7e4ed4dafaaa79efe7c326b5a96950ef4b",
+  "deployed_contract": {
+    "components": [
+      "wllm"
+    ],
+    "decode_orders": [
+      {
+        "after": [
+          "host.processors"
+        ],
+        "before": [
+          "sampling.temperature"
+        ]
+      }
+    ],
+    "detection": {
+      "independent_text_detection": false,
+      "mode": "processor_state",
+      "score_direction": "higher",
+      "score_fields": [
+        "z_score"
+      ]
+    },
+    "final_generation_evidence": true,
+    "parameters": {
+      "accepted": [
+        "gamma",
+        "delta",
+        "z_threshold",
+        "ignore_repeated_bigrams"
+      ],
+      "required": []
+    },
+    "resources": [
+      {
+        "out_of_domain_policy": "pass_through",
+        "score_domain": "model_output_logits",
+        "support_effect": "preserve",
+        "vocab_domain": "tokenizer_full"
+      }
+    ],
+    "variant": "default",
+    "variants": [
+      {
+        "components": [
+          "wllm"
+        ],
+        "decode_orders": [
+          {
+            "after": [
+              "host.processors"
+            ],
+            "before": [
+              "sampling.temperature"
+            ]
+          }
+        ],
+        "resources": [
+          {
+            "out_of_domain_policy": "pass_through",
+            "score_domain": "model_output_logits",
+            "support_effect": "preserve",
+            "vocab_domain": "tokenizer_full"
+          }
+        ],
+        "variant": "default"
+      }
+    ]
+  },
+  "eligible_filenames": [
+    "SnakeGame.java"
+  ],
+  "error": "",
+  "expected_filenames": [
+    "pom.xml",
+    "SnakeGame.java"
+  ],
+  "expected_model_config_sha256": "9fb1473a47db69c00c02f365c7b9e9d84fd2163c687c63b5a31167ebb2b189a6",
+  "expected_model_id": "Qwen2.5-Coder-32B-Instruct",
+  "file_scores": [
+    {
+      "detres_sha256": "df89e2188267c93db0c8f918e7793075cbab349080f70ff22699037aa5e14119",
+      "oriented_score": 5.7894736842105265,
+      "raw_score": 5.7894736842105265,
+      "relative_path": "SnakeGame.java",
+      "run_id": "tiny_snake_game__wllm__s116__d1p0__a1__334bc85a80e5",
+      "score_direction": "higher",
+      "score_field": "z_score",
+      "source_sha256": "476d7900bccae8860ca0b0b78370c304609a2eaca799c82e45fafc8ae2c21b25",
+      "status": "scored",
+      "strategy_key": ""
+    }
+  ],
+  "finished_utc": "2026-11-05T01:48:59+00:00",
+  "generation_report": {
+    "aborted_on_truncation": false,
+    "completed_file_count": 2,
+    "expected_file_count": 2,
+    "files": [
+      {
+        "action_index": 1,
+        "content_character_count": 2198,
+        "detection_payload_sha256": "ee887552e869b909314975326fd308b70555b12ce6886b7377ed52b6f1333dc6",
+        "filename": "pom.xml",
+        "finish_reason": "stop",
+        "generated_code_sha256": "d3f7d6c70efb47b9ff77e1d9181008f348bda8c5096190918e0337d2f3b2ccc6",
+        "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "response_content_sha256": "7014b69506957fd7b75b89da327d33c6a4b502015e5ed18eef615d0fd71209b7",
+        "response_id": "chatcmpl-1793842911757",
+        "saved": true,
+        "truncated": false,
+        "usage": {
+          "completion_tokens": 495,
+          "prompt_tokens": 857,
+          "total_tokens": 1352
+        }
+      },
+      {
+        "action_index": 2,
+        "content_character_count": 6729,
+        "detection_payload_sha256": "df89e2188267c93db0c8f918e7793075cbab349080f70ff22699037aa5e14119",
+        "filename": "SnakeGame.java",
+        "finish_reason": "stop",
+        "generated_code_sha256": "ab6b596eeb8107015e2f2d775189260efd9b4f01aff4a449d6250b5a53597c87",
+        "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "response_content_sha256": "0594d91fb20fb193518aed3fe9b7b8acff496c86127a1d1586d1d7c2dae580eb",
+        "response_id": "chatcmpl-1793843339422",
+        "saved": true,
+        "truncated": false,
+        "usage": {
+          "completion_tokens": 1444,
+          "prompt_tokens": 1302,
+          "total_tokens": 2746
+        }
+      }
+    ],
+    "generation_complete": true,
+    "model_base_url": "http://127.0.0.1:8002/v1",
+    "project_path": "/home/zhaorz/project/CodeWM/rq1_snake_wllm_rerun_20261104/auroc/runs/tiny_snake_game__wllm__s116__d1p0__a1__334bc85a80e5/working/tiny_snake_game",
+    "recover_root": "/home/zhaorz/project/CodeWM/CodeWM_ProWES/RQ1/08_detectability/inputs/tiny_snake_game",
+    "request_succeeded": true,
+    "saved_file_count": 2,
+    "truncated_files": []
+  },
+  "input_sha256": "cb17787693e2bd75a8dd470a8f08815a2ae25598b09b68b94cbf92de26c36130",
+  "language": "java",
+  "max_tokens": 4096,
+  "method": "wllm",
+  "method_args": {
+    "gamma": 0.5,
+    "z_threshold": 4.0
+  },
+  "method_params": {
+    "delta": 1.0,
+    "gamma": 0.5,
+    "ignore_repeated_bigrams": false,
+    "z_threshold": 4.0
+  },
+  "method_specs_sha256": "08f30b941a08b1b4a8cfe7d92aaeead9c51f3591ddf88980fc02cc724974750b",
+  "model_base_url": "http://127.0.0.1:8002/v1",
+  "planned_state_id": "5ff071236d4de3f1a68a80272b9766f23e5770385fc8c429b55ed3bedd7e6c5b",
+  "postprocessing": {
+    "detres_sha256_after": {
+      "SnakeGame_wm_detRes.txt": "df89e2188267c93db0c8f918e7793075cbab349080f70ff22699037aa5e14119"
+    },
+    "detres_sha256_before": {
+      "SnakeGame_wm_detRes.txt": "df89e2188267c93db0c8f918e7793075cbab349080f70ff22699037aa5e14119"
+    },
+    "modified_files": [
+      {
+        "relative_path": "SnakeGame.java",
+        "sha256_after": "476d7900bccae8860ca0b0b78370c304609a2eaca799c82e45fafc8ae2c21b25",
+        "sha256_before": "ab6b596eeb8107015e2f2d775189260efd9b4f01aff4a449d6250b5a53597c87"
+      }
+    ],
+    "rule": "remove_leading_h2_line",
+    "scope": "generated_inner_project_only",
+    "skipped_files": [],
+    "source_sha256_after": {
+      "SnakeGame.java": "476d7900bccae8860ca0b0b78370c304609a2eaca799c82e45fafc8ae2c21b25"
+    },
+    "source_sha256_before": {
+      "SnakeGame.java": "ab6b596eeb8107015e2f2d775189260efd9b4f01aff4a449d6250b5a53597c87"
+    },
+    "source_tree_sha256_after": "3fb2f5d5bed9937030d007b5588c9cce0e6a81ddc35556fdc38f188165768a74",
+    "source_tree_sha256_before": "b2fee86569de8511a1adf6c9f05a0473b6217fdb5ebd090cb39129c69f43459c"
+  },
+  "project": "tiny_snake_game",
+  "project_max": 5.7894736842105265,
+  "project_mean": 5.7894736842105265,
+  "run_id": "tiny_snake_game__wllm__s116__d1p0__a1__334bc85a80e5",
+  "runner_pid": 2854807,
+  "runner_sha256": "ce9bc788cc81a9f2071ebeb45563f772797d33d7d21ec631368d808fd529ed0d",
+  "runner_start_ticks": 844201405,
+  "schema_version": 1,
+  "score_direction": "higher",
+  "score_field": "z_score",
+  "score_field_request": "z_score",
+  "seed": 116,
+  "served_model_config_sha256": "9fb1473a47db69c00c02f365c7b9e9d84fd2163c687c63b5a31167ebb2b189a6",
+  "served_model_ids": [
+    "/home/zhaorz/.cache/modelscope/hub/models/Qwen/Qwen2___5-Coder-32B-Instruct"
+  ],
+  "source_tree_sha256": "3fb2f5d5bed9937030d007b5588c9cce0e6a81ddc35556fdc38f188165768a74",
+  "staged_git_cleanup": {
+    "removed": true,
+    "sha256": "9097c2f848f547395cc265594d1219e2413a4cfa4de91bc0630a482de200d986"
+  },
+  "started_utc": "2026-11-05T01:39:20+00:00",
+  "status": "complete",
+  "strategy_key": null,
+  "strength": 1.0,
+  "team_sha256": "ec50d7b98619a956aee4094555c26c9afef2129451ae7ef154c10b764801f454",
+  "temperature": 0.7,
+  "zero_strength_contract": "exact_noop"
+}

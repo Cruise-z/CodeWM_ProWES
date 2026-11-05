@@ -26,9 +26,16 @@
   "expected_pooled_npos": 80,
   "expected_pooled_nneg": 20,
   "table_definition": {
-    "Pool": "logged pooled AUROC across strengths 0.5,1.0,2.0,3.0",
+    "Pool": "pooled AUROC across strengths 0.5,1.0,2.0,3.0",
     "FNR5": "1 - pooled TPR@FPR=5%",
     "display": "percentage, ROUND_HALF_UP, 2 decimals"
+  },
+  "snake_wllm_evidence": {
+    "source": "derived/snake_wllm_metrics.csv",
+    "score_rows": 100,
+    "complete_generations": 99,
+    "scored_truncated_generations": 1,
+    "other_groups": "19 original aggregate logs"
   },
   "statistical_note": "With Nneg=20, empirical FPR resolution is 5 percentage points. Therefore the table's FNR5 is directly supported, while FPR targets below 5% are intrinsically coarse and are not used in the requested LaTeX table."
 }

@@ -31,8 +31,10 @@ The result evidence under `../results/RQ1/` includes 88 baseline attempts, 42
 accepted repository snapshots, 42 verified replays, 9,513 point-level
 applicability rows (all evaluated), 9,513 selected Docker
 evaluation logs, 302 log-derived batch summaries, a separate Caro/Python
-ledger for 1,200 Caro/Python positive-strength attempts, four aggregate detectability
-logs, 19 recovered complete AUROC score groups with original payloads/snapshots,
+ledger for 1,200 Caro/Python positive-strength attempts, four
+aggregate detectability logs, a shared 2,000-row AUROC score ledger across
+20 groups, 11,869 extracted strength-snapshot files, 100 Snake Game/WLLM
+score observations,
 and the corresponding audit/analysis scripts. The attempt ledger
 distinguishes 58 generation-incomplete `BE` states from 155 Docker
 build/configuration `BE` outcomes. Run
@@ -42,7 +44,6 @@ outputs.
 The baseline qualification chain is complete. The strength-sweep results have
 selected per-point Docker logs and corresponding repository snapshots for all
 9,513 Docker-evaluated points. The separate detectability results contain
-per-sample scores for 19 of 20 original AUROC project-method groups; Snake
-Game/WLLM is incomplete and its remaining payloads do not match its old log.
-RDSC per-strength scores remain absent. The exact boundary is recorded in
+one 2,000-row per-sample ledger with source and detector evidence across all
+20 AUROC project-method groups. RDSC per-strength scores remain absent. The exact boundary is recorded in
 `../ARTIFACT_COMPLETENESS.md` and `../results/RQ1/README.md`.

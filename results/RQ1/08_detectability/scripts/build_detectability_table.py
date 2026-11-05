@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reproduce the per-strength detectability table directly from the original logs.
+Reproduce the per-strength detectability table from its recorded evidence.
 
 No external packages are required.
 
@@ -11,12 +11,17 @@ Outputs:
   tables/table_per_strength_auroc.tex
 
 Key definitions:
-  Pool   = logged pooled AUROC over positive strengths {0.5,1.0,2.0,3.0}
+  Pool   = pooled AUROC over positive strengths {0.5,1.0,2.0,3.0}
   FNR_5  = 1 - pooled TPR@FPR=5%
   Values are displayed as percentages using ROUND_HALF_UP to 2 decimals.
 """
 from pathlib import Path
-import re, csv, json
+import argparse
+import csv
+import hashlib
+import json
+import math
+import re
 from decimal import Decimal, ROUND_HALF_UP
 
 EXPECTED_STRENGTHS = [0.5, 1.0, 2.0, 3.0]
@@ -38,6 +43,9 @@ REPO_ORDER = ["Brick Breaker", "Calculator", "Snake Game", "Flappy Bird"]
 METHOD_ORDER = ["WLLM", "EWD", "SWEET", "STONE", "Waterfall"]
 
 OVERALL_MARKER = "==================== OVERALL METRICS (pos pooled across strengths) ===================="
+SNAKE_SCORE_SOURCE = "derived/snake_wllm_scores.csv"
+SNAKE_METRIC_SOURCE = "derived/snake_wllm_metrics.csv"
+SNAKE_MANIFEST_SOURCE = "derived/analysis_manifest.json"
 
 def pct2(x):
     """percentage display with conventional ROUND_HALF_UP."""
@@ -187,6 +195,109 @@ def parse_log(path):
                 })
     return runs, long_rows
 
+
+def snake_score_entry(metrics_path):
+    """Build the Snake/WLLM table entry from its verified score ledger."""
+    metrics_path = Path(metrics_path)
+    with metrics_path.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    by_scope = {row["scope"]: row for row in rows}
+    expected = {str(strength) for strength in EXPECTED_STRENGTHS} | {"pooled"}
+    if len(rows) != 5 or set(by_scope) != expected:
+        raise ValueError("Snake/WLLM score analysis must contain exactly five unique scopes")
+    for name in ("snake_wllm_scores.csv", "analysis_manifest.json"):
+        if not (metrics_path.parent / name).is_file():
+            raise FileNotFoundError(metrics_path.parent / name)
+    manifest = json.loads((metrics_path.parent / "analysis_manifest.json").read_text(encoding="utf-8"))
+    for name in ("snake_wllm_metrics.csv", "snake_wllm_scores.csv"):
+        actual = hashlib.sha256((metrics_path.parent / name).read_bytes()).hexdigest()
+        if actual != (manifest.get("output_sha256") or {}).get(name):
+            raise ValueError(f"Snake/WLLM analysis digest differs: {name}")
+    if (manifest.get("status") != "verified_score_analysis"
+            or manifest.get("score_rows") != 100
+            or (manifest.get("source") or {}).get("complete_generations") != 99
+            or (manifest.get("source") or {}).get("scored_truncated_generations") != 1):
+        raise ValueError("Snake/WLLM score analysis provenance or coverage differs")
+    parsed = {}
+    for scope, row in by_scope.items():
+        if row["project"] != "tiny_snake_game" or row["method"] != "wllm":
+            raise ValueError(f"unexpected Snake/WLLM metric identity: {scope}")
+        if row["status"] != "finite_score_protocol":
+            raise ValueError(f"unexpected Snake/WLLM metric status: {scope}")
+        n_positive = 80 if scope == "pooled" else 20
+        if int(row["n_negative"]) != 20 or int(row["n_positive"]) != n_positive:
+            raise ValueError(f"unexpected Snake/WLLM score counts: {scope}")
+        expected_truncated = int(scope in {"3.0", "pooled"})
+        if int(row["scored_truncated_positive"]) != expected_truncated:
+            raise ValueError(f"unexpected truncated-score count: {scope}")
+        values = {key: float(row[key]) for key in (
+            "auroc", "historical_fnr5", "historical_threshold",
+            "historical_empirical_fpr")}
+        if (not all(math.isfinite(value) for value in values.values())
+                or not 0 <= values["auroc"] <= 1
+                or not 0 <= values["historical_fnr5"] <= 1
+                or not 0 <= values["historical_empirical_fpr"] <= .05):
+            raise ValueError(f"invalid Snake/WLLM detection metric: {scope}")
+        parsed[scope] = {**values, "n_positive": n_positive}
+
+    pooled = parsed["pooled"]
+    per_strength = {}
+    for strength in EXPECTED_STRENGTHS:
+        item = parsed[str(strength)]
+        per_strength[strength] = {
+            "auroc": item["auroc"], "npos": 20, "nneg": 20,
+            "tpr": {5.0: {"tpr": 1.0 - item["historical_fnr5"],
+                          "threshold": item["historical_threshold"]}},
+        }
+    run = {
+        "source_log": SNAKE_METRIC_SOURCE,
+        "block_index": "",
+        "repository_id": "tiny_snake_game", "repository": "Snake Game",
+        "method_id": "wllm", "method": "WLLM", "timestamp": "",
+        "saved_csv_path": SNAKE_SCORE_SOURCE,
+        "saved_summary_json_path": SNAKE_MANIFEST_SOURCE,
+        "overall_auroc": pooled["auroc"],
+        "overall_npos": 80, "overall_nneg": 20,
+        "pooled_tpr": {5.0: {"tpr": 1.0 - pooled["historical_fnr5"],
+                             "threshold": pooled["historical_threshold"]}},
+        "per_strength": per_strength,
+    }
+    long_rows = [{
+        "source_log": SNAKE_METRIC_SOURCE,
+        "repository": "Snake Game", "method": "WLLM", "scope": scope,
+        "strength": strength, "auroc": auroc, "npos": n_positive,
+        "nneg": 20, "fpr_percent": fpr_percent, "tpr": tpr,
+        "threshold": threshold,
+    } for scope, strength, auroc, n_positive, fpr_percent, tpr, threshold in [
+        ("pooled", "", pooled["auroc"], 80, "", "", ""),
+        ("pooled_tpr", "", "", 80, 5.0,
+         1.0 - pooled["historical_fnr5"], pooled["historical_threshold"]),
+        *[("per_strength", strength, per_strength[strength]["auroc"], 20,
+           "", "", "") for strength in EXPECTED_STRENGTHS],
+        *[("per_strength_tpr", strength, "", 20, 5.0,
+           per_strength[strength]["tpr"][5.0]["tpr"],
+           per_strength[strength]["tpr"][5.0]["threshold"])
+          for strength in EXPECTED_STRENGTHS],
+    ]]
+    return run, long_rows
+
+
+def select_snake_score_source(runs, long_rows, metrics_path):
+    score_run, score_long_rows = snake_score_entry(metrics_path)
+    run_positions = [i for i, run in enumerate(runs)
+                     if (run["repository"], run["method"]) == ("Snake Game", "WLLM")]
+    if len(run_positions) != 1:
+        raise ValueError("expected exactly one Snake/WLLM aggregate-log run")
+    runs[run_positions[0]] = score_run
+    long_positions = [i for i, row in enumerate(long_rows)
+                      if (row["repository"], row["method"]) == ("Snake Game", "WLLM")]
+    if not long_positions:
+        raise ValueError("Snake/WLLM aggregate-log long-form rows are missing")
+    first = long_positions[0]
+    long_rows[:] = [row for row in long_rows
+                    if (row["repository"], row["method"]) != ("Snake Game", "WLLM")]
+    long_rows[first:first] = score_long_rows
+
 def validate(runs):
     issues = []
     if len(runs) != 20:
@@ -304,6 +415,12 @@ provide a continuous detector score.
     return "\n".join(lines)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--snake-metrics", type=Path,
+        help="Snake/WLLM score metrics; defaults to the bundled analysis",
+    )
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     log_dir = root / "raw_logs"
     derived_dir = root / "derived"
@@ -315,6 +432,11 @@ def main():
     for p in sorted(log_dir.glob("*.txt")):
         rs, ls = parse_log(p)
         runs.extend(rs); long_rows.extend(ls)
+
+    snake_metrics = args.snake_metrics or root / SNAKE_METRIC_SOURCE
+    if not snake_metrics.is_file():
+        raise FileNotFoundError(snake_metrics)
+    select_snake_score_source(runs, long_rows, snake_metrics)
 
     issues = validate(runs)
     rows = build_value_rows(runs)
@@ -339,9 +461,16 @@ def main():
         "expected_pooled_npos": 80,
         "expected_pooled_nneg": 20,
         "table_definition": {
-            "Pool": "logged pooled AUROC across strengths 0.5,1.0,2.0,3.0",
+            "Pool": "pooled AUROC across strengths 0.5,1.0,2.0,3.0",
             "FNR5": "1 - pooled TPR@FPR=5%",
             "display": "percentage, ROUND_HALF_UP, 2 decimals"
+        },
+        "snake_wllm_evidence": {
+            "source": SNAKE_METRIC_SOURCE,
+            "score_rows": 100,
+            "complete_generations": 99,
+            "scored_truncated_generations": 1,
+            "other_groups": "19 original aggregate logs",
         },
         "statistical_note": (
             "With Nneg=20, empirical FPR resolution is 5 percentage points. "

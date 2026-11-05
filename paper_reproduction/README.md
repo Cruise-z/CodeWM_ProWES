@@ -29,6 +29,14 @@ paper_reproduction/
 All committed files in these output directories are generated from the final
 released observations.
 
+The RQ1 detectability table covers 20 project-method groups. The shared
+`../results/RQ1/08_detectability/derived/per_sample_scores.csv` contains all
+2,000 scored states, with links to extracted strength snapshots or point-run
+source and detector files. For Snake Game/WLLM, 99 source generations
+completed and one scored source reached the output token limit. The score-only
+rule includes that score in the table; the sensitivity analysis reports the
+estimate after excluding it.
+
 The RQ1 applicability tables and figures use all 9,513 points with
 selected Docker execution logs, classified by the paper's outcome rules.
 Caro/Python all-attempt summaries use a separate denominator of 1,200

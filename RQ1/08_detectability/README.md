@@ -1,17 +1,18 @@
 # Detectability
 
 Detector implementations are under
-`../source/DT/codeGen/modelDeploy/modelDeployer/libWM/`. Four aggregate source
-logs and their historical AUROC/FNR table are under
-`../../results/RQ1/08_detectability/`. The recovered
-[`original_auroc` evidence](../../results/RQ1/08_detectability/original_auroc/README.md)
-adds original per-sample scores and detector payloads for 19 of 20
-project-method groups. The Snake Game/WLLM CSV is missing, and its remaining
-70 snapshots do not reproduce its historical aggregate log. The high-resolution
-RDSC scores were not recovered. The separate evidence runner and analysis scripts are
+`../source/DT/codeGen/modelDeploy/modelDeployer/libWM/`. Aggregate source
+logs and AUROC/FNR data are under
+[`../../results/RQ1/08_detectability/`](../../results/RQ1/08_detectability/README.md).
+The shared [`derived/per_sample_scores.csv`](../../results/RQ1/08_detectability/derived/per_sample_scores.csv)
+contains 2,000 scored states across all 20 project-method groups. Extracted
+strength snapshots are under
+[`auroc/strength_snapshots/`](../../results/RQ1/08_detectability/auroc/strength_snapshots/),
+and the saved point runs are under
+[`auroc/runs/`](../../results/RQ1/08_detectability/auroc/runs/). High-resolution
+RDSC scores are unavailable. The evidence runner and analysis scripts are
 `../../tools/run_rq1_detection_evidence.py` and
-`../../tools/analyze_rq1_detection.py`. The original-score analysis is at
-`../../results/RQ1/08_detectability/original_auroc/analysis/`.
+`../../tools/analyze_rq1_detection.py`.
 
 ## Input and model identity
 
@@ -98,7 +99,9 @@ this runner because its generation dependency writes to a hard-coded shared
 MetaGPT workspace. This runner uses the artifact's configurable generation
 entry point with a dedicated project path and architecture snapshot.
 
-The optional 2,755-state AUROC/RDSC rerun grid and resume procedure are
-documented in [CAMPAIGN.md](CAMPAIGN.md). That rerun is paused. Its outputs
-remain outside the artifact; the recovered original AUROC evidence above is
-the source for the currently released score distributions and intervals.
+The optional full-grid AUROC/RDSC procedure is documented in
+[CAMPAIGN.md](CAMPAIGN.md). The Snake/WLLM data contain 100 finite detector
+scores; 99 source generations completed and the `seed=115, strength=3` source
+hit the token limit and is flagged incomplete. The detector-score rule
+includes its finite score in the table. The other 19 groups use the archived
+AUROC evidence above.

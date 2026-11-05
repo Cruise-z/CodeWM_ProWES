@@ -1,0 +1,211 @@
+package com.example;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.Random;
+
+public class SnakeGame extends JPanel implements ActionListener {
+
+    private static final int BOARD_WIDTH = 30;
+    private static final int BOARD_HEIGHT = 30;
+    private static final int SCALE = 10;
+    private static final int DELAY = 140;
+    private static final int MAX_BODY_PARTS = (BOARD_WIDTH * BOARD_HEIGHT);
+    private static final int FOOD_INITIAL_POSITION = (BOARD_WIDTH / 2) * SCALE;
+
+    private final int[] x = new int[MAX_BODY_PARTS];
+    private final int[] y = new int[MAX_BODY_PARTS];
+    private int bodyParts = 6;
+    private int foodX;
+    private int foodY;
+    private char direction = 'R';
+    private boolean running = false;
+    private Timer timer;
+    private final Random random;
+
+    public SnakeGame() {
+        random = new Random();
+        setPreferredSize(new Dimension(BOARD_WIDTH * SCALE, BOARD_HEIGHT * SCALE));
+        setBackground(Color.black);
+        setFocusable(true);
+        addKeyListener(new MyKeyAdapter());
+        startGame();
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Snake Game");
+        SnakeGame snakeGame = new SnakeGame();
+        frame.add(snakeGame);
+        frame.pack();
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    public void startGame() {
+        newFood();
+        running = true;
+        timer = new Timer(DELAY, this);
+        timer.start();
+    }
+
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        draw(g);
+    }
+
+    public void draw(Graphics g) {
+        if (running) {
+            // Draw food
+            g.setColor(Color.red);
+            g.fillOval(foodX, foodY, SCALE, SCALE);
+
+            // Draw snake
+            for (int i = 0; i < bodyParts; i++) {
+                if (i == 0) {
+                    g.setColor(Color.green);
+                } else {
+                    g.setColor(new Color(45, 180, 0));
+                }
+                g.fillRect(x[i], y[i], SCALE, SCALE);
+            }
+            Toolkit.getDefaultToolkit().sync();
+        } else {
+            gameOver(g);
+        }
+    }
+
+    public void newFood() {
+        foodX = (random.nextInt((int) (BOARD_WIDTH - SCALE)) + 1) * SCALE;
+        foodY = (random.nextInt((int) (BOARD_HEIGHT - SCALE)) + 1) * SCALE;
+    }
+
+    public void moveSnake() {
+        for (int i = bodyParts; i > 0; i--) {
+            x[i] = x[(i - 1)];
+            y[i] = y[(i - 1)];
+        }
+
+        switch (direction) {
+            case 'U':
+                y[0] -= SCALE;
+                break;
+            case 'D':
+                y[0] += SCALE;
+                break;
+            case 'L':
+                x[0] -= SCALE;
+                break;
+            case 'R':
+                x[0] += SCALE;
+                break;
+        }
+    }
+
+    public void checkCollision() {
+        // Check if head collides with body
+        for (int i = bodyParts; i > 0; i--) {
+            if ((x[0] == x[i]) && (y[0] == y[i])) {
+                running = false;
+            }
+        }
+
+        // Check if head touches left border
+        if (x[0] < 0) {
+            running = false;
+        }
+
+        // Check if head touches right border
+        if (x[0] >= (BOARD_WIDTH * SCALE)) {
+            running = false;
+        }
+
+        // Check if head touches top border
+        if (y[0] < 0) {
+            running = false;
+        }
+
+        // Check if head touches bottom border
+        if (y[0] >= (BOARD_HEIGHT * SCALE)) {
+            running = false;
+        }
+
+        if (!running) {
+            timer.stop();
+        }
+    }
+
+    public void gameOver(Graphics g) {
+        g.setColor(Color.red);
+        g.setFont(new Font("Ink Free", Font.BOLD, 40));
+        FontMetrics metrics = getFontMetrics(g.getFont());
+        g.drawString("Game Over", (BOARD_WIDTH * SCALE - metrics.stringWidth("Game Over")) / 2, (BOARD_HEIGHT * SCALE) / 2);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (running) {
+            moveSnake();
+            checkCollision();
+            newFood();
+        }
+        repaint();
+    }
+
+    private class MyKeyAdapter extends KeyAdapter {
+        @Override
+        public void keyPressed(KeyEvent e) {
+            switch (e.getKeyCode()) {
+                case KeyEvent.VK_LEFT:
+                    if (direction != 'R') {
+                        direction = 'L';
+                    }
+                    break;
+                case KeyEvent.VK_RIGHT:
+                    if (direction != 'L') {
+                        direction = 'R';
+                    }
+                    break;
+                case KeyEvent.VK_UP:
+                    if (direction != 'D') {
+                        direction = 'U';
+                    }
+                    break;
+                case KeyEvent.VK_DOWN:
+                    if (direction != 'U') {
+                        direction = 'D';
+                    }
+                    break;
+            }
+        }
+    }
+
+    public boolean selfTest() {
+        // Basic self-test: Check if the snake can move in all directions without collision
+        try {
+            direction = 'R';
+            moveSnake();
+            checkCollision();
+
+            direction = 'D';
+            moveSnake();
+            checkCollision();
+
+            direction = 'L';
+            moveSnake();
+            checkCollision();
+
+            direction = 'U';
+            moveSnake();
+            checkCollision();
+        } catch (Exception e) {
+            return false;
+        }
+        return running;
+    }
+}
