@@ -67,19 +67,19 @@ entry points.
   and were then Docker-tested. Their 9,777 classifiable Docker logs, generated
   repository snapshots, and point-level applicability rows are released with
   302 strength-0.0 generated repositories in the same evidence directory.
-  RQ1 also contains 302 log-derived batch summaries, four
+  RQ1 also contains 302 batch summaries for the fixed strength grid, four
   aggregate detectability logs, a shared 2,000-row AUROC score ledger across
   all 20 project-method groups, 11,869 extracted strength-snapshot files,
   and 100 Snake Game/WLLM score observations. The
-  applicability outputs include eight tables and 19 figures: six tables and
-  18 figures from Docker-log points, plus two all-attempt tables and one figure
-  for Caro/Python. All 9,777 applicability rows have a directly classified
-  Docker-log outcome and enter the Docker-log analysis denominator. The separate Caro/Python ledger
-  accounts for 3,000 positive-strength attempts (`δ=0.1,…,15.0`): 1,486
-  generation-incomplete `BE`, 168 Docker build/configuration `BE`, 834 `TE`,
-  329 `Pass`, and 183 unchanged or skipped states without an evaluated outcome. The 1,486
-  generation-incomplete states have normalized status evidence in the same
-  point directory but no Docker evaluation log or complete repository snapshot.
+  applicability outputs include eight tables and 18 figures: six tables and
+  18 figures for the 302-configuration strength grid, plus two fixed-grid
+  tables for Caro/Python. Each configuration uses 150 positive-strength
+  positions. Of the 45,300 positions, 9,777 have a recorded complete, changed
+  source response and a directly classified Docker log; 35,523 are the
+  complementary positions without a recorded effective response. Only actual
+  Docker logs receive `Pass`, `BE`, `TE`, or `RE` labels. For Caro/Python, the
+  corresponding counts are 3,000 grid positions, 1,331 effective responses,
+  and 1,669 positions without a recorded effective response.
   The 19 archived score groups remain independently verifiable. The
   Snake Game/WLLM row uses 100 finite detector scores;
   99 sources generated completely and one hit the token limit. RDSC

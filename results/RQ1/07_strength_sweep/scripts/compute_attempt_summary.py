@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize all Caro/Python positive-strength attempts by pipeline outcome.
-
-Generation-incomplete attempts are a documented BE subtype. They have no
-Docker result and are kept distinct from BE observed after Docker validation.
-Unchanged complete outputs are accounted for separately from both outcomes.
-"""
+"""Summarize Caro/Python responses on the fixed 150-point strength grid."""
 
 from __future__ import annotations
 
@@ -20,15 +15,16 @@ PACKAGE = Path(__file__).resolve().parents[1]
 METHODS = ("codeip", "ewd", "stone", "sweet", "waterfall", "wllm")
 BANDS = tuple((start, start + 29) for start in range(1, 151, 30))
 COUNT_COLUMNS = (
-    "total_attempts", "generation_complete", "docker_tested", "Pass", "BE",
-    "BE_generation_incomplete", "BE_docker_build_or_configuration", "TE",
-    "RE", "Unchanged",
+    "planned_strength_points", "effective_response_points", "NoEffectiveResponse",
+    "docker_tested", "Pass", "BE", "BE_docker_build_or_configuration", "TE", "RE",
 )
 RATE_COLUMNS = (
-    "generation_completion_rate", "docker_test_rate", "pass_per_attempt",
-    "BE_per_attempt", "BE_generation_incomplete_per_attempt",
-    "BE_docker_build_or_configuration_per_attempt", "TE_per_attempt",
-    "RE_per_attempt", "unchanged_per_attempt", "pass_given_docker_tested",
+    "effective_response_rate", "no_effective_response_rate",
+    "pass_per_planned_strength", "BE_per_planned_strength",
+    "TE_per_planned_strength", "RE_per_planned_strength",
+    "pass_given_docker_tested",
+    "BE_given_docker_tested", "TE_given_docker_tested",
+    "RE_given_docker_tested",
 )
 
 
@@ -64,29 +60,29 @@ def rate(numerator: int, denominator: int) -> str:
 
 
 def summarize(counts: Counter[str], **keys: str) -> dict[str, object]:
-    total = counts["total_attempts"]
+    planned = counts["planned_strength_points"]
     tested = counts["docker_tested"]
-    if total != counts["BE"] + counts["Pass"] + counts["TE"] + counts["RE"] + counts["Unchanged"]:
-        raise ValueError(f"Attempt states do not partition total: {keys}")
-    if counts["BE"] != counts["BE_generation_incomplete"] + counts["BE_docker_build_or_configuration"]:
-        raise ValueError(f"BE subtypes do not sum to BE: {keys}")
-    if total != counts["generation_complete"] + counts["BE_generation_incomplete"]:
-        raise ValueError(f"Generation completion does not partition total: {keys}")
-    if counts["generation_complete"] != tested + counts["Unchanged"]:
-        raise ValueError(f"Complete states do not partition into tested/skipped: {keys}")
+    if tested != sum(counts[key] for key in ("BE", "Pass", "TE", "RE")):
+        raise ValueError(f"Docker outcomes do not partition tested responses: {keys}")
+    if counts["BE"] != counts["BE_docker_build_or_configuration"]:
+        raise ValueError(f"Docker BE subtype does not sum to BE: {keys}")
+    if not 0 <= tested <= planned:
+        raise ValueError(f"Docker responses exceed the planned strength grid: {keys}")
+    counts["effective_response_points"] = tested
+    counts["NoEffectiveResponse"] = planned - tested
     result: dict[str, object] = dict(keys)
     result.update({column: counts[column] for column in COUNT_COLUMNS})
     result.update({
-        "generation_completion_rate": rate(counts["generation_complete"], total),
-        "docker_test_rate": rate(tested, total),
-        "pass_per_attempt": rate(counts["Pass"], total),
-        "BE_per_attempt": rate(counts["BE"], total),
-        "BE_generation_incomplete_per_attempt": rate(counts["BE_generation_incomplete"], total),
-        "BE_docker_build_or_configuration_per_attempt": rate(counts["BE_docker_build_or_configuration"], total),
-        "TE_per_attempt": rate(counts["TE"], total),
-        "RE_per_attempt": rate(counts["RE"], total),
-        "unchanged_per_attempt": rate(counts["Unchanged"], total),
+        "effective_response_rate": rate(tested, planned),
+        "no_effective_response_rate": rate(counts["NoEffectiveResponse"], planned),
+        "pass_per_planned_strength": rate(counts["Pass"], planned),
+        "BE_per_planned_strength": rate(counts["BE"], planned),
+        "TE_per_planned_strength": rate(counts["TE"], planned),
+        "RE_per_planned_strength": rate(counts["RE"], planned),
         "pass_given_docker_tested": rate(counts["Pass"], tested),
+        "BE_given_docker_tested": rate(counts["BE"], tested),
+        "TE_given_docker_tested": rate(counts["TE"], tested),
+        "RE_given_docker_tested": rate(counts["RE"], tested),
     })
     return result
 
@@ -114,67 +110,73 @@ def main() -> None:
 
     by_method: dict[str, Counter[str]] = defaultdict(Counter)
     by_band: dict[tuple[str, int], Counter[str]] = defaultdict(Counter)
+    baseline_configs: dict[str, str] = {}
+    for state in states:
+        if state["positive"] != "False":
+            continue
+        if Decimal(state["strength"]) != 0 or state["generation_complete"] != "True":
+            raise ValueError("Invalid strength-zero baseline")
+        method = state["method"]
+        config = state["method_config"]
+        if method not in METHODS or config in baseline_configs:
+            raise ValueError(f"Unknown method or duplicate baseline: {config}")
+        baseline_configs[config] = method
+        by_method[method]["planned_strength_points"] += 150
+        by_method["All"]["planned_strength_points"] += 150
+        for band in range(len(BANDS)):
+            by_band[method, band]["planned_strength_points"] += 30
+            by_band["All", band]["planned_strength_points"] += 30
+    if len(baseline_configs) != 20:
+        raise ValueError(f"Expected 20 Caro/Python baselines, found {len(baseline_configs)}")
     seen_strengths: set[tuple[str, int]] = set()
     seen_tested: set[str] = set()
+    observed_unchanged = 0
     for state in states:
         if state["positive"] != "True":
             continue
         method = state["method"]
-        if method not in METHODS:
-            raise ValueError(f"Unknown method: {method}")
+        if baseline_configs.get(state["method_config"]) != method:
+            raise ValueError(f"Unknown or mismatched method configuration: {state['method_config']}")
         index = tenth(state["strength"])
         key = (state["method_config"], index)
         if key in seen_strengths:
             raise ValueError(f"Duplicate configuration/strength: {key}")
         seen_strengths.add(key)
         counters = (by_method[method], by_method["All"], by_band[method, band_index(index)], by_band["All", band_index(index)])
-        for counts in counters:
-            counts["total_attempts"] += 1
-
-        if state["generation_complete"] == "False":
-            if state["tested"] != "False" or state["skipped"] != "False" or state["evaluation_log"]:
-                raise ValueError(f"Incomplete generation has a Docker outcome: {key}")
+        if state["generation_complete"] != "True":
+            raise ValueError(f"Non-complete state in retained ledger: {key}")
+        if state["tested"] == "True" and state["skipped"] == "False":
+            evaluation_log = state["evaluation_log"]
+            if not evaluation_log or evaluation_log in seen_tested or evaluation_log not in master:
+                raise ValueError(f"Missing, duplicate, or unselected Docker log: {key}")
+            seen_tested.add(evaluation_log)
+            outcome = master[evaluation_log]["category"]
+            if outcome not in {"Pass", "BE", "TE", "RE"} or state["category"] != outcome:
+                raise ValueError(f"Tested state disagrees with point table: {key}")
             for counts in counters:
-                counts["BE"] += 1
-                counts["BE_generation_incomplete"] += 1
-        elif state["generation_complete"] == "True":
-            for counts in counters:
-                counts["generation_complete"] += 1
-            if state["tested"] == "True" and state["skipped"] == "False":
-                evaluation_log = state["evaluation_log"]
-                if not evaluation_log or evaluation_log in seen_tested or evaluation_log not in master:
-                    raise ValueError(f"Missing, duplicate, or unselected Docker log: {key}")
-                seen_tested.add(evaluation_log)
-                outcome = master[evaluation_log]["category"]
-                if outcome not in {"Pass", "BE", "TE", "RE"} or state["category"] != outcome:
-                    raise ValueError(f"Tested state disagrees with point table: {key}")
-                for counts in counters:
-                    counts["docker_tested"] += 1
-                    counts[outcome] += 1
-                    if outcome == "BE":
-                        counts["BE_docker_build_or_configuration"] += 1
-            elif state["tested"] == "False" and state["skipped"] == "True":
-                for counts in counters:
-                    counts["Unchanged"] += 1
-            else:
-                raise ValueError(f"Unaccounted completed state: {key}")
+                counts["docker_tested"] += 1
+                counts[outcome] += 1
+                if outcome == "BE":
+                    counts["BE_docker_build_or_configuration"] += 1
+        elif state["tested"] == "False" and state["skipped"] == "True":
+            if state["category"] != "NotEvaluated" or state["evaluation_log"]:
+                raise ValueError(f"Invalid unchanged state: {key}")
+            observed_unchanged += 1
         else:
-            raise ValueError(f"Unknown generation completion state: {key}")
+            raise ValueError(f"Unaccounted completed state: {key}")
 
     if seen_tested != set(master):
         raise ValueError("Not every selected Caro/Python Docker point has an attempt state")
     overall = by_method["All"]
-    expected_counts = {
-        "total_attempts": expected["positive_strength_states"],
-        "BE_generation_incomplete": expected["generation_truncated_positive_points"],
-        "Unchanged": expected["positive_skipped_or_unchanged_points"],
-        "docker_tested": expected["docker_tested_positive_points"],
-    }
+    expected_counts = {"docker_tested": expected["docker_tested_positive_points"]}
     for name, value in expected_counts.items():
         if overall[name] != value:
             raise ValueError(f"Overall {name}={overall[name]}, expected {value}")
-    if len(seen_strengths) != overall["total_attempts"] or len(by_method) != len(METHODS) + 1:
-        raise ValueError("Configuration-strength coverage is incomplete")
+    if (len(seen_strengths) != expected["positive_strength_states"]
+            or observed_unchanged != expected["positive_skipped_or_unchanged_points"]
+            or len(seen_strengths) != overall["docker_tested"] + observed_unchanged
+            or len(by_method) != len(METHODS) + 1):
+        raise ValueError("Retained complete-state coverage does not reconcile")
 
     method_rows = [summarize(by_method[method], method=method) for method in (*METHODS, "All")]
     band_rows: list[dict[str, object]] = []
@@ -186,9 +188,10 @@ def main() -> None:
 
     write_csv(args.method_output, ("method", *COUNT_COLUMNS, *RATE_COLUMNS), method_rows)
     write_csv(args.band_output, ("strength_band", "method", *COUNT_COLUMNS, *RATE_COLUMNS), band_rows)
-    print(f"Wrote {len(method_rows)} method rows and {len(band_rows)} band rows from {overall['total_attempts']} attempts")
-    print(f"All: generation BE={overall['BE_generation_incomplete']}, Docker BE={overall['BE_docker_build_or_configuration']}, "
-          f"TE={overall['TE']}, Pass={overall['Pass']}, RE={overall['RE']}, Unchanged={overall['Unchanged']}")
+    print(f"Wrote {len(method_rows)} method rows and {len(band_rows)} band rows on {overall['planned_strength_points']} planned strength points")
+    print(f"All: Docker BE={overall['BE_docker_build_or_configuration']}, "
+          f"TE={overall['TE']}, Pass={overall['Pass']}, RE={overall['RE']}, "
+          f"NoEffectiveResponse={overall['planned_strength_points'] - overall['docker_tested']}")
 
 
 if __name__ == "__main__":

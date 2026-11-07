@@ -207,6 +207,16 @@ def main():
             errors.append(f"Repository snapshot file missing: {relative}")
 
     state_meta = metadata["caro_python_strength_states"]
+    if (metadata.get("positive_strengths_per_parameter_run") != 150
+            or metadata.get("planned_positive_strength_states") != 150 * metadata["parameter_run_count"]
+            or metadata.get("recorded_effective_response_points") != len(rows)
+            or metadata.get("no_recorded_effective_response_points") != metadata["planned_positive_strength_states"] - len(rows)):
+        errors.append("Fixed strength-grid accounting differs from metadata")
+    if (state_meta.get("planned_positive_strength_states") != 3000
+            or state_meta.get("effective_response_points") != state_meta["docker_tested_positive_points"]
+            or state_meta.get("no_effective_response_points") != 3000 - state_meta["effective_response_points"]
+            or state_meta["strength_grid"].get("positive_points_per_configuration") != 150):
+        errors.append("Caro/Python fixed strength-grid accounting differs from metadata")
     with (package_root / state_meta["table"]).open(encoding="utf-8", newline="") as handle:
         states = list(csv.DictReader(handle))
     if len(states) != state_meta["all_strength_states"]:
@@ -214,18 +224,20 @@ def main():
     state_keys = [(state["method_config"], state["strength"]) for state in states]
     if len(state_keys) != len(set(state_keys)):
         errors.append("Duplicate Caro/Python strength state")
-    states_by_strength = {
-        (state["method_config"], Decimal(state["strength"])): state
-        for state in states
-    }
     state_configs = Counter(state["method_config"] for state in states)
-    if len(state_configs) != 20 or set(state_configs.values()) != {151}:
-        errors.append("Caro/Python state grid is not 20 configurations by 151 strengths")
-    expected_grid = {Decimal(index) / 10 for index in range(151)}
-    for config in state_configs:
-        actual_grid = {Decimal(state["strength"]) for state in states if state["method_config"] == config}
-        if actual_grid != expected_grid:
-            errors.append(f"Caro/Python strength grid differs from 0.0–15.0: {config}")
+    if len(state_configs) != 20:
+        errors.append("Caro/Python retained states do not cover 20 configurations")
+    states_by_config = {}
+    for state in states:
+        strength = Decimal(state["strength"])
+        if (strength < 0 or strength > MAX_STRENGTH or strength * 10 != (strength * 10).to_integral_value()
+                or state["generation_complete"] != "True"):
+            errors.append(f"Non-complete or off-grid retained state: {state['method_config']} {state['strength']}")
+        states_by_config.setdefault(state["method_config"], []).append(state)
+    for config, config_states in states_by_config.items():
+        config_states.sort(key=lambda state: Decimal(state["strength"]))
+        if Decimal(config_states[0]["strength"]) != 0:
+            errors.append(f"Missing Caro/Python baseline: {config}")
     positive_states = [state for state in states if state["positive"] == "True"]
     if len(positive_states) != state_meta["positive_strength_states"]:
         errors.append("Caro/Python positive strength-state count differs from metadata")
@@ -235,12 +247,12 @@ def main():
     subtype_counts = Counter(state["be_subtype"] for state in positive_states if state["be_subtype"])
     if dict(subtype_counts) != state_meta["be_subtype_counts"]:
         errors.append("Caro/Python BE subtype counts differ from metadata")
-    if positive_counts["BE"] != subtype_counts["generation_incomplete"] + subtype_counts["docker_build_or_configuration"]:
-        errors.append("Caro/Python BE count does not equal its two subtypes")
+    if positive_counts["BE"] != subtype_counts["docker_build_or_configuration"]:
+        errors.append("Caro/Python BE count does not equal Docker BE subtype")
     baselines = [state for state in states if state["positive"] == "False"]
     if len(baselines) != 20 or any(
         state["category"] != "NotEvaluated" or state["tested"] != "False"
-        or state["generation_evidence_json"] or state["be_subtype"]
+        or state["be_subtype"]
         for state in baselines
     ):
         errors.append("Caro/Python baseline state accounting differs")
@@ -258,13 +270,16 @@ def main():
     tested_logs = [state["evaluation_log"] for state in tested_states]
     if len(tested_states) != state_meta["docker_tested_positive_points"]:
         errors.append("Caro/Python tested strength-state count differs from metadata")
+    if (len(caro_points) != state_meta["effective_response_points"]
+            or len(caro_points) + state_meta["no_effective_response_points"] != state_meta["planned_positive_strength_states"]):
+        errors.append("Caro/Python recorded response and strength-grid complement differ")
     if len(tested_logs) != len(set(tested_logs)) or set(tested_logs) != set(caro_points):
         errors.append("Caro/Python tested strength states do not match the point table")
     for state in tested_states:
         point = caro_points.get(state["evaluation_log"])
         if point and state["category"] != point["category"]:
             errors.append(f"Caro/Python strength-state outcome differs: {state['evaluation_log']}")
-        if state["generation_complete"] != "True" or state["skipped"] != "False" or state["generation_evidence_json"]:
+        if state["generation_complete"] != "True" or state["skipped"] != "False":
             errors.append(f"Invalid Docker-tested state: {state['method_config']} {state['strength']}")
         expected_subtype = "docker_build_or_configuration" if state["category"] == "BE" else ""
         if state["be_subtype"] != expected_subtype:
@@ -275,71 +290,22 @@ def main():
             if code_snapshot_hash(repository) != state["source_snapshot_hash"]:
                 errors.append(f"Caro/Python generated-source hash differs: {state['method_config']} {state['strength']}")
 
-    generation_states = [state for state in positive_states if state["be_subtype"] == "generation_incomplete"]
     skipped_states = [state for state in positive_states if state["category"] == "NotEvaluated"]
-    if len(generation_states) != state_meta["generation_truncated_positive_points"]:
-        errors.append("Generation-incomplete Caro/Python state count differs from metadata")
     if len(skipped_states) != state_meta["positive_skipped_or_unchanged_points"]:
         errors.append("Skipped/unchanged Caro/Python state count differs from metadata")
     for state in skipped_states:
         if (state["tested"] != "False" or state["skipped"] != "True"
                 or state["generation_complete"] != "True" or state["be_subtype"]
-                or state["generation_evidence_json"] or state["evaluation_log"]):
+                or state["evaluation_log"]):
             errors.append(f"Invalid skipped state: {state['method_config']} {state['strength']}")
-        previous = states_by_strength.get((
-            state["method_config"], Decimal(state["strength"]) - Decimal("0.1")
-        ))
+        prior_states = [candidate for candidate in states_by_config[state["method_config"]]
+                        if Decimal(candidate["strength"]) < Decimal(state["strength"])]
+        previous = prior_states[-1] if prior_states else None
         if (previous is None or not state["source_snapshot_hash"]
                 or state["source_snapshot_hash"] != previous["source_snapshot_hash"]):
-            errors.append(f"Skipped Caro/Python source differs from preceding strength: {state['method_config']} {state['strength']}")
-
-    evidence_manifest_path = package_root / state_meta["generation_status_manifest"]
-    if sha256(evidence_manifest_path) != state_meta["generation_status_manifest_sha256"]:
-        errors.append("Generation-status manifest SHA-256 differs from metadata")
-    with evidence_manifest_path.open(encoding="utf-8", newline="") as handle:
-        evidence_manifest = list(csv.DictReader(handle))
-    if len(evidence_manifest) != len(generation_states):
-        errors.append("Generation-status manifest count differs from BE states")
-    evidence_by_path = {entry["output_json"]: entry for entry in evidence_manifest}
-    if len(evidence_by_path) != len(evidence_manifest):
-        errors.append("Duplicate generation-status evidence path")
-    if set(evidence_by_path) != {state["generation_evidence_json"] for state in generation_states}:
-        errors.append("Generation-incomplete states do not match evidence manifest")
-    actual_evidence_paths = {
-        path.relative_to(package_root).as_posix()
-        for path in (package_root / "per_strength_evidence").rglob("generation_status.json")
-    }
-    if actual_evidence_paths != set(evidence_by_path):
-        errors.append("Packaged generation-status files do not match evidence manifest")
-    for state in generation_states:
-        label = f"{state['method_config']} {state['strength']}"
-        if (state["category"] != "BE" or state["tested"] != "False"
-                or state["skipped"] != "False" or state["generation_complete"] != "False"
-                or state["runner_status"] != "generation_truncated"
-                or state["evaluation_log"] or state["source_snapshot_hash"]):
-            errors.append(f"Invalid generation-stage BE: {label}")
-        relative = PurePosixPath(state["generation_evidence_json"])
-        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
-            errors.append(f"Unsafe generation evidence path: {label}")
-            continue
-        entry = evidence_by_path.get(relative.as_posix())
-        path = package_root / relative
-        if entry is None or not path.is_file():
-            errors.append(f"Missing generation evidence: {label}")
-            continue
-        if sha256(path) != entry["sha256"] or path.stat().st_size != int(entry["bytes"]):
-            errors.append(f"Generation evidence hash or length differs: {label}")
-            continue
-        status = json.loads(path.read_text(encoding="utf-8"))
-        report = status["generation_report"]
-        seed = RNG_SEED_RE.search(state["method_config"])
-        if (status["processor"] != state["method"] or status["wmS"] != state["strength"]
-                or seed is None or str(status["rng_seed"]) != seed.group(1)
-                or report["request_succeeded"] is not True
-                or report["generation_complete"] is not False
-                or report["aborted_on_truncation"] is not True
-                or not any(file.get("truncated") is True for file in report["files"])):
-            errors.append(f"Generation status disagrees with state: {label}")
+            errors.append(f"Skipped Caro/Python source differs from preceding retained state: {state['method_config']} {state['strength']}")
+    if any((package_root / "per_strength_evidence").rglob("generation_status.json")):
+        errors.append("Unselected generation status file remains in complete-output evidence")
 
     grouped = {}
     for row in rows:

@@ -45,14 +45,9 @@ python3 "$APP/scripts/plot_results.py" \
 python3 "$APP/scripts/compute_attempt_summary.py" \
   --method-output "$WORK/applicability_tables/caro_python_attempt_summary.csv" \
   --band-output "$WORK/applicability_tables/caro_python_strength_band_summary.csv"
-python3 "$APP/scripts/plot_attempt_outcomes.py" \
-  --input "$WORK/applicability_tables/caro_python_strength_band_summary.csv" \
-  --output "$WORK/applicability_figures/caro_python_attempt_outcomes.pdf"
 for name in caro_python_attempt_summary.csv caro_python_strength_band_summary.csv; do
   cmp "$WORK/applicability_tables/$name" "$APP/audit/$name"
 done
-cmp "$WORK/applicability_figures/caro_python_attempt_outcomes.pdf" \
-  "$APP/audit/caro_python_attempt_outcomes.pdf"
 
 cp "$WORK/applicability_tables"/*.csv "$TABLES/applicability/"
 cp "$WORK/applicability_figures"/*.pdf "$FIGURES/applicability/"
@@ -116,4 +111,4 @@ for name in score_distribution.csv metrics_with_uncertainty.csv \
   cmp "$WORK/original_auroc/$name" "$DET/original_auroc/analysis/$name"
 done
 
-printf 'RQ1 reproduction complete: 42 Stage-0 prompts, 480 Stage-1 prompts, 3 baseline ledgers, 8 applicability tables, 19 applicability figures, 3 detectability outputs, and 20 detectability score groups.\n'
+printf 'RQ1 reproduction complete: 42 Stage-0 prompts, 480 Stage-1 prompts, 3 baseline ledgers, 8 applicability tables, 18 applicability figures, 3 detectability outputs, and 20 detectability score groups.\n'

@@ -48,32 +48,35 @@ def main() -> None:
 
     with args.states.open(newline="", encoding="utf-8") as stream:
         states = list(csv.DictReader(stream))
-    attempts: dict[str, Counter[str]] = defaultdict(Counter)
+    complete_states: dict[str, Counter[str]] = defaultdict(Counter)
     tested_attempts: dict[str, Counter[str]] = defaultdict(Counter)
+    baseline_configs: set[str] = set()
     for state in states:
         if state["positive"] != "True":
+            if state["strength"] != "0.0" or state["generation_complete"] != "True":
+                raise ValueError(f"Invalid strength-zero baseline: {state['method_config']}")
+            baseline_configs.add(state["method_config"])
             continue
         config = state["method_config"]
         category = state["category"]
-        if state["runner_status"] == "generation_truncated":
-            if category != "BE" or state["be_subtype"] != "generation_incomplete" or state["tested"] != "False":
-                raise ValueError(f"Invalid generation-stage BE: {config} {state['strength']}")
-            attempts[config]["generation_incomplete"] += 1
-        elif state["tested"] == "True":
+        if state["generation_complete"] != "True":
+            raise ValueError(f"Non-complete state in retained ledger: {config} {state['strength']}")
+        if state["tested"] == "True":
             if category not in LABELS:
                 raise ValueError(f"Invalid tested outcome: {config} {state['strength']}")
             tested_attempts[config][category] += 1
             if category == "BE":
                 if state["be_subtype"] != "docker_build_or_configuration":
                     raise ValueError(f"Invalid Docker-stage BE: {config} {state['strength']}")
-                attempts[config]["docker_build_or_configuration"] += 1
+                complete_states[config]["docker_build_or_configuration"] += 1
         elif state["skipped"] == "True" and category == "NotEvaluated":
-            attempts[config]["unchanged"] += 1
+            complete_states[config]["observed_unchanged"] += 1
         else:
             raise ValueError(f"Unhandled attempt state: {config} {state['strength']}")
-        attempts[config][category] += 1
-    if len(attempts) != 20 or any(sum(counts[category] for category in (*LABELS, "NotEvaluated")) != 150 for counts in attempts.values()):
-        raise ValueError("Expected 20 Caro/Python configurations with 150 positive strengths each")
+        complete_states[config][category] += 1
+    if (len(baseline_configs) != 20 or set(complete_states) != baseline_configs
+            or sum(sum(counts[category] for category in (*LABELS, "NotEvaluated")) for counts in complete_states.values()) != sum(state["positive"] == "True" for state in states)):
+        raise ValueError("Retained complete Caro/Python strength coverage differs from ledger")
 
     batch_paths = sorted(args.data.rglob("*batch_summary_rngS=*.json"))
     if len(grouped) != 302:
@@ -106,6 +109,9 @@ def main() -> None:
         project_name = name.group("name")
         path = args.data / project / language / config / f"{project_name}_batch_summary_rngS={seed.group(1)}.json"
         counts = grouped[key]
+        observed_response = sum(counts.values())
+        if not 0 <= observed_response <= 150:
+            raise ValueError(f"Docker responses exceed the 150-point grid: {config}")
         payload = {
             "project_name": project_name,
             "rng_seed": int(seed.group(1)),
@@ -118,31 +124,31 @@ def main() -> None:
             },
             "source": "all_classifiable_docker_logs_paper_outcome_rules",
             "master_table_sha256": master_hash,
+            "strength_grid_size": 150,
+            "strength_grid_counts": {
+                "[Build Error]": counts["BE"],
+                "[Test Error]": counts["TE"],
+                "[Runtime Error]": counts["RE"],
+                "[Pass]": counts["Pass"],
+                "[NoEffectiveResponse]": 150 - observed_response,
+            },
+            "strength_grid_source": "fixed_0p1_to_15p0_protocol_and_docker_point_table",
         }
         if project == "caro" and language == "python":
-            attempt = attempts[config]
+            attempt = complete_states[config]
             if tested_attempts[config] != counts:
                 raise ValueError(f"Tested attempt outcomes differ from point logs: {config}")
-            if attempt["BE"] != attempt["generation_incomplete"] + attempt["docker_build_or_configuration"]:
-                raise ValueError(f"BE subtypes do not sum: {config}")
-            if attempt["NotEvaluated"] != attempt["unchanged"]:
+            if attempt["BE"] != attempt["docker_build_or_configuration"]:
+                raise ValueError(f"Docker BE subtype does not sum: {config}")
+            if attempt["NotEvaluated"] != attempt["observed_unchanged"]:
                 raise ValueError(f"Unchanged count differs: {config}")
-            payload["attempt_counts"] = {
-                "[Build Error]": attempt["BE"],
-                "[Test Error]": attempt["TE"],
-                "[Runtime Error]": attempt["RE"],
-                "[Pass]": attempt["Pass"],
-                "[Unchanged]": attempt["unchanged"],
-            }
             payload["be_subtype_counts"] = {
-                "generation_incomplete": attempt["generation_incomplete"],
                 "docker_build_or_configuration": attempt["docker_build_or_configuration"],
             }
-            payload["attempt_source"] = "positive_strength_state_ledger"
-            payload["attempt_ledger_sha256"] = states_hash
+            payload["strength_grid_ledger_sha256"] = states_hash
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if {key[2] for key in grouped if key[:2] == ("caro", "python")} != set(attempts):
+    if {key[2] for key in grouped if key[:2] == ("caro", "python")} != set(complete_states):
         raise ValueError("Caro/Python attempt states do not match packaged batches")
     print(f"Rebuilt {len(grouped)} log-derived batch summaries from {len(rows)} classified Docker logs")
 

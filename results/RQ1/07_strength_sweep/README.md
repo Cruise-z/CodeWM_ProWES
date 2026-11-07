@@ -12,8 +12,7 @@ should be interpreted within this exploratory, game-domain sample.
 ```text
 data/watermark_points.csv          Point table used for analysis
 data/<project>/<language>/         Log-derived per-configuration batch summaries
-per_strength_evidence/                    Point-level Docker logs, generated repository
-                                   snapshots, and normalized status evidence
+per_strength_evidence/            Point-level Docker logs and generated repository snapshots
 per_strength_evidence/manifest.csv        Point-to-log paths, provenance, sizes, hashes
 per_strength_evidence/repository_manifest.csv
                                    Point-to-repository-file paths and hashes
@@ -21,16 +20,14 @@ per_strength_evidence/baseline_strength_index.csv
                                    One strength-0.0 repository per configuration
 per_strength_evidence/baseline_repository_manifest.csv
                                    Source members and hashes for baseline files
-per_strength_evidence/generation_status_manifest.csv
-                                   Hashes for 1,486 generation-incomplete Caro/Python states
-audit/                             Direct-log input, classifier evidence,
-                                   Caro strength states and all-attempt summaries
+audit/                         Direct-log input, classifier evidence,
+                               fixed-grid summaries and Caro source-state ledger
 scripts/build_log_based_master.py  Rebuild the master from all log labels
 scripts/rebuild_batch_summaries.py Rebuild 302 summaries from the master
 scripts/audit_paper_outcomes.py    Inspect paper-defined terminal-stage evidence
 scripts/validate_dataset.py        Table integrity and schema checks
 scripts/compute_statistics.py      Derived applicability tables
-scripts/plot_results.py            Eighteen Docker-log method-by-language figures
+scripts/plot_results.py            Eighteen method-by-language figures
 scripts/extract_docker_logs.py  Rebuild or verify the Docker-log inventory
 scripts/import_repository_snapshots.py
                                    Import or verify paired repository snapshots
@@ -43,34 +40,31 @@ SHA256SUMS                         File-integrity checksums
 ## Dataset scope and denominator
 
 The table has 9,777 positive-strength Docker evaluations from 302 parameter
-runs. All 9,777 enter the Docker-log outcome denominator and figures:
-1,864 `Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`. Each classified Docker
-log contributes one row.
+runs. Each run uses a fixed 150-position protocol grid (`δ=0.1,…,15.0`), for
+45,300 positions overall. The 9,777 table rows are recorded effective source
+responses: their generated repositories completed, their source snapshots
+changed under the runner's comparison, and they have a classified Docker log.
+The other 35,523 grid positions have no recorded effective response, calculated
+as 45,300 minus 9,777. Among actual Docker logs, outcomes are 1,864 `Pass`,
+4,993 `BE`, 2,761 `TE`, and 159 `RE`.
 
 Each of the 302 parameter runs also has a generated repository snapshot at
 `δ=0.0`. These snapshots are indexed separately and do not enter the
-positive-strength Docker-log denominator. For completed generated outputs, the
-batch runner compares its language-specific source snapshot with the previous
-completed one; equal snapshots skip the Docker test and have no Docker outcome
-to count. The Docker-log master therefore includes the available classifiable
-Docker evaluations, while the baseline snapshots provide the comparison input
-for the first positive-strength transition.
+positive-strength grid. For completed generated outputs, the batch runner
+compares its language-specific source snapshot with the previous completed
+one; equal snapshots skip the Docker test and have no Docker outcome. The
+baseline snapshots provide the comparison input for the first positive-strength
+transition.
 
-For 20 Caro/Python batch configurations, the table contains 1,331 Docker-evaluated
-positive-strength points. Its other positive-strength states comprise 1,486
-generation-incomplete and 183 unchanged or skipped points; they have no Docker
-evaluation log. The 1,486 generation-incomplete states
-are classified as the `generation_incomplete` subtype of end-to-end `BE` in
-the separate all-attempt ledger; they are not Docker build failures. The 183
-unchanged or skipped states remain `NotEvaluated`. Twenty baseline states are
-separate from the positive-strength denominator.
-
-Across all 3,000 Caro/Python positive-strength attempts (`δ=0.1,…,15.0`),
-the ledger records 1,486 generation-incomplete `BE`, 168 Docker
-build/configuration `BE`, 834
-`TE`, 329 `Pass`, and 183 `NotEvaluated`. Its denominator and outcome scope
-differ from those of the Docker-log master, six tables, and 18 figures. Two
-additional all-attempt tables and one figure display the separate ledger.
+The 20 Caro/Python configurations each use 150 positive strengths
+(`δ=0.1,…,15.0`), giving 3,000 fixed-grid positions. An effective source
+response requires a complete generated repository whose language-specific
+source hash differs from the preceding complete response. There are 1,331
+such responses; they received Docker evaluation (329 `Pass`, 168 `BE`, and
+834 `TE`). The remaining 1,669 grid positions have no recorded effective
+response under this definition. The 20 strength-0.0 baselines are
+separate. Two additional tables and one figure report these fixed-grid counts;
+the Docker-tested denominator for Caro/Python is 1,331.
 
 Use `category` for reported statistics and figures. It equals the outcome
 classified from the Docker log, retained in `log_category`, for every point.
@@ -83,14 +77,11 @@ detectable watermark embedding.
   build and tests, and starts normally in the short post-build check. The
   evaluator's documented timeout-success policy is honored when its final
   success evidence is present.
-- `BE` (pre-test failure): in the Docker-log master, compilation,
-  configuration, dependency resolution, packaging, or artifact construction
-  fails before required tests execute; this includes pytest collection errors
-  and absence of runnable required tests. In the separate all-attempt ledger,
-  generation that ends before a complete project is available is also `BE`,
-  with subtype `generation_incomplete` and `tested=False`. Docker-stage `BE`
-  has subtype `docker_build_or_configuration`. These subtypes keep the
-  observed failure stage explicit.
+- `BE` (pre-test failure): compilation, configuration, dependency resolution,
+  packaging, or artifact construction fails before required tests execute;
+  this includes pytest collection errors and absence of runnable required
+  tests. The Caro/Python ledger uses subtype `docker_build_or_configuration`
+  for these Docker-tested outcomes.
 - `TE` (Test Error): the project starts the required test step but one or more
   required tests fail, or the test process ends without successful completion
   because of timeout or process termination.
@@ -124,22 +115,24 @@ The 302 `δ=0.0` repositories contain 5,240 files, listed in
 `baseline_repository_manifest.csv`; `baseline_strength_index.csv` gives each
 configuration's baseline directory and repository digest. The baseline file
 manifest also records each source ZIP member and file hash.
-The 1,486 generation-incomplete Caro/Python states have normalized status evidence
-but no complete repository snapshot or Docker log.
 Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
 their LFS objects.
 
 ## Batch summaries
 
 The 302 packaged batch JSON files aggregate all classified point outcomes under
-the paper's stage-based classification rules. Each JSON records its source and
-the SHA-256 digest of the master table used to rebuild it. Run
+the paper's stage-based classification rules. Each JSON also has
+`strength_grid_size=150` and `strength_grid_counts`, whose
+`[NoEffectiveResponse]` entry is 150 minus its recorded Docker-log point
+count. The `counts` field contains only actual Docker outcomes. Each JSON
+records its source and the SHA-256 digest of the master table used to rebuild
+it. Run
 `scripts/rebuild_batch_summaries.py` to reproduce their counts from the master.
 For the 20 Caro/Python batches, `counts` retains this Docker-log scope and
-`attempt_counts` separately aggregates all 150 positive-strength attempts per
-batch. `be_subtype_counts` divides all-attempt `BE` into
-`generation_incomplete` and `docker_build_or_configuration`; the 183
-unchanged or skipped states appear as `[Unchanged]` in `attempt_counts`.
+`strength_grid_counts` summarizes all 150 positive-strength grid positions per
+configuration. Its no-effective-response count is calculated as 150 minus the
+number of recorded effective responses in that configuration. `be_subtype_counts`
+records the Docker build/configuration subtype of actual Docker `BE` outcomes.
 
 ## Validate and regenerate outputs
 
@@ -154,9 +147,14 @@ python3 scripts/plot_results.py --format pdf --output /tmp/rq1-applicability-fig
 ```
 
 From the artifact root, `./paper_reproduction/reproduce_rq1.sh` writes the six
-Docker-log applicability tables and 18 Docker-log figures, plus two
-all-attempt tables and one all-attempt figure, into the
+applicability tables and 18 method-by-language figures, plus two
+Caro/Python fixed-grid tables, into the
 `paper_reproduction/` tree.
+Each method-by-language figure shows every recorded Docker-evaluated point up
+to that group's highest effective strength. Its vertical spacing follows the
+number of recorded points in each one-unit strength interval, with positive
+space reserved for sparse intervals; the tables retain the full 150-position
+grid.
 
 The `audit/direct_log_points.csv` input is included in this package, so the
 master table can be reconstructed locally:
@@ -167,17 +165,12 @@ cmp /tmp/watermark_points.csv data/watermark_points.csv
 ```
 
 `audit/classification_audit.csv` records the per-log classifier evidence and
-log hashes. `audit/caro_python_strength_states.csv` records all 3,020
-Caro/Python states, including states without Docker logs. Its `be_subtype`
-and `generation_evidence_json` fields identify the failure stage and the
-supporting normalized status record. The 1,486 normalized JSON files and
-`per_strength_evidence/generation_status_manifest.csv` provide packaged and raw-source hashes;
-environment-specific absolute source paths are omitted from the packaged
-JSON. `audit/caro_python_attempt_summary.csv` and
-`audit/caro_python_strength_band_summary.csv` aggregate the all-attempt
-ledger; `audit/caro_python_attempt_outcomes.pdf` visualizes its outcome
-distribution. The summary CSVs use `Unchanged` for the 183 state-ledger rows
-whose category is `NotEvaluated` because they were unchanged or skipped.
+log hashes. `audit/caro_python_strength_states.csv` records complete generated
+Caro/Python outputs and their source hashes, including 20 baselines. The
+`audit/caro_python_attempt_summary.csv` and
+`audit/caro_python_strength_band_summary.csv` tables combine the fixed grid
+with the 1,331 recorded effective responses. A position without a recorded
+effective response has no Docker label.
 `scripts/extract_docker_logs.py --refresh-manifest` checks
 already extracted logs against the packaged classification audit.
 `scripts/import_repository_snapshots.py verify` checks the repository files,

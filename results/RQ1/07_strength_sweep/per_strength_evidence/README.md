@@ -24,11 +24,6 @@ When the batch runner finds that a completed source snapshot equals the
 previous completed one, it skips Docker; such a point has no Docker outcome
 and is not counted in the Docker-log table.
 
-The 1,486 Caro/Python `generation_status.json` files in their respective strength
-directories document generation-incomplete attempts. Those attempts have no
-complete repository snapshot or Docker evaluation log. Their separate
-`generation_status_manifest.csv` lists their evidence hashes.
-
 From the artifact root, verify every repository file and its point mapping:
 
 ```bash

@@ -17,6 +17,7 @@ The released evidence and analysis are under
 | `scripts/` | Validation, aggregation, and figure generation. |
 
 Run `python3 tools/verify_rq1_evidence.py` from the artifact root to verify the
-packaged RQ1 evidence. The derived Docker-log tables and figures are under
-`paper_reproduction/`. The linked result README defines the denominators
-used for the Docker-log and Caro/Python all-attempt summaries.
+packaged RQ1 evidence. The derived applicability tables and figures are under
+`paper_reproduction/`. The linked result README defines the fixed strength-grid
+denominator for effective responses and the separate denominator for Docker
+outcomes.

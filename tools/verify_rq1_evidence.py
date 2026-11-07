@@ -451,28 +451,43 @@ def verify_applicability() -> dict[str, object]:
         key = (row["project"], row["language"], row["method_config"])
         grouped.setdefault(key, Counter())[row["category"]] += 1
     assert len(grouped) == 302
+    assert metadata["positive_strengths_per_parameter_run"] == 150
+    assert metadata["planned_positive_strength_states"] == 150 * len(grouped) == 45300
+    assert metadata["recorded_effective_response_points"] == len(rows) == 9777
+    assert metadata["no_recorded_effective_response_points"] == 45300 - len(rows) == 35523
+    for key in grouped:
+        group_rows = [row for row in rows if (row["project"], row["language"], row["method_config"]) == key]
+        strengths = [Decimal(row["strength"]) for row in group_rows]
+        assert len(strengths) <= 150
+        assert len(strengths) == len(set(strengths))
+        assert all(Decimal("0.1") <= strength <= Decimal("15.0") and strength * 10 == int(strength * 10)
+                   for strength in strengths)
     state_ledger = package / "audit" / "caro_python_strength_states.csv"
     states = csv_rows(state_ledger)
     state_meta = metadata["caro_python_strength_states"]
-    assert state_meta["strength_grid"] == {
-        "baseline": 0.0,
-        "positive_max": 15.0,
-        "step": 0.1,
-        "positive_per_configuration": 150,
-    }
-    assert len(states) == state_meta["all_strength_states"] == 3020
+    assert state_meta["strength_grid"]["baseline"] == 0.0
+    assert state_meta["strength_grid"]["positive_max"] == 15.0
+    assert state_meta["strength_grid"]["step"] == 0.1
+    assert state_meta["strength_grid"]["positive_points_per_configuration"] == 150
+    assert state_meta["planned_positive_strength_states"] == 3000
+    assert state_meta["effective_response_points"] == 1331
+    assert state_meta["no_effective_response_points"] == 1669
+    assert len(states) == state_meta["all_strength_states"] == 1534
     positive_states = [state for state in states if state["positive"] == "True"]
-    assert len(positive_states) == state_meta["positive_strength_states"] == 3000
+    assert len(positive_states) == state_meta["positive_strength_states"] == 1514
     expected_strengths = {Decimal(index) / 10 for index in range(151)}
     state_grids: dict[str, set[Decimal]] = {}
     for state in states:
+        assert state["generation_complete"] == "True"
         state_grids.setdefault(state["method_config"], set()).add(Decimal(state["strength"]))
     assert len(state_grids) == 20
-    assert all(strengths == expected_strengths for strengths in state_grids.values())
-    states_by_strength = {
-        (state["method_config"], Decimal(state["strength"])): state
-        for state in states
-    }
+    assert all(Decimal(0) in strengths and strengths <= expected_strengths for strengths in state_grids.values())
+    assert sum(len(strengths) for strengths in state_grids.values()) == len(states)
+    states_by_config: dict[str, list[dict[str, str]]] = {}
+    for state in states:
+        states_by_config.setdefault(state["method_config"], []).append(state)
+    for group in states_by_config.values():
+        group.sort(key=lambda state: Decimal(state["strength"]))
     attempt_groups: dict[str, Counter[str]] = {}
     be_subtype_groups: dict[str, Counter[str]] = {}
     tested_counts: Counter[str] = Counter()
@@ -494,33 +509,28 @@ def verify_applicability() -> dict[str, object]:
                 subtype_counts["docker_build_or_configuration"] += 1
             else:
                 assert not state["be_subtype"]
-        elif state["generation_complete"] == "False":
-            assert state["runner_status"] == "generation_truncated"
-            assert category == "BE"
-            assert state["be_subtype"] == "generation_incomplete"
-            assert state["generation_evidence_json"]
-            subtype_counts["generation_incomplete"] += 1
         else:
             assert state["skipped"] == "True"
             assert category == "NotEvaluated"
             assert not state["be_subtype"]
-            previous = states_by_strength.get((config, Decimal(state["strength"]) - Decimal("0.1")))
+            earlier = [candidate for candidate in states_by_config[config]
+                       if Decimal(candidate["strength"]) < Decimal(state["strength"])]
+            previous = earlier[-1] if earlier else None
             assert previous is not None
             assert state["source_snapshot_hash"]
             assert state["source_snapshot_hash"] == previous["source_snapshot_hash"]
         counts[category] += 1
     assert len(attempt_groups) == 20
-    assert all(sum(counts.values()) == 150 for counts in attempt_groups.values())
+    assert sum(sum(counts.values()) for counts in attempt_groups.values()) == len(positive_states)
     caro_rows = [row for row in rows if row["project"] == "caro" and row["language"] == "python"]
     assert tested_counts == Counter(row["category"] for row in caro_rows)
     assert sum(tested_counts.values()) == state_meta["docker_tested_positive_points"]
-    assert sum(group["generation_incomplete"] for group in be_subtype_groups.values()) == state_meta["generation_truncated_positive_points"]
     assert sum(group["docker_build_or_configuration"] for group in be_subtype_groups.values()) == tested_counts["BE"]
     assert sum(group["NotEvaluated"] for group in attempt_groups.values()) == state_meta["positive_skipped_or_unchanged_points"]
     assert Counter({category: sum(group[category] for group in attempt_groups.values())
                     for category in ("Pass", "BE", "TE", "RE", "NotEvaluated")}) == Counter(state_meta["attempt_category_counts"])
     assert Counter({subtype: sum(group[subtype] for group in be_subtype_groups.values())
-                    for subtype in ("generation_incomplete", "docker_build_or_configuration")}) == Counter(state_meta["be_subtype_counts"])
+                    for subtype in ("docker_build_or_configuration",)}) == Counter(state_meta["be_subtype_counts"])
     state_ledger_hash = sha256(state_ledger)
     attempt_batches = 0
     for path in batch_summaries:
@@ -537,24 +547,24 @@ def verify_applicability() -> dict[str, object]:
             "[Runtime Error]": expected["RE"],
             "[Pass]": expected["Pass"],
         }
+        assert summary["strength_grid_size"] == 150
+        assert summary["strength_grid_counts"] == {
+            "[Build Error]": expected["BE"],
+            "[Test Error]": expected["TE"],
+            "[Runtime Error]": expected["RE"],
+            "[Pass]": expected["Pass"],
+            "[NoEffectiveResponse]": 150 - sum(expected.values()),
+        }
+        assert summary["strength_grid_source"] == "fixed_0p1_to_15p0_protocol_and_docker_point_table"
         if key[:2] == ("caro", "python"):
             config = key[2]
             attempt = attempt_groups[config]
             subtypes = be_subtype_groups[config]
-            assert summary["attempt_counts"] == {
-                "[Build Error]": attempt["BE"],
-                "[Test Error]": attempt["TE"],
-                "[Runtime Error]": attempt["RE"],
-                "[Pass]": attempt["Pass"],
-                "[Unchanged]": attempt["NotEvaluated"],
-            }
             assert summary["be_subtype_counts"] == {
-                "generation_incomplete": subtypes["generation_incomplete"],
                 "docker_build_or_configuration": subtypes["docker_build_or_configuration"],
             }
-            assert summary["attempt_source"] == "positive_strength_state_ledger"
-            assert summary["attempt_ledger_sha256"] == state_ledger_hash
-            assert attempt["BE"] == sum(subtypes.values())
+            assert summary["strength_grid_ledger_sha256"] == state_ledger_hash
+            assert attempt["BE"] == subtypes["docker_build_or_configuration"]
             assert attempt["TE"] == expected["TE"]
             assert attempt["RE"] == expected["RE"]
             assert attempt["Pass"] == expected["Pass"]
@@ -563,8 +573,7 @@ def verify_applicability() -> dict[str, object]:
         else:
             assert not any(
                 field in summary for field in (
-                    "attempt_counts", "be_subtype_counts", "attempt_source",
-                    "attempt_ledger_sha256",
+                    "be_subtype_counts", "strength_grid_ledger_sha256",
                 )
             )
     assert attempt_batches == 20
@@ -584,8 +593,7 @@ def verify_applicability() -> dict[str, object]:
         "batch_summaries": len(batch_summaries),
         "strength_zero_repositories": metadata["baseline_snapshots"]["parameter_run_count"],
         "strength_zero_repository_files": metadata["baseline_snapshots"]["repository_file_count"],
-        "positive_attempt_states": len(positive_states),
-        "generation_stage_BE": state_meta["generation_truncated_positive_points"],
+        "complete_positive_states": len(positive_states),
         "attempt_batches": attempt_batches,
         "checksums": verify_ledger(package, "SHA256SUMS"),
         "validator": completed.stdout.strip(),

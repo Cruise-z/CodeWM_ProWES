@@ -26,27 +26,26 @@ qualification is part of the experimental protocol.
 
 ## Strength sweep
 
-`07_strength_sweep/` contains 9,777 point rows, 302 log-derived batch summaries, and
+`07_strength_sweep/` contains 9,777 point rows, 302 batch summaries, and
 9,777 selected per-point Docker execution logs as `evaluation.txt`, each
 beside its generated repository snapshot, with separate log and repository
 file/hash manifests. It also contains one `δ=0.0` generated repository per
 configuration: 302 repositories and 5,240 files with their own index and
 file-hash manifest. The batch runner skips Docker when a completed generated
-source snapshot matches the previous completed snapshot; only classifiable
-Docker outcomes enter the Docker-log tables. All point rows have a direct-log outcome (1,864
+source snapshot matches the previous completed snapshot. The fixed 150-point
+positive-strength grid across 302 configurations contains 45,300 positions:
+9,777 have a recorded complete, changed source response and Docker outcome;
+35,523 have no recorded effective response. All point rows have a direct-log outcome (1,864
 `Pass`, 4,993 `BE`, 2,761 `TE`, and 159 `RE`). The logs include 1,331 Caro/Python points. The package includes
-classification auditing, validation, statistics, and plotting scripts. Batch
-outcome counts derive from all classifiable point logs under the paper's stage rules.
+classification auditing, validation, statistics, and plotting scripts. Docker
+outcome counts derive from classifiable point logs under the paper's stage rules.
 
-A separate Caro/Python ledger records all 3,000 positive-strength attempts
-at `δ=0.1,0.2,…,15.0`. Its end-to-end `BE` category includes 1,486
-generation-incomplete states without a Docker evaluation and 168 Docker
-build/configuration failures. Another 834 states are `TE`, 329 are `Pass`,
-and 183 are unchanged or skipped.
-The attempt-level summaries are in `07_strength_sweep/audit/`; normalized
-status JSON and a hash manifest are in `07_strength_sweep/per_strength_evidence/`.
-These counts have a different denominator from the Docker-log tables and
-figures.
+For Caro/Python, 20 configurations each have a fixed grid of 150 positive
+strengths at `δ=0.1,0.2,…,15.0`. The 1,331 complete, changed responses
+received Docker tests (329 `Pass`, 168 `BE`, 834 `TE`); 1,669 positions are
+the complement without a recorded effective response under the grid calculation.
+The fixed-grid summaries are in `07_strength_sweep/audit/`. Docker outcomes
+remain conditional on the 1,331 actual tests.
 
 ## Detectability
 
@@ -77,8 +76,10 @@ The result trees contain the released evidence and calculations.
 
 The baseline qualification chain is complete. The strength-sweep evidence
 contains generated repository snapshots for all 9,777 Docker-evaluated
-positive-strength points and all 302 strength-0.0 configurations. The Caro/Python state ledger also records
-generation-incomplete and unchanged strengths. Detectability has a unified 2,000-row
+positive-strength points and all 302 strength-0.0 configurations. The
+Caro/Python fixed-grid summaries count 1,331 effective responses over 3,000
+positive-strength positions.
+Detectability has a unified 2,000-row
 score ledger and matching source evidence, including the extracted strength
 snapshots and 100 Snake Game/WLLM point records. RDSC raw trajectories remain absent.
 The Docker logs cannot be used as detector scores.

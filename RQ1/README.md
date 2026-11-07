@@ -30,14 +30,15 @@ architectures without duplicating them.
 The result evidence under `../results/RQ1/` includes 88 baseline attempts, 42
 accepted repository snapshots, 42 verified replays, 9,777 point-level
 applicability rows (all evaluated), 9,777 selected Docker
-evaluation logs, 302 log-derived batch summaries, a separate Caro/Python
-ledger for 3,000 Caro/Python positive-strength attempts, four
+evaluation logs, 302 batch summaries for the 150-positive-strength protocol
+grid, a Caro/Python breakdown covering 20 configurations, four
 aggregate detectability logs, a shared 2,000-row AUROC score ledger across
 20 groups, 11,869 extracted strength-snapshot files, 100 Snake Game/WLLM
 score observations,
-and the corresponding audit/analysis scripts. The attempt ledger
-distinguishes 1,486 generation-incomplete `BE` states from 168 Docker
-build/configuration `BE` outcomes. Run
+and the corresponding audit/analysis scripts. Across all 302 configurations,
+the 45,300-position grid contains 9,777 recorded effective responses and
+35,523 complementary positions without one. Docker outcomes are assigned
+only from the 9,777 actual logs. Run
 `../paper_reproduction/reproduce_rq1.sh` to verify and regenerate the released
 outputs.
 

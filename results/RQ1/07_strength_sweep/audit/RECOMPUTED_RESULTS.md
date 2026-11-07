@@ -19,52 +19,57 @@ The denominator is all 9,777 classified Docker logs. These percentages
 describe Docker outcomes, not watermark detection or embedding success. A code
 change alone does not establish detectable watermark embedding.
 
-Caro/Python has 3,020 strength states: 20 zero-strength baselines and 3,000
-positive-strength attempts (`δ=0.1,…,15.0`). Among the positive strengths,
-1,331 reached Docker evaluation, 1,486 ended before a complete project was
-generated, and 183 were unchanged or skipped. The latter 1,669 states have no
-Docker outcome. Their per-strength records are in
-`caro_python_strength_states.csv`.
+## Fixed-grid response counts
 
-## Caro/Python all-attempt outcome counts
+The full protocol grid has 302 configurations × 150 positive strengths,
+or 45,300 positions. The 9,777 Docker-tested complete, changed repositories
+are recorded effective source responses; 35,523 positions have no recorded
+effective response under this calculation.
 
-| Positive-strength attempts | Pass | BE: generation incomplete | BE: Docker build/configuration | TE | RE | Unchanged/skipped (`NotEvaluated`) |
+| Scope | Grid positions | Recorded effective responses | No recorded effective response |
+| --- | ---: | ---: | ---: |
+| All 302 configurations | 45,300 | 9,777 | 35,523 |
+| Caro/Python (20 configurations) | 3,000 | 1,331 | 1,669 |
+
+## Caro/Python breakdown
+
+The 20 Caro/Python configurations each cover 150 positive strengths within
+`δ=0.1,…,15.0`, yielding 3,000 fixed-grid positions. There are 1,331
+effective source responses (complete generation and changed source hash), all
+with a Docker result. The complement is 1,669 positions without an effective
+response. This count follows the same fixed-grid complement rule.
+
+| Grid positions | Effective responses | Pass | BE | TE | RE | No recorded effective response |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 3,000 | 329 | 1,486 | 168 | 834 | 0 | 183 |
+| 3,000 | 1,331 | 329 | 168 | 834 | 0 | 1,669 |
 
-The all-attempt `BE` count is 1,654, comprising 1,486 generation-incomplete
-attempts and 168 Docker build/configuration failures. A generation-incomplete
-`BE` means generation ended before a complete project was available for
-testing; it does not imply that Docker was invoked or that compilation failed.
-The 183 `NotEvaluated` states have no test outcome. The observed Pass share is
-329/3,000 (10.97%) across all positive-strength attempts, whereas 329/1,331
-(24.72%) is conditional on Docker evaluation. Neither percentage measures
-watermark detection or embedding success.
+The effective-response share is 1,331/3,000 (44.37%); the complement is
+1,669/3,000 (55.63%). The Pass share is 329/3,000 (10.97%) per grid position
+or 329/1,331 (24.72%) among Docker-tested responses. These rates do not
+measure watermark detection or embedding success.
 
 `caro_python_attempt_summary.csv` and
 `caro_python_strength_band_summary.csv` report these totals by method and
-strength band. The latter labels the 183 unchanged or skipped states
-`Unchanged`. `caro_python_attempt_outcomes.pdf` plots the same outcome
-distribution. `be_subtype` and `generation_evidence_json` in
-`caro_python_strength_states.csv` link generation-incomplete records to the
-normalized status evidence under `../per_strength_evidence/caro/caro_python/`.
+strength band.
 
 ## Batch records and derived outputs
 
 The 302 packaged batch JSON files contain `counts` aggregated from all
-classified Docker-log points using the paper's outcome definitions. Each
-records the master-table SHA-256 digest. The 20 Caro/Python records
-additionally contain `attempt_counts` and `be_subtype_counts` from the 150
-positive-strength states per configuration. The selected log, classifier
-evidence, and hash for each Docker point are listed in
-`classification_audit.csv`.
+classified Docker-log points using the paper's outcome definitions. They also
+contain `strength_grid_size=150` and `strength_grid_counts`, with the residual
+recorded as `[NoEffectiveResponse]`. Each records the master-table SHA-256
+digest. The 20 Caro/Python records additionally contain `be_subtype_counts`;
+their `strength_grid_counts` cover 150 positive-strength positions. The selected log, classifier evidence,
+and hash for each Docker point are listed in `classification_audit.csv`.
 
-`paper_reproduction/tables/RQ1/applicability/` contains six CSV tables from
-Docker-log points and two Caro/Python all-attempt CSV tables.
-`paper_reproduction/figures/RQ1/applicability/` contains 18 Docker-log
-method-by-language PDF figures and one Caro/Python all-attempt figure.
+`paper_reproduction/tables/RQ1/applicability/` contains six CSV tables for
+all 302 configurations and two Caro/Python fixed-grid CSV tables.
+`paper_reproduction/figures/RQ1/applicability/` contains 18 method-by-language
+PDF figures.
 
-| Method | Evaluated | Pass | Point-pooled pass rate |
+The following counts are conditional on recorded Docker evaluations only.
+
+| Method | Docker logs | Pass | Pass / Docker logs |
 | --- | ---: | ---: | ---: |
 | CodeIP | 401 | 75 | 18.70% |
 | EWD | 3,149 | 561 | 17.82% |
@@ -73,5 +78,5 @@ method-by-language PDF figures and one Caro/Python all-attempt figure.
 | Waterfall | 915 | 173 | 18.91% |
 | WLLM | 1,336 | 239 | 17.89% |
 
-Exact unrounded values and run-balanced summaries are in
+The fixed-grid method summaries are in
 `paper_reproduction/tables/RQ1/applicability/summary_method.csv`.
