@@ -115,18 +115,11 @@ def _build_stone(args: Mapping[str, Any], strength: float, language: Optional[st
     }
 
 
-def _resolve_codeip_use_pda(args: Mapping[str, Any]) -> bool:
-    if "use_pda" not in args:
-        raise ValueError("CodeIP batch configuration requires use_pda")
-    use_pda = args["use_pda"]
-    if not isinstance(use_pda, bool):
-        raise ValueError("CodeIP use_pda must be a JSON boolean")
-    return use_pda
-
-
 def _build_codeip(args: Mapping[str, Any], strength: float, language: Optional[str]) -> dict[str, Any]:
-    params = {
-        "use_pda": _resolve_codeip_use_pda(args),
+    if args["mode"] != "random":
+        raise ValueError("CodeIP batch configuration supports mode='random' only")
+    return {
+        "mode": "random",
         "language": _require_language(language, "codeip"),
         "delta": strength,
         "gamma": args["gamma"],
@@ -135,15 +128,6 @@ def _build_codeip(args: Mapping[str, Any], strength: float, language: Optional[s
         "top_k": args["top_k"],
         "message": args["message"],
     }
-    if args.get("pda_model_path") is not None:
-        params["pda_model_path"] = args["pda_model_path"]
-    return params
-
-
-def _codeip_zero_strength_contract(
-    args: Mapping[str, Any],
-) -> ZeroStrengthContract:
-    return "method_defined" if _resolve_codeip_use_pda(args) else "exact_noop"
 
 
 def _build_mcgmark(args: Mapping[str, Any], strength: float, language: Optional[str]) -> dict[str, Any]:
@@ -194,17 +178,17 @@ METHOD_CONFIG_SPECS: dict[str, MethodConfigSpec] = {
     ),
     "codeip": MethodConfigSpec(
         "codeip",
-        frozenset({"use_pda", "gamma", "message_code_len", "encode_ratio", "top_k", "message"}),
+        frozenset({"mode", "gamma", "message_code_len", "encode_ratio", "top_k", "message"}),
         "delta",
         _build_codeip,
         (
             ("gamma", "gamma"),
-            ("usePDA", "use_pda"),
+            ("mode", "mode"),
             ("messageLen", "message_code_len"),
             ("encodeRatio", "encode_ratio"),
             ("topK", "top_k"),
         ),
-        _codeip_zero_strength_contract,
+        "exact_noop",
     ),
     "mcgmark": MethodConfigSpec(
         "mcgmark", frozenset({"watermark_info", "gamma", "hash_key"}), "delta", _build_mcgmark,

@@ -73,7 +73,7 @@ curl --noproxy 127.0.0.1,localhost http://127.0.0.1:8000/v1/chat/completions \
 
 ### 扩展方法
 
-EvoSeal 仍是 `RESERVED / NOT_YET_DEFINED`，不会在基线服务启动时注册或强制导入。现有方法分别在自身包的 `codewm_integration.py` 中拥有调用顺序、参数接口、资源选择和检测能力；所有活跃方法都会先经过拓扑编译，编译结果再选择 `topology_native` 或 `topology_explicit` 执行后端。状态型检测方法还必须声明生成结束证据收口，保证最终采样 token 参与检测。F008 将 `temp/codeip` 的完整可部署 CodeIP 运行逻辑、Java PDA checkpoint 和复现代码迁入方法包，其余既有方法的数学实现保持不变。未来方法可作为 `libWM` 直接子包被自动发现，也可通过 `CODEWM_METHOD_MODULES` 加载；两种方式都必须导出完整 `CODEWM_PLUGIN`，旧 `register_external_builder()` 只保留兼容用途。无需修改 `regWM.py`。完整协议见仓库根目录 `docs/method_extension_contract.md`。
+EvoSeal 仍是 `RESERVED / NOT_YET_DEFINED`，不会在基线服务启动时注册或强制导入。现有方法分别在自身包的 `codewm_integration.py` 中拥有调用顺序、参数接口、资源选择和检测能力；所有活跃方法都会先经过拓扑编译，编译结果再选择 `topology_native` 或 `topology_explicit` 执行后端。状态型检测方法还必须声明生成结束证据收口，保证最终采样 token 参与检测。CodeIP 的可部署逻辑和复现代码位于方法包中，其余既有方法的数学实现保持不变。未来方法可作为 `libWM` 直接子包被自动发现，也可通过 `CODEWM_METHOD_MODULES` 加载；两种方式都必须导出完整 `CODEWM_PLUGIN`，旧 `register_external_builder()` 只保留兼容用途。无需修改 `regWM.py`。完整协议见仓库根目录 `docs/method_extension_contract.md`。
 
 ```bash
 curl --noproxy 127.0.0.1,localhost http://127.0.0.1:8000/v1/chat/completions \

@@ -74,8 +74,7 @@ METHOD_PARAMS: dict[str, dict[str, Any]] = {
         "skipping_rule": "all_pl",
         "detector_scope": "continuation",
     },
-    # Table X uses the released CodeIP random-message branch without the
-    # optional PDA/type predictor.
+    # Table X uses the CodeIP random-message branch.
     "codeip": {
         "mode": "random",
         "language": "java",
@@ -736,7 +735,7 @@ def main() -> int:
             "aggregation": "ratio of summed seconds to summed reference tokens; 95% intervals use 10,000 hierarchical bootstrap resamples over workload clusters and runs within clusters",
             "cuda_synchronization": "all CUDA devices visible to the process are synchronized only at outer measurement boundaries",
             "shared_model_forward_removed_by_pairing": True,
-            "codeip_variant": "released random-message branch without PDA/type predictor",
+            "codeip_variant": "random-message",
             "strength": "arithmetic midpoint of each method's RQ1 EEI",
             "sweet_admission": "every measured run must score at least one token and report detector_model_forward entropy provenance",
             "detector_scope": "final generated text only; previous-token detectors consume one seed token and score the remaining tokens",

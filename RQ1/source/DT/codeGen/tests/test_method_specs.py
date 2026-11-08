@@ -63,13 +63,12 @@ METHOD_ARGS = {
         "skipping_rule": "all_pl",
     },
     "codeip": {
-        "use_pda": True,
+        "mode": "random",
         "gamma": 3.0,
         "message_code_len": 20,
         "encode_ratio": 10.0,
         "top_k": 1000,
         "message": [2024],
-        "pda_model_path": "/models/codeip-java.pth",
     },
     "mcgmark": {
         "watermark_info": "101010101010",
@@ -85,11 +84,7 @@ def test_registered_methods_expose_explicit_zero_strength_contracts() -> None:
         assert zero_strength_contract_for(method, METHOD_ARGS[method]) == "exact_noop"
 
     assert zero_strength_contract_for("mcgmark", METHOD_ARGS["mcgmark"]) == "method_defined"
-    assert zero_strength_contract_for("codeip", METHOD_ARGS["codeip"]) == "method_defined"
-    assert zero_strength_contract_for(
-        "codeip",
-        {**METHOD_ARGS["codeip"], "use_pda": False},
-    ) == "exact_noop"
+    assert zero_strength_contract_for("codeip", METHOD_ARGS["codeip"]) == "exact_noop"
     assert zero_strength_contract_for("waterfall", {"wm_fn": "square"}) == "unsupported"
 
 
@@ -141,8 +136,8 @@ def test_detection_negative_requires_exact_zero_strength_noop() -> None:
 
     with pytest.raises(ValueError, match="cannot supply a WM-OFF-equivalent negative"):
         detection_eval.validate_detection_negative_control(
-            "codeip",
-            METHOD_ARGS["codeip"],
+            "mcgmark",
+            METHOD_ARGS["mcgmark"],
             0.0,
         )
 
@@ -191,14 +186,14 @@ def test_detection_and_batch_use_identical_method_parameter_contracts() -> None:
 
         assert detection_params == {method: batch_params}
 
-def test_codeip_batch_profile_forwards_optional_pda_checkpoint_path() -> None:
+def test_codeip_batch_profile_uses_random_message_mode() -> None:
     params = build_external_processor_params(
         {"processor_names_ext": "codeip", **METHOD_ARGS["codeip"]},
         Decimal("2.5"),
         LANG="java",
     )
-    assert params["use_pda"] is True
-    assert params["pda_model_path"] == "/models/codeip-java.pth"
+    assert params["mode"] == "random"
+    assert params["message"] == [2024]
 
 
 def test_mcgmark_batch_profile_forwards_the_public_watermark_payload() -> None:
@@ -210,10 +205,10 @@ def test_mcgmark_batch_profile_forwards_the_public_watermark_payload() -> None:
     assert params["watermark_info"] == "101010101010"
 
 
-def test_codeip_batch_profile_requires_a_json_boolean_use_pda() -> None:
-    with pytest.raises(ValueError, match="JSON boolean"):
+def test_codeip_batch_profile_rejects_other_modes() -> None:
+    with pytest.raises(ValueError, match="mode='random' only"):
         METHOD_CONFIG_SPECS["codeip"].build_params(
-            {**METHOD_ARGS["codeip"], "use_pda": "false"},
+            {**METHOD_ARGS["codeip"], "mode": "composite"},
             2.5,
             "java",
         )

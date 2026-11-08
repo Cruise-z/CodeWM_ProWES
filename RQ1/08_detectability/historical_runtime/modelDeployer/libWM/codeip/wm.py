@@ -1,6 +1,5 @@
 import json
 import os.path
-from pathlib import Path
 
 import torch
 from tqdm import tqdm
@@ -12,9 +11,6 @@ from .wm_arg_class import WmBaseArgs
 from .message_model_processor import WmProcessorRandomMessageModel
 from .message_model import RandomMessageModel
 
-from .PDA_model_processor import PDAProcessorMessageModel
-from .PDA_message_model import PDAMessageModel
-import torch.nn as nn
 
 ROOT_PATH = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 
@@ -33,42 +29,6 @@ def main(args: WmBaseArgs):
     model = model.to(args.device)
     lm_tokenizer = tokenizer
 
-    class LSTMModel(nn.Module):
-        def __init__(self, vocab_size, embed_size, hidden_size, output_size):
-            super(LSTMModel, self).__init__()
-            self.embedding = nn.Embedding(vocab_size, embed_size)
-            self.lstm = nn.LSTM(embed_size, hidden_size, batch_first=True)
-            self.fc = nn.Linear(hidden_size, output_size)
-
-        def forward(self, x):
-            embedded = self.embedding(x)  
-            _, (hn, cn) = self.lstm(embedded)
-            output = self.fc(hn[-1, :, :])
-            return output
-        
-    seq_length = 30
-    vocab_size = 79
-    embed_size = 128
-    hidden_size = 256
-    output_size = vocab_size
-    batch_size = 128
-
-    lstm_model = LSTMModel(vocab_size, embed_size, hidden_size, output_size)
-
-    checkpoint_path = (
-        Path(__file__).resolve().parent
-        / "checkpoints"
-        / f"lstm_model_{args.language}.pth"
-    )
-    lstm_model.load_state_dict(
-        torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    )
-    lstm_model.to(args.device)
-
-    # 使用 allenai/c4 hub 数据集（支持新版本 datasets）
-    # 注意：第一次运行会自动下载，较耗时
-    
-    # 根据参数选择数据集
     if args.dataset_name == 'codebleu':
         # 加载 CodeBLEU 数据集
         # CodeBLEU 可从 Hugging Face Hub 加载，需要指定语言和分割
@@ -187,23 +147,9 @@ def main(args: WmBaseArgs):
 
     ngram_processor = NoRepeatNGramLogitsProcessor(ngram_size=args.ngram_size) 
 
-    pda_model = PDAMessageModel(
-        tokenizer=tokenizer,
-        pda_model=lstm_model,
-        delta=args.delta,
-        language=args.language,
-        device=args.device,
+    logit_processor = LogitsProcessorList(
+        [min_length_processor, rep_processor, ngram_processor, watermark_processor]
     )
-    
-    pda_processor = PDAProcessorMessageModel(message_model=pda_model,tokenizer=tokenizer, gamma=args.gamma)
-
-    # 根据参数选择是否使用 PDA 预测器
-    if args.use_pda:
-        logit_processor = LogitsProcessorList(
-            [min_length_processor, rep_processor, ngram_processor, watermark_processor, pda_processor])
-    else:
-        logit_processor = LogitsProcessorList(
-            [min_length_processor, rep_processor, ngram_processor, watermark_processor])
 
     results = {
         'text': [],

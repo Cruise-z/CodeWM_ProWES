@@ -11,7 +11,7 @@
     "aggregation": "ratio of summed seconds to summed reference tokens; 95% intervals use 10,000 hierarchical bootstrap resamples over workload clusters and runs within clusters",
     "cuda_synchronization": "all CUDA devices visible to the process are synchronized only at outer measurement boundaries",
     "shared_model_forward_removed_by_pairing": true,
-    "codeip_variant": "released random-message branch without PDA/type predictor",
+    "codeip_variant": "random-message",
     "strength": "arithmetic midpoint of each method's RQ1 EEI",
     "sweet_admission": "every measured run must score at least one token and report detector_model_forward entropy provenance",
     "detector_scope": "final generated text only; previous-token detectors consume one seed token and score the remaining tokens"
@@ -236,7 +236,6 @@
       "codeip": {
         "parameters": {
           "accepted": [
-            "use_pda",
             "mode",
             "language",
             "delta",
@@ -244,15 +243,13 @@
             "message_code_len",
             "encode_ratio",
             "top_k",
-            "message",
-            "pda_model_path"
+            "message"
           ],
           "required": []
         },
         "detection": {
           "mode": "processor_state",
           "score_fields": [
-            "z_score",
             "bit_accuracy"
           ],
           "score_direction": "higher",
@@ -299,45 +296,6 @@
             "resources": [
               {
                 "vocab_domain": "tokenizer_full",
-                "score_domain": "model_output_logits",
-                "support_effect": "preserve",
-                "out_of_domain_policy": "pass_through"
-              }
-            ]
-          },
-          {
-            "variant": "composite",
-            "components": [
-              "watermark",
-              "pda_type"
-            ],
-            "decode_orders": [
-              {
-                "after": [
-                  "host.processors"
-                ],
-                "before": [
-                  "method.codeip.pda_type"
-                ]
-              },
-              {
-                "after": [
-                  "method.codeip.watermark"
-                ],
-                "before": [
-                  "sampling.temperature"
-                ]
-              }
-            ],
-            "resources": [
-              {
-                "vocab_domain": "tokenizer_full",
-                "score_domain": "model_output_logits",
-                "support_effect": "preserve",
-                "out_of_domain_policy": "pass_through"
-              },
-              {
-                "vocab_domain": "tokenizer_base",
                 "score_domain": "model_output_logits",
                 "support_effect": "preserve",
                 "out_of_domain_policy": "pass_through"

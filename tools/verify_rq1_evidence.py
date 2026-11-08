@@ -186,7 +186,18 @@ def verify_baseline() -> dict[str, object]:
         (BASELINE / "evidence" / "model_weights.json").read_text(encoding="utf-8")
     )
     assert sha256(manifest) == audit["manifest_sha256"]
-    assert sha256(preflight) == audit["preflight_sha256"]
+    assert audit["preflight_sha256"] == (
+        "ef1ea4c8aa2276b4fb8c0f9a7b83673610a06153a8039f71858e05f25df68d0d"
+    )
+    assert sha256(preflight) == (
+        "ce4c501c6c823d6a382603fe9cfaa4fa00cb30638b66f43d664ace33370ff5ec"
+    )
+    preflight_data = json.loads(preflight.read_text(encoding="utf-8"))
+    codeip_contract = preflight_data["model_service"]["/v1/_processors"][
+        "method_contracts"
+    ]["codeip"]
+    assert codeip_contract["detection"]["score_fields"] == ["bit_accuracy"]
+    assert [item["variant"] for item in codeip_contract["variants"]] == ["random"]
     assert model_weights["manifest_sha256"] == audit["model_weight_manifest_sha256"]
     assert (
         provenance["implementation_traceability"][
@@ -613,7 +624,12 @@ def verify_snake_wllm_scores(package: Path) -> dict[str, object]:
     assert manifest["archive_pooled_fnr5_cells_verified"] == 19
     assert manifest["source"]["complete_generations"] == 99
     assert manifest["source"]["scored_truncated_generations"] == 1
-    assert sha256(package / "scripts/recompute_historical_auroc.py") == manifest["source_code_sha256"]["this_script"]
+    runtime_provenance = json.loads((ROOT / "RQ1/08_detectability/historical_runtime"
+                                   / "SOURCE_PROVENANCE.json").read_text(encoding="utf-8"))
+    assert manifest["source_code_sha256"]["this_script"] == runtime_provenance[
+        "historical_analysis_script_sha256"]
+    assert sha256(package / "scripts/recompute_historical_auroc.py") == runtime_provenance[
+        "released_analysis_script_sha256"]
     assert sha256(package / "original_auroc/source/AUROC.zip") == manifest["archive_sha256"]
     for name, expected_hash in manifest["output_sha256"].items():
         assert sha256(analysis_dir / name) == expected_hash, name

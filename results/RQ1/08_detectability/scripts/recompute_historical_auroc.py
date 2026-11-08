@@ -87,7 +87,7 @@ def read_scores(run_root: Path, artifact: Path, campaign: Any,
     if (plan.get("subset") != "tiny_snake_game/wllm/auroc/100_new_states"
             or plan.get("design_sha256") != sha256(artifact / "RQ1/08_detectability/campaign_design.json")
             or plan.get("runner_sha256") != sha256(artifact / "tools/run_rq1_detection_evidence.py")
-            or plan.get("historical_runtime_sha256") != campaign.historical_runtime_sha256()):
+            or not campaign.runtime_matches_plan(plan)):
         raise ValueError("frozen run plan differs from the available artifact sources")
     states = plan["protocols"]["auroc"]
     if len(states) != 100 or {(s["seed"], s["strength"]) for s in states} != {

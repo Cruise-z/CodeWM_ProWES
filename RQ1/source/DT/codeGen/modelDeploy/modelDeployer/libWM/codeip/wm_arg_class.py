@@ -22,6 +22,5 @@ class WmBaseArgs:
     encode_ratio: float = 10.
     top_k: int = 1000
     dataset_name: str = 'codebleu'  # Dataset selection: 'c4' or 'codebleu'.
-    use_pda: bool = False  # Whether to use the PDA type predictor.
     device: str = 'cuda'
     save_path: str = "../results.json"

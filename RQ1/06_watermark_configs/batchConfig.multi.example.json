@@ -15,8 +15,8 @@
   "_strength_guide": {
     "wllm/sweet/ewd/stone/codeip/mcgmark": "Each strength is passed as processor argument delta.",
     "waterfall": "Each strength is passed as processor argument kappa.",
-    "zero_strength_exact_noop": "WLLM, SWEET, Fourier WATERFALL, EWD, STONE, and CodeIP with use_pda=false require exact equivalence to WM-OFF at zero strength.",
-    "zero_strength_method_defined": "CodeIP with use_pda=true and MCGMark may still alter logits at zero strength; differences are recorded as method-defined behavior."
+    "zero_strength_exact_noop": "WLLM, SWEET, Fourier WATERFALL, EWD, STONE, and CodeIP random mode require exact equivalence to WM-OFF at zero strength.",
+    "zero_strength_method_defined": "MCGMark may still alter logits at zero strength; differences are recorded as method-defined behavior."
   },
   "_processor_arg_guide": {
     "wllm": {
@@ -53,13 +53,12 @@
       "skipping_rule": "Syntax-token set: all_pl, keywords, operators, delimiters, whitespaces, or types."
     },
     "codeip": {
-      "use_pda": "Enable the optional PDA/type processor after the message watermark.",
-      "gamma": "Coefficient used by the PDA/type component and detector.",
+      "mode": "CodeIP message mode; this artifact supports random only.",
+      "gamma": "CodeIP coefficient retained in the generation configuration.",
       "message_code_len": "Encoded bit width of each integer message symbol.",
       "encode_ratio": "Target token-length multiplier for one message interval.",
       "top_k": "Candidate-token count within the message watermark component.",
-      "message": "Integer message-symbol array.",
-      "pda_model_path": "Optional local PDA checkpoint used only when use_pda=true."
+      "message": "Integer message-symbol array."
     },
     "mcgmark": {
       "watermark_info": "Fixed 12-bit binary message string.",
@@ -150,11 +149,11 @@
       }
     },
     {
-      "name": "codeip-with-pda",
+      "name": "codeip-random",
       "enabled": true,
       "args": {
         "processor_names_ext": "codeip",
-        "use_pda": true,
+        "mode": "random",
         "gamma": 3.0,
         "message_code_len": 20,
         "encode_ratio": 10.0,

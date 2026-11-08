@@ -8,7 +8,7 @@ path,bytes,sha256,rq,stage,role,paper_mapping
 00_common/environment/README.md,571,d24d1c8c75ba8a6eebb501a2a0d2e78581fced3909527525aab02f707d473d48,Common,00_common,metadata-or-reproduction,
 00_common/environment/model_replicas.json,773,9bc4ff23f7343529b359e0f8e3957c2481aa1ad4c5f11d29d60901977f574e65,Common,00_common,metadata-or-reproduction,
 00_common/environment/model_weights.json,5301,26a351c833e04348312e61df2f88f680dc144bd5eb9835272c2927d34293ecbb,Common,00_common,metadata-or-reproduction,
-00_common/environment/preflight.json,65870,ef1ea4c8aa2276b4fb8c0f9a7b83673610a06153a8039f71858e05f25df68d0d,Common,00_common,metadata-or-reproduction,
+00_common/environment/preflight.json,64577,ce4c501c6c823d6a382603fe9cfaa4fa00cb30638b66f43d664ace33370ff5ec,Common,00_common,metadata-or-reproduction,
 00_common/environment/requirements_rq2.txt,232,abfa01fc6c17ce0cb2a010fb0e321dcea0fe5d6ad5d6070b4ee7704ead19579d,Common,00_common,metadata-or-reproduction,
 00_common/environment/rq2_environment.json,2402,ba7c74288e6524b8733d68675f6e319729ebea8db568f6db1a18111e32f99c8d,Common,00_common,metadata-or-reproduction,
 00_common/hardware/README.md,514,ae3a95084a0a5ff8b0200e1a963e59dd2e13c558752017598dbde6d64aa5dade,Common,00_common,metadata-or-reproduction,
@@ -3218,39 +3218,32 @@ RQ1/04_docker/docker/eval_protocol.sh,21688,b74691906fb54a412c14a554f98230dffdcf
 RQ1/04_docker/docker/xvfb-entrypoint.sh,980,510612ef51f28c928b5e03fd7b8aa59c0b8f483062ee36de2c65e68bf0c361d8,RQ1,04_docker,source-or-input,
 RQ1/04_docker/test_podman.sh,13205,9c2b9cdeff9443ed5c9ac0cde63772eee787a798dc3445b9ca69a7f92c1713e8,RQ1,04_docker,source-or-input,
 RQ1/05_baseline_qualification/README.md,666,1377a616df4f0ff8de5ff7500997582eef9801378baed8412745a9d33e5ff20c,RQ1,05_baseline_qualification,source-or-input,"RQ1 baseline qualification; 88 attempts, 42 accepted repositories, 42 verified replays"
-RQ1/06_watermark_configs/batchConfig.json,704,daeb787a9b99ae32ef4e3e176ba40ccfc5b75d0bf5966d63286e71eae69320ef,RQ1,06_watermark_configs,source-or-input,
-RQ1/06_watermark_configs/batchConfig.multi.example.json,6802,491ba7bbab8d9eb2c8d1ab202984ad0aface71fcf959289017d822e6a61d2b8f,RQ1,06_watermark_configs,source-or-input,
-RQ1/06_watermark_configs/method_specs.py,12108,08f30b941a08b1b4a8cfe7d92aaeead9c51f3591ddf88980fc02cc724974750b,RQ1,06_watermark_configs,source-or-input,
+RQ1/06_watermark_configs/batchConfig.json,705,a0f9ea56221c289c3d79693cfaa2072be3b062559f095c4f779187ba93cdd351,RQ1,06_watermark_configs,source-or-input,
+RQ1/06_watermark_configs/batchConfig.multi.example.json,6669,f006f6353752cad2eaf953e5dfcfaaa9f13b4d0bc45af08af2fb38d30a9a1752,RQ1,06_watermark_configs,source-or-input,
+RQ1/06_watermark_configs/method_specs.py,11557,0f8aa2f420bb5cccc943faf1f1397e5cbf6e95fd7c495253393c2ef448491c1c,RQ1,06_watermark_configs,source-or-input,
 RQ1/07_strength_sweep/README.md,1468,18869d05cb4b0118321e7f541676c4421a104979c13aacf800ed9f032f53c783,RQ1,07_strength_sweep,source-or-input,
 RQ1/08_detectability/CAMPAIGN.md,2882,8342d17278d60641822788154039f3d90f91c8c431080e379e89e2f1aab1e2a0,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/README.md,4524,0151e5713eb223db4ad1b8b75d74423f4cc1f8f14691c59a96e213cc59db3b11,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/campaign_design.json,1792,a39efb37b6f65de18dac0ab6fdf80b7c93ba9ca5d4fa82fbb4184c40eb816ebe,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/README.md,973,14859b4295936b4c16f8945782ec61ddd639da134961b78cfa2e2e24d4c57910,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/SOURCE_PROVENANCE.json,20694,5b4a7cc9f4ecf68058c0c1f33d79fca01223c63f9c9fa9597b9e69b03ee4b7f3,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/README.md,5859,f6102c2fba5cfc921cb8d5ff518df19f3bc9ce1e02cae2cdb25b4eee0f3d3fdd,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/SOURCE_PROVENANCE.json,1083,33084dbc718fb89cef4fca9eee3baa45aee0fbdcca11e6b76a780563d2e0c4ae,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/README.md,5803,14cb01f4c22f2424f8fe63d1c9a858fe26533c4ee27da65de3c33d81c53e278f,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/config.py,2353,cd7208ac02b7bb70e6bd8a4df3d15d6e539b7000fd60580ce337c04395b99ebb,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/error_report.py,5460,280d0caed6881562426fb05b4551994033e04d966eb728f4511de838025321df,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/generation.py,25785,f5f62933ca40dd07720965644329aee37e87cbdf524417f1aca16c8f61cc6ec9,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/__init__.py,266,1d7c8e570ae08e324f40f8b4591347f0043d516988df5ade9e754f20f1dcdcc8,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/PDA_message_model.py,3782,f02c29355a6a4e0bdad125a293c4c3367046b5095085bfc91e97f4cf196962a2,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/PDA_model_processor.py,1367,a36fe6340afe70c8628e94ad515c7830cb2666a19821ecab6821624f85e04d16,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,1904,50381195979a5c5bee31c8e7d2da27e7433733ca532649ee60c65e30ae1da306,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,422,1ca0c7dee4b520154067df4c9afacfdec9a6569d7ef071e653291cf3a917802a,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/__init__.py,79,15840681946c4576e21870302931865623c4b24c611c96d27127b35ac2f51442,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/base_message_model.py,989,3175fd599dc05ec04f2961b71de82781eb83588ef52a9be494a04de9afe14d59,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/base_processor.py,572,e6231f5883db34547389895c4c089363ab126d5c6646cc85dbbac0eeaf269fa6,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/checkpoints/lstm_model_java.pth,1705581,6f83b7495154500c9bf531a8045d680621adaf93f3f3f1897676b38fbdde0708,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/codeipLP.py,30581,2b80726277362d0ef66310000edb648ca8b6f6fce9850d5990b51d739c51b45d,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/codewm_integration.py,3250,15032df2b285b42cced090466687d4bb03177958e87511b4546286f0d5380884,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/codeipLP.py,11128,abf197554cdd194120ca1a63e840650b17f8ff359aa74ab89e9613b7aba6af06,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/codewm_integration.py,1655,c19bbcd2d5ab0f2cc0d21271b781e5571ea1424622b9610162fe78f19e5a94c6,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/hash_fn.py,589,fec4a68e78ab1d239050c4e648a8d9653a32bebc5df34b98800f77f2d635502e,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/message_model.py,9002,e3f34ede69d329a814d3598219cea328d681779a65784016674c0946f51677ef,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/message_model_processor.py,8797,0881b03ee724af5cb9b27c18625f750b5b0cb81a67f2e98b0e627656abd4cb43,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/run_wm.py,244,9a714cd5e97ccd90b417d9119e93f9ad1357c0ad0916a932732d1007326b7bea,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/training/TP_TRAINING_GUIDE.md,5406,ed110b8d3023a8144c3fe20d0dc749191e7268f160d78eaedb70d40ca83eb521,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/training/__init__.py,81,88459739bc114fef2c3d1a9f7c91709b96bc97676258fcaf5a69cace39547072,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/training/dataset.py,431,0e51062f2654210f4b7d379a9df4dba318d6367384eac7956748f4c8c336aea6,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/training/train_tp_model.py,11270,a63b856a4d529145a804736ea003b692d361d0c0acc8617952f4472794ebfc2e,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/wm.py,11714,c430ad196751183eca7419be686b7a31b3c082c60d2a07328235ab26b03b8fde,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/wm_arg_class.py,865,1da75858c7908f5e05f9d526ca0ef720e79e2d5d6979a86b4b6a5f92b37624b0,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/wm.py,9815,fe99b8d19a8538401136c0374eb1076fda2b1e086617660e900ca39cb4f1c4a1,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+RQ1/08_detectability/historical_runtime/modelDeployer/libWM/codeip/wm_arg_class.py,804,887c545f9d7a95b3c9ac4c3243d1d8330963b32c8e0b1dfc1d21fb97bf6bc412,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/ewd/__init__.py,74,c67a45b7755fac76ac70d0edaf7bf7c9ff398f36c1c4c911bc3b12d25126a740,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/ewd/base.py,2078,eebc80b69599a2bf5a910059bf9ee3a45d2a76fc7a2474085c68069bb0d47e2d,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 RQ1/08_detectability/historical_runtime/modelDeployer/libWM/ewd/codewm_integration.py,1606,6a6daba11250b5cc3c81b6be4340255f8768f86422e9af660e5f505c910de490,RQ1,08_detectability,source-or-input,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
@@ -3328,8 +3321,8 @@ RQ1/source/DT/codeGen/MetaGPT/metagpt/software_company.py,7606,a2b33b430c3a163de
 RQ1/source/DT/codeGen/README.md,2105,eecfa083a42d0dc1eb7b46b733f689fed698301e18ad8da1b114a9a81415e9fb,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/agentCodeGen.py,17340,d82c8580208e727e4d99ff714d19a07b221e55594152429e5b662a024a428c16,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/batchCodeGenDT.py,1768,a001ee57dfc64aebd477934ec65fe2b0c7ee1a2a5a044a8495ae4db31cc7dcff,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/batchConfig.json,704,daeb787a9b99ae32ef4e3e176ba40ccfc5b75d0bf5966d63286e71eae69320ef,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/batchConfig.multi.example.json,6802,491ba7bbab8d9eb2c8d1ab202984ad0aface71fcf959289017d822e6a61d2b8f,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/batchConfig.json,705,a0f9ea56221c289c3d79693cfaa2072be3b062559f095c4f779187ba93cdd351,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/batchConfig.multi.example.json,6669,f006f6353752cad2eaf953e5dfcfaaa9f13b4d0bc45af08af2fb38d30a9a1752,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/batch_docker.py,3271,d3966cb275a8f78cb8a7ad9e02b7e6edf1953d885bc74f89890f7c95ea3ab291,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/batch_environment.py,710,bb31247073d0743ce61add2042a6f6eae68ff895b6ee504bbb6246b5917a0742,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/batch_file_ops.py,7593,c8be78e5fd6f73c81b0b5023cd214a5b02a8047eb8217668a22067ca0cced363,RQ1,source,source-or-input,
@@ -3340,7 +3333,7 @@ RQ1/source/DT/codeGen/batch_snapshots.py,10633,e0dd5a1d61fa48ba1d86be532cfd892fc
 RQ1/source/DT/codeGen/batch_utils.py,2886,209db6b8ed9fe4cd8512ab094b6e404173d0bb731068db8b7f76c0a5fa547e61,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/batch_zero_strength.py,5708,48d95f90fc60946142422153d8d33e0feccd5ff5d8bc2338576666c6a7ca2faf,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/method_server_contract.py,3541,70b33930fdd4744fc61e2157975f63c8bc1a33f1903a643fb24d07d25b756bfa,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/method_specs.py,12108,08f30b941a08b1b4a8cfe7d92aaeead9c51f3591ddf88980fc02cc724974750b,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/method_specs.py,11557,0f8aa2f420bb5cccc943faf1f1397e5cbf6e95fd7c495253393c2ef448491c1c,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/RAG/rag/.gitignore,43,a5c40cef6f74f0da375460f7f18b24c5bf21c0514e0c564721887c4d295d2a71,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/RAG/rag/inference.py,2426,042466ee586c187c6966a744b526b912ec7aa9c676f8a6cd33b358c0784fe601,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/RAG/rag/structDB.py,9164,964c962cddf64d5ace9511f393a48ddc726e2e7112ab574d3b325f63d7558d9a,RQ1,source,source-or-input,
@@ -3361,25 +3354,18 @@ RQ1/source/DT/codeGen/modelDeploy/modelDeployer/config.py,2353,cd7208ac02b7bb70e
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/error_report.py,5460,280d0caed6881562426fb05b4551994033e04d966eb728f4511de838025321df,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/generation.py,26390,8cfae765427c3e65b0b5f8ad0cdb94ff5af54faf770377d27a1405f46c75a887,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/__init__.py,266,1d7c8e570ae08e324f40f8b4591347f0043d516988df5ade9e754f20f1dcdcc8,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/PDA_message_model.py,3782,f02c29355a6a4e0bdad125a293c4c3367046b5095085bfc91e97f4cf196962a2,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/PDA_model_processor.py,1367,a36fe6340afe70c8628e94ad515c7830cb2666a19821ecab6821624f85e04d16,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,1904,50381195979a5c5bee31c8e7d2da27e7433733ca532649ee60c65e30ae1da306,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,422,1ca0c7dee4b520154067df4c9afacfdec9a6569d7ef071e653291cf3a917802a,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/__init__.py,79,15840681946c4576e21870302931865623c4b24c611c96d27127b35ac2f51442,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/base_message_model.py,989,3175fd599dc05ec04f2961b71de82781eb83588ef52a9be494a04de9afe14d59,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/base_processor.py,572,e6231f5883db34547389895c4c089363ab126d5c6646cc85dbbac0eeaf269fa6,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/checkpoints/lstm_model_java.pth,1705581,6f83b7495154500c9bf531a8045d680621adaf93f3f3f1897676b38fbdde0708,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/codeipLP.py,30845,5ed965cf8f0d8bdc02720752de27a8865c9c267485e0802a98e5db825cbd6265,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/codewm_integration.py,3250,15032df2b285b42cced090466687d4bb03177958e87511b4546286f0d5380884,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/codeipLP.py,11374,30690c5ff49fba2b9f577a2747339ae4e202df945b406b834e6a5dc9cc13d023,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/codewm_integration.py,1655,c19bbcd2d5ab0f2cc0d21271b781e5571ea1424622b9610162fe78f19e5a94c6,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/hash_fn.py,589,fec4a68e78ab1d239050c4e648a8d9653a32bebc5df34b98800f77f2d635502e,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/message_model.py,9002,e3f34ede69d329a814d3598219cea328d681779a65784016674c0946f51677ef,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/message_model_processor.py,8841,3e68a9ce30e06949bd87899598543669ef2f98b3defea5beb0b0269b0aac653b,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/run_wm.py,244,9a714cd5e97ccd90b417d9119e93f9ad1357c0ad0916a932732d1007326b7bea,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/training/TP_TRAINING_GUIDE.md,1189,8a7e305dc37c7e50d381b1b303c769ddcdb822e174a50fb31301b257aaaa1075,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/training/__init__.py,81,88459739bc114fef2c3d1a9f7c91709b96bc97676258fcaf5a69cace39547072,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/training/dataset.py,441,dbcecbeb64ed4e8b32c173f808d56f45e0b305d6600af2251ba7857b3991fd13,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/training/train_tp_model.py,11270,a63b856a4d529145a804736ea003b692d361d0c0acc8617952f4472794ebfc2e,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/wm.py,11609,23226da76606d6244054fb58f66d16df0c4c01087bb3bf52e12cd486f8e3a391,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/wm_arg_class.py,874,0914f37e54713e06f931f70e8b1b29be408be56bbf10c356578514c7096d9949,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/wm.py,9666,38b3158ba3a91a45b71f3ff743a61321799544c544a64a6d84077a0c1bd9acd5,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/codeip/wm_arg_class.py,806,0ec2183686e51d39d5ad35426b5280ad1e490c41d47851eacf324392bbbc11da,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/ewd/__init__.py,74,c67a45b7755fac76ac70d0edaf7bf7c9ff398f36c1c4c911bc3b12d25126a740,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/ewd/base.py,2078,eebc80b69599a2bf5a910059bf9ee3a45d2a76fc7a2474085c68069bb0d47e2d,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/modelDeploy/modelDeployer/libWM/ewd/codewm_integration.py,1707,a5c36781ae439004e468ccb7d171794c5db18c57341a3995857fd8ec50e6c702,RQ1,source,source-or-input,
@@ -3430,7 +3416,7 @@ RQ1/source/DT/codeGen/run_batchCodeGenDT.sh,128,e5a993b5d838357e77e4115df42e0083
 RQ1/source/DT/codeGen/tests/test_batch_run_config.py,13171,92eb9d5f4119f914e28c5f901d601b7c05f2466c91a51e8a7135efc6ce04fc9c,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/tests/test_generation_completion_guard.py,20059,98cb229dacf9c4cd9c73e7540baec057e12f1b24cf1df17528e9c5dc70311fac,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/tests/test_method_server_contract.py,3371,eb09544d82e75acb87810578bd4acc3062262bced3b4fc79fb6718469c935575,RQ1,source,source-or-input,
-RQ1/source/DT/codeGen/tests/test_method_specs.py,8323,fff33b18ac4027dcf3f13e5707389155de7b784cb0fc736316314b569eac792f,RQ1,source,source-or-input,
+RQ1/source/DT/codeGen/tests/test_method_specs.py,8094,d76b9d58e689e72a6968b3ce9b4d648d65b96bbd65c1637e1d6948fa306c15eb,RQ1,source,source-or-input,
 RQ1/source/DT/codeGen/tests/test_write_code_response_parsing.py,2035,0d355c96dfe9f7f4192df6ef0e015b4eafda429b4b39f08deecb88e82f21ca1b,RQ1,source,source-or-input,
 RQ1/source/reproduct/README.md,2626,6275b12d32b646721174393f19b3efb21c7bad57b932326aeb6df72ab1231f25,RQ1,source,source-or-input,
 RQ1/source/reproduct/REPRODUCIBILITY.md,2873,aaf55dcd7e59659eb25d79318bb6dadc2f17d2e88b8e095bf45cb3b5d171b5e9,RQ1,source,source-or-input,
@@ -3442,7 +3428,7 @@ RQ1/source/reproduct/evaluator/docker/xvfb-entrypoint.sh,980,510612ef51f28c928b5
 RQ1/source/reproduct/evaluator/test_podman.sh,13205,9c2b9cdeff9443ed5c9ac0cde63772eee787a798dc3445b9ca69a7f92c1713e8,RQ1,source,source-or-input,
 RQ1/source/reproduct/evidence/model_replicas.json,773,9bc4ff23f7343529b359e0f8e3957c2481aa1ad4c5f11d29d60901977f574e65,RQ1,source,source-or-input,
 RQ1/source/reproduct/evidence/model_weights.json,5301,26a351c833e04348312e61df2f88f680dc144bd5eb9835272c2927d34293ecbb,RQ1,source,source-or-input,
-RQ1/source/reproduct/evidence/preflight.json,65870,ef1ea4c8aa2276b4fb8c0f9a7b83673610a06153a8039f71858e05f25df68d0d,RQ1,source,source-or-input,
+RQ1/source/reproduct/evidence/preflight.json,64577,ce4c501c6c823d6a382603fe9cfaa4fa00cb30638b66f43d664ace33370ff5ec,RQ1,source,source-or-input,
 RQ1/source/reproduct/framework/LICENSE,1072,74945da6216c3f6498159a55cd25c0564acc684b791c169f869117a095808b00,RQ1,source,source-or-input,
 RQ1/source/reproduct/framework/metagpt/README.md,1011,c7367146b063dd7ebfcbf8f1fb5dc1d6b0293c5a02a8d93e3c0868f25f92b844,RQ1,source,source-or-input,
 RQ1/source/reproduct/framework/metagpt/__init__.py,173,7594513c8d70a78dbdab7a394955559afa29718f69b6f3138dc3c7a79c07cd14,RQ1,source,source-or-input,
@@ -4025,25 +4011,18 @@ RQ1/source/reproduct/model_runtime/modelDeployer/config.py,2353,cd7208ac02b7bb70
 RQ1/source/reproduct/model_runtime/modelDeployer/error_report.py,5460,280d0caed6881562426fb05b4551994033e04d966eb728f4511de838025321df,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/generation.py,26390,8cfae765427c3e65b0b5f8ad0cdb94ff5af54faf770377d27a1405f46c75a887,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/__init__.py,266,1d7c8e570ae08e324f40f8b4591347f0043d516988df5ade9e754f20f1dcdcc8,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/PDA_message_model.py,3782,f02c29355a6a4e0bdad125a293c4c3367046b5095085bfc91e97f4cf196962a2,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/PDA_model_processor.py,1367,a36fe6340afe70c8628e94ad515c7830cb2666a19821ecab6821624f85e04d16,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,1904,50381195979a5c5bee31c8e7d2da27e7433733ca532649ee60c65e30ae1da306,RQ1,source,source-or-input,
+RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/SOURCE_PROVENANCE.md,422,1ca0c7dee4b520154067df4c9afacfdec9a6569d7ef071e653291cf3a917802a,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/__init__.py,79,15840681946c4576e21870302931865623c4b24c611c96d27127b35ac2f51442,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/base_message_model.py,989,3175fd599dc05ec04f2961b71de82781eb83588ef52a9be494a04de9afe14d59,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/base_processor.py,572,e6231f5883db34547389895c4c089363ab126d5c6646cc85dbbac0eeaf269fa6,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/checkpoints/lstm_model_java.pth,1705581,6f83b7495154500c9bf531a8045d680621adaf93f3f3f1897676b38fbdde0708,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/codeipLP.py,30845,5ed965cf8f0d8bdc02720752de27a8865c9c267485e0802a98e5db825cbd6265,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/codewm_integration.py,3250,15032df2b285b42cced090466687d4bb03177958e87511b4546286f0d5380884,RQ1,source,source-or-input,
+RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/codeipLP.py,11374,30690c5ff49fba2b9f577a2747339ae4e202df945b406b834e6a5dc9cc13d023,RQ1,source,source-or-input,
+RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/codewm_integration.py,1655,c19bbcd2d5ab0f2cc0d21271b781e5571ea1424622b9610162fe78f19e5a94c6,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/hash_fn.py,589,fec4a68e78ab1d239050c4e648a8d9653a32bebc5df34b98800f77f2d635502e,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/message_model.py,9002,e3f34ede69d329a814d3598219cea328d681779a65784016674c0946f51677ef,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/message_model_processor.py,8841,3e68a9ce30e06949bd87899598543669ef2f98b3defea5beb0b0269b0aac653b,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/run_wm.py,244,9a714cd5e97ccd90b417d9119e93f9ad1357c0ad0916a932732d1007326b7bea,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/training/TP_TRAINING_GUIDE.md,1189,8a7e305dc37c7e50d381b1b303c769ddcdb822e174a50fb31301b257aaaa1075,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/training/__init__.py,81,88459739bc114fef2c3d1a9f7c91709b96bc97676258fcaf5a69cace39547072,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/training/dataset.py,441,dbcecbeb64ed4e8b32c173f808d56f45e0b305d6600af2251ba7857b3991fd13,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/training/train_tp_model.py,11270,a63b856a4d529145a804736ea003b692d361d0c0acc8617952f4472794ebfc2e,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/wm.py,11609,23226da76606d6244054fb58f66d16df0c4c01087bb3bf52e12cd486f8e3a391,RQ1,source,source-or-input,
-RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/wm_arg_class.py,874,0914f37e54713e06f931f70e8b1b29be408be56bbf10c356578514c7096d9949,RQ1,source,source-or-input,
+RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/wm.py,9666,38b3158ba3a91a45b71f3ff743a61321799544c544a64a6d84077a0c1bd9acd5,RQ1,source,source-or-input,
+RQ1/source/reproduct/model_runtime/modelDeployer/libWM/codeip/wm_arg_class.py,806,0ec2183686e51d39d5ad35426b5280ad1e490c41d47851eacf324392bbbc11da,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/ewd/__init__.py,74,c67a45b7755fac76ac70d0edaf7bf7c9ff398f36c1c4c911bc3b12d25126a740,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/ewd/base.py,2078,eebc80b69599a2bf5a910059bf9ee3a45d2a76fc7a2474085c68069bb0d47e2d,RQ1,source,source-or-input,
 RQ1/source/reproduct/model_runtime/modelDeployer/libWM/ewd/codewm_integration.py,1707,a5c36781ae439004e468ccb7d171794c5db18c57341a3995857fd8ec50e6c702,RQ1,source,source-or-input,
@@ -4566,14 +4545,14 @@ RQ2/source/training/SrcMarker_fresh/trainers/ultimate_var_trainer.py,12535,a2d65
 RQ2/source/training/SrcMarker_fresh/transform_benchmark.py,4451,235e8af85f23980d2795ef849385f1c2e2dbbe7ee27ee8f654d8bc2aef24c840,RQ2,source,source-or-input,
 RQ2/source/training/SrcMarker_fresh/varname_utils.py,2285,07161e4ea25bbb3bc4e245ff05ed045980f7d75ce2e216ae8e9ff40d58dce89f,RQ2,source,source-or-input,
 RQ3/01_timing_harness/README.md,4036,b89deeae150f5be78f8201d8e58c606d51a32a4e43ef62c889cdb23a6e14745f,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
-RQ3/01_timing_harness/benchmark_logits_bias.py,33582,41a293051996bc0b7f04c25f20b017c7ea2ff80c7d8f616bfc99242b2808087b,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
+RQ3/01_timing_harness/benchmark_logits_bias.py,33484,a0d7b4f28dc710a7f6beea6fd001b15326fbd210e8b084a0f23616a362ae15cf,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/01_timing_harness/benchmark_semantic.py,23856,632592865fe486baf045369ff3deb9caa8ab9434250bfdb9c43cb464222f9eca,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/01_timing_harness/test_unintrusive_v2.py,1935,72e29b2fa92963a435f6ddd10728998d2787cd1d66576622ae36ee59eb243304,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/01_timing_harness/workloads.json,1748,9b0dc879f939143e790169780c5b25352c64e33f8cfee47600b3f4c573519476,RQ3,01_timing_harness,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/02_raw_timings/.gitkeep,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/02_raw_timings/README.md,1097,b9d0e3b05fef4be2cff22bdc7ce6646fd2b26ae980d2788dfd3d3c574a2178ae,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/02_raw_timings/codemark_csn_js_raw.json,3669431,6938b54f8b49eb9f8a2c156aa547ddd1678667c7758b7c38e6ad5e9582acb966,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
-RQ3/02_raw_timings/logits_bias_raw.json,1390512,429d57f9d887fefde9899039b738cd01de8f81b8c77bdb2881d63d26ccf34c07,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
+RQ3/02_raw_timings/logits_bias_raw.json,1389260,20caf0b140537645c060eea2e06c1b5b721fa8143aa636e71992d37bec0bf74b,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/02_raw_timings/raw_timings.csv,785561,f7e7251a2d7fedc368819c8efd7246667899416e2d0681b4e2a1a69c7ed95463,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/02_raw_timings/srcmarker_csn_js_raw.json,3670630,ee2ddf603bd97cc0efe15600368420c4e8103b55bf48ccb2b90b0d63b62997ba,RQ3,02_raw_timings,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
 RQ3/03_training_logs/.gitkeep,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RQ3,03_training_logs,source-or-input,"Main Table X; raw timing, token normalization, and training-cost evidence"
@@ -197458,7 +197437,7 @@ results/RQ1/07_strength_sweep/scripts/validate_dataset.py,21392,5be5223600bf3b97
 results/RQ1/07_strength_sweep/scripts/write_checksums.py,974,11c739c02d65aab8e3be029d9da708fc4fbec6a37de8dd830bac07bb156ed3a0,RQ1,07_strength_sweep,result,RQ1 applicability; medium-project strength-sweep derived outputs
 results/RQ1/08_detectability/MANIFEST.json,3033,8900096b329e3858da921b9ee8ce88bab82b0de282a48a9c4bf84833c55d1495,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/README.md,3805,5d11924e8830d1d37ebed2933e1266403bea4476d720158dd86f38345f65eadd,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-results/RQ1/08_detectability/SHA256SUMS.txt,4489215,32683ab9f24e617c22b441f003d8251ec56133b613cfd5140f69a8c679c4a9c3,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+results/RQ1/08_detectability/SHA256SUMS.txt,4489215,74fe10a02db0f41018e8e47c011d88a3bf27ccf05ba65f0f59b4d2e4f874329f,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/audit/AUDIT_REPORT.md,3015,5d3eb6e850ba9ad8073a6336286c091aa11d0b3c7afaeb8219da84a86b13b65b,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/audit/table_verification.json,159,baccd71f5d39590409ddc2f174c2f6083148f1464cc1adbcaa54f52748fc3957,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/auroc/attempt_history.csv,16835,f5234608c02a572880938b8f73d8dd6f97134cfc1e547176a7387750c7d321ed,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
@@ -218717,7 +218696,7 @@ results/RQ1/08_detectability/scripts/analyze_rdsc.py,14245,6c30cef6edc9182f98607
 results/RQ1/08_detectability/scripts/build_detectability_table.py,20176,244bba5111dc79fd26ff4b977ad6f3d2b519acafa0b0200ace5be9eb8548129b,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/scripts/build_unified_auroc.py,18950,d4ed7446a35b638097df0ede09d02a308a9b778d01bedbf14efd499a8f0d623f,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/scripts/import_original_auroc.py,15821,5f1afae273be28b43fc13a31179047fc39a9aae8212239164820037982526d4b,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
-results/RQ1/08_detectability/scripts/recompute_historical_auroc.py,27052,b657bf1524321ef4d615be4715d3cec7bdb88f58392518442f4e152a373f6a3c,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+results/RQ1/08_detectability/scripts/recompute_historical_auroc.py,27014,119e4fb7f1dee048722000db367a09bfda4b58dfe6b7c53949fba12812ab66f4,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/08_detectability/tables/table_per_strength_auroc.tex,2471,07aac84eb60c8b4166e65d9905df13c80abb8a2812d75d1c76592dd9bafa7cd2,RQ1,08_detectability,result,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 results/RQ1/README.md,3650,78f6a3a63b2cc62d96863be427cd127da0246fdcfc154a00842118fd6abee868,RQ1,README.md,result,
 results/RQ2/01_datasets/splits/csn_java/.gitkeep,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,RQ2,01_datasets,result,
@@ -219058,11 +219037,11 @@ tools/analyze_rq1_detection.py,31361,fc965822b90c7b88b18b884b5262ca1e4f4219d9e59
 tools/artifact_manifest.py,6336,7968758fc3cb08b7713c0814a038ed2a31ad0c31f6dc6533a02ac2b92d416f10,Common,tools,metadata-or-reproduction,
 tools/build_rq1_baseline_ledgers.py,6040,1ebe8044a9a0274ec2f10b1666a232c3d63a93dd2ef1b2b0869978e350c54b97,Common,tools,metadata-or-reproduction,
 tools/check_release_language.py,3959,f1cd85d015c9a8d3fb1e4c77d03a1ebf7e22bea73d972615b0bf4a8e1ba8c290,Common,tools,metadata-or-reproduction,
-tools/run_rq1_detection_campaign.py,38878,a9aa89d70e72f55439be4a2ffd63457ab2fa4b76ebcb90a4881371f33ad69389,Common,tools,metadata-or-reproduction,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+tools/run_rq1_detection_campaign.py,40261,4262ebec81f2775fe244770350b188cd99447d7e4c76ec593c138513c071ba2b,Common,tools,metadata-or-reproduction,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 tools/run_rq1_detection_evidence.py,31837,ce9bc788cc81a9f2071ebeb45563f772797d33d7d21ec631368d808fd529ed0d,Common,tools,metadata-or-reproduction,"RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
 tools/supervise_rq1_detection_campaign.py,20876,5eac3314d577942c73723d1bc59aa6f653fecf7e2c0b385aa6db3a03d9b8043b,Common,tools,metadata-or-reproduction,
 tools/tests/test_run_rq1_detection_campaign.py,9030,a5b6e5a3bc35d37401a611d29c9fd1c6b129572840d98bb5400d039933d03b32,Common,tools,metadata-or-reproduction,
 tools/tests/test_run_rq1_detection_evidence.py,7869,9933e10b41e61023298d91664237b3e1f4d5580ee786d6b966251078118bc2b4,Common,tools,metadata-or-reproduction,
 tools/verify_release_layout.py,3259,50faeb6670813e0b371ff0832825b0efd1121d45e25b4f4243254f22a6fea536,Common,tools,metadata-or-reproduction,
-tools/verify_rq1_evidence.py,42280,2aaf2173e2c70d638b17efee5ab46dd436e256f1090db4f0ac807ecc5a65090f,Common,tools,metadata-or-reproduction,
+tools/verify_rq1_evidence.py,43127,a50058b4dff59793f53d20dddb3132aec700824b48764c5dfbeaa937e07e375e,Common,tools,metadata-or-reproduction,
 tools/verify_rq2_evidence.py,7424,5b1b97f2926e9e28491eded2d3869bec2aa71420537ad66de78fd4193fef947d,Common,tools,metadata-or-reproduction,

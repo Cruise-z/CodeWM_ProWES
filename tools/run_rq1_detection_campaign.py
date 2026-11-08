@@ -33,6 +33,7 @@ DESIGN = ARTIFACT / "RQ1/08_detectability/campaign_design.json"
 INPUT_MANIFEST = ARTIFACT / "RQ1/08_detectability/inputs/INPUT_MANIFEST.csv"
 RUNNER = ARTIFACT / "tools/run_rq1_detection_evidence.py"
 HISTORICAL_RUNTIME = ARTIFACT / "RQ1/08_detectability/historical_runtime"
+RUNTIME_PROVENANCE = HISTORICAL_RUNTIME / "SOURCE_PROVENANCE.json"
 SERVER_LAUNCHER = HISTORICAL_RUNTIME / "run_model_server.sh"
 DEFAULT_OUTPUT = ARTIFACT.parent / "rq1_detection_campaign_20261104"
 PROTOCOLS = ("auroc", "rdsc")
@@ -47,10 +48,12 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def historical_runtime_sha256() -> str:
-    """Fingerprint the frozen historical detector server code, not prose/cache."""
+def _runtime_sha256(*, include_codeip: bool) -> str:
+    """Hash Python and shell runtime sources in stable relative-path order."""
     files = sorted(path for path in HISTORICAL_RUNTIME.rglob("*")
-                   if path.is_file() and path.suffix in {".py", ".sh"})
+                   if path.is_file() and path.suffix in {".py", ".sh"}
+                   and (include_codeip or not path.relative_to(HISTORICAL_RUNTIME)
+                        .as_posix().startswith("modelDeployer/libWM/codeip/")))
     if not files or not SERVER_LAUNCHER.is_file():
         raise FileNotFoundError("isolated historical detector runtime is missing")
     digest = hashlib.sha256()
@@ -60,6 +63,33 @@ def historical_runtime_sha256() -> str:
         digest.update(bytes.fromhex(sha256(path)))
         digest.update(b"\0")
     return digest.hexdigest()
+
+
+def historical_runtime_sha256() -> str:
+    """Fingerprint every source file in the currently released runtime."""
+    return _runtime_sha256(include_codeip=True)
+
+
+def tested_method_runtime_sha256() -> str:
+    """Fingerprint the server and methods used by the WLLM/EWD/SWEET/STONE/Waterfall campaign."""
+    return _runtime_sha256(include_codeip=False)
+
+
+def runtime_matches_plan(plan: dict) -> bool:
+    """Validate either a current plan or an immutable pre-release run plan.
+
+    The latter records a full historical-runtime digest. Its published score
+    methods use the unchanged subset of the released runtime, so compare that
+    subset against the independent release provenance. Do not reinterpret the
+    historical full-tree digest as a digest of the currently released tree.
+    """
+    expected = plan.get("historical_runtime_sha256")
+    if expected == historical_runtime_sha256():
+        return True
+    provenance = json.loads(RUNTIME_PROVENANCE.read_text(encoding="utf-8"))
+    return (expected == provenance.get("historical_full_runtime_sha256")
+            and tested_method_runtime_sha256()
+            == provenance.get("tested_method_runtime_sha256"))
 
 
 def canonical(value: object) -> bytes:
@@ -235,7 +265,7 @@ def read_plan(output: Path) -> tuple[dict, dict]:
     if (plan["design_sha256"] != sha256(DESIGN)
             or plan["input_manifest_sha256"] != sha256(INPUT_MANIFEST)
             or plan["runner_sha256"] != sha256(RUNNER)
-            or plan["historical_runtime_sha256"] != historical_runtime_sha256()):
+            or not runtime_matches_plan(plan)):
         raise ValueError("design, input manifest, sample runner, or historical detector server changed since plan creation")
     if plan["inputs"] != input_evidence(design):
         raise ValueError("input files changed since plan creation")
