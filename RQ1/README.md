@@ -43,8 +43,10 @@ only from the 9,777 actual logs. Run
 outputs.
 
 The baseline qualification chain is complete. The strength-sweep results have
-selected per-point Docker logs and corresponding repository snapshots for all
-9,777 Docker-evaluated points. The separate detectability results contain
+selected per-point Docker logs and corresponding repository snapshots in 302
+batch ZIP archives for all 9,777 Docker-evaluated points. The separate detectability results contain
 one 2,000-row per-sample ledger with source and detector evidence across all
-20 AUROC project-method groups. RDSC per-strength scores remain absent. The exact boundary is recorded in
+20 AUROC project-method groups. RDSC per-strength scores remain absent from
+that older detectability archive; the independent small Java sweep below has
+paired RDSC scores. The exact boundary is recorded in
 `../ARTIFACT_COMPLETENESS.md` and `../results/RQ1/README.md`.

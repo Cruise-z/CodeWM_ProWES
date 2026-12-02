@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the selected 14 Java architecture and qualified-baseline records."""
+"""Verify the selected Java architecture inputs and qualified baselines."""
 
 from __future__ import annotations
 
@@ -10,37 +10,37 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCE_FILES = {"pom.xml", "src/main/java/Main.java", "src/test/java/MainTest.java"}
+SOURCE_FILES = ("pom.xml", "src/main/java/Main.java", "src/test/java/MainTest.java")
 
 
 def digest(path: Path) -> str:
-    hasher = hashlib.sha256()
+    h = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            hasher.update(chunk)
-    return hasher.hexdigest()
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def load(path: Path) -> dict:
+def read_json(path: Path) -> dict:
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"missing or symlinked record: {path}")
-    value = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(value, dict):
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(obj, dict):
         raise ValueError(f"JSON object required: {path}")
-    return value
+    return obj
 
 
 def rows(root: Path) -> list[dict]:
     if root.is_symlink() or not root.is_dir():
         raise ValueError(f"missing or symlinked directory: {root}")
-    files = []
+    result = []
     for path in sorted(root.rglob("*")):
         if path.is_symlink():
-            raise ValueError(f"symlinked evidence: {path}")
+            raise ValueError(f"symlinked input: {path}")
         if path.is_file():
-            files.append({"path": path.relative_to(root).as_posix(),
-                          "bytes": path.stat().st_size, "sha256": digest(path)})
-    return files
+            result.append({"path": path.relative_to(root).as_posix(),
+                           "bytes": path.stat().st_size, "sha256": digest(path)})
+    return result
 
 
 def tree_hash(root: Path) -> str:
@@ -49,107 +49,94 @@ def tree_hash(root: Path) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def original_initial_tree_hash(root: Path) -> str:
-    entries = []
-    for entry in rows(root):
-        relative = entry["path"]
-        if relative.startswith("_git_metadata/"):
-            relative = ".git/" + relative.removeprefix("_git_metadata/")
-        entries.append({**entry, "path": relative})
-    entries.sort(key=lambda item: item["path"])
-    payload = (json.dumps(entries, sort_keys=True, separators=(",", ":"),
-                          ensure_ascii=False) + "\n").encode("utf-8")
-    return hashlib.sha256(payload).hexdigest()
-
-
 def source_hash(root: Path) -> str:
-    source_rows = [row for row in rows(root) if row["path"].endswith(".java")]
-    payload = (json.dumps(source_rows, sort_keys=True, separators=(",", ":"),
+    selected = [row for row in rows(root) if row["path"].endswith(".java")]
+    payload = (json.dumps(selected, sort_keys=True, separators=(",", ":"),
                           ensure_ascii=False) + "\n").encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
 def verify() -> None:
-    index = load(ROOT / "INDEX.json")
+    index = read_json(ROOT / "INDEX.json")
     projects = index.get("projects")
-    if index.get("project_count") != 14 or not isinstance(projects, list) or len(projects) != 14:
-        raise ValueError("expected 14 selected architecture and qualification records")
-    listed = set()
-    seen = set()
+    if (index.get("schema_version") != 1 or index.get("project_count") != 14
+            or not isinstance(projects, list) or len(projects) != 14):
+        raise ValueError("expected 14 selected Java architecture records")
+    names: set[str] = set()
+    indexed: set[str] = set()
     for item in projects:
-        project = item["project"]
+        project = item.get("project")
         if (not isinstance(project, str)
                 or re.fullmatch(r"p\d\d_[a-z0-9_]+_java", project) is None
-                or project in seen):
+                or project in names):
             raise ValueError(f"invalid or duplicate project: {project}")
-        seen.add(project)
-        unit = ROOT / "units" / project
-        qualified = ROOT / "qualified_baselines" / project
-        if item["architecture_unit"] != f"units/{project}":
+        names.add(project)
+        if item.get("architecture_unit") != f"units/{project}":
             raise ValueError(f"architecture path mismatch: {project}")
-        for record in item["files"]:
-            relative = Path(record["path"])
-            if (relative.is_absolute() or ".." in relative.parts or not relative.parts
-                    or relative.as_posix() in listed):
+        if item.get("qualification_outcome") != "Pass" or not isinstance(item.get("seed"), int):
+            raise ValueError(f"selected seed or baseline outcome invalid: {project}")
+        for entry in item.get("files", []):
+            relative = Path(entry["path"])
+            if (relative.is_absolute() or ".." in relative.parts
+                    or relative.as_posix() in indexed):
                 raise ValueError(f"invalid or duplicate file path: {relative}")
-            listed.add(relative.as_posix())
+            indexed.add(relative.as_posix())
             path = ROOT / relative
-            if (path.is_symlink() or not path.is_file() or path.stat().st_size != record["bytes"]
-                    or digest(path) != record["sha256"]):
-                raise ValueError(f"file does not match index: {relative}")
-        evidence = load(unit / "evidence.json")
-        if (digest(unit / "team.json") != item["architecture_team_sha256"]
-                or digest(unit / "prompt.txt") != item["architecture_prompt_sha256"]
-                or digest(unit / "evidence.json") != item["architecture_evidence_sha256"]
-                or digest(unit / "team.json") != evidence["team_json_sha256"]
-                or digest(unit / "prompt.txt") != evidence["prompt_sha256"]
-                or digest(unit / "model_config.json") != evidence["model_config_sha256"]
-                or digest(unit / "model_task_raw.json") != evidence["model_task_raw_sha256"]
-                or digest(unit / "raw_response_manifest.json") != evidence["raw_response_manifest_sha256"]):
-            raise ValueError(f"architecture checkpoint hash mismatch: {project}")
-        responses = load(unit / "raw_response_manifest.json")["responses"]
-        if len(responses) != evidence["raw_response_count"]:
-            raise ValueError(f"architecture response count mismatch: {project}")
-        for response in responses:
-            relative = response["path"]
-            if not re.fullmatch(r"raw_responses/\d{4}\.json", relative):
-                raise ValueError(f"unexpected architecture response path: {relative}")
-            if digest(unit / relative) != response["sha256"]:
-                raise ValueError(f"architecture response hash mismatch: {project}")
+            if (path.is_symlink() or not path.is_file()
+                    or path.stat().st_size != entry["bytes"]
+                    or digest(path) != entry["sha256"]):
+                raise ValueError(f"indexed file differs: {relative}")
+        unit = ROOT / item["architecture_unit"]
+        prompt_path = unit / "prompt.txt"
+        prompt = prompt_path.read_text(encoding="utf-8")
+        team = read_json(unit / "team.json")
+        config = read_json(unit / "model_config.json")
+        if (digest(prompt_path) != item["architecture_prompt_sha256"]
+                or digest(unit / "team.json") != item["architecture_team_sha256"]
+                or digest(unit / "model_config.json") != item["architecture_model_config_sha256"]
+                or config.get("requested_model") != "gpt-5"):
+            raise ValueError(f"selected architecture input mismatch: {project}")
+        todos = team.get("env", {}).get("roles", {}).get("Engineer", {}).get("code_todos")
+        if (not isinstance(todos, list)
+                or [x.get("i_context", {}).get("filename") for x in todos] != list(SOURCE_FILES)):
+            raise ValueError(f"three-file action contract mismatch: {project}")
+        for todo in todos:
+            context = json.loads(todo["i_context"]["content"])
+            for section in ("design_doc", "task_doc"):
+                doc = json.loads(context[section]["content"])
+                if doc.get("Normative Architecture Requirements", prompt) != prompt:
+                    raise ValueError(f"task requirements mismatch: {project}")
         initial = unit / "initial_repository" / project
-        if (item.get("initial_repository_git_metadata") != "_git_metadata"
-                or (initial / ".git").exists()
-                or original_initial_tree_hash(initial) != item["initial_repository_tree_sha256"]):
-            raise ValueError(f"initial repository hash mismatch: {project}")
-
-        baseline = qualified / "evaluated_repository" / project
-        if ({row["path"] for row in rows(baseline)} != SOURCE_FILES
-                or tree_hash(baseline) != item["qualified_repository_tree_sha256"]
-                or source_hash(baseline) != item["qualified_source_tree_sha256"]):
-            raise ValueError(f"qualified three-file repository mismatch: {project}")
-        generation, docker = load(qualified / "generation_record.json"), load(qualified / "docker_record.json")
-        if (generation.get("project") != project or generation.get("seed") != item["seed"]
-                or generation.get("attempt") != item["qualification_attempt"]
-                or generation.get("generation_complete") is not True
-                or generation.get("three_file_protocol") is not True
-                or generation.get("method") != "off"
-                or generation.get("source_tree_sha256") != item["qualified_source_tree_sha256"]
-                or digest(qualified / "generation.log") != generation["generation_log_sha256"]
-                or docker.get("outcome") != "Pass" or docker.get("return_code") != 0
-                or docker.get("status") != "complete"
-                or docker.get("source_tree_sha256") != item["qualified_source_tree_sha256"]
-                or docker.get("evaluated_repository_tree_sha256") != item["qualified_repository_tree_sha256"]
-                or docker.get("evaluator_log_sha256") != item["qualified_evaluator_log_sha256"]
-                or digest(qualified / "evaluator.log") != item["qualified_evaluator_log_sha256"]):
-            raise ValueError(f"qualification evidence mismatch: {project}")
+        if (tree_hash(initial) != item["initial_repository_tree_sha256"]
+                or (initial / "docs" / "requirement.txt").read_text(encoding="utf-8") != prompt):
+            raise ValueError(f"initial architecture input mismatch: {project}")
+        baseline = ROOT / "qualified_baselines" / project
+        repository = baseline / "evaluated_repository" / project
+        if ({row["path"] for row in rows(repository)} != set(SOURCE_FILES)
+                or tree_hash(repository) != item["qualified_repository_tree_sha256"]
+                or source_hash(repository) != item["qualified_source_tree_sha256"]):
+            raise ValueError(f"qualified repository mismatch: {project}")
+        record = read_json(baseline / "baseline_evidence.json")
+        if (digest(baseline / "baseline_evidence.json") != item["baseline_evidence_sha256"]
+                or record.get("project") != project
+                or record.get("rng_seed") != item["seed"]
+                or record.get("generation_complete") is not True
+                or record.get("three_file_protocol") is not True
+                or record.get("docker_outcome") != "Pass"
+                or record.get("docker_return_code") != 0
+                or record.get("source_tree_sha256") != item["qualified_source_tree_sha256"]
+                or record.get("repository_tree_sha256") != item["qualified_repository_tree_sha256"]
+                or any(record.get("protocol_file_sha256", {}).get(f) != digest(repository / f)
+                       for f in SOURCE_FILES)):
+            raise ValueError(f"selected baseline evidence mismatch: {project}")
     actual = {path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*")
-              if path.is_file() and "__pycache__" not in path.parts
-              and path.suffix not in {".pyc", ".pyo"}}
-    extras = actual - listed - {"INDEX.json", "README.md", "verify.py"}
-    missing = listed - actual
+              if path.is_file() and path.suffix not in {".pyc", ".pyo"}
+              and "__pycache__" not in path.parts}
+    extras = actual - indexed - {"INDEX.json", "README.md", "verify.py", "replay.py"}
+    missing = indexed - actual
     if extras or missing:
         raise ValueError(f"unindexed files={sorted(extras)}; missing files={sorted(missing)}")
-    print(f"PASS: {len(seen)} selected architectures and Docker-Pass baselines; {len(listed)} indexed files")
+    print(f"PASS: {len(names)} selected architectures, seeds, and qualified baselines; {len(indexed)} indexed files")
 
 
 if __name__ == "__main__":

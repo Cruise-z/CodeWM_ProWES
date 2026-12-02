@@ -1,0 +1,14 @@
+{
+  "aggregation": "strength_weighted_within_batch_then_config_mean_then_project_macro",
+  "baseline_score_pairs": 265,
+  "continuous_score_batches": 266,
+  "effective_points": 9170,
+  "epsilon": 1e-12,
+  "exclusion_reason_counts": {
+    "missing_baseline_score": 32,
+    "missing_positive_score": 32
+  },
+  "formula": "sum(delta*(s_delta-s_0)/abs(s_0))/sum(delta)",
+  "paired_score_points": 9138,
+  "schema_version": 1
+}

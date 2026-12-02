@@ -5,7 +5,10 @@ tree. The current score ledger is [`derived/per_sample_scores.csv`](derived/per_
 20 project-method groups, 20 seeds, five strengths, and 2,000 finite scores.
 [`derived/metrics_with_uncertainty.csv`](derived/metrics_with_uncertainty.csv)
 contains the 100 project-method-scope metric rows. The table and plots are
-computed from these source records. High-resolution RDSC scores are unavailable.
+computed from these source records. High-resolution RDSC scores from this older
+four-project campaign are unavailable. The independent 14-project Java dataset
+under `../09_small_java_strength_sweep/` provides paired baseline and
+positive-strength detector scores for its own RDSC calculation.
 
 ## Layout
 

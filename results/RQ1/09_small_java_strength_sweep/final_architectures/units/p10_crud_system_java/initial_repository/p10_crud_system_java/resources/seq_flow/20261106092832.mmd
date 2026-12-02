@@ -1,9 +1,0 @@
-sequenceDiagram
-    participant J as JAR Runtime
-    participant M as Main
-    J->>M: main(String[] args)
-    M->>M: System.out.println("p10_crud_system_java OK")
-    M-->>J: return
-
-    Note over M: All CRUD, search, and audit interactions occur via new Main.Store() in tests.
-    Note over M: Store holds in-memory maps/lists; no I/O, no threads, no clocks.

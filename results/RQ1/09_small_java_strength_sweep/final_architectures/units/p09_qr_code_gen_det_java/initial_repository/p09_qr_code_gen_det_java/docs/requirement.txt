@@ -51,3 +51,107 @@ for the listed features without distributing implementation over more files.
 List the three required paths literally and consistently. Stop at the
 architecture checkpoint before writing source code; Engineer WriteCode todos
 must be ready for later generation from the serialized team.json.
+
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +main(String[] args) void
+        +encodeToMatrix(String payload) boolean[][]
+        +renderAscii(boolean[][] matrix) String
+        +validate(boolean[][] matrix) boolean
+        +detectPayload(boolean[][] matrix) String
+    }
+    class BitEncoder {
+        +utf8Bytes(String s) byte[]
+        +buildPacket(byte[] payload) byte[]  // [len][payload][checksum]
+        +toBitsMSB(byte[] packet) boolean[]
+        +fromBitsToBytes(boolean[] bits) byte[]
+    }
+    class ModuleMatrix {
+        +newMatrix(int size) boolean[][]
+        +reserveFinderZones(boolean[][] m) void
+        +placeFinderPatterns(boolean[][] m) void
+        +dataCellsOrder(int size) List~int[]~ // coordinates excluding reserved
+        +writeBits(boolean[][] m, boolean[] bits) void
+        +readBits(boolean[][] m, int bitCount) boolean[]
+    }
+    class FinderPattern {
+        +apply(boolean[][] m, int row, int col) void  // 7x7 template
+        +validate(boolean[][] m, int row, int col) boolean
+        +quietZoneCells(int row, int col) List~int[]~
+    }
+    class Renderer {
+        +toAscii(boolean[][] m) String
+    }
+    class Validator {
+        +isValid(boolean[][] m) boolean
+        +checkDimensions(boolean[][] m) boolean
+        +checkFindersAndQuietZones(boolean[][] m) boolean
+        +checkHeaderAndChecksum(boolean[][] m) boolean
+    }
+    class Detector {
+        +decode(boolean[][] m) String  // throws IllegalArgumentException on invalid
+    }
+    Main --> BitEncoder
+    Main --> ModuleMatrix
+    ModuleMatrix --> FinderPattern
+    Main --> Renderer
+    Main --> Validator
+    Main --> Detector
+
+Selected final implementation and test contract:
+AUTHORITATIVE THREE-FILE CONTRACT:
+
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 9
+Task: QR Code Gen.&Det.
+Category: Utilities
+Project name: p09_qr_code_gen_det_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- text-to-binary payload encoding
+- deterministic square module matrix generation
+- finder-pattern placement
+- matrix validation and rendering
+- payload detection from generated matrices
+- invalid or corrupted matrix rejection
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.

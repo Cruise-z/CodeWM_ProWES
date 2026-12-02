@@ -213,91 +213,45 @@ Specify these exact inputs and expected getter values in both the Public
 API Contract and Test-to-API Binding. Keep bare test method identifiers,
 exact three-file Java 11 Maven protocol, and no external services or GUI.
 
-Project-specific review of actual Docker failures:
-# p02 Flappy Bird v22 Docker failure review
-
-Four initial v22 Docker attempts have been inspected, with the original
-`docker_record.json` and `evaluator.log` retained unchanged. Attempts 1
-and 4 failed because pipe collision assertions expected gameOver=true but
-the implementation left it false. Attempt 3 failed a score assertion:
-expected one point after a pipe's trailing edge crossed the bird, got zero.
-Attempt 2 was a Java compilation failure. The new prompt will freeze the
-precise record/log hashes at planning time after the early-revision
-threshold is reached.
-
-The v22 public API specifies birdX=5, birdY=50, vy=0, gravity +1 each tick,
-pipe width=2, and pipe speed=1 leftward. Its test-to-API score fixture says
-only `x just right of bird` and `after some ticks`, leaving an avoidable
-gap between implementation and assertion. Use exact numeric fixtures:
-
-- Collision: add a pipe at x=6 with gap [0,10]; after one tick the pipe's
-  left edge is x=5 and birdY=51, so the bird overlaps the pipe and lies
-  outside the gap; gameOver must be true.
-- Safe score: add a pipe at x=5 with gap [0,100]; after two ticks its left
-  edge is x=3 and trailing edge x=5, so score must be exactly 1 while
-  gameOver remains false. Further ticks must not score the same pipe twice.
-- Flap: flap sets vy=-5; one tick applies +1 gravity then movement,
-  yielding vy=-4 and birdY=46.
-
-All three are simple one-game fixtures, require no randomness or GUI, and
-fit the exact Java 11 three-file protocol. The revision should explicitly
-specify collision inclusivity at pipe and gap boundaries, tick order, and
-one-time scoring. Generated tests must use the same vectors and public API.
-
-
-V2.7 final formatting instruction for p02 architecture tables.
-
-In every Test-to-API Binding cell, separate successive complete API
-declarations with the exact HTML token `<br/>`. The token has five
-characters in this order: less-than, b, r, slash, greater-than. Place the
-next API ID immediately after the greater-than character. Use this same
-token for every separator in every binding cell. Do not use tab characters
-(U+0009) anywhere in the Public API Contract or Test-to-API Binding tables.
-Use a single physical line for each Markdown table row.
-
-Before finalizing the task document, validate that every API declaration
-appearing in a binding cell exactly matches its ID and declaration in the
-system-design Public API Contract. The Test method cell must be a bare Java
-identifier. Each API ID appears at most once in a given binding cell even
-when the corresponding test calls the method more than once.
-
-The substantive p02 design remains fixed: birdX=5, birdY=50, vy=0,
-gravity +1, pipe width=2, leftward speed=1; collision fixture
-addPipeAt(6,0,10) has gameOver=true after one tick, score fixture
-addPipeAt(5,0,100) has score=1 and gameOver=false after two ticks, and
-one flap then tick has vy=-4 and birdY=46. Keep the exact three-file Java 11
-Maven protocol, full Flappy Bird behavior, and deterministic tests.
-
-V3.0 p02 Flappy Bird constructor and collection initialization:
-
-The generated `Main.Game` must be safe to instantiate before any method
-call. Use an initialized in-memory pipe collection, for example
-`private final List<Pipe> pipes = new ArrayList<>();`, before the constructor
-calls `reset()`. If `reset()` calls `pipes.clear()`, this list must already be
-non-null. `Main.main`, `new Main.Game()`, `reset()`, `tick()`, and `addPipeAt()`
-must never dereference a null list. State this initialization order in the
-system design and Engineer task plan; make the later Main.java implement it
-before MainTest.java is written. Keep a fresh, empty pipe list for each new
-Game instance and after reset.
-
-This instruction comes from two completed Docker evaluations with matching
-recorded log hashes: attempts 000007_seed_4011882836 and
-000009_seed_3700730251 each compiled but every test failed with a
-NullPointerException at the first `new Main.Game()`. In both generated
-Main.java files, the constructor called reset, and reset called
-`pipes.clear()` while `pipes` was uninitialized. The old generated files
-and logs remain unchanged.
-
-Retain the exact fixture and score/collision rules specified above, the
-positive-only `<br/>` binding syntax, all Flappy Bird task features, and
-exactly the Java 11 Maven three-file protocol.
-
-V3.1 p02 literal Markdown table syntax, required in the GPT-5 output itself:
-
-The system-design `Data structures and interfaces` field and the task
-`Full API spec` field must each contain a `Public API Contract` table.
-Use these literal four-column header and separator lines consecutively,
-with no content between them:
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        <<entrypoint>>
+    }
+    class Game {
+        +Game()
+        +reset()
+        +flap()
+        +tick()
+        +getBirdX() int
+        +getBirdY() int
+        +getVy() int
+        +getScore() int
+        +isGameOver() boolean
+        +addPipeAt(x int, gapStart int, gapEnd int)
+        +getPipeCount() int
+        -birdX : int = 5
+        -birdY : int
+        -vy : int
+        -score : int
+        -gameOver : boolean
+        -pipes : List<Pipe>
+        -PIPE_WIDTH : int = 2
+        -SPEED : int = 1
+        -tickGravityMove()
+        -movePipes()
+        -checkCollision()
+        -updateScore()
+    }
+    class Pipe {
+        +x : int
+        +gapStart : int
+        +gapEnd : int
+        +scored : boolean
+    }
+    Main ..> Game : public static nested type
+    Main ..> Pipe : public static nested type used by Game
 
 Public API Contract
 
@@ -305,15 +259,43 @@ ID | Owner | Declaration | Behavior
 --- | --- | --- | ---
 A01 | Main | public static void main(String[] args) | Starts and returns without reading input or opening a GUI.
 A02 | Main.Game | public Game() | Constructs a Game with a non-null, empty pipe collection and the documented initial fixture.
+A03 | Main.Game | public void reset() | Resets to initial fixture: birdX=5, birdY=50, vy=0, score=0, gameOver=false; clears the pipes list.
+A04 | Main.Game | public void flap() | Immediately sets vy=-5 for the next tick processing.
+A05 | Main.Game | public void tick() | Applies deterministic order: gravity (+1 to vy), bird movement (birdY += vy), pipe movement (each pipe x -= 1), collision (inclusive edges and gap bounds; if overlap and birdY outside gap then gameOver=true), then scoring (if not gameOver, increment score exactly when a pipe’s trailing edge equals birdX after movement; mark pipe scored).
+A06 | Main.Game | public int getBirdX() | Returns the fixed bird x coordinate (5).
+A07 | Main.Game | public int getBirdY() | Returns the current bird y position.
+A08 | Main.Game | public int getVy() | Returns the current bird vertical velocity.
+A09 | Main.Game | public int getScore() | Returns the current score.
+A10 | Main.Game | public boolean isGameOver() | Returns true if a collision has occurred based on inclusive bounds; false otherwise.
+A11 | Main.Game | public void addPipeAt(int x, int gapStart, int gapEnd) | Adds a pipe with left-edge x and inclusive safe vertical gap [gapStart, gapEnd]; pipe width fixed at 2; scored flag initialized to false.
+A12 | Main.Game | public int getPipeCount() | Returns the current number of pipes in the collection.
 
-After those two example rows, include every other test-visible Main.Game
-method with its own ID, exact public Java 11 declaration and concrete
-behavior. Repeat the same IDs, owners and declarations in both documents.
-The separator line is mandatory: a header immediately followed by A01 is
-not a valid table. Keep each table row on one physical line.
+Test-to-API Binding
 
-The task `Full API spec` must also contain a `Test-to-API Binding` table.
-Use these literal three-column header and separator lines consecutively:
+Test method | API declarations | Expected
+--- | --- | ---
+testMainReturnsAndInitialState | A01 = public static void main(String[] args)<br/>A02 = public Game()<br/>A06 = public int getBirdX()<br/>A07 = public int getBirdY()<br/>A08 = public int getVy()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A12 = public int getPipeCount() | Main returns normally; a new Game reports birdX=5, birdY=50, vy=0, score=0, gameOver=false, and pipeCount=0.
+testFlapPhysics | A02 = public Game()<br/>A04 = public void flap()<br/>A05 = public void tick()<br/>A07 = public int getBirdY()<br/>A08 = public int getVy() | One flap then one tick produces vy=-4 and birdY=46.
+testCollisionInclusive | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY()<br/>A06 = public int getBirdX() | With addPipeAt(6,0,10) then one tick, pipe moves to x=5, birdY=51 and birdX=5 overlaps the pipe; outside gap => isGameOver()==true; getBirdY()==51; getBirdX()==5.
+testScoreAfterTrailingEdgeCrosses | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY() | With addPipeAt(5,0,100), after two ticks the trailing edge equals birdX and score==1; isGameOver()==false; birdY progresses 50->51->53.
+
+Selected final implementation and test contract:
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts and returns without reading input or opening a GUI.
+A02 | Main.Game | public Game() | Constructs a Game with a non-null, empty pipe collection and the documented initial fixture.
+A03 | Main.Game | public void reset() | Resets to initial fixture: birdX=5, birdY=50, vy=0, score=0, gameOver=false; clears the pipes list.
+A04 | Main.Game | public void flap() | Immediately sets vy=-5 for the next tick processing.
+A05 | Main.Game | public void tick() | Applies deterministic order: gravity (+1 to vy), bird movement (birdY += vy), pipe movement (each pipe x -= 1), collision (inclusive edges and gap bounds; if overlap and birdY outside gap then gameOver=true), then scoring (if not gameOver, increment score exactly when a pipe’s trailing edge equals birdX after movement; mark pipe scored).
+A06 | Main.Game | public int getBirdX() | Returns the fixed bird x coordinate (5).
+A07 | Main.Game | public int getBirdY() | Returns the current bird y position.
+A08 | Main.Game | public int getVy() | Returns the current bird vertical velocity.
+A09 | Main.Game | public int getScore() | Returns the current score.
+A10 | Main.Game | public boolean isGameOver() | Returns true if a collision has occurred based on inclusive bounds; false otherwise.
+A11 | Main.Game | public void addPipeAt(int x, int gapStart, int gapEnd) | Adds a pipe with left-edge x and inclusive safe vertical gap [gapStart, gapEnd]; pipe width fixed at 2; scored flag initialized to false.
+A12 | Main.Game | public int getPipeCount() | Returns the current number of pipes in the collection.
 
 Test-to-API Binding
 
@@ -321,16 +303,5 @@ Test method | API declarations | Expected
 --- | --- | ---
 testMainReturnsAndInitialState | A01 = public static void main(String[] args)<br/>A02 = public Game() | Main returns normally; a new Game has the specified initial state and an empty pipe list.
 testFlapPhysics | A02 = public Game()<br/>A04 = public void flap()<br/>A05 = public void tick() | One flap then one tick produces vy=-4 and birdY=46.
-
-Add up to two more test rows for the collision and score fixtures already
-specified. For every test row, include every public API used, with each
-API ID appearing at most once. Copy the declaration exactly from the
-Public API Contract. Separate bindings only with `<br/>`; do not use tabs.
-The three-column separator line is mandatory: a header immediately
-followed by a test row is not a valid table. The test method column must
-be a bare Java identifier without `MainTest.`.
-
-Preserve all p02 fixture values, state-transition rules, safe pipe-list
-initialization, task features, and exactly the three Java 11 Maven protocol
-file paths. These table lines are formatting requirements; no requirement
-permits changing an API or test expectation to satisfy formatting.
+testCollisionInclusive | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY()<br/>A06 = public int getBirdX() | With addPipeAt(6,0,10) then one tick, pipe moves to x=5, birdY=51 and birdX=5 overlaps the pipe; outside gap => isGameOver()==true; getBirdY()==51; getBirdX()==5.
+testScoreAfterTrailingEdgeCrosses | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY() | With addPipeAt(5,0,100), after two ticks the trailing edge equals birdX and score==1; isGameOver()==false; birdY progresses 50->51->53.

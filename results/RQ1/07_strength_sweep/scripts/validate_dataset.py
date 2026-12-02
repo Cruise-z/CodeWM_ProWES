@@ -11,6 +11,7 @@ from pathlib import Path
 from pathlib import PurePosixPath
 
 from import_baseline_snapshots import expected_points as baseline_expected_points, verify_baselines
+from snapshot_archives import SnapshotStore, verify as verify_snapshot_archives
 
 
 REQUIRED_COLUMNS = (
@@ -48,21 +49,18 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def code_snapshot_hash(repository):
+def code_snapshot_hash(repository, store):
     """Rebuild the campaign's source-file hash for a generated repository."""
-    files = sorted(
-        path for path in repository.rglob("*.py")
-        if path.is_file() and not path.is_symlink()
-        and "DTResults" not in path.relative_to(repository).parts
-    )
+    files = sorted(path for path in store.paths_under(repository)
+                   if path.endswith(".py") and "DTResults" not in path[len(repository) + 1:].split("/"))
     if not files:
         return None
     digest = hashlib.sha256(b"codewm-source-snapshot-v1\0")
     for path in files:
-        relative = path.relative_to(repository).as_posix().encode("utf-8")
+        relative = path[len(repository) + 1:].encode("utf-8")
         digest.update(len(relative).to_bytes(8, byteorder="big"))
         digest.update(relative)
-        digest.update(bytes.fromhex(sha256(path)))
+        digest.update(bytes.fromhex(hashlib.sha256(store.read_bytes(path)).hexdigest()))
     return digest.hexdigest()
 
 
@@ -203,8 +201,19 @@ def main():
         digest = snapshot["sha256"]
         if len(digest) != 64 or any(character not in "0123456789abcdef" for character in digest):
             errors.append(f"Invalid repository snapshot digest: {relative}")
-        if not (package_root / snapshot_meta["directory"] / relative).is_file():
-            errors.append(f"Repository snapshot file missing: {relative}")
+    archive_root = package_root / "per_strength_evidence"
+    archive_meta = metadata.get("snapshot_archives", {})
+    archive_index = archive_root / "snapshot_archive_index.csv"
+    if (archive_meta.get("index") != "per_strength_evidence/snapshot_archive_index.csv"
+            or archive_meta.get("index_sha256") != sha256(archive_index)
+            or archive_meta.get("archive_count") != 302
+            or archive_meta.get("repository_file_count") != len(snapshot_rows) + metadata["baseline_snapshots"]["repository_file_count"]):
+        errors.append("Snapshot archive index metadata differs")
+    try:
+        verify_snapshot_archives(archive_root, require_pruned=True)
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f"Snapshot archive verification failed: {exc}")
+    store = SnapshotStore(archive_root)
 
     state_meta = metadata["caro_python_strength_states"]
     if (metadata.get("positive_strengths_per_parameter_run") != 150
@@ -286,9 +295,10 @@ def main():
             errors.append(f"Invalid tested BE subtype: {state['method_config']} {state['strength']}")
         if state["evaluation_log"]:
             point_directory = state["evaluation_log"].split("/DTResults/", 1)[0]
-            repository = package_root / "per_strength_evidence" / point_directory / "caro_game"
-            if code_snapshot_hash(repository) != state["source_snapshot_hash"]:
+            repository = point_directory + "/caro_game"
+            if code_snapshot_hash(repository, store) != state["source_snapshot_hash"]:
                 errors.append(f"Caro/Python generated-source hash differs: {state['method_config']} {state['strength']}")
+    store.__exit__(None, None, None)
 
     skipped_states = [state for state in positive_states if state["category"] == "NotEvaluated"]
     if len(skipped_states) != state_meta["positive_skipped_or_unchanged_points"]:

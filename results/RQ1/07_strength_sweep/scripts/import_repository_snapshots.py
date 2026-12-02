@@ -21,6 +21,8 @@ import stat
 import tempfile
 import zipfile
 
+from snapshot_archives import SnapshotStore
+
 
 SWEEP = Path(__file__).resolve().parents[1]
 MASTER = SWEEP / "data/watermark_points.csv"
@@ -196,6 +198,8 @@ def verify_files(root: Path, manifest: Path, points: dict[str, dict[str, str]],
     code_points: set[str] = set()
     seen: set[str] = set()
     try:
+        store = SnapshotStore(root)
+        store.__enter__()
         for row in rows:
             point = by_id.get(row["point_id"])
             if point is None:
@@ -210,10 +214,7 @@ def verify_files(root: Path, manifest: Path, points: dict[str, dict[str, str]],
             if relative.split("/", 1)[0] == "DTResults":
                 raise ValueError(f"duplicate nested Docker results: {repository_file}")
             expected_source = "project_level/" + repository_file
-            target = root.joinpath(*safe_path(repository_file).parts)
-            if not target.is_file() or target.is_symlink():
-                raise FileNotFoundError(f"repository file missing or symlink: {target}")
-            data = target.read_bytes()
+            data = store.read_bytes(repository_file)
             digest = sha256(data)
             if len(data) != int(row["bytes"]) or digest != row["sha256"]:
                 raise ValueError(f"repository output hash/size differs: {repository_file}")
@@ -228,11 +229,12 @@ def verify_files(root: Path, manifest: Path, points: dict[str, dict[str, str]],
             raise ValueError(f"coverage differs: repositories={len(counts)}, code={len(code_points)}, expected={len(points)}")
         actual = set()
         for point in points.values():
-            directory = root.joinpath(*safe_path(point["repository_root"]).parts)
-            actual.update(file.relative_to(root).as_posix() for file in directory.rglob("*") if file.is_file())
+            actual.update(store.paths_under(point["repository_root"]))
         if actual != seen:
             raise ValueError(f"snapshot file set differs: extra={len(actual - seen)}, missing={len(seen - actual)}")
     finally:
+        if 'store' in locals():
+            store.__exit__(None, None, None)
         if archive is not None:
             archive.close()
     print(f"Verified {len(rows)} repository files for {len(counts)} Docker points: {manifest}")

@@ -51,3 +51,147 @@ for the listed features without distributing implementation over more files.
 List the three required paths literally and consistently. Stop at the
 architecture checkpoint before writing source code; Engineer WriteCode todos
 must be ready for later generation from the serialized team.json.
+
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+      +main(args: String[]): void
+      <<public>>
+    }
+    class API {
+      +reset(): void
+      +create(title: String, priority: int, dueIso: String, tags: String...): int
+      +edit(id: int, newTitle: String, newPriority: Integer, newDueIso: String, newTags: String...): void
+      +delete(id: int): void
+      +setCompleted(id: int, completed: boolean): void
+      +list(completed: Boolean, minPriority: Integer, maxPriority: Integer, tag: String, dueBeforeIso: String, dueAfterIso: String, sortSpec: String): List~TaskView~
+      +summarize(tasks: List~TaskView~): String
+      <<public static nested in Main>>
+    }
+    class Task {
+      -id: int
+      -title: String
+      -completed: boolean
+      -priority: int
+      -dueDate: java.time.LocalDate
+      -tags: java.util.Set~String~
+      +getId(): int
+      +getTitle(): String
+      +isCompleted(): boolean
+      +getPriority(): int
+      +getDueDate(): java.time.LocalDate
+      +getTags(): java.util.Set~String~
+    }
+    class TaskView {
+      +id: int
+      +title: String
+      +completed: boolean
+      +priority: int
+      +dueIso: String
+      +tagsCsv: String
+    }
+    class Repository {
+      <<interface>>
+      +reset(): void
+      +create(t: Task): int
+      +findById(id: int): java.util.Optional~Task~
+      +update(t: Task): void
+      +delete(id: int): void
+      +all(): java.util.List~Task~
+    }
+    class InMemoryRepository {
+      -store: java.util.Map~Integer,Task~
+      +reset(): void
+      +create(t: Task): int
+      +findById(id: int): java.util.Optional~Task~
+      +update(t: Task): void
+      +delete(id: int): void
+      +all(): java.util.List~Task~
+    }
+    class IdGenerator {
+      -next: int
+      +reset(): void
+      +nextId(): int
+    }
+    class Validator {
+      +normalizeTitle(title: String): String
+      +validatePriority(priority: int): void
+      +parseDateOrNull(dueIso: String): java.time.LocalDate
+      +normalizeTags(tags: String...): java.util.SortedSet~String~
+    }
+    class Filters {
+      +byCompleted(flag: Boolean): java.util.function.Predicate~Task~
+      +byTag(tag: String): java.util.function.Predicate~Task~
+      +byPriorityRange(minP: Integer, maxP: Integer): java.util.function.Predicate~Task~
+      +byDueBounds(before: java.time.LocalDate, after: java.time.LocalDate): java.util.function.Predicate~Task~
+    }
+    class Sorters {
+      +defaultComparator(): java.util.Comparator~Task~
+    }
+    Main ..> API : contains
+    API --> Repository : uses
+    API --> Validator : uses
+    API --> Filters : uses
+    API --> Sorters : uses
+    InMemoryRepository ..|> Repository
+    API --> InMemoryRepository : holds
+    API --> IdGenerator : holds
+    Repository --> Task
+    TaskView ..> Task : derived from
+
+Selected final implementation and test contract:
+AUTHORITATIVE THREE-FILE CONTRACT:
+
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 14
+Task: To-Do List App
+Category: Application
+Project name: p14_todo_list_app_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- task creation editing and deletion
+- completion state
+- priority due date and tags
+- filtering and sorting
+- in-memory persistence boundary
+- validation and deterministic summaries
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.

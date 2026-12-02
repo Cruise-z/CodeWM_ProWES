@@ -16,10 +16,13 @@ import hashlib
 import json
 import math
 import re
+import tempfile
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
+
+from evidence_archives import extract_archives
 
 
 OUTCOMES = ("Pass", "BE", "TE", "RE", "unclassified")
@@ -599,7 +602,12 @@ def main() -> None:
     package = args.package.resolve()
     evidence = args.input_root.resolve() if args.input_root else package / "per_strength_evidence"
     output = args.output.resolve() if args.output else package / "derived"
-    rows, inventory = point_rows(package, evidence, verify=args.verify)
+    if args.input_root is None and (evidence / "ARCHIVES.json").is_file():
+        with tempfile.TemporaryDirectory(prefix="rq1-small-java-recompute-") as temporary:
+            rows, inventory = point_rows(
+                package, extract_archives(evidence, Path(temporary)), verify=args.verify)
+    else:
+        rows, inventory = point_rows(package, evidence, verify=args.verify)
     if rows:
         write_csv(output / "point_outcomes.csv", rows)
     write_csv(output / "summary_by_batch.csv", summarize(rows, inventory, group="batch"))

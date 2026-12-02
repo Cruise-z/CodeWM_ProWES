@@ -28,9 +28,10 @@ qualification is part of the experimental protocol.
 ## Strength sweep
 
 `07_strength_sweep/` contains 9,777 point rows, 302 batch summaries, and
-9,777 selected per-point Docker execution logs as `evaluation.txt`, each
-beside its generated repository snapshot, with separate log and repository
-file/hash manifests. It also contains one `δ=0.0` generated repository per
+9,777 selected per-point Docker execution logs as `evaluation.txt`, with the
+corresponding generated repositories grouped into 302 parameter-named ZIP
+archives and separate log and repository file/hash manifests. It also contains
+one `δ=0.0` generated repository per
 configuration: 302 repositories and 5,240 files with their own index and
 file-hash manifest. The batch runner skips Docker when a completed generated
 source snapshot matches the previous completed snapshot. The fixed 150-point
@@ -59,8 +60,10 @@ Snake Game/WLLM score records are under `auroc/runs/`.
 For Snake Game/WLLM,
 99 sources generated fully, while one scored source reached the token limit.
 Its pooled AUROC is 0.826875 and FNR5 is 0.425. The four-project WLLM
-macro AUROC is 0.761875. This archive does not contain RDSC
-per-strength scores or three-file Java protocol tests.
+macro AUROC is 0.761875. This older archive does not contain RDSC
+per-strength scores or three-file Java protocol tests. The independent
+`09_small_java_strength_sweep/` dataset has its own paired detector scores
+and three-file Java evidence.
 
 ## Small Java strength sweep
 
@@ -68,13 +71,17 @@ per-strength scores or three-file Java protocol tests.
 14 projects and 280 method-parameter batches. It contains one qualified
 strength-0.0 baseline per batch and 9,702 complete positive-strength
 repositories whose Java source changed from the preceding complete generation
-in the same batch. Project, method parameters, RNG seed, and strength are
-visible in each point path. Batch and point manifests index source hashes,
+in the same batch. Each batch is a parameter-named ZIP archive; its members
+retain the project, method parameters, RNG seed, and strength paths. Batch and point manifests index source hashes,
 per-file detector records, Docker stage evidence, and the final stage-based
 classification. Outcomes that cannot be established from the available stage
 evidence remain `unclassified`. Its `final_architectures/` directory contains
-the 14 selected architecture checkpoints and the corresponding qualified
-Docker-Pass baseline records with an independently verifiable seed index.
+the 14 selected architecture inputs and the corresponding qualified
+Docker-Pass baselines with an independently verifiable seed index. Paired
+per-file strength-0.0 scores and original detector sidecars, together with the
+positive-strength score records in the batch ZIPs, allow RDSC to be recomputed
+for this independent Java dataset. Coverage and exclusions are recorded in
+`derived/rdsc_coverage.json`.
 
 ## Reproduce and verify
 
@@ -83,6 +90,7 @@ From the repository root:
 ```bash
 python3 tools/verify_rq1_evidence.py
 python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute.py --verify
+python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute_rdsc.py
 python3 results/RQ1/09_small_java_strength_sweep/final_architectures/verify.py
 ./paper_reproduction/reproduce_rq1.sh
 ```
@@ -92,13 +100,14 @@ The result trees contain the released evidence and calculations.
 ## Scope boundary
 
 The baseline qualification chain is complete. The strength-sweep evidence
-contains generated repository snapshots for all 9,777 Docker-evaluated
-positive-strength points and all 302 strength-0.0 configurations. The
+contains generated repository snapshots in 302 batch ZIP archives for all
+9,777 Docker-evaluated positive-strength points and all 302 strength-0.0
+configurations. The
 Caro/Python fixed-grid summaries count 1,331 effective responses over 3,000
 positive-strength positions.
 The `08_detectability/` archive has a unified 2,000-row score ledger and
 matching source evidence, including the extracted strength snapshots and 100
 Snake Game/WLLM point records. RDSC raw trajectories remain absent from that
-archive. The Docker logs cannot be used as detector scores. The independent
-`09_small_java_strength_sweep/` tree contains the three-file Java inputs and
-its own detector and stage evidence.
+older archive. The Docker logs cannot be used as detector scores. The
+independent `09_small_java_strength_sweep/` tree contains three-file Java
+inputs and detector scores for its own RDSC in 280 batch ZIP archives.

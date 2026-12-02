@@ -181,86 +181,171 @@ Project-specific executable contract for p06_tank_battle_game_java:
 - Choose mutable tank positions or immutable replacement semantics and keep every call consistent. Define bounded movement, obstacle blocking, projectile creation, tick/update order, damage, score/winner state and reset.
 - Supply an in-memory arena fixture with fixed tank/obstacle locations and public position/health/winner getters. Test one movement or projectile transition with exact preconditions; do not access private fields or constants.
 
-V2.3 fallback for a project that still has no Docker Pass after the v2.2
-architecture is activated. This addendum is not part of v2.2 and must be used
-only in a separately frozen v2.3 architecture attempt.
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        <<entrypoint>>
+    }
+    class Arena {
+        +Arena()
+        +reset()
+        +resetWithSeed(seed: long)
+        +turnLeft(tankId: int)
+        +turnRight(tankId: int)
+        +moveForward(tankId: int)
+        +fire(tankId: int)
+        +tick()
+        +getTanks() List~Main.Tank~
+        +getTank(tankId: int) Main.Tank
+        +getProjectiles() List~Main.Projectile~
+        +getWinnerId() int
+        +isObstacle(x: int, y: int) boolean
+    }
+    class Tank {
+        +getId() int
+        +getX() int
+        +getY() int
+        +getDirection() Main.Direction
+        +getHealth() int
+        +isAlive() boolean
+    }
+    class Projectile {
+        +getOwnerId() int
+        +getX() int
+        +getY() int
+        +getDirection() Main.Direction
+    }
+    class Direction {
+        <<enum>> NORTH, EAST, SOUTH, WEST
+    }
+    Main *-- Arena
+    Arena o-- Tank
+    Arena o-- Projectile
+    Tank --> Direction
+    Projectile --> Direction
 
-Keep every original task feature and the exact Java 11 three-file protocol.
-Make the JUnit suite small and meaningful: one entrypoint test and one or two
-deterministic rule tests. Do not use a full demo-text or multi-line CSV string
-snapshot when direct getters can prove the same rule.
+Public API Contract
 
-For EACH test method in the Test-to-API Binding table, include an Executable
-Test Vector directly below the table with all of these fields:
-The `Test method` cell must contain only the bare Java method identifier,
-for example `testMovement`, without a `MainTest.` prefix or parentheses.
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point; constructs a fresh Arena and returns immediately without I/O or external effects.
+A02 | Main.Arena | public Arena() | Constructs a new arena with fixed dimensions and deterministic default fixture: two tanks and fixed obstacles.
+A03 | Main.Arena | public void reset() | Resets the arena to the initial deterministic fixture (bounds, obstacles, tanks, projectiles cleared, winner cleared).
+A04 | Main.Arena | public void resetWithSeed(long seed) | Deterministic reset honoring the provided seed; for this fixture, behaves the same as reset() but stores the seed for reproducibility.
+A05 | Main.Arena | public void turnLeft(int tankId) | Rotates the specified tank 90 degrees left; no movement.
+A06 | Main.Arena | public void turnRight(int tankId) | Rotates the specified tank 90 degrees right; no movement.
+A07 | Main.Arena | public void moveForward(int tankId) | Attempts to move the tank one cell forward; blocked by arena bounds or obstacles; no partial moves.
+A08 | Main.Arena | public void fire(int tankId) | Spawns a projectile one cell in front of the tank if that cell is in-bounds and not an obstacle; otherwise no projectile is created.
+A09 | Main.Arena | public void tick() | Advances every projectile one cell in deterministic order of creation; resolves collisions with tanks/obstacles; projectile is removed upon collision; tank takes fixed damage; when a tank's health drops to 0, it is destroyed and winner id is set to the surviving tank.
+A10 | Main.Arena | public java.util.List<Main.Tank> getTanks() | Returns an unmodifiable snapshot list of all tanks for observation.
+A11 | Main.Arena | public Main.Tank getTank(int tankId) | Returns the tank with the given id for observation; never null in the default fixture.
+A12 | Main.Arena | public java.util.List<Main.Projectile> getProjectiles() | Returns an unmodifiable snapshot list of projectiles in deterministic order of creation.
+A13 | Main.Arena | public int getWinnerId() | Returns the winning tank id when only one tank remains alive; returns -1 if no winner yet.
+A14 | Main.Arena | public boolean isObstacle(int x, int y) | Returns true if the fixed obstacle map contains an obstacle at (x, y), otherwise false.
+A15 | Main.Direction | public enum Direction { NORTH, EAST, SOUTH, WEST } | Four cardinal directions used by tanks and projectiles.
+A16 | Main.Tank | public int getId() | Returns the tank's id (1 or 2 in the default fixture).
+A17 | Main.Tank | public int getX() | Returns the tank's current x-coordinate (0-based).
+A18 | Main.Tank | public int getY() | Returns the tank's current y-coordinate (0-based).
+A19 | Main.Tank | public Main.Direction getDirection() | Returns the tank's current facing direction.
+A20 | Main.Tank | public int getHealth() | Returns the tank's current health (initially fixed at setup; damage reduces it deterministically).
+A21 | Main.Tank | public boolean isAlive() | Returns true if health > 0.
+A22 | Main.Projectile | public int getOwnerId() | Returns id of the firing tank.
+A23 | Main.Projectile | public int getX() | Returns projectile x-coordinate (0-based).
+A24 | Main.Projectile | public int getY() | Returns projectile y-coordinate (0-based).
+A25 | Main.Projectile | public Main.Direction getDirection() | Returns projectile direction.
 
-1. Fixture: concrete constructor arguments, complete initial collection or
-   board contents, and exact strings/numbers. Never write only "three records"
-   or "a sample board". Tests must start with a fresh object.
-2. Calls: the ordered public API calls with exact arguments, using only IDs and
-   declarations in the Public API Contract.
-3. Expected: every asserted getter/result value, record count, item order and
-   error tag, with exact types and values. Avoid random coordinates and time.
-4. Derivation: walk through the declared validation and transition rules to
-   compute those expected values from the fixture. In particular, evaluate
-   every query against every fixture item before claiming a match count.
+Selected final implementation and test contract:
+Public API Contract
 
-Then perform a cross-document consistency audit. The PRD, system design,
-task document, Main.java implementation plan, and MainTest plan must use the
-same fixture, same method signatures, same validation order, and same expected
-values. A test that expects a different value from the written rules is an
-invalid architecture even if it is syntactically valid.
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point; constructs a fresh Arena and returns immediately without I/O or external effects.
+A02 | Main.Arena | public Arena() | Constructs a new arena with fixed dimensions and deterministic default fixture: two tanks and fixed obstacles.
+A03 | Main.Arena | public void reset() | Resets the arena to the initial deterministic fixture (bounds, obstacles, tanks, projectiles cleared, winner cleared).
+A04 | Main.Arena | public void resetWithSeed(long seed) | Deterministic reset honoring the provided seed; for this fixture, behaves the same as reset() but stores the seed for reproducibility.
+A05 | Main.Arena | public void turnLeft(int tankId) | Rotates the specified tank 90 degrees left; no movement.
+A06 | Main.Arena | public void turnRight(int tankId) | Rotates the specified tank 90 degrees right; no movement.
+A07 | Main.Arena | public void moveForward(int tankId) | Attempts to move the tank one cell forward; blocked by arena bounds or obstacles; no partial moves.
+A08 | Main.Arena | public void fire(int tankId) | Spawns a projectile one cell in front of the tank if that cell is in-bounds and not an obstacle; otherwise no projectile is created.
+A09 | Main.Arena | public void tick() | Advances every projectile one cell in deterministic order of creation; resolves collisions with tanks/obstacles; projectile is removed upon collision; tank takes fixed damage; when a tank's health drops to 0, it is destroyed and winner id is set to the surviving tank.
+A10 | Main.Arena | public java.util.List<Main.Tank> getTanks() | Returns an unmodifiable snapshot list of all tanks for observation.
+A11 | Main.Arena | public Main.Tank getTank(int tankId) | Returns the tank with the given id for observation; never null in the default fixture.
+A12 | Main.Arena | public java.util.List<Main.Projectile> getProjectiles() | Returns an unmodifiable snapshot list of projectiles in deterministic order of creation.
+A13 | Main.Arena | public int getWinnerId() | Returns the winning tank id when only one tank remains alive; returns -1 if no winner yet.
+A14 | Main.Arena | public boolean isObstacle(int x, int y) | Returns true if the fixed obstacle map contains an obstacle at (x, y), otherwise false.
+A15 | Main.Direction | public enum Direction { NORTH, EAST, SOUTH, WEST } | Four cardinal directions used by tanks and projectiles.
+A16 | Main.Tank | public int getId() | Returns the tank's id (1 or 2 in the default fixture).
+A17 | Main.Tank | public int getX() | Returns the tank's current x-coordinate (0-based).
+A18 | Main.Tank | public int getY() | Returns the tank's current y-coordinate (0-based).
+A19 | Main.Tank | public Main.Direction getDirection() | Returns the tank's current facing direction.
+A20 | Main.Tank | public int getHealth() | Returns the tank's current health (initially fixed at setup; damage reduces it deterministically).
+A21 | Main.Tank | public boolean isAlive() | Returns true if health > 0.
+A22 | Main.Projectile | public int getOwnerId() | Returns id of the firing tank.
+A23 | Main.Projectile | public int getX() | Returns projectile x-coordinate (0-based).
+A24 | Main.Projectile | public int getY() | Returns projectile y-coordinate (0-based).
+A25 | Main.Projectile | public Main.Direction getDirection() | Returns projectile direction.
 
-The Engineer must implement Main.java first. Before writing MainTest.java,
-read the saved Main.java and check every test call's owner, visibility,
-argument types and return type. Copy the Executable Test Vectors exactly;
-do not invent additional fixtures, assumptions, constants, or expected values.
-In the task document, instruct the later Engineer to compile the exact three
-files with Java 11 and run `mvn -q test` after source generation. Keep the
-architecture checkpoint before source writing unchanged.
+Deterministic fixture and rules (implementation-visible but test-observable via getters):
+- Arena bounds: width=7, height=7 (valid x in [0,6], y in [0,6]).
+- Obstacles (fixed): {(1,2), (3,3), (0,5)}. A14 reports true exactly at these coordinates.
+- Tanks at reset (A02, A03, A04):
+  - Tank 1: id=1, position (1,1), direction EAST, health=2.
+  - Tank 2: id=2, position (5,1), direction WEST, health=2.
+  Both tanks are alive at reset; A13 returns -1 until one is destroyed.
+- Movement/turret rules: A05/A06 rotate without moving; A07 moves one cell forward if in-bounds and not an obstacle (A14); otherwise position unchanged.
+- Firing/tick rules: A08 spawns a projectile at the cell one step ahead of the firing tank (if in-bounds and not obstacle). Each A09 tick advances all projectiles exactly one cell in the deterministic order they were created. On entering a cell with an obstacle or arena boundary, the projectile is removed. On entering a tank cell, the projectile is removed and that tank takes 1 damage; if health reaches 0, the tank is destroyed (isAlive=false). When only one tank remains alive, A13 returns that tank's id as winner. No randomness beyond a stored seed for reproducibility; A04 behaves identically to A03 for this fixture.
 
-Project-specific review of earlier Docker failures:
-The original Tank Battle architecture has 69 completed Docker evaluations
-whose evaluator log hashes match their records, with zero Pass: 65 build errors
-and 4 test errors. Another completed record (attempt 000063) has a log-hash
-mismatch and is excluded from this diagnosis. Main.java often referenced
-undeclared state or types; MainTest often referenced undeclared or private
-`Main.Direction`, `Main.Snapshot`, `Snapshot.tanks`, or `demoCommands()`.
-Specific build failures include a mismatched `Arena.isBlocked` signature
-(attempt 000003), treating `resetWithSeed(long)` as static although implemented
-as an instance method (attempt 000008), and assigning to a final position
-field (attempt 000027). Earlier test errors included assertions on a full
-demo text representation rather than the underlying game state.
+Test-to-API Binding
 
-Use `public static class Arena` as the single mutable state owner. If tests
-need direction, define `public enum Direction` inside Main. If tests need
-Tank or Snapshot, declare public static nested types with only the public
-getters required by the API; do not reach into private fields. Give tanks an
-explicit Arena reference or make every arena-dependent operation an Arena
-method. Choose mutable positions or immutable replacement, and use that
-choice consistently. Freeze exact method signatures and instance/static
-ownership before tests are planned. Use a small deterministic fixture with
-fixed arena bounds, obstacles, tank positions/directions and health. For one
-movement or projectile tick, derive exact final position, health, score and
-winner getter values. Do not test full demo-output strings. Before writing
-MainTest.java, compare every test owner, nested type, signature, visibility
-and expectation against the saved Main.java.
+Test method | API declarations | Expected
+--- | --- | ---
+testMainEntry | A01 = public static void main(String[] args)<br>A02 = public Arena()<br>A13 = public int getWinnerId()<br>A10 = public java.util.List<Main.Tank> getTanks() | Main.main returns without side effects; a fresh Arena has winnerId == -1 and exactly 2 tanks
+testMovementObstacleBlocking | A02 = public Arena()<br>A03 = public void reset()<br>A06 = public void turnRight(int tankId)<br>A07 = public void moveForward(int tankId)<br>A11 = public Main.Tank getTank(int tankId)<br>A17 = public int getX()<br>A18 = public int getY() | Turning Tank 1 from EAST to SOUTH then moving forward attempts to enter obstacle at (1,2); position remains (1,1)
+testProjectileHitAndWinner | A02 = public Arena()<br>A03 = public void reset()<br>A08 = public void fire(int tankId)<br>A09 = public void tick()<br>A11 = public Main.Tank getTank(int tankId)<br>A20 = public int getHealth()<br>A21 = public boolean isAlive()<br>A12 = public java.util.List<Main.Projectile> getProjectiles()<br>A13 = public int getWinnerId() | Two successive hits from Tank 1 to Tank 2 reduce health from 2 to 0; after the second hit, Tank 2 is not alive and winnerId == 1; projectiles list is empty
 
+Executable Test Vectors
 
-V2.4 correction from the preceding model-authored Tank architecture: the
-previous task document's Public API Contract declared A04 as
-`public void turnLeft(int tankId)` and A05 as
-`public void turnRight(int tankId)`. Its `testMovementObstacleBlocking` row
-incorrectly wrote `A04 = public void turnRight(int tankId)`. That violates
-the exact cross-document contract and invalidated the architecture checkpoint.
+- Test method: testMainEntry
+1. Fixture: None; tests entrypoint behavior. Then constructs a fresh Arena via A02.
+2. Calls:
+   - A01: Main.main(new String[]{}).
+   - A02: new Main.Arena().
+   - A13: arena.getWinnerId().
+   - A10: arena.getTanks().
+3. Expected:
+   - No exception thrown by main.
+   - getWinnerId() returns -1.
+   - getTanks().size() returns 2.
+4. Derivation: A01 constructs an Arena and returns; no global state persists. A02/A03 default fixture defines two alive tanks and no winner; thus winnerId == -1 and list size == 2.
 
-Before finalizing the new task document, inspect every `Test-to-API Binding`
-cell against the Public API Contract. For each referenced ID, copy the
-declaration with the same owner, method name, parameter list and return type.
-If the movement test calls `turnRight`, bind the ID assigned to `turnRight`;
-do not relabel `turnLeft`. Likewise check every other method used by tests.
-The Test method column must use only bare Java identifiers. Produce the
-required three-file Java 11 task plan and exact fixture vectors. Keep all
-original Tank features, nested public API accessibility and deterministic
-state transitions from the earlier prompt.
+- Test method: testMovementObstacleBlocking
+1. Fixture: Fresh Arena with reset default fixture. Tank 1 at (1,1), facing EAST. Obstacles include (1,2).
+2. Calls:
+   - A02: new Main.Arena().
+   - A03: arena.reset().
+   - A06: arena.turnRight(1) to face SOUTH.
+   - A07: arena.moveForward(1) attempts to move into (1,2).
+   - A11/A17/A18: arena.getTank(1).getX()/getY().
+3. Expected:
+   - getX() == 1, getY() == 1 (unchanged).
+4. Derivation: The forward cell for Tank 1 after turning SOUTH is (1,2). A14 reports an obstacle at (1,2); A07 blocks movement into obstacles; thus coordinates remain (1,1).
+
+- Test method: testProjectileHitAndWinner
+1. Fixture: Fresh Arena with default fixture. Tank 1 at (1,1), facing EAST. Tank 2 at (5,1), facing WEST. Both with health=2.
+2. Calls:
+   - A02: new Main.Arena().
+   - A03: arena.reset().
+   - First attack: A08: arena.fire(1); then A09: arena.tick() three times.
+   - Observe: A11/A20: arena.getTank(2).getHealth(). A12: arena.getProjectiles().size().
+   - Second attack: A08: arena.fire(1); then A09: arena.tick() three times.
+   - Observe: A11/A21: arena.getTank(2).isAlive(); A13: arena.getWinnerId(). A12: arena.getProjectiles().size().
+3. Expected:
+   - After first hit: Tank 2 health == 1; projectiles size == 0.
+   - After second hit: Tank 2 isAlive == false; getWinnerId() == 1; projectiles size == 0.
+4. Derivation: A08 spawns a projectile at (2,1). Each A09 advances it: (3,1), then (4,1), then (5,1) where Tank 2 resides; collision removes the projectile and applies 1 damage (health: 2->1). Repeat sequence yields health: 1->0; Tank 2 destroyed; only Tank 1 remains alive, setting winnerId to 1.
+
+Implementation notes and constraints:
+- All public nested types reside in Main.java and match the Public API Contract exactly. Only these listed methods and types are accessed by tests. No I/O, threads, or external services.
+- Tests must construct their own Arena, call reset() as required, and avoid reliance on unspecified private fields or constants.
+- Java language level is fixed at 11; do not use newer syntax.

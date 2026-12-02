@@ -22,6 +22,8 @@ import stat
 import tempfile
 import zipfile
 
+from snapshot_archives import SnapshotStore
+
 
 SWEEP = Path(__file__).resolve().parents[1]
 ROOT = SWEEP / "per_strength_evidence"
@@ -269,6 +271,7 @@ def verify_baselines(points: dict[str, dict[str, str]], archive_path: Path | Non
             raise ValueError(f"baseline index disagrees with batch: {point_id}")
         if row["source_archive_sha256"] != SOURCE_SHA256:
             raise ValueError(f"source ZIP hash differs in baseline index: {point_id}")
+    store = SnapshotStore(ROOT)
     seen_files = set()
     grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in files:
@@ -281,27 +284,19 @@ def verify_baselines(points: dict[str, dict[str, str]], archive_path: Path | Non
             raise ValueError(f"baseline file belongs to wrong point: {relative}")
         if row["source_member"] != "project_level/" + relative:
             raise ValueError(f"source member differs from repository path: {relative}")
-        target = ensure_target(ROOT, relative)
-        if target.is_symlink() or not target.is_file():
-            raise FileNotFoundError(f"baseline file missing or nonregular: {target}")
-        if (str(target.stat().st_size) != row["bytes"]
-                or digest_file(target) != row["sha256"]):
+        data = store.read_bytes(relative)
+        if (str(len(data)) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row["sha256"]):
             raise ValueError(f"baseline output hash/size mismatch: {relative}")
         grouped[row["point_id"]].append(row)
     expected_index = make_index(points, files)
     if index != expected_index:
         raise ValueError("baseline index counts, hashes, or ordering differ from the file manifest")
     for row in index:
-        directory = ensure_target(ROOT, row["repository_directory"] + "/placeholder").parent
-        actual = set()
-        for path in directory.rglob("*"):
-            if path.is_symlink():
-                raise ValueError(f"symlink inside baseline repository: {path}")
-            if path.is_file():
-                actual.add(path.relative_to(ROOT).as_posix())
+        actual = store.paths_under(row["repository_directory"])
         listed = {record["repository_file"] for record in grouped[row["point_id"]]}
         if actual != listed:
-            raise ValueError(f"baseline repository contains unlisted/missing files: {directory}")
+            raise ValueError(f"baseline repository contains unlisted/missing files: {row['repository_directory']}")
     if archive_path is not None:
         archive_hash = digest_file(archive_path)
         if archive_hash != SOURCE_SHA256:
@@ -316,6 +311,7 @@ def verify_baselines(points: dict[str, dict[str, str]], archive_path: Path | Non
                 row = by_member[name]
                 if len(data) != int(row["bytes"]) or hashlib.sha256(data).hexdigest() != row["sha256"]:
                     raise ValueError(f"source ZIP member differs from manifest: {name}")
+    store.__exit__(None, None, None)
     print(f"Verified {len(index)} baseline repositories, {len(files)} files" +
           (" against source ZIP" if archive_path is not None else " from artifact only"))
 

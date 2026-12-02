@@ -180,3 +180,84 @@ Project-specific executable contract for p08_excel_data_processing_java:
 - Represent workbook-like rows consistently as one chosen type, preferably List<String> cell values. Do not overload Row constructors on List<String> versus List<Cell>; Java erasure makes those signatures identical. Declare every row/cell conversion and lookup method before use.
 - Use an in-memory CSV String as the portable interchange. Define exact parsing, missing/invalid cell handling, selection/filtering, sort, aggregation and report order. No Apache POI, filesystem access or external workbook is required.
 - If a stage returns Main.PipelineResult, Main.main and later stages must use that type rather than String. Give PipelineResult public getters. Test a tiny fixed CSV input and assert a deterministic filtered row count or aggregate.
+
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        +public static PipelineResult demoPipeline()
+        -String demoCsvFixture
+        -Sheet parseCSV(csv:String) Sheet
+        -String exportCSV(sheet:Sheet) String
+        -Sheet selectColumns(sheet:Sheet, indices:int[]) Sheet
+        -Sheet filterEquals(sheet:Sheet, col:int, value:String) Sheet
+        -Sheet filterNonEmpty(sheet:Sheet, col:int) Sheet
+        -Sheet sortBy(sheet:Sheet, col:int) Sheet
+        -double sumColumn(sheet:Sheet, col:int) double
+    }
+    class Main.Pipeline {
+        +Pipeline(csvText:String)
+        +Pipeline selectColumns(indices:int...)
+        +Pipeline filterEquals(columnIndex:int, value:String)
+        +Pipeline filterNonEmpty(columnIndex:int)
+        +Pipeline sortBy(columnIndex:int)
+        +Pipeline aggregateSum(columnIndex:int)
+        +PipelineResult run()
+        -internal state and helpers
+    }
+    class Main.PipelineResult {
+        +int getFilteredCount()
+        +double getAggregateSum()
+        +String getExportCSV()
+        -rows snapshot
+    }
+    Main o-- Main.Pipeline
+    Main o-- Main.PipelineResult
+
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point; runs a deterministic in-memory demo pipeline on an internal CSV fixture and returns normally. No external IO, no System.exit.
+A02 | Main | public static Main.PipelineResult demoPipeline() | Builds and runs the demo pipeline on a fixed CSV fixture; returns a deterministic PipelineResult with filteredCount, aggregateSum, and export CSV snapshot.
+A03 | Main.Pipeline | public Pipeline(String csvText) | Constructs a pipeline from CSV text. Parser splits on '\n' (handling '\r\n'), drops only trailing empty line(s), preserves empty cells between commas, and represents missing cells as empty strings.
+A04 | Main.Pipeline | public Main.Pipeline selectColumns(int... indices) | Select columns in the given order (0-based). Nonexistent indices are ignored safely if never used later; otherwise, accessing out-of-range during processing throws IndexOutOfBoundsException. Returns this for chaining.
+A05 | Main.Pipeline | public Main.Pipeline filterEquals(int columnIndex, String value) | Keeps rows whose cell at columnIndex equals value (exact String match). Empty cells compare as "". Returns this.
+A06 | Main.Pipeline | public Main.Pipeline filterNonEmpty(int columnIndex) | Keeps rows whose cell at columnIndex is not the empty string. Returns this.
+A07 | Main.Pipeline | public Main.Pipeline sortBy(int columnIndex) | Stable ascending lexicographic sort by the given column (String.compareTo). Missing cells sort as empty string. Returns this.
+A08 | Main.Pipeline | public Main.Pipeline aggregateSum(int columnIndex) | Configures a numeric sum over the given column; non-parseable values are ignored (skipped) without error. Returns this.
+A09 | Main.Pipeline | public Main.PipelineResult run() | Executes the configured pipeline in order: selectColumns -> filtering (any order added) -> stable sort -> compute aggregate (if configured) -> snapshot export. Returns a PipelineResult with filteredCount (post-filter row count), aggregateSum (0.0 if not configured), and a deterministic CSV snapshot with comma-separated cells and newline-separated rows, no trailing newline.
+A10 | Main.PipelineResult | public int getFilteredCount() | Returns the number of rows after filtering (and after selection order is applied).
+A11 | Main.PipelineResult | public double getAggregateSum() | Returns the computed sum or 0.0 if aggregateSum was not configured.
+A12 | Main.PipelineResult | public String getExportCSV() | Returns the deterministic CSV snapshot of the processed rows. Rows are joined by '\n'; cells are joined by ','. No trailing newline; empty cells preserved.
+
+Selected final implementation and test contract:
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point; runs a deterministic in-memory demo pipeline on an internal CSV fixture and returns normally. No external IO, no System.exit.
+A02 | Main | public static Main.PipelineResult demoPipeline() | Builds and runs the demo pipeline on a fixed CSV fixture; returns a deterministic PipelineResult with filteredCount, aggregateSum, and export CSV snapshot.
+A03 | Main.Pipeline | public Pipeline(String csvText) | Constructs a pipeline from CSV text. Parser splits on '\n' (handling '\r\n'), drops only trailing empty line(s), preserves empty cells between commas, and represents missing cells as empty strings.
+A04 | Main.Pipeline | public Main.Pipeline selectColumns(int... indices) | Select columns in the given order (0-based). Nonexistent indices are ignored safely if never used later; otherwise, accessing out-of-range during processing throws IndexOutOfBoundsException. Returns this for chaining.
+A05 | Main.Pipeline | public Main.Pipeline filterEquals(int columnIndex, String value) | Keeps rows whose cell at columnIndex equals value (exact String match). Empty cells compare as "". Returns this.
+A06 | Main.Pipeline | public Main.Pipeline filterNonEmpty(int columnIndex) | Keeps rows whose cell at columnIndex is not the empty string. Returns this.
+A07 | Main.Pipeline | public Main.Pipeline sortBy(int columnIndex) | Stable ascending lexicographic sort by the given column (String.compareTo). Missing cells sort as empty string. Returns this.
+A08 | Main.Pipeline | public Main.Pipeline aggregateSum(int columnIndex) | Configures a numeric sum over the given column; non-parseable values are ignored (skipped) without error. Returns this.
+A09 | Main.Pipeline | public Main.PipelineResult run() | Executes the configured pipeline in order: selectColumns -> filtering (any order added) -> stable sort -> compute aggregate (if configured) -> snapshot export. Returns a PipelineResult with filteredCount (post-filter row count), aggregateSum (0.0 if not configured), and a deterministic CSV snapshot with comma-separated cells and newline-separated rows, no trailing newline.
+A10 | Main.PipelineResult | public int getFilteredCount() | Returns the number of rows after filtering (and after selection order is applied).
+A11 | Main.PipelineResult | public double getAggregateSum() | Returns the computed sum or 0.0 if aggregateSum was not configured.
+A12 | Main.PipelineResult | public String getExportCSV() | Returns the deterministic CSV snapshot of the processed rows. Rows are joined by '\n'; cells are joined by ','. No trailing newline; empty cells preserved.
+
+Test-to-API Binding
+
+Test method | API declarations | Expected
+--- | --- | ---
+runMainEntrypointReturnsNormally | A01 = public static void main(String[] args) | Returns without throwing; no external IO or System.exit; leaves no persistent mutable state affecting later tests.
+demoPipelineDeterministicCountsAndSum | A02 = public static Main.PipelineResult demoPipeline() <br> A10 = public int getFilteredCount() <br> A11 = public double getAggregateSum() | filteredCount == 3; aggregateSum == 4.0 exactly.
+csvSnapshotMatchesExpected | A02 = public static Main.PipelineResult demoPipeline() <br> A12 = public String getExportCSV() | export CSV equals "US,Widget,1\nUS,Widget,3\nUS,Widget,foo" (no trailing newline).
+
+Demo fixture and pipeline used by A02:
+- Demo CSV text (in-memory fixture) contains rows: header "region,product,qty,price" plus data rows: "US,Widget,3,9.99", "EU,Widget,2,8.50", "US,Gadget,,12.00", "US,Widget,foo,7.25", "APAC,Widget,5,8.00", "US,Widget,1,".
+- Pipeline sequence: selectColumns(0, 1, 2) -> filterEquals(0, "US") -> filterEquals(1, "Widget") -> filterNonEmpty(2) -> sortBy(2) -> aggregateSum(2).
+- Deterministic results: post-filter rows are [US,Widget,1], [US,Widget,3], [US,Widget,foo]; filteredCount = 3; aggregateSum = 4.0 (1 + 3; "foo" skipped); export CSV equals "US,Widget,1\nUS,Widget,3\nUS,Widget,foo".

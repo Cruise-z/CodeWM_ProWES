@@ -12,7 +12,7 @@ should be interpreted within this exploratory, game-domain sample.
 ```text
 data/watermark_points.csv          Point table used for analysis
 data/<project>/<language>/         Log-derived per-configuration batch summaries
-per_strength_evidence/            Point-level Docker logs and generated repository snapshots
+per_strength_evidence/            Point-level Docker logs and batch ZIP archives of generated repositories
 per_strength_evidence/manifest.csv        Point-to-log paths, provenance, sizes, hashes
 per_strength_evidence/repository_manifest.csv
                                    Point-to-repository-file paths and hashes
@@ -20,6 +20,10 @@ per_strength_evidence/baseline_strength_index.csv
                                    One strength-0.0 repository per configuration
 per_strength_evidence/baseline_repository_manifest.csv
                                    Source members and hashes for baseline files
+per_strength_evidence/snapshot_archive_index.csv
+                                   Batch ZIP paths, hashes, member counts, and byte counts
+per_strength_evidence/snapshot_archives/
+                                   One repository-snapshot ZIP per configuration
 audit/                         Direct-log input, classifier evidence,
                                fixed-grid summaries and Caro source-state ledger
 scripts/build_log_based_master.py  Rebuild the master from all log labels
@@ -33,6 +37,7 @@ scripts/import_repository_snapshots.py
                                    Import or verify paired repository snapshots
 scripts/import_baseline_snapshots.py
                                    Import or verify strength-0.0 snapshots
+scripts/snapshot_archives.py       Pack and verify per-configuration repository ZIPs
 metadata.json                      Counts, schema, and provenance
 SHA256SUMS                         File-integrity checksums
 ```
@@ -108,14 +113,17 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 `per_strength_evidence/` mirrors each selected log's directory hierarchy, changing
 only `evaluation.log` to `evaluation.txt`. Its manifest records the selected
 log path, byte count, and SHA-256 for all 9,777 files. These are **Docker execution
-logs**, not per-sample watermark detector scores. The same strength directory
-contains its generated repository snapshot; `repository_manifest.csv` maps
+logs**, not per-sample watermark detector scores. Each method configuration
+has a ZIP under `snapshot_archives/` containing its generated repositories;
+`repository_manifest.csv` maps
 all 171,036 retained repository files to the 9,777 Docker-evaluated points.
 The 302 `δ=0.0` repositories contain 5,240 files, listed in
 `baseline_repository_manifest.csv`; `baseline_strength_index.csv` gives each
 configuration's baseline directory and repository digest. The baseline file
 manifest also records each source ZIP member and file hash.
-Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
+`snapshot_archive_index.csv` maps the 302 ZIPs to their SHA-256 hashes. ZIP
+members start with `<strength>/<repository>/`, preserving the point-to-source
+mapping from the file manifests. Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
 their LFS objects.
 
 ## Batch summaries

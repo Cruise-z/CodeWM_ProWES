@@ -17,12 +17,18 @@ paper_reproduction/
 
 - `reproduce_rq1.sh` verifies the 88/42/42 baseline ledger, regenerates the
   medium-size applicability and archived detectability outputs, and checks the
-  independent three-file small Java sweep against its per-point source and
-  Docker evidence. Its small Java batch and method summaries are placed under
-  `tables/RQ1/small_java/`.
+  independent three-file small Java sweep against its per-point source,
+  Docker evidence, and paired detector scores. It also rebuilds the
+  source-derived Java dataset statistics (Table II), current small Java
+  outcomes (Table IV), current medium-size outcomes (Table V), and original
+  and separately labeled stabilized RDSC analyses for Table VI. The small
+  Java tables are under `tables/RQ1/small_java/`.
 - `reproduce_rq2.sh` verifies the formal per-sample evidence and regenerates
   the final robustness tables and figures under `tables/RQ2/` and
-  `figures/RQ2/`.
+  `figures/RQ2/`. It independently recalculates the eight Table IX LLM+RAG
+  metric cells from the released per-sample records and recomputes the main-text weighted channel table
+  (`rq2_table_viii.csv` and `.tex`) directly from the rule-attack and MBXP
+  per-sample records.
 - `reproduce_rq3.sh` verifies the released timing records and regenerates
   Table X under `tables/RQ3/`. RQ3 has no paper figure, which is recorded in
   `figures/RQ3/README.md`.
@@ -30,6 +36,11 @@ paper_reproduction/
 
 All committed files in these output directories are generated from the final
 released observations.
+
+Table II file and line counts come from the selected Java repositories; Java
+method counts use Universal Ctags JSON output. The recorded evaluation
+environment includes Universal Ctags 5.9.0 under
+`00_common/environment/preflight.json`.
 
 The RQ1 detectability table covers 20 project-method groups. The shared
 `../results/RQ1/08_detectability/derived/per_sample_scores.csv` contains all
@@ -54,6 +65,19 @@ counts remain in the tables.
 
 The independent small Java sweep has 14 qualified baselines, 280 batches, and
 9,702 complete positive-strength repository snapshots whose Java source
-changed in the batch sequence. From the repository root, its point outcomes
+changed in the batch sequence. The snapshots and point evidence are grouped
+into 280 parameter-named ZIP archives; the reproduction script verifies and
+extracts them in temporary storage. From the repository root, its point outcomes
 and summaries can also be rebuilt directly with
 `python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute.py --verify`.
+The paired continuous detector scores are independently verified by
+`scripts/recompute_rdsc.py`. `scripts/recompute_rdsc_stability.py` reports the
+original RDSC beside a separately named denominator-stability analysis,
+including method-specific baseline-only thresholds, score coverage, and
+project-cluster intervals. It also reports a threshold-only sensitivity with
+denominator `max(|s0|, τ)`, distinct from the file-scale normalization
+`max(a0, τ)`; `rdsc_abs_s0_floor_sensitivity.csv` reports the strict variant
+for baseline-only `τ` at the 5th, 10th, 25th, and 50th percentiles of `a0`.
+The Table
+VI input leaves AUROC empty pending a
+matching-cohort analysis.

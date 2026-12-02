@@ -51,3 +51,126 @@ for the listed features without distributing implementation over more files.
 List the three required paths literally and consistently. Stop at the
 architecture checkpoint before writing source code; Engineer WriteCode todos
 must be ready for later generation from the serialized team.json.
+
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +static void main(String[] args)
+        +static void resetInMemoryStore()
+        +static String apiCreateTemplate(name, templateText)
+        +static String apiCreateRelease(headline, body, contact, Map~String,String~, String templateId, Set~String~ tags)
+        +static String apiRenderPlainText(releaseId)
+        +static void apiUpdateField(releaseId, fieldKey, newValue)
+        +static void apiSubmit(releaseId)
+        +static void apiPublish(releaseId)
+        +static String apiGetState(releaseId)
+        +static List~Integer~ apiGetVersionNumbers(releaseId)
+        +static List~String~ apiSearchByAudience(Set~String~ tags, boolean matchAll)
+    }
+    class Store {
+        -Map~String,Template~ templates
+        -Map~String,Release~ releases
+        -int templateSeq
+        -int releaseSeq
+        +void reset()
+        +String nextTemplateId()
+        +String nextReleaseId()
+    }
+    class Template {
+        +String id
+        +String name
+        +String text
+    }
+    class Release {
+        +String id
+        +String templateId
+        +String headline
+        +String body
+        +String contact
+        +Map~String,String~ custom
+        +Set~String~ tags
+        +State state
+        +List~Version~ versions
+        +int nextVersionNumber
+        +void snapshot()
+    }
+    class Version {
+        +int number
+        +String headline
+        +String body
+        +String contact
+        +Map~String,String~ customCopy
+    }
+    class Validator {
+        +static void validateFields(headline, body, contact)
+    }
+    class PlaceholderEngine {
+        +static String render(templateText, Release)
+    }
+    enum State {
+        DRAFT, REVIEW, PUBLISHED
+    }
+    Main --> Store
+    Release --> Template
+    Release --> Version
+    Main ..> Validator
+    Main ..> PlaceholderEngine
+    Store --> Template
+    Store --> Release
+
+Selected final implementation and test contract:
+AUTHORITATIVE THREE-FILE CONTRACT:
+
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 11
+Task: Custom press releases
+Category: Application
+Project name: p11_custom_press_releases_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- press-release templates
+- custom fields and placeholder substitution
+- draft review published lifecycle
+- validation of headline body and contact
+- audience tags and search
+- plain-text rendering and version history
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.

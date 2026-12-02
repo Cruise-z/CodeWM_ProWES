@@ -2,9 +2,11 @@
 
 The analysis contains 9,777 Docker execution logs. Each log is available under
 `per_strength_evidence/` as `evaluation.txt`, with a SHA-256 entry in its manifest.
-The same strength directories contain 9,777 generated repository snapshots;
-`per_strength_evidence/repository_manifest.csv` records 171,036 retained repository
-files with SHA-256 hashes and byte counts. All 1,331 Docker-tested Caro/Python
+The 302 batch ZIPs under `per_strength_evidence/snapshot_archives/` contain the
+9,777 generated repository snapshots and 302 strength-0.0 baselines;
+`per_strength_evidence/repository_manifest.csv` records 171,036 retained positive-strength repository
+files with SHA-256 hashes and byte counts, while
+`per_strength_evidence/snapshot_archive_index.csv` identifies each ZIP. All 1,331 Docker-tested Caro/Python
 source snapshots match the source hashes in `caro_python_strength_states.csv`.
 
 ## Docker-log outcome counts

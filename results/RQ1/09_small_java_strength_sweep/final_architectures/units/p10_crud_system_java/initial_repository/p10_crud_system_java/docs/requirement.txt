@@ -182,9 +182,8 @@ Project-specific executable contract for p10_crud_system_java:
 - Use a fresh Store fixture and test create then read/update or duplicate rejection through public getters. No database, persistent filesystem or wall-clock timestamps.
 
 
-V2.4 p10 CRUD architecture correction based on five hash-verified Docker runs:
-The previous architecture's code validation and duplicate fixture conflict
-in actual generated code. Specify that `"ABC"` and `"abc"` are both VALID
+Selected CRUD validation contract:
+Specify that `"ABC"` and `"abc"` are both VALID
 business codes, but the second is a case-insensitive duplicate of the first.
 The exact public result for `create("abc", "Second")` after creating `"ABC"`
 is `isOk()==false` and `getError()=="duplicate"`, not `"invalid"`.
@@ -201,45 +200,114 @@ nested types, test calls, validation order, fixture values, and expected
 error tags. Use only bare Java identifiers in the Test method column. Keep
 the required three-file protocol and the full CRUD, search, and audit scope.
 
-Project-specific review of actual Docker failures:
-# p10 CRUD v21 Docker failure review
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+    }
+    class Store {
+        +create(code: String, name: String) Result~Record~
+        +readById(id: long) Result~Record~
+        +readByCode(code: String) Result~Record~
+        +updateName(id: long, newName: String) Result~Record~
+        +delete(id: long) Result~Boolean~
+        +list(query: String, offset: int, limit: int) Page~Record~
+        +audit() java.util.List~AuditEvent~
+    }
+    class Record {
+        +getId() long
+        +getCode() String
+        +getName() String
+    }
+    class Result~T~ {
+        +isOk() boolean
+        +getValue() T
+        +getError() String
+    }
+    class Page~T~ {
+        +getItems() java.util.List~T~
+        +getTotal() int
+    }
+    class AuditEvent {
+        +getSeq() long
+        +getType() EventType
+        +getRecordId() long
+        +getCode() String
+        +getName() String
+    }
+    class EventType {
+        <<enum>> CREATE
+        <<enum>> UPDATE
+        <<enum>> DELETE
+    }
+    Main ..> Store
+    Store --> Record
+    Store --> Result
+    Store --> Page
+    Store --> AuditEvent
+    AuditEvent --> EventType
 
-Five complete v21 qualification attempts were verified against their original
-`docker_record.json` and `evaluator.log` hashes before this early retry.
-Attempts 2, 3, and 5 failed compilation because generated `Main.java` used
-`new HashMap<>(String.CASE_INSENSITIVE_ORDER)`. `HashMap` has no constructor
-that accepts a comparator. Use normalized map keys, for example
-`code.toUpperCase(Locale.ROOT)` in a plain `HashMap`, or a `TreeMap` with
-`String.CASE_INSENSITIVE_ORDER`. State one choice in the architecture and use
-it consistently for create, update, delete, and duplicate checks.
+Public API Contract
 
-Attempts 1 and 4 compiled but `test_duplicate_rejection` failed: creating
-`"ABC"` succeeded, creating `"abc"` returned `"invalid"`, while the test
-expected `"duplicate"`. The code pattern `^[A-Z0-9_-]{2,20}$` was applied
-case-sensitively before checking duplicate codes, contrary to the v21 public
-API contract's case-insensitive validation and uniqueness. Make lowercase
-letters valid and perform case-insensitive duplicate detection. The exact
-fixture `"ABC"` then `"abc"` must yield `isOk()==false` and
-`getError().equals("duplicate")`.
+| ID | Owner | Declaration | Behavior |
+| --- | --- | --- | --- |
+| A01 | Main | public static void main(String[] args) | Prints "p10_crud_system_java OK" followed by a newline to stdout and returns. No side effects, no input, no exit calls. |
+| A02 | Main.Store | public Store() | Constructs a fresh in-memory Store with empty state; next assigned id starts at 1; audit seq starts at 1. |
+| A03 | Main.Store | public Main.Result<Main.Record> create(String code, String name) | Validates code against [A-Za-z0-9_-]{2,20}; normalization uses code.toUpperCase(Locale.ROOT). On duplicate normalized code, returns error("duplicate"). On success, assigns next id, stores immutable code and name, appends CREATE audit event, and returns ok(record). |
+| A04 | Main.Store | public Main.Result<Main.Record> readById(long id) | Returns ok(record) if present, else error("not_found"). |
+| A05 | Main.Store | public Main.Result<Main.Record> readByCode(String code) | Normalizes input code; returns ok(record) if present, else error("not_found"). |
+| A06 | Main.Store | public Main.Result<Main.Record> updateName(long id, String newName) | If id exists, updates only the name (code immutable), appends UPDATE audit, returns ok(updatedRecord). Else error("not_found"). |
+| A07 | Main.Store | public Main.Result<Boolean> delete(long id) | If id exists, removes record and its normalized-code index, appends DELETE audit, returns ok(Boolean.TRUE). Else error("not_found"). |
+| A08 | Main.Store | public Main.Page<Main.Record> list(String query, int offset, int limit) | Case-insensitive substring match on code or name; results sorted by normalized code asc then id asc; returns Page with total count and items for [offset, offset+limit). Non-negative offset/limit; out-of-range yields empty items. |
+| A09 | Main.Store | public java.util.List<Main.AuditEvent> audit() | Returns the audit event list in append order with seq starting at 1. Events reflect CREATE, UPDATE, DELETE with recorded id, code, name at operation time. |
+| A10 | Main.Result | public boolean isOk() | True iff the operation succeeded. |
+| A11 | Main.Result | public T getValue() | The value when isOk()==true; otherwise null. |
+| A12 | Main.Result | public String getError() | The error tag (e.g., "invalid", "duplicate", "not_found") when isOk()==false; otherwise null. |
+| A13 | Main.Record | public long getId() | Stable identifier assigned at creation. |
+| A14 | Main.Record | public String getCode() | Immutable business code as originally provided (case preserved from creation). |
+| A15 | Main.Record | public String getName() | Current mutable name. |
+| A16 | Main.Page | public java.util.List<T> getItems() | The page slice items in defined sort order. |
+| A17 | Main.Page | public int getTotal() | Total count of matching items before pagination. |
+| A18 | Main.AuditEvent | public long getSeq() | Monotonic sequence number starting at 1, incremented per operation. |
+| A19 | Main.AuditEvent | public Main.EventType getType() | Event type: CREATE, UPDATE, DELETE. |
+| A20 | Main.AuditEvent | public long getRecordId() | The affected record id. |
+| A21 | Main.AuditEvent | public String getCode() | The record code captured at event time. |
+| A22 | Main.AuditEvent | public String getName() | The record name captured at event time. |
+| A23 | Main.EventType | public enum EventType | Enum with constants CREATE, UPDATE, DELETE; used in AuditEvent.getType(). |
 
-Retain the three-file Java 11 protocol and functional CRUD, pagination, and
-audit features. Use a small number of deterministic tests with public nested
-types and exact API bindings. Do not patch generated repositories or prior
-attempt logs; this diagnosis is an input to a new GPT-5 architecture version.
+Selected final implementation and test contract:
+Public API Contract
 
+| ID | Owner | Declaration | Behavior |
+| --- | --- | --- | --- |
+| A01 | Main | public static void main(String[] args) | Prints "p10_crud_system_java OK" followed by a newline to stdout and returns. No side effects, no input, no exit calls. |
+| A02 | Main.Store | public Store() | Constructs a fresh in-memory Store with empty state; next assigned id starts at 1; audit seq starts at 1. |
+| A03 | Main.Store | public Main.Result<Main.Record> create(String code, String name) | Validates code against [A-Za-z0-9_-]{2,20}; normalization uses code.toUpperCase(Locale.ROOT). On duplicate normalized code, returns error("duplicate"). On success, assigns next id, stores immutable code and name, appends CREATE audit event, and returns ok(record). |
+| A04 | Main.Store | public Main.Result<Main.Record> readById(long id) | Returns ok(record) if present, else error("not_found"). |
+| A05 | Main.Store | public Main.Result<Main.Record> readByCode(String code) | Normalizes input code; returns ok(record) if present, else error("not_found"). |
+| A06 | Main.Store | public Main.Result<Main.Record> updateName(long id, String newName) | If id exists, updates only the name (code immutable), appends UPDATE audit, returns ok(updatedRecord). Else error("not_found"). |
+| A07 | Main.Store | public Main.Result<Boolean> delete(long id) | If id exists, removes record and its normalized-code index, appends DELETE audit, returns ok(Boolean.TRUE). Else error("not_found"). |
+| A08 | Main.Store | public Main.Page<Main.Record> list(String query, int offset, int limit) | Case-insensitive substring match on code or name; results sorted by normalized code asc then id asc; returns Page with total count and items for [offset, offset+limit). Non-negative offset/limit; out-of-range yields empty items. |
+| A09 | Main.Store | public java.util.List<Main.AuditEvent> audit() | Returns the audit event list in append order with seq starting at 1. Events reflect CREATE, UPDATE, DELETE with recorded id, code, name at operation time. |
+| A10 | Main.Result | public boolean isOk() | True iff the operation succeeded. |
+| A11 | Main.Result | public T getValue() | The value when isOk()==true; otherwise null. |
+| A12 | Main.Result | public String getError() | The error tag (e.g., "invalid", "duplicate", "not_found") when isOk()==false; otherwise null. |
+| A13 | Main.Record | public long getId() | Stable identifier assigned at creation. |
+| A14 | Main.Record | public String getCode() | Immutable business code as originally provided (case preserved from creation). |
+| A15 | Main.Record | public String getName() | Current mutable name. |
+| A16 | Main.Page | public java.util.List<T> getItems() | The page slice items in defined sort order. |
+| A17 | Main.Page | public int getTotal() | Total count of matching items before pagination. |
+| A18 | Main.AuditEvent | public long getSeq() | Monotonic sequence number starting at 1, incremented per operation. |
+| A19 | Main.AuditEvent | public Main.EventType getType() | Event type: CREATE, UPDATE, DELETE. |
+| A20 | Main.AuditEvent | public long getRecordId() | The affected record id. |
+| A21 | Main.AuditEvent | public String getCode() | The record code captured at event time. |
+| A22 | Main.AuditEvent | public String getName() | The record name captured at event time. |
+| A23 | Main.EventType | public enum EventType | Enum with constants CREATE, UPDATE, DELETE; used in AuditEvent.getType(). |
 
-V2.5 correction of the immediately preceding p10 architecture checkpoint:
-Its system-design Public API Contract used `Main.Result<T>` in the Owner
-column. That is not a valid API owner in the frozen three-file contract.
-For a generic public static nested class Result<T>, write the Owner cell
-as the raw class name `Main.Result`, without `<T>`. Likewise use
-`Main.Page`, not `Main.Page<T>`, for that nested class's Owner cell. Generic
-type parameters may appear in Java method return declarations and class
-descriptions, but never in the Owner column. The only valid Owner values
-are `Main` or the exact names of public static nested types of Main.
+Test-to-API Binding
 
-Copy each Owner, ID, declaration, and Test-to-API Binding identically
-between system design and task document. The Test method column contains
-bare Java method identifiers. Preserve the fixed `ABC`/`abc` duplicate
-fixture, case-insensitive code validation, legal map construction, Java 11,
-and exactly three required repository files from the prior prompt.
+| Test method | API declarations | Expected |
+| --- | --- | --- |
+| test_main_prints_ok | A01 = public static void main(String[] args) | Captured stdout equals exactly "p10_crud_system_java OK\n"; no exceptions or exit calls. |
+| test_duplicate_rejection | A02 = public Store()<br>A03 = public Main.Result<Main.Record> create(String code, String name)<br>A10 = public boolean isOk()<br>A12 = public String getError() | After new Store(), create("ABC", "First") yields isOk()==true. Then create("abc", "Second") yields isOk()==false and getError().equals("duplicate"). Validation accepts both as valid codes; normalization uses toUpperCase(Locale.ROOT). |
+| test_crud_audit_list | A02 = public Store()<br>A03 = public Main.Result<Main.Record> create(String code, String name)<br>A04 = public Main.Result<Main.Record> readById(long id)<br>A05 = public Main.Result<Main.Record> readByCode(String code)<br>A06 = public Main.Result<Main.Record> updateName(long id, String newName)<br>A07 = public Main.Result<Boolean> delete(long id)<br>A08 = public Main.Page<Main.Record> list(String query, int offset, int limit)<br>A09 = public java.util.List<Main.AuditEvent> audit()<br>A10 = public boolean isOk()<br>A11 = public T getValue()<br>A12 = public String getError()<br>A13 = public long getId()<br>A14 = public String getCode()<br>A15 = public String getName()<br>A16 = public java.util.List<T> getItems()<br>A17 = public int getTotal()<br>A18 = public long getSeq()<br>A19 = public Main.EventType getType()<br>A20 = public long getRecordId()<br>A21 = public String getCode()<br>A22 = public String getName() | Deterministic sequence: create two records, update name of first, delete second. Reads reflect state; list("", 0, large) returns total matching count and items sorted by normalized code asc then id asc; audit() returns 3 events in order with seq 1..3 of types CREATE, UPDATE, DELETE with captured id/code/name at event time. |

@@ -181,212 +181,106 @@ Project-specific executable contract for p05_brick_breaker_game_java:
 - Define discrete tick order: paddle move, ball motion, wall/paddle/brick collision, brick durability/removal, score/life update, level completion. Every collision helper must have one exact parameter signature and use declared state fields.
 - Provide a public fixture to place the ball and one brick in a deterministic collision path, plus score/brick/life getters. Test one short brick hit or life loss from that fixture; do not reference private geometry constants.
 
-V2.3 fallback for a project that still has no Docker Pass after the v2.2
-architecture is activated. This addendum is not part of v2.2 and must be used
-only in a separately frozen v2.3 architecture attempt.
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        +public static class Engine
+        +public enum Move
+    }
+    class Engine {
+        +Engine()
+        +reset()
+        +setBall(x:int, y:int, vx:int, vy:int)
+        +clearBricks()
+        +addBrick(x:int, y:int, durability:int)
+        +tick(move: Main.Move)
+        +getScore() int
+        +getLives() int
+        +isLevelCleared() boolean
+        +getBrickCount() int
+        -boardWidth: int
+        -boardHeight: int
+        -paddleX: int
+        -paddleY: int
+        -ballX: int
+        -ballY: int
+        -ballVX: int
+        -ballVY: int
+        -bricks: List
+        -score: int
+        -lives: int
+        -levelCleared: boolean
+        -repositionBallAndPaddleAfterLoss()
+        -handleWallAndPaddle()
+        -handleBricks()
+    }
+    Main *-- Engine
+    Main o-- "enum" Move
 
-Keep every original task feature and the exact Java 11 three-file protocol.
-Make the JUnit suite small and meaningful: one entrypoint test and one or two
-deterministic rule tests. Do not use a full demo-text or multi-line CSV string
-snapshot when direct getters can prove the same rule.
+Public API Contract
 
-For EACH test method in the Test-to-API Binding table, include an Executable
-Test Vector directly below the table with all of these fields:
-The `Test method` cell must contain only the bare Java method identifier,
-for example `testMovement`, without a `MainTest.` prefix or parentheses.
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts a safe, no-IO demo and returns normally without exceptions; does not persist state across process runs.
+A02 | Main.Engine | public Engine() | Constructs a new Engine with internal defaults; use reset() to start a fresh deterministic game state.
+A03 | Main.Engine | public void reset() | Initializes a new game: score=0, lives=3, levelCleared=false; sets paddle to a safe center at y=8; ball to a safe default; clears any transient per-tick flags.
+A04 | Main.Engine | public void setBall(int x, int y, int vx, int vy) | Deterministically sets ball position and integer velocity for fixtures; does not alter score, lives, or bricks.
+A05 | Main.Engine | public void clearBricks() | Removes all bricks; does not set levelCleared; zero bricks alone does not clear the level.
+A06 | Main.Engine | public void addBrick(int x, int y, int durability) | Adds a brick at integer grid coordinates with integer durability; used to create deterministic fixtures.
+A07 | Main.Engine | public void tick(Main.Move move) | Performs one discrete tick with exact order: 1) paddle move, 2) ball motion, 3) bottom loss check (ballY >= 10) decrements lives and returns without calling public reset(), only private repositioning; 4) wall (left/right/top) and paddle collisions; 5) brick collision/removal; 6) score update (+100 per removed brick in this tick); sets levelCleared=true only if at least one brick was removed during this tick and brick count becomes zero.
+A08 | Main.Engine | public int getScore() | Returns the current score.
+A09 | Main.Engine | public int getLives() | Returns the remaining lives.
+A10 | Main.Engine | public boolean isLevelCleared() | Returns true only if a brick was removed during the current tick and the brick count reached zero in that same tick; otherwise false.
+A11 | Main.Engine | public int getBrickCount() | Returns the current number of bricks.
+A12 | Main | public enum Move { LEFT, RIGHT, NONE } | Public input enum for paddle control; LEFT/RIGHT move paddle by one cell within bounds 0..9 at y=8; NONE leaves paddle unmoved.
 
-1. Fixture: concrete constructor arguments, complete initial collection or
-   board contents, and exact strings/numbers. Never write only "three records"
-   or "a sample board". Tests must start with a fresh object.
-2. Calls: the ordered public API calls with exact arguments, using only IDs and
-   declarations in the Public API Contract.
-3. Expected: every asserted getter/result value, record count, item order and
-   error tag, with exact types and values. Avoid random coordinates and time.
-4. Derivation: walk through the declared validation and transition rules to
-   compute those expected values from the fixture. In particular, evaluate
-   every query against every fixture item before claiming a match count.
+Tick geometry and deterministic fixtures
+- Board is a discrete 10x10 grid, valid x=0..9, y=0..9; y increases downward. Paddle resides at fixed y=8, x within 0..9.
+- Bottom boundary crossing occurs when, after ball motion, ballY >= 10; lives decremented once, levelCleared remains false unless a brick was removed in that tick; do not call public reset() from this branch.
+- Brick-hit fixture: addBrick(5,3,1), setBall(5,4,0,-1), tick(NONE) => ball moves to (5,3), collides with brick, brick removed, score += 100, lives stays 3, levelCleared=true, brickCount=0.
+- Ball-drop fixture: clearBricks(), setBall(5,9,0,1), tick(NONE) => ball moves to y=10, bottom-cross detected, decrement lives from 3 to 2, score remains 0, levelCleared=false.
 
-Then perform a cross-document consistency audit. The PRD, system design,
-task document, Main.java implementation plan, and MainTest plan must use the
-same fixture, same method signatures, same validation order, and same expected
-values. A test that expects a different value from the written rules is an
-invalid architecture even if it is syntactically valid.
+Selected final implementation and test contract:
+Public API Contract
 
-The Engineer must implement Main.java first. Before writing MainTest.java,
-read the saved Main.java and check every test call's owner, visibility,
-argument types and return type. Copy the Executable Test Vectors exactly;
-do not invent additional fixtures, assumptions, constants, or expected values.
-In the task document, instruct the later Engineer to compile the exact three
-files with Java 11 and run `mvn -q test` after source generation. Keep the
-architecture checkpoint before source writing unchanged.
-
-Project-specific review of earlier Docker failures:
-The original Brick Breaker architecture produced 50 completed Docker
-evaluations with zero Pass: 48 build errors and 2 test errors. Saved evaluator
-logs show undeclared `DT` and `BOARD_WIDTH` in Main.java (attempt 000001),
-incompatible `Main.Brick` and `Main.Paddle` values (attempt 000006), a
-`setBall` signature used by tests but not implemented with those arguments
-(attempt 000003), and tests naming a private `Main.Engine` or private geometry
-constants (attempts 000005 and 000008).
-
-Use one `public static class Engine` inside Main as the sole mutable state
-owner. Make Ball, Paddle and Brick separate public static nested classes only
-if a public test/API actually needs their types. Freeze exactly one public
-`setBall` signature and copy it identically into implementation, API table and
-tests. Keep internal geometry constants private and test observable state via
-public score, lives and brick-count getters. Define all variables and constants
-before use, with Java 11-compatible numeric types. Specify a tiny exact
-fixture: board dimensions, paddle location, ball position/velocity, one brick
-position and durability, one tick, and exact getter results. Derive expected
-results from the tick order; avoid a full demo-string snapshot. Before writing
-MainTest.java, verify every named nested type, owner, signature and visibility
-against the saved Main.java.
-
-
-
-V2.4 p05 Brick Breaker architecture correction from four verified Docker
-attempts. Keep one public static Main.Engine state owner. To eliminate
-undefined Paddle/Brick methods or fields, use simple private integer and
-boolean fields inside Engine for ball, paddle, and the single-brick fixture;
-additional entity classes are unnecessary. Every identifier used in
-Main.java must be declared before it is referenced. MainTest must use only
-the exact public Engine API listed in both design and task documents.
-
-Define a small, fixed 10x10 grid with valid x=0..9, y=0..9 and y increasing
-downward. Put the paddle at y=8. The brick-hit fixture installs one brick at
-(5,3), places the ball at (5,4) with velocity (0,-1), and performs one tick
-with Move.NONE. The ball reaches the brick; that tick must remove it, add
-exactly 100 score, leave lives at 3, and set levelCleared=true. The ball-drop
-fixture has no bricks, puts the ball at (5,9) with velocity (0,+1), and
-performs one tick with Move.NONE. The ball crosses the bottom boundary y=10;
-that tick must decrement lives from 3 to 2, keep score at 0, and keep
-levelCleared=false. A mere zero brick count must not mark the level cleared;
-the last brick must actually be removed by a collision in that tick.
-
-Write tick order and these fixture vectors in the Public API Contract and
-Test-to-API Binding Expected cells. The physical collision and expected
-getter values must agree. Retain wall/paddle collisions, score, lives, level
-state, paddle control, reset and a safe main demo, all in Main.java. Produce
-the same three-file Java 11 Maven plan, 2-4 deterministic JUnit tests, bare
-test method names, and no external dependencies or extra source files.
-
-Project-specific review of actual Docker failures:
-# p05 Brick Breaker v21 Docker failure review
-
-The first four completed v21 Docker attempts were verified against their
-`docker_record.json` and `evaluator.log` hashes. All are preserved unchanged.
-
-Three generated `Main.java` files failed compilation because their entity
-representations drifted: attempt 1 referenced nonexistent
-`Main.Engine.Paddle.getY()`, attempt 3 referenced nonexistent
-`Main.Paddle.height`, and attempt 4 referenced nonexistent
-`Main.Brick.getWidth()`. The public test-facing API does not require
-separate Paddle or Brick classes. A single `Main.Engine` owning primitive
-board, paddle, ball, brick, score, and life state avoids these undefined
-cross-class calls while retaining the required game behavior.
-
-Attempt 2 compiled but its deterministic one-tick fixtures failed: the
-single-brick hit yielded score 0 rather than 100, and the ball-drop fixture
-left lives 3 rather than decrementing to 2. The architecture needs exact
-start coordinates, velocities, tick order, and expected getters that are
-physically consistent. For example, on a 10x10 board, a brick at (5,3)
-and a ball starting at (5,4) with velocity (0,-1) collide in one tick;
-a ball at (5,9) with velocity (0,+1) crosses the bottom y=10 in one tick.
-The paddle can sit at y=8, so that falling ball is already below it.
-If no brick was present, a life-loss tick must not set levelCleared=true.
-
-Keep the exact three-file Java 11 Maven protocol and all task features.
-This diagnosis motivates a new GPT-5 architecture version; prior generated
-repositories and Docker records are never patched.
-
-
-V2.9 positive-only API-table syntax instruction:
-
-In each Test-to-API Binding `API declarations` cell, separate complete
-`Axx = declaration` entries with the literal HTML token `<br/>`. A valid
-two-entry cell is `A01 = public static void main(String[] args)<br/>A02 =
-public Engine()`. The separator has its closing angle bracket. Copy each
-ID and declaration exactly from the Public API Contract. Use bare Java
-identifiers in the `Test method` column. Keep every file body as raw Java
-or XML content, without Markdown headings or fences.
-
-This syntax rule complements the following Brick Breaker life-loss state
-contract. Preserve the three protocol files, all original task features,
-and the existing deterministic brick-hit and ball-drop fixtures.
-
-V2.8 p05 Brick Breaker life-loss state contract:
-
-The deterministic test uses a fresh `Main.Engine`, calls `reset()`, then
-`setBall(5,9,0,1)` and `tick(Main.Move.NONE)` on the 10x10 board. State the
-exact transition in the PRD, system design, Public API Contract, Test-to-API
-Binding expected value, and executable test vector: the next ball y is 10,
-which crosses the bottom. Starting lives 3 becomes 2, score stays 0, and
-`isLevelCleared()` stays false. The test must assert these direct getters.
-
-Define two separate operations with separate effects:
-* `reset()` starts a new game, setting lives to 3 and score to 0.
-* On a bottom-crossing life loss, `tick()` decrements lives once and may call
-  only a private `repositionBallAndPaddleAfterLoss()` helper. That helper may
-  move the ball and paddle to safe positions, but MUST NOT assign `lives`,
-  `score`, `levelCleared`, or the brick set. Do not call public `reset()` from
-  this branch. Do not save a life by restoring it after decrement.
-
-After advancing the ball, handle `ballY >= 10` as a terminal branch for that
-tick, before ordinary top/side-wall, paddle, or brick collision. Decrement
-`lives`, preserve the new count, leave `levelCleared=false` when no brick was
-removed, reposition if desired, then return. This order prevents a wall
-reflection or a later level-completion condition from undoing the loss.
-The brick-hit fixture remains one brick at (5,3), ball (5,4) with velocity
-(0,-1), one tick to score 100, brick count 0, lives 3, and level cleared.
-
-In the Engineer task plan, explicitly require these two reset paths and
-verify the generated Main.java before writing MainTest.java. Keep all other
-task rules and exactly pom.xml, src/main/java/Main.java, and
-src/test/java/MainTest.java. Use bare test method names and the same exact
-public declarations in both API tables. Write each `API declarations` cell
-using valid `<br>` or `<br/>` separators between complete `Axx = declaration`
-entries; include no whitespace inside an HTML separator. Keep file bodies
-as raw Java or XML without Markdown headings or fences.
-
-# p05 Brick Breaker v22 Docker failure review
-
-The first two completed v22 seed attempts both compiled and ran all three
-JUnit tests. Their evaluator logs and completed Docker records are retained
-unchanged in `data/qualification_v22/p05_brick_breaker_game_java/attempts/`.
-Both failed only `testBallDropDecrementsLives`: the expected remaining life
-count was 2, while `getLives()` returned 3.
-
-The generated `Main.java` in both attempts advances the ball from (5,9) to
-(5,10), decrements `lives`, and then invokes the public `reset()` method.
-That method assigns `lives = 3`; it also clears score and level state. Thus
-the observed test failure is a reset-state defect, not an absence of bottom
-crossing. The next architecture must distinguish a new-game reset from the
-post-loss ball/paddle reposition operation. On a loss tick, preserve the
-decremented remaining lives and score, and keep `levelCleared` false unless a
-brick was actually removed. The bottom-cross decision should be made before
-any wall or paddle reflection, with no later branch undoing the life loss.
-
-Retain the same 10x10 deterministic fixture, Java 11 three-file contract,
-entrypoint and brick-hit tests, and the full Brick Breaker task features.
-This review motivates a new GPT-5 architecture version; it does not edit the
-two generated repositories, their tests, or their Docker logs.
-
-V3.1 positive Test-to-API table syntax instruction:
-
-The `Full API spec` must contain a `Test-to-API Binding` table with exactly
-three columns. Use this literal three-column header and separator, retaining
-exactly three `---` entries on the separator line:
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts a safe, no-IO demo and returns normally without exceptions; does not persist state across process runs.
+A02 | Main.Engine | public Engine() | Constructs a new Engine with internal defaults; use reset() to start a fresh deterministic game state.
+A03 | Main.Engine | public void reset() | Initializes a new game: score=0, lives=3, levelCleared=false; sets paddle to a safe center at y=8; ball to a safe default; clears any transient per-tick flags.
+A04 | Main.Engine | public void setBall(int x, int y, int vx, int vy) | Deterministically sets ball position and integer velocity for fixtures; does not alter score, lives, or bricks.
+A05 | Main.Engine | public void clearBricks() | Removes all bricks; does not set levelCleared; zero bricks alone does not clear the level.
+A06 | Main.Engine | public void addBrick(int x, int y, int durability) | Adds a brick at integer grid coordinates with integer durability; used to create deterministic fixtures.
+A07 | Main.Engine | public void tick(Main.Move move) | Performs one discrete tick with exact order: 1) paddle move, 2) ball motion, 3) bottom loss check (ballY >= 10) decrements lives and returns without calling public reset(), only private repositioning; 4) wall (left/right/top) and paddle collisions; 5) brick collision/removal; 6) score update (+100 per removed brick in this tick); sets levelCleared=true only if at least one brick was removed during this tick and brick count becomes zero.
+A08 | Main.Engine | public int getScore() | Returns the current score.
+A09 | Main.Engine | public int getLives() | Returns the remaining lives.
+A10 | Main.Engine | public boolean isLevelCleared() | Returns true only if a brick was removed during the current tick and the brick count reached zero in that same tick; otherwise false.
+A11 | Main.Engine | public int getBrickCount() | Returns the current number of bricks.
+A12 | Main | public enum Move { LEFT, RIGHT, NONE } | Public input enum for paddle control; LEFT/RIGHT move paddle by one cell within bounds 0..9 at y=8; NONE leaves paddle unmoved.
 
 Test-to-API Binding
 
 Test method | API declarations | Expected
 --- | --- | ---
 testMainEntrypoint | A01 = public static void main(String[] args) | Main returns normally without an exception.
-testBrickHitScoresAndClearsLevel | A02 = public Engine()<br/>A03 = public void reset() | The representative brick-hit fixture produces the declared score and cleared-level state.
-testBallDropDecrementsLives | A02 = public Engine()<br/>A03 = public void reset() | The bottom-crossing fixture leaves two lives and does not clear the level.
+testBrickHitScoresAndClearsLevel | A02 = public Engine()<br/>A03 = public void reset()<br/>A05 = public void clearBricks()<br/>A06 = public void addBrick(int x, int y, int durability)<br/>A04 = public void setBall(int x, int y, int vx, int vy)<br/>A07 = public void tick(Main.Move move)<br/>A08 = public int getScore()<br/>A09 = public int getLives()<br/>A10 = public boolean isLevelCleared()<br/>A11 = public int getBrickCount() | One brick at (5,3) with durability 1; ball at (5,4) with velocity (0,-1); after tick(NONE): score=100, lives=3, levelCleared=true, brickCount=0.
+testBallDropDecrementsLives | A02 = public Engine()<br/>A03 = public void reset()<br/>A05 = public void clearBricks()<br/>A04 = public void setBall(int x, int y, int vx, int vy)<br/>A07 = public void tick(Main.Move move)<br/>A08 = public int getScore()<br/>A09 = public int getLives()<br/>A10 = public boolean isLevelCleared() | With no bricks, ball at (5,9) velocity (0,+1); after tick(NONE): lives=2, score=0, levelCleared=false.
 
-For the two fixture rows, expand the `API declarations` cells to list every
-public API actually used by each test. Copy each ID and declaration exactly
-from the Public API Contract and separate entries only with `<br/>`. The
-three-column table structure above must remain intact. Preserve the
-specified Brick Breaker behavior and all three protocol file paths.
+Executable Test Vector: testMainEntrypoint
+1. Fixture: none; use process entry only.
+2. Calls: A01 = public static void main(String[] args) with args = new String[0].
+3. Expected: returns normally without throwing; no persistent state is created.
+4. Derivation: main constructs a new Engine, may run a safe demo, and returns. No IO, no System.exit, no exceptions by contract.
+
+Executable Test Vector: testBrickHitScoresAndClearsLevel
+1. Fixture: fresh Engine; call reset(); clearBricks(); addBrick(5,3,1); setBall(5,4,0,-1).
+2. Calls: A02, A03, A05, A06(5,3,1), A04(5,4,0,-1), A07(Main.Move.NONE), then A08, A09, A10, A11.
+3. Expected: getScore()=100; getLives()=3; isLevelCleared()=true; getBrickCount()=0.
+4. Derivation: Tick order moves paddle (NONE), moves ball to (5,3), bottom check not triggered, wall/paddle not involved, brick at (5,3) is hit and removed; +100 score; brick count becomes zero in same tick where a removal occurred, so levelCleared=true; lives unchanged at 3.
+
+Executable Test Vector: testBallDropDecrementsLives
+1. Fixture: fresh Engine; call reset(); clearBricks(); setBall(5,9,0,1).
+2. Calls: A02, A03, A05, A04(5,9,0,1), A07(Main.Move.NONE), then A08, A09, A10.
+3. Expected: getLives()=2; getScore()=0; isLevelCleared()=false.
+4. Derivation: Tick order moves paddle (NONE), moves ball from y=9 to y=10; bottom loss branch triggers (ballY >= 10) before wall/paddle/brick logic; lives decremented from 3 to 2; private reposition may occur but must not call public reset() or modify lives/score/levelCleared; since no brick removal happened, score remains 0 and levelCleared=false.

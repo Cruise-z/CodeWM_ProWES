@@ -22,6 +22,9 @@ evaluator's documented timeout-success policy.
 
 The standalone `.txt` logs and their path/hash manifest are under
 `../per_strength_evidence/`. The analysis table is `../data/watermark_points.csv`.
+The generated repositories are in per-configuration ZIPs under
+`../per_strength_evidence/snapshot_archives/`, indexed by
+`../per_strength_evidence/snapshot_archive_index.csv`.
 For all 9,777 rows, the analysis `category` equals the directly classified
 `log_category`. Every classifiable Docker log enters the outcome denominator.
 

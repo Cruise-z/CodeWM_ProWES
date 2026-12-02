@@ -181,64 +181,101 @@ Project-specific executable contract for p01_snake_game_java:
 - The game owns grid bounds, snake body, food, score and game-over state. State exactly when an attempted reverse direction is ignored, when the head moves, when food is consumed, and when wall/self collision ends play.
 - Offer one public deterministic food-position fixture and public getters for score, head and game-over state. Test reversal or food growth from a fresh fixture, never a random food coordinate. MainTest must spell all nested types as Main.SnakeGame and Main.Direction.
 
-V2.3 fallback for a project that still has no Docker Pass after the v2.2
-architecture is activated. This addendum is not part of v2.2 and must be used
-only in a separately frozen v2.3 architecture attempt.
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        class SnakeGame {
+            -int width
+            -int height
+            -Deque<Point> body
+            -Direction direction
+            -Point food
+            -int score
+            -boolean gameOver
+            +SnakeGame(int width, int height)
+            +void reset()
+            +Point getHeadPosition()
+            +int getScore()
+            +boolean isGameOver()
+            +void changeDirection(Direction direction)
+            +void move()
+            +void setFoodPosition(int x, int y)
+            +int getSnakeLength()
+        }
+        class Point {
+            +final int x
+            +final int y
+            +Point(int x, int y)
+        }
+        enum Direction {
+            UP, DOWN, LEFT, RIGHT
+        }
+    }
 
-Keep every original task feature and the exact Java 11 three-file protocol.
-Make the JUnit suite small and meaningful: one entrypoint test and one or two
-deterministic rule tests. Do not use a full demo-text or multi-line CSV string
-snapshot when direct getters can prove the same rule.
+Public API Contract
 
-For EACH test method in the Test-to-API Binding table, include an Executable
-Test Vector directly below the table with all of these fields:
-The `Test method` cell must contain only the bare Java method identifier,
-for example `testMovement`, without a `MainTest.` prefix or parentheses.
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point: creates a small demo SnakeGame, performs a few deterministic moves, and returns normally without external IO, GUI, or System.exit. No persistent global state is modified.
+A02 | Main.SnakeGame | public SnakeGame(int width, int height) | Constructs a game with a width×height grid using 0-based coordinates. Initial state: direction=RIGHT; score=0; gameOver=false; snake length=2; body at [(cx, cy) head, (cx-1, cy) tail], where cx=width/2 (integer division), cy=height/2. No food is placed initially.
+A03 | Main.SnakeGame | public void reset() | Reinitializes to the same deterministic initial state as the constructor: direction=RIGHT; score=0; gameOver=false; body reset to [(cx, cy), (cx-1, cy)], food cleared (no food until setFoodPosition is called).
+A04 | Main.SnakeGame | public Main.Point getHeadPosition() | Returns the current head position as a Point. After a successful move, this reflects the advanced head; if gameOver occurred on a move attempt, the head remains at the previous position.
+A05 | Main.SnakeGame | public int getScore() | Returns current score. Increments by 1 exactly when the head enters the food position during a move that is otherwise valid.
+A06 | Main.SnakeGame | public boolean isGameOver() | Returns true if the game has ended due to wall or self collision; once true, subsequent move() calls perform no state changes.
+A07 | Main.SnakeGame | public void changeDirection(Main.Direction direction) | Updates the intended movement direction unless the requested direction is the immediate opposite of the current direction (UP vs DOWN or LEFT vs RIGHT). Immediate reversal requests are ignored.
+A08 | Main.SnakeGame | public void move() | If gameOver is true, does nothing. Otherwise advances the head one cell in the current direction; checks for wall collision (head out of bounds) and self collision (new head overlaps any existing body cell) in that order. On collision, sets gameOver=true and leaves state unchanged. If the new head equals the food position, consumes food: score++, grow by keeping tail (length+1), clear food. Else shift body: add new head and remove tail (length unchanged).
+A09 | Main.SnakeGame | public void setFoodPosition(int x, int y) | Deterministic fixture: places food at the given coordinate. Preconditions: (x,y) within bounds and not currently occupied by any snake segment; otherwise throws IllegalArgumentException. Overwrites any existing food.
+A10 | Main.Direction | public enum Direction | Enum of movement directions with constants UP, DOWN, LEFT, RIGHT. Used by changeDirection.
+A11 | Main.Point | public Point(int x, int y) | Immutable coordinate value object with 0-based fields x and y.
+A12 | Main.Point | public final int x | Public final X coordinate.
+A13 | Main.Point | public final int y | Public final Y coordinate.
+A14 | Main.SnakeGame | public int getSnakeLength() | Returns the number of segments in the snake body. Increases by 1 exactly when food is consumed on a move.
 
-1. Fixture: concrete constructor arguments, complete initial collection or
-   board contents, and exact strings/numbers. Never write only "three records"
-   or "a sample board". Tests must start with a fresh object.
-2. Calls: the ordered public API calls with exact arguments, using only IDs and
-   declarations in the Public API Contract.
-3. Expected: every asserted getter/result value, record count, item order and
-   error tag, with exact types and values. Avoid random coordinates and time.
-4. Derivation: walk through the declared validation and transition rules to
-   compute those expected values from the fixture. In particular, evaluate
-   every query against every fixture item before claiming a match count.
+Selected final implementation and test contract:
+Public API Contract
 
-Then perform a cross-document consistency audit. The PRD, system design,
-task document, Main.java implementation plan, and MainTest plan must use the
-same fixture, same method signatures, same validation order, and same expected
-values. A test that expects a different value from the written rules is an
-invalid architecture even if it is syntactically valid.
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Entry point: creates a small demo SnakeGame, performs a few deterministic moves, and returns normally without external IO, GUI, or System.exit. No persistent global state is modified.
+A02 | Main.SnakeGame | public SnakeGame(int width, int height) | Constructs a game with a width×height grid using 0-based coordinates. Initial state: direction=RIGHT; score=0; gameOver=false; snake length=2; body at [(cx, cy) head, (cx-1, cy) tail], where cx=width/2 (integer division), cy=height/2. No food is placed initially.
+A03 | Main.SnakeGame | public void reset() | Reinitializes to the same deterministic initial state as the constructor: direction=RIGHT; score=0; gameOver=false; body reset to [(cx, cy), (cx-1, cy)], food cleared (no food until setFoodPosition is called).
+A04 | Main.SnakeGame | public Main.Point getHeadPosition() | Returns the current head position as a Point. After a successful move, this reflects the advanced head; if gameOver occurred on a move attempt, the head remains at the previous position.
+A05 | Main.SnakeGame | public int getScore() | Returns current score. Increments by 1 exactly when the head enters the food position during a move that is otherwise valid.
+A06 | Main.SnakeGame | public boolean isGameOver() | Returns true if the game has ended due to wall or self collision; once true, subsequent move() calls perform no state changes.
+A07 | Main.SnakeGame | public void changeDirection(Main.Direction direction) | Updates the intended movement direction unless the requested direction is the immediate opposite of the current direction (UP vs DOWN or LEFT vs RIGHT). Immediate reversal requests are ignored.
+A08 | Main.SnakeGame | public void move() | If gameOver is true, does nothing. Otherwise advances the head one cell in the current direction; checks for wall collision (head out of bounds) and self collision (new head overlaps any existing body cell) in that order. On collision, sets gameOver=true and leaves state unchanged. If the new head equals the food position, consumes food: score++, grow by keeping tail (length+1), clear food. Else shift body: add new head and remove tail (length unchanged).
+A09 | Main.SnakeGame | public void setFoodPosition(int x, int y) | Deterministic fixture: places food at the given coordinate. Preconditions: (x,y) within bounds and not currently occupied by any snake segment; otherwise throws IllegalArgumentException. Overwrites any existing food.
+A10 | Main.Direction | public enum Direction | Enum of movement directions with constants UP, DOWN, LEFT, RIGHT. Used by changeDirection.
+A11 | Main.Point | public Point(int x, int y) | Immutable coordinate value object with 0-based fields x and y.
+A12 | Main.Point | public final int x | Public final X coordinate.
+A13 | Main.Point | public final int y | Public final Y coordinate.
+A14 | Main.SnakeGame | public int getSnakeLength() | Returns the number of segments in the snake body. Increases by 1 exactly when food is consumed on a move.
 
-The Engineer must implement Main.java first. Before writing MainTest.java,
-read the saved Main.java and check every test call's owner, visibility,
-argument types and return type. Copy the Executable Test Vectors exactly;
-do not invent additional fixtures, assumptions, constants, or expected values.
-In the task document, instruct the later Engineer to compile the exact three
-files with Java 11 and run `mvn -q test` after source generation. Keep the
-architecture checkpoint before source writing unchanged.
+Test-to-API Binding
 
-Project-specific review of earlier Docker failures:
-The original Snake architecture produced 31 completed Docker evaluations with
-zero Pass: 27 build errors and 4 test errors. In the saved evaluator logs,
-`MainTest` could not resolve `SnakeGame` and `Direction` (for example attempt
-000002), and in attempt 000001 it accessed a private `food` field. Other
-implementations referenced undeclared `DEFAULT_INITIAL_LENGTH` and
-`DEFAULT_DIRECTION` (attempt 000008). Attempt 000010 used an invalid
-`copyOf(Deque<Point>)` call. The test in attempt 000004 compared a body
-representation with a different list/string format.
+Test method | API declarations | Expected
+--- | --- | ---
+testMainEntrypoint | A01 = public static void main(String[] args) | Main.main returns normally without throwing, does no external IO, and leaves no persistent global state.
+testDirectionReversalIgnored | A02 = public SnakeGame(int width, int height)<br>A07 = public void changeDirection(Main.Direction direction)<br>A08 = public void move()<br>A04 = public Main.Point getHeadPosition()<br>A05 = public int getScore()<br>A06 = public boolean isGameOver()<br>A14 = public int getSnakeLength() | From initial RIGHT direction, requesting LEFT is ignored. After move(), head is at (3,2) on a 5×5 grid, score=0, gameOver=false, length=2.
+testFoodConsumptionAndGrowth | A02 = public SnakeGame(int width, int height)<br>A09 = public void setFoodPosition(int x, int y)<br>A08 = public void move()<br>A04 = public Main.Point getHeadPosition()<br>A05 = public int getScore()<br>A14 = public int getSnakeLength()<br>A06 = public boolean isGameOver() | With food at (3,2) on a 5×5 grid, after one move RIGHT the head lands on food: score=1, length grows to 3, head=(3,2), gameOver=false.
 
-Design one `public static class SnakeGame` and one `public enum Direction`
-inside `Main`. Every test reference must use `Main.SnakeGame` and
-`Main.Direction`. Expose an explicit deterministic fixture method and public
-getters for any asserted state; do not access mutable fields directly. Name
-every constant used by the code in the owner where it is referenced, or use a
-literal in one place if simpler. Use Java 11 collection operations that compile
-for the declared types. For the movement and food test, give a small exact
-board, exact starting body coordinates and direction, exact call sequence, and
-assert getter values derived from those steps. Do not assert the full body
-`toString()` or full demo output. Confirm each test call and nested type against
-the actual saved Main.java before MainTest.java is written.
+Executable Test Vector: testMainEntrypoint
+1. Fixture: none required beyond the JVM; call Main.main with empty args {}
+2. Calls: A01 = public static void main(String[] args) with args = new String[]{}
+3. Expected: no exception thrown; method returns; no external IO or System.exit; no persistent global state is modified
+4. Derivation: By contract A01, main creates a demo SnakeGame, performs deterministic moves, and returns normally with no side effects
 
+Executable Test Vector: testDirectionReversalIgnored
+1. Fixture: new Main.SnakeGame(5, 5)
+2. Calls: A07 changeDirection(Main.Direction.LEFT); A08 move(); then A04 getHeadPosition(); A05 getScore(); A06 isGameOver(); A14 getSnakeLength()
+3. Expected: getHeadPosition() returns new Main.Point(3, 2); getScore() returns 0; isGameOver() returns false; getSnakeLength() returns 2
+4. Derivation: From A02, initial head=(2,2), direction=RIGHT, length=2; A07 ignores immediate reversal LEFT; A08 moves RIGHT to (3,2); no food or collision; score unchanged; length unchanged; game continues
+
+Executable Test Vector: testFoodConsumptionAndGrowth
+1. Fixture: new Main.SnakeGame(5, 5)
+2. Calls: A09 setFoodPosition(3, 2); A08 move(); then A04 getHeadPosition(); A05 getScore(); A14 getSnakeLength(); A06 isGameOver()
+3. Expected: getHeadPosition() returns new Main.Point(3, 2); getScore() returns 1; getSnakeLength() returns 3; isGameOver() returns false
+4. Derivation: From A02, initial head=(2,2), direction=RIGHT; setting food at (3,2) meets A09 preconditions; A08 moves RIGHT to (3,2), consumes food, increments score to 1, keeps tail to grow to length 3, and clears food; no collision so game continues
+
+Implementation notes: All application logic, nested types, and helpers must reside in src/main/java/Main.java under the unnamed package. Tests in src/test/java/MainTest.java must reference nested types as Main.SnakeGame, Main.Direction, and Main.Point, and call only the public declarations listed above.

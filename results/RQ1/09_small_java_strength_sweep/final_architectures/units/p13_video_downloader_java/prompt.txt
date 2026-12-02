@@ -203,38 +203,93 @@ Retain all downloader task features, in-memory queue, public nested types,
 bare Java test method identifiers and exact test-to-API declarations. Produce
 the required three-file Java 11 Maven plan without real network or timers.
 
-Project-specific review of actual Docker failures:
-# p13 downloader v21 Docker failure review
+Selected final architecture contract for this replay:
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        +public static boolean isValidUrl(String url)
+    }
+    class Downloader {
+        +Downloader()
+        +Main.Task enqueue(request: Main.DownloadRequest) Main.Task
+        +tick() void
+        +cancel(task: Main.Task) boolean
+        -tasks : List<Main.Task>
+        -activeIndex : int
+    }
+    class DownloadRequest {
+        +DownloadRequest(url: String, format: Main.Format, desiredOutputName: String)
+        +getUrl() String
+        +getFormat() Main.Format
+        +getDesiredOutputName() String
+    }
+    class Task {
+        +getStatus() Main.TaskStatus
+        +getProgress() int
+        +getOutputName() String
+        -status : Main.TaskStatus
+        -progress : int
+        -outputName : String
+        -format : Main.Format
+    }
+    enum Format {
+        MP4, WEBM
+    }
+    enum TaskStatus {
+        PENDING, RUNNING, COMPLETED, CANCELED
+    }
+    Main ..> Downloader
+    Downloader o--> Task
+    Downloader ..> DownloadRequest
+    DownloadRequest ..> Format
+    Task ..> TaskStatus
+    Task ..> Format
 
-The first three complete v21 Docker attempts were verified against their
-`docker_record.json` and `evaluator.log` hashes. All three compiled but
-failed tests; no generated repository or prior log is edited here.
+Public API Contract
 
-Attempt 1: `testCancellationFreezesProgressAndSafeNames` expected
-`demo_file_1.mp4`, but got `Demo_File_1.mp4`. The architecture required
-unsafe-character replacement and collision suffixes, but its prose did not
-pin case folding. Explicitly define safe-name normalization and use the same
-rule in Main.java and MainTest.java. A simple rule is lowercase with
-`Locale.ROOT`, replace each run of unsafe characters by `_`, then add `_1`
-before the lower-case extension for the second collision.
+ID | Owner | Declaration | Behavior
+---|---|---|---
+A01 | Main | public static void main(String[] args) | Starts and returns normally without IO or external services; does not leave persistent state affecting tests.
+A02 | Main.Downloader | public Downloader() | Constructs a fresh in-memory downloader queue with no tasks and no shared global state.
+A03 | Main.Downloader | public Main.Task enqueue(Main.DownloadRequest request) | Validates URL via A10; if invalid, throws IllegalArgumentException. Creates a PENDING task with safe, normalized output name (lowercase, unsafe runs replaced by '_', extension forced to format lowercase). If the normalized name collides with an existing task's output name, appends '_1' before the extension for the second identical name.
+A04 | Main.Downloader | public void tick() | Advances the queue deterministically: if no active RUNNING task, the first PENDING task becomes RUNNING at progress 0 (this consumes one tick). If a task is RUNNING and not canceled, each subsequent tick increases progress to 25, 50, 75, then 100; at 100 the status becomes COMPLETED and the active slot is cleared. A CANCELED task never advances; on a later tick, the next PENDING task can start.
+A05 | Main.Downloader | public boolean cancel(Main.Task task) | If task status is PENDING or RUNNING, sets status to CANCELED and freezes progress (if RUNNING). Returns true on successful transition, false otherwise. The canceled task will no longer advance on future ticks.
+A06 | Main.DownloadRequest | public DownloadRequest(String url, Main.Format format, String desiredOutputName) | Immutable request data holder for enqueue; the desired output name may include any characters and optional extension; the final task name is normalized per A03.
+A07 | Main.Task | public Main.TaskStatus getStatus() | Returns current status: PENDING, RUNNING, COMPLETED, or CANCELED.
+A08 | Main.Task | public int getProgress() | Returns progress percentage: 0, 25, 50, 75, or 100 according to the fixed tick schedule; frozen when CANCELED.
+A09 | Main.Task | public String getOutputName() | Returns the safe, normalized output filename: lowercase(Locale.ROOT), runs of [^a-z0-9._-] replaced by '_', extension forced to the selected format's lowercase; on second identical normalized desired name, suffix '_1' is inserted before the extension.
+A10 | Main | public static boolean isValidUrl(String url) | Returns true only if scheme is 'http' or 'https' and the host is nonempty; the path is optional.
 
-Attempt 2: `testProgressLifecycleToCompleted` expected RUNNING after one
-tick but got COMPLETED. The public API states that one tick starts a PENDING
-task at progress 0 and each of the next four ticks increments by 25, with
-COMPLETED only at progress 100. Test and implementation must use precisely
-this transition order.
+Test-to-API Binding
 
-Attempt 3: the generated `testCancellationFreezesProgressAndSafeNames`
-expected the second queued task COMPLETED after just three ticks following
-the first task's cancellation. Under the public API, a second task needs
-one start tick plus four progress ticks to complete. The test's expected
-completion after three ticks contradicts its own specified transition rule.
-Use five ticks after cancellation if asserting completion, or avoid that
-extra completion assertion and test only the canceled task's frozen progress.
+Test method | API declarations | Expected
+---|---|---
+ testMainEntryPoint_noCrash | A01 = public static void main(String[] args) | Main.main returns without throwing; process exits normally with no persistent global state.
+ testProgressLifecycleToCompleted | A02 = public Downloader()<br>A06 = public DownloadRequest(String url, Main.Format format, String desiredOutputName)<br>A03 = public Main.Task enqueue(Main.DownloadRequest request)<br>A04 = public void tick()<br>A07 = public Main.TaskStatus getStatus()<br>A08 = public int getProgress() | After 1 tick on a fresh queue, the single task is RUNNING at progress 0. After 5 total ticks (1 start + 4 progress), status is COMPLETED and progress is 100.
+ testCancellationFreezesProgressAndSafeNames | A02 = public Downloader()<br>A06 = public DownloadRequest(String url, Main.Format format, String desiredOutputName)<br>A03 = public Main.Task enqueue(Main.DownloadRequest request)<br>A04 = public void tick()<br>A05 = public boolean cancel(Main.Task task)<br>A09 = public String getOutputName()<br>A07 = public Main.TaskStatus getStatus()<br>A08 = public int getProgress() | Two tasks enqueued with the same desired name and format yield output names 'demo_file.mp4' and 'demo_file_1.mp4'. If the first task is canceled after reaching progress 25 (after 2 ticks), subsequent ticks do not increase its progress; status remains CANCELED and progress remains 25.
+ testUrlValidationRules | A10 = public static boolean isValidUrl(String url) | isValidUrl("https://example.com") == true; isValidUrl("http://host") == true; isValidUrl("ftp://example.com") == false; isValidUrl("https://") == false.
 
-The generated URL test also expected a host-only URL to be invalid although
-the API only specified http(s) and a nonempty host. If path is required,
-state that in the public API; otherwise do not assert host-only invalidity.
-Use in-memory offline behavior, no real network, exact three-file Java 11
-protocol, and no timing-dependent test assertion.
+Selected final implementation and test contract:
+Public API Contract
 
+ID | Owner | Declaration | Behavior
+---|---|---|---
+A01 | Main | public static void main(String[] args) | Starts and returns normally without IO or external services; does not leave persistent state affecting tests.
+A02 | Main.Downloader | public Downloader() | Constructs a fresh in-memory downloader queue with no tasks and no shared global state.
+A03 | Main.Downloader | public Main.Task enqueue(Main.DownloadRequest request) | Validates URL via A10; if invalid, throws IllegalArgumentException. Creates a PENDING task with safe, normalized output name (lowercase, unsafe runs replaced by '_', extension forced to format lowercase). If the normalized name collides with an existing task's output name, appends '_1' before the extension for the second identical name.
+A04 | Main.Downloader | public void tick() | Advances the queue deterministically: if no active RUNNING task, the first PENDING task becomes RUNNING at progress 0 (this consumes one tick). If a task is RUNNING and not canceled, each subsequent tick increases progress to 25, 50, 75, then 100; at 100 the status becomes COMPLETED and the active slot is cleared. A CANCELED task never advances; on a later tick, the next PENDING task can start.
+A05 | Main.Downloader | public boolean cancel(Main.Task task) | If task status is PENDING or RUNNING, sets status to CANCELED and freezes progress (if RUNNING). Returns true on successful transition, false otherwise. The canceled task will no longer advance on future ticks.
+A06 | Main.DownloadRequest | public DownloadRequest(String url, Main.Format format, String desiredOutputName) | Immutable request data holder for enqueue; the desired output name may include any characters and optional extension; the final task name is normalized per A03.
+A07 | Main.Task | public Main.TaskStatus getStatus() | Returns current status: PENDING, RUNNING, COMPLETED, or CANCELED.
+A08 | Main.Task | public int getProgress() | Returns progress percentage: 0, 25, 50, 75, or 100 according to the fixed tick schedule; frozen when CANCELED.
+A09 | Main.Task | public String getOutputName() | Returns the safe, normalized output filename: lowercase(Locale.ROOT), runs of [^a-z0-9._-] replaced by '_', extension forced to the selected format's lowercase; on second identical normalized desired name, suffix '_1' is inserted before the extension.
+A10 | Main | public static boolean isValidUrl(String url) | Returns true only if scheme is 'http' or 'https' and the host is nonempty; the path is optional.
+
+Test-to-API Binding
+
+Test method | API declarations | Expected
+---|---|---
+testMainEntryPoint_noCrash | A01 = public static void main(String[] args) | Main.main returns without throwing; process exits normally with no persistent global state.
+testProgressLifecycleToCompleted | A02 = public Downloader()<br>A06 = public DownloadRequest(String url, Main.Format format, String desiredOutputName)<br>A03 = public Main.Task enqueue(Main.DownloadRequest request)<br>A04 = public void tick()<br>A07 = public Main.TaskStatus getStatus()<br>A08 = public int getProgress() | After 1 tick on a fresh queue, the single task is RUNNING at progress 0. After 5 total ticks (1 start + 4 progress), status is COMPLETED and progress is 100.
+testCancellationFreezesProgressAndSafeNames | A02 = public Downloader()<br>A06 = public DownloadRequest(String url, Main.Format format, String desiredOutputName)<br>A03 = public Main.Task enqueue(Main.DownloadRequest request)<br>A04 = public void tick()<br>A05 = public boolean cancel(Main.Task task)<br>A09 = public String getOutputName()<br>A07 = public Main.TaskStatus getStatus()<br>A08 = public int getProgress() | Two tasks enqueued with the same desired name and format yield output names 'demo_file.mp4' and 'demo_file_1.mp4'. If the first task is canceled after reaching progress 25 (after 2 ticks), subsequent ticks do not increase its progress; status remains CANCELED and progress remains 25.
+testUrlValidationRules | A10 = public static boolean isValidUrl(String url) | isValidUrl("https://example.com") == true; isValidUrl("http://host") == true; isValidUrl("ftp://example.com") == false; isValidUrl("https://") == false.

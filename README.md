@@ -67,8 +67,9 @@ entry points.
   snapshots, 42 verified replays, and 9,777 generated repositories whose source
   snapshots changed under the batch runner's language-specific hash comparison
   and were then Docker-tested. Their 9,777 classifiable Docker logs, generated
-  repository snapshots, and point-level applicability rows are released with
-  302 strength-0.0 generated repositories in the same evidence directory.
+  repository snapshots (grouped into 302 batch ZIP archives), and point-level
+  applicability rows are released with 302 strength-0.0 generated repositories
+  in the same evidence directory.
   RQ1 also contains 302 batch summaries for the fixed strength grid, four
   aggregate detectability logs, a shared 2,000-row AUROC score ledger across
   all 20 project-method groups, 11,869 extracted strength-snapshot files,
@@ -91,15 +92,22 @@ entry points.
 - The independent `results/RQ1/09_small_java_strength_sweep/` dataset covers
   14 Java projects and 280 method-parameter batches. It contains 280
   strength-0.0 baselines and 9,702 complete, changed-source positive-strength
-  repository snapshots under the three-file Java protocol (`pom.xml`,
-  `Main.java`, and `MainTest.java`). Each retained point is indexed by project,
+  repository snapshots, grouped into 280 batch ZIP archives, under the
+  three-file Java protocol (`pom.xml`, `Main.java`, and `MainTest.java`). Each
+  retained point is indexed by project,
   method parameters, RNG seed, and strength, with per-file detector records,
   Docker stage evidence, and a final stage-based outcome or `unclassified`
   status. The 9,702 point outcomes are 2,202 Pass, 4,595 BE, 2,900 TE,
-  4 RE, and one unclassified. `final_architectures/` supplies the 14 selected
-  architecture checkpoints, qualified seeds, and their Docker-Pass baseline records. Batch,
+  4 RE, and one unclassified. `final_architectures/` supplies replay inputs
+  for the 14 selected architectures, qualified seeds, and their saved Docker-Pass
+  baseline records. Batch,
   point, and architecture indexes support independent hash verification.
-- RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
+  The released detector evidence pairs 265 zero-strength continuous-score
+  baselines with 9,138 changed-source positive-strength points. One EWD
+  baseline and its 32 positive-strength points have no usable detector score;
+  they are counted as exclusions in the RDSC calculation. The original RDSC
+  and a separately labeled denominator-stability analysis are both available.
+- RQ2 contains the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort
   UIDs are present, while the original CSN train/validation downloads must be
