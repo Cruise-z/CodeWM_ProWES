@@ -1,0 +1,25 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.029 s <<< FAILURE! - in MainTest
+[ERROR] testBallDropDecrementsLives  Time elapsed: 0.023 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Score should remain 0 after ball crosses the bottom boundary ==> expected: <0> but was: <10000>
+	at MainTest.testBallDropDecrementsLives(MainTest.java:36)
+
+[ERROR] testBrickHitScoresAndClearsLevel  Time elapsed: 0 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Score should be 100 after hitting a brick ==> expected: <100> but was: <10000>
+	at MainTest.testBrickHitScoresAndClearsLevel(MainTest.java:21)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testBallDropDecrementsLives:36 Score should remain 0 after ball crosses the bottom boundary ==> expected: <0> but was: <10000>
+[ERROR]   MainTest.testBrickHitScoresAndClearsLevel:21 Score should be 100 after hitting a brick ==> expected: <100> but was: <10000>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p05_brick_breaker_game_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_094105/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

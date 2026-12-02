@@ -1,0 +1,331 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static class API {
+        private final Repository repository = new InMemoryRepository();
+        private final IdGenerator idGenerator = new IdGenerator();
+        private final Validator validator = new Validator();
+
+        public void reset() {
+            repository.reset();
+            idGenerator.reset();
+        }
+
+        public int create(String title, int priority, String dueIso, String... tags) {
+            Task task = validator.validateAndNormalizeTask(null, title, priority, dueIso, tags);
+            int id = idGenerator.nextId();
+            task.setId(id);
+            repository.create(task);
+            return id;
+        }
+
+        public void edit(int id, String newTitle, Integer newPriority, String newDueIso, String... newTags) {
+            Task existingTask = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Task not found"));
+            Task updatedTask = validator.validateAndNormalizeTask(existingTask, newTitle, newPriority, newDueIso, newTags);
+            repository.update(updatedTask);
+        }
+
+        public void delete(int id) {
+            repository.delete(id);
+        }
+
+        public void setCompleted(int id, boolean completed) {
+            Task task = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Task not found"));
+            task.setCompleted(completed);
+            repository.update(task);
+        }
+
+        public List<TaskView> list(Boolean completed, Integer minPriority, Integer maxPriority, String tag, String dueBeforeIso, String dueAfterIso, String sortSpec) {
+            LocalDate dueBefore = validator.parseDateOrNull(dueBeforeIso);
+            LocalDate dueAfter = validator.parseDateOrNull(dueAfterIso);
+            Predicate<Task> predicate = Filters.byCompleted(completed)
+                    .and(Filters.byTag(tag))
+                    .and(Filters.byPriorityRange(minPriority, maxPriority))
+                    .and(Filters.byDueBounds(dueBefore, dueAfter));
+
+            Comparator<Task> comparator = Sorters.defaultComparator();
+            if (sortSpec != null && !sortSpec.isEmpty()) {
+                // Custom sorting can be implemented here if needed
+            }
+
+            return repository.all().stream()
+                    .filter(predicate)
+                    .sorted(comparator)
+                    .map(TaskView::fromTask)
+                    .collect(Collectors.toList());
+        }
+
+        public String summarize(List<TaskView> tasks) {
+            return tasks.stream()
+                    .map(taskView -> String.format("%d|%s|%d|%s|%s|%s",
+                            taskView.id,
+                            taskView.title,
+                            taskView.priority,
+                            Optional.ofNullable(taskView.dueIso).orElse(""),
+                            taskView.completed ? "done" : "",
+                            taskView.tagsCsv))
+                    .collect(Collectors.joining("\n"));
+        }
+    }
+
+    public static class Task {
+        private int id;
+        private String title;
+        private boolean completed;
+        private int priority;
+        private LocalDate dueDate;
+        private Set<String> tags;
+
+        public Task() {}
+
+        public void setId(int id) {
+            this.id = id;
+        }
+
+        public int getId() {
+            return id;
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public void setCompleted(boolean completed) {
+            this.completed = completed;
+        }
+
+        public boolean isCompleted() {
+            return completed;
+        }
+
+        public void setPriority(int priority) {
+            this.priority = priority;
+        }
+
+        public int getPriority() {
+            return priority;
+        }
+
+        public void setDueDate(LocalDate dueDate) {
+            this.dueDate = dueDate;
+        }
+
+        public LocalDate getDueDate() {
+            return dueDate;
+        }
+
+        public void setTags(Set<String> tags) {
+            this.tags = tags;
+        }
+
+        public Set<String> getTags() {
+            return tags;
+        }
+    }
+
+    public static class TaskView {
+        public final int id;
+        public final String title;
+        public final boolean completed;
+        public final int priority;
+        public final String dueIso;
+        public final String tagsCsv;
+
+        private TaskView(int id, String title, boolean completed, int priority, LocalDate dueDate, Set<String> tags) {
+            this.id = id;
+            this.title = title;
+            this.completed = completed;
+            this.priority = priority;
+            this.dueIso = dueDate == null ? null : dueDate.format(DateTimeFormatter.ISO_LOCAL_DATE);
+            this.tagsCsv = String.join(",", tags);
+        }
+
+        public static TaskView fromTask(Task task) {
+            return new TaskView(
+                    task.getId(),
+                    task.getTitle(),
+                    task.isCompleted(),
+                    task.getPriority(),
+                    task.getDueDate(),
+                    task.getTags()
+            );
+        }
+    }
+
+    public interface Repository {
+        void reset();
+        int create(Task t);
+        Optional<Task> findById(int id);
+        void update(Task t);
+        void delete(int id);
+        List<Task> all();
+    }
+
+    public static class InMemoryRepository implements Repository {
+        private final Map<Integer, Task> store = new HashMap<>();
+
+        @Override
+        public void reset() {
+            store.clear();
+        }
+
+        @Override
+        public int create(Task t) {
+            store.put(t.getId(), t);
+            return t.getId();
+        }
+
+        @Override
+        public Optional<Task> findById(int id) {
+            return Optional.ofNullable(store.get(id));
+        }
+
+        @Override
+        public void update(Task t) {
+            store.put(t.getId(), t);
+        }
+
+        @Override
+        public void delete(int id) {
+            store.remove(id);
+        }
+
+        @Override
+        public List<Task> all() {
+            return new ArrayList<>(store.values());
+        }
+    }
+
+    public static class IdGenerator {
+        private int next = 1;
+
+        public void reset() {
+            next = 1;
+        }
+
+        public int nextId() {
+            return next++;
+        }
+    }
+
+    public static class Validator {
+        private static final int MIN_PRIORITY = 1;
+        private static final int MAX_PRIORITY = 5;
+        private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE;
+
+        public String normalizeTitle(String title) {
+            String trimmedTitle = title.trim();
+            if (trimmedTitle.isEmpty()) {
+                throw new IllegalArgumentException("Title cannot be null or blank");
+            }
+            return trimmedTitle;
+        }
+
+        public void validatePriority(int priority) {
+            if (priority < MIN_PRIORITY || priority > MAX_PRIORITY) {
+                throw new IllegalArgumentException("Priority must be between " + MIN_PRIORITY + " and " + MAX_PRIORITY);
+            }
+        }
+
+        public LocalDate parseDateOrNull(String dueIso) {
+            if (dueIso == null || dueIso.isEmpty()) {
+                return null;
+            }
+            try {
+                return LocalDate.parse(dueIso, DATE_FORMATTER);
+            } catch (DateTimeParseException e) {
+                throw new IllegalArgumentException("Invalid date format", e);
+            }
+        }
+
+        public SortedSet<String> normalizeTags(String... tags) {
+            if (tags == null) {
+                return Collections.emptySortedSet();
+            }
+            return Arrays.stream(tags)
+                    .map(String::trim)
+                    .map(String::toLowerCase)
+                    .filter(tag -> !tag.isEmpty())
+                    .collect(Collectors.toCollection(TreeSet::new));
+        }
+
+        public Task validateAndNormalizeTask(Task existingTask, String title, Integer priority, String dueIso, String... tags) {
+            Task task = existingTask == null ? new Task() : existingTask;
+            if (title != null) {
+                task.setTitle(normalizeTitle(title));
+            }
+            if (priority != null) {
+                validatePriority(priority);
+                task.setPriority(priority);
+            }
+            if (dueIso != null) {
+                task.setDueDate(parseDateOrNull(dueIso));
+            }
+            if (tags != null) {
+                task.setTags(normalizeTags(tags));
+            }
+            return task;
+        }
+    }
+
+    public static class Filters {
+        public static Predicate<Task> byCompleted(Boolean flag) {
+            if (flag == null) {
+                return task -> true;
+            }
+            return task -> task.isCompleted() == flag;
+        }
+
+        public static Predicate<Task> byTag(String tag) {
+            if (tag == null || tag.isEmpty()) {
+                return task -> true;
+            }
+            String normalizedTag = tag.trim().toLowerCase();
+            return task -> task.getTags().contains(normalizedTag);
+        }
+
+        public static Predicate<Task> byPriorityRange(Integer minP, Integer maxP) {
+            if (minP == null && maxP == null) {
+                return task -> true;
+            }
+            int minPriority = minP == null ? Integer.MIN_VALUE : minP;
+            int maxPriority = maxP == null ? Integer.MAX_VALUE : maxP;
+            return task -> task.getPriority() >= minPriority && task.getPriority() <= maxPriority;
+        }
+
+        public static Predicate<Task> byDueBounds(LocalDate before, LocalDate after) {
+            if (before == null && after == null) {
+                return task -> true;
+            }
+            LocalDate finalBefore = before == null ? LocalDate.MAX : before;
+            LocalDate finalAfter = after == null ? LocalDate.MIN : after;
+            return task -> {
+                LocalDate dueDate = task.getDueDate();
+                if (dueDate == null) {
+                    return false;
+                }
+                return dueDate.compareTo(finalAfter) >= 0 && dueDate.compareTo(finalBefore) <= 0;
+            };
+        }
+    }
+
+    public static class Sorters {
+        public static Comparator<Task> defaultComparator() {
+            return Comparator.comparing((Task task) -> Optional.ofNullable(task.getDueDate()).orElse(LocalDate.MAX))
+                    .thenComparingInt(task -> -task.getPriority())
+                    .thenComparingInt(Task::getId);
+        }
+    }
+
+    public static void main(String[] args) {
+        // No side effects, just a runtime entry point
+    }
+}

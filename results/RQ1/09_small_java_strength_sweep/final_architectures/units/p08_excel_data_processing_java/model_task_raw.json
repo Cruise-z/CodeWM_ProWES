@@ -1,0 +1,117 @@
+{
+  "20261106082403.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [
+        "Main.java aggregates parsing, pipeline, and reporting; this is normative for the protocol requiring exactly one main source file"
+      ],
+      "generic_bucket_modules": [
+        "src/main/java/Main.java"
+      ],
+      "has_generic_bucket_modules": true,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Test command: mvn -q test. Runtime entry: src/main/java/Main.java (Main.main). Protocol test target: src/test/java/MainTest.java only. No manual interaction, no external IO, no System.exit. Docker evaluator will also package a JAR and run Main; entrypoint must return normally.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\nID | Owner | Declaration | Behavior\n--- | --- | --- | ---\nA01 | Main | public static void main(String[] args) | Entry point; runs a deterministic in-memory demo pipeline on an internal CSV fixture and returns normally. No external IO, no System.exit.\nA02 | Main | public static Main.PipelineResult demoPipeline() | Builds and runs the demo pipeline on a fixed CSV fixture; returns a deterministic PipelineResult with filteredCount, aggregateSum, and export CSV snapshot.\nA03 | Main.Pipeline | public Pipeline(String csvText) | Constructs a pipeline from CSV text. Parser splits on '\\n' (handling '\\r\\n'), drops only trailing empty line(s), preserves empty cells between commas, and represents missing cells as empty strings.\nA04 | Main.Pipeline | public Main.Pipeline selectColumns(int... indices) | Select columns in the given order (0-based). Nonexistent indices are ignored safely if never used later; otherwise, accessing out-of-range during processing throws IndexOutOfBoundsException. Returns this for chaining.\nA05 | Main.Pipeline | public Main.Pipeline filterEquals(int columnIndex, String value) | Keeps rows whose cell at columnIndex equals value (exact String match). Empty cells compare as \"\". Returns this.\nA06 | Main.Pipeline | public Main.Pipeline filterNonEmpty(int columnIndex) | Keeps rows whose cell at columnIndex is not the empty string. Returns this.\nA07 | Main.Pipeline | public Main.Pipeline sortBy(int columnIndex) | Stable ascending lexicographic sort by the given column (String.compareTo). Missing cells sort as empty string. Returns this.\nA08 | Main.Pipeline | public Main.Pipeline aggregateSum(int columnIndex) | Configures a numeric sum over the given column; non-parseable values are ignored (skipped) without error. Returns this.\nA09 | Main.Pipeline | public Main.PipelineResult run() | Executes the configured pipeline in order: selectColumns -> filtering (any order added) -> stable sort -> compute aggregate (if configured) -> snapshot export. Returns a PipelineResult with filteredCount (post-filter row count), aggregateSum (0.0 if not configured), and a deterministic CSV snapshot with comma-separated cells and newline-separated rows, no trailing newline.\nA10 | Main.PipelineResult | public int getFilteredCount() | Returns the number of rows after filtering (and after selection order is applied).\nA11 | Main.PipelineResult | public double getAggregateSum() | Returns the computed sum or 0.0 if aggregateSum was not configured.\nA12 | Main.PipelineResult | public String getExportCSV() | Returns the deterministic CSV snapshot of the processed rows. Rows are joined by '\\n'; cells are joined by ','. No trailing newline; empty cells preserved.\n\nTest-to-API Binding\n\nTest method | API declarations | Expected\n--- | --- | ---\nrunMainEntrypointReturnsNormally | A01 = public static void main(String[] args) | Returns without throwing; no external IO or System.exit; leaves no persistent mutable state affecting later tests.\ndemoPipelineDeterministicCountsAndSum | A02 = public static Main.PipelineResult demoPipeline() <br> A10 = public int getFilteredCount() <br> A11 = public double getAggregateSum() | filteredCount == 3; aggregateSum == 4.0 exactly.\ncsvSnapshotMatchesExpected | A02 = public static Main.PipelineResult demoPipeline() <br> A12 = public String getExportCSV() | export CSV equals \"US,Widget,1\\nUS,Widget,3\\nUS,Widget,foo\" (no trailing newline).\n\nDemo fixture and pipeline used by A02:\n- Demo CSV text (in-memory fixture) contains rows: header \"region,product,qty,price\" plus data rows: \"US,Widget,3,9.99\", \"EU,Widget,2,8.50\", \"US,Gadget,,12.00\", \"US,Widget,foo,7.25\", \"APAC,Widget,5,8.00\", \"US,Widget,1,\".\n- Pipeline sequence: selectColumns(0, 1, 2) -> filterEquals(0, \"US\") -> filterEquals(1, \"Widget\") -> filterNonEmpty(2) -> sortBy(2) -> aggregateSum(2).\n- Deterministic results: post-filter rows are [US,Widget,1], [US,Widget,3], [US,Widget,foo]; filteredCount = 3; aggregateSum = 4.0 (1 + 3; \"foo\" skipped); export CSV equals \"US,Widget,1\\nUS,Widget,3\\nUS,Widget,foo\".",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Java 11 compiler, UTF-8, JUnit Jupiter test dependency, Surefire plugin configured for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap and orchestration; single-file core implementing CSV parse/export, pipeline (selection, filtering, stable sort, aggregation), deterministic demo and public nested types Main.Pipeline and Main.PipelineResult"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests calling Main.main and Main.demoPipeline, asserting deterministic filtered count, aggregate sum, and CSV snapshot"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [
+        "Single-file Main.java owns both entrypoint and core logic; tests must avoid relying on incidental stdout or global state"
+      ],
+      "headless_testing_risks": [
+        "None; all logic is pure in-memory, deterministic, and fixture-based"
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Maven>=3.6",
+      "Java 11 (JDK)",
+      "JUnit Jupiter 5 (test-scope)",
+      "Maven Surefire Plugin (JUnit 5-capable)",
+      "UTF-8 source/compile encoding"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "Exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. pom.xml configures Java 11, UTF-8, JUnit Jupiter, and Surefire for JUnit 5. All domain logic and public nested types live in src/main/java/Main.java with no package declaration. MainTest.java is the only test file; it imports Main and uses only public API declarations in the contract. Tests are headless, deterministic, and operate on in-memory fixtures; no filesystem or network.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "src/main/java/Main.java"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "basic runtime wiring: Main.main(String[] args) starts and returns normally without external IO or System.exit"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "core rule: run Main.demoPipeline(); assert filtered count and aggregate sum are deterministic"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "CSV snapshot: assert export string equals expected deterministic CSV (no trailing newline)"
+      ]
+    ]
+  }
+}

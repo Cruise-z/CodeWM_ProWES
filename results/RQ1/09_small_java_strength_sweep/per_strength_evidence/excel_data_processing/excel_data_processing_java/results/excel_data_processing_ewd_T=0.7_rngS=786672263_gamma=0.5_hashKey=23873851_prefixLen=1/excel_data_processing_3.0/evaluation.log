@@ -1,0 +1,46 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.035 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.demoPipelineDeterministicCountsAndSum  Time elapsed: 0.02 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Filtered count should be 3 ==> expected: <3> but was: <7>
+	at MainTest.demoPipelineDeterministicCountsAndSum(MainTest.java:18)
+
+[ERROR] MainTest.csvSnapshotMatchesExpected  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+Exported CSV should match the expected snapshot ==> expected: <US,Widget,1
+US,Widget,3
+US,Widget,foo> but was: <region,product,qty,price
+US,Widget,3,9.99
+EU,Widget,2,8.50
+US,Gadget,,12.00
+US,Widget,foo,7.25
+APAC,Widget,5,8.00
+US,Widget,1,>
+	at MainTest.csvSnapshotMatchesExpected(MainTest.java:30)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.csvSnapshotMatchesExpected:30 Exported CSV should match the expected snapshot ==> expected: <US,Widget,1
+US,Widget,3
+US,Widget,foo> but was: <region,product,qty,price
+US,Widget,3,9.99
+EU,Widget,2,8.50
+US,Gadget,,12.00
+US,Widget,foo,7.25
+APAC,Widget,5,8.00
+US,Widget,1,>
+[ERROR]   MainTest.demoPipelineDeterministicCountsAndSum:18 Filtered count should be 3 ==> expected: <3> but was: <7>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project excel-data-processing: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_064011/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

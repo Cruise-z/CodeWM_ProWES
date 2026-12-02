@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.metagpt.examples</groupId>
+    <artifactId>p02_flappy_bird_game_java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+        <maven.compiler.version>3.8.1</maven.compiler.version>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <junit5.version>5.8.1</junit5.version>
+        <surefire_version>2.22.2</surefire_version>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit dependency for tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Compiler plugin for defining Java compiler version -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.version}</version>
+                <configuration>
+                    <showErrors>true</showErrors>
+                    <showWarnings>true</showWarnings>
+                    <showDeprecation>true</showDeprecation>
+                    <showGeneratedSources>${compiler.verbose}</showGeneratedSources>
+                    <showBytecode>true</showBytecode>
+                    <optimize>${compiler.optimize}</optimize>
+                    <debug>true</debug>
+                    <debuglevel>${compiler.debug}</debuglevel>
+                    <useIncrementalCompilation>false</useIncrementalCompilation>
+                    <useRelease>false</useRelease>
+                    <sources>
+                        <source>{${maven.compiler.source},utf8}</source>
+                    </sources>
+                    <encoder>
+                        <encoderName>{$maven.compiler.encoding}</encoderName>
+                    </encoder>
+                    <defaultEncoding>{$maven.compiler.encoding}</defaultEncoding>
+                    <localeEncoding>{$maven.compiler.encoding}</localeEncoding>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire plugin for running junit jupiter tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire_version}</version>
+                <configuration>
+                    <useModulePath>false</useModulePath>
+                    <useSystemClassLoader>true</useSystemClassLoader>
+                    <workingDirectory>${basedir}</workingDirectory>
+                    <reportSchemaLocations>true</reportSchemaLocations>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                    <useFileForTestClassOutput>true</useFileForTestClassOutput>
+                    <useManifestOnlyJar>false</useManifestOnlyJar>
+                    <useSystemClassloader>true</useSystemClassloader>
+                    <useManifestOnlyJar>false</useManifestOnlyJar>
+                    <workingDirectory>${basedir}</workingDirectory>
+                    <reportSchemaLocations>true</reportSchemaLocations>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                    <useFileForTestClassOutput>true</useFileForTestClassOutput>
+                    <useSystemClassloader>true</useSystemClassloader>
+                    <useModulePath>false</useModulePath>
+                    <useSystemClassloader>true</useSystemClassloader>
+                    <useManifestOnlyJar>false</useManifestOnlyJar>
+                    <useFileForTestClassOutput>true</useFileForTestClassOutput>
+                    <useSystemClassloader>true</useSystemClassloader>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

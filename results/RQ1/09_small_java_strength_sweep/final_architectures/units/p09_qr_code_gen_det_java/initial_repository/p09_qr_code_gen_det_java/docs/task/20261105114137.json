@@ -1,0 +1,115 @@
+{
+  "Anything UNCLEAR": "",
+  "Architecture Collapse Audit": {
+    "collapse_risks": [
+      "All helpers reside in src/main/java/Main.java by protocol requirement; mitigate by clearly separated package-private helper classes (BitEncoder, ModuleMatrix, FinderPattern, Renderer, Validator, Detector) with single responsibilities"
+    ],
+    "generic_bucket_modules": [],
+    "has_generic_bucket_modules": false,
+    "passes_architecture_quality_gate": true,
+    "recommended_replacements": []
+  },
+  "C++ Build Link Audit": {},
+  "Canonical File References": [
+    "pom.xml",
+    "src/main/java/Main.java",
+    "src/test/java/MainTest.java"
+  ],
+  "Execution Protocol": "Test command: mvn -q test. Runtime entry: src/main/java/Main.java with public static void main(String[] args). The single protocol test file is src/test/java/MainTest.java and contains 2-4 deterministic tests. No GUI, network, filesystem, or environment-dependent behavior is allowed. The Docker evaluator may package a JAR and run Main.main; it should return normally without output.",
+  "File Coverage Audit": {
+    "coverage_passed": true,
+    "design_file_list_count": 3,
+    "extra_in_pm_canonical": [],
+    "extra_in_task_list": [],
+    "logic_analysis_count": 3,
+    "missing_from_logic_analysis": [],
+    "missing_from_pm_canonical": [],
+    "missing_from_task_list": [],
+    "pm_canonical_count": 3,
+    "task_list_count": 3
+  },
+  "Full API spec": "AUTHORITATIVE THREE-FILE CONTRACT:\n\nSmall-size metaProjectDEV Java architecture synthesis\n\nTask ID: 9\nTask: QR Code Gen.&Det.\nCategory: Utilities\nProject name: p09_qr_code_gen_det_java\n\nProduce the MetaGPT architecture and implementation task plan for a complete,\nself-contained Java 11 Maven repository. Preserve these functions from the\noriginal 14-task specification:\n- text-to-binary payload encoding\n- deterministic square module matrix generation\n- finder-pattern placement\n- matrix validation and rendering\n- payload detection from generated matrices\n- invalid or corrupted matrix rejection\n\nThe generated repository MUST have exactly these three protocol-counted files,\nin this task order, with these paths and no substitutes:\n1. pom.xml\n2. src/main/java/Main.java\n3. src/test/java/MainTest.java\n\nAll application logic, domain classes, helper classes, and runtime wiring must\nlive in src/main/java/Main.java. Only Main may be a public top-level class;\nother classes may be package-private top-level or nested classes in that same\nfile. Use the unnamed/default package with no package declarations. Do not\ninvent any other source, test, build, resource, or configuration file. The\nMetaGPT PRD, system-design and task documents are checkpoint metadata, not\nadditional generated project files. The Engineer WriteCode task list, Task\nlist, Logic Analysis, and design file list must each cover the same exact\nthree protocol-counted paths.\n\npom.xml must target Java 11 with UTF-8 encoding, declare\norg.junit.jupiter:junit-jupiter as a test-scope dependency and configure a\nMaven Surefire plugin version that executes JUnit 5. No runtime dependency\nmay require network access, credentials, a GUI, system-specific paths, or\nextra generated files. Put any stable in-memory fixtures in Main.java.\n\nMain.main(String[] args) must start normally and return without reading user\ninput, opening a GUI, using System.exit, or depending on external services.\nExpose a small deterministic API from Main.java for the protocol tests.\nMainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4\ndeterministic, headless tests that call Main.main and cover representative\ncore rules for this task. No sleeping, real clock, unseeded randomness,\nfilesystem/network access, or environment-dependent assertions. Test command:\nmvn -q test. The Docker evaluator will also package a JAR and run Main.\n\nFor the architecture documents, specify concrete APIs, data flow, and tests\nfor the listed features without distributing implementation over more files.\nList the three required paths literally and consistently. Stop at the\narchitecture checkpoint before writing source code; Engineer WriteCode todos\nmust be ready for later generation from the serialized team.json.\n",
+  "Logic Analysis": [
+    [
+      "pom.xml",
+      "dependency/build; declares Java 11, UTF-8 encoding, JUnit Jupiter in test scope, and Maven Surefire configured for JUnit 5"
+    ],
+    [
+      "src/main/java/Main.java",
+      "runtime/bootstrap and pure-rule domain logic; single public class Main exposes deterministic API and contains package-private helpers BitEncoder, ModuleMatrix, FinderPattern, Renderer, Validator, Detector; main(String[] args) runs a headless, deterministic flow"
+    ],
+    [
+      "src/test/java/MainTest.java",
+      "automated-test; JUnit 5 tests exercising main smoke, roundtrip encode/detect and ASCII rendering, and corruption rejection paths"
+    ]
+  ],
+  "Module Boundary Audit": {
+    "core_domain_logic_modules": [
+      "src/main/java/Main.java"
+    ],
+    "environment_dependent_modules": [
+      "src/main/java/Main.java"
+    ],
+    "environment_test_coupling_risks": [
+      "Main.main is present but must remain side-effect-free; tests should call API methods directly to avoid environment coupling"
+    ],
+    "headless_testing_risks": [
+      "None; no filesystem/network/GUI access; deterministic in-memory operations only"
+    ]
+  },
+  "Python Dependency Compatibility Audit": {
+    "headless_test_notes": "",
+    "not_applicable": true,
+    "uses_outdated_pins": false,
+    "version_range_recommendations": []
+  },
+  "Required Other language third-party packages": [
+    "Maven>=3.6",
+    "Java 11 (JDK 11)",
+    "JUnit Jupiter 5.x (test scope)",
+    "No runtime third-party dependencies"
+  ],
+  "Required packages": [],
+  "Shared Knowledge": "This project is a small Java 11 Maven repo with exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. All application logic and helper classes reside inside src/main/java/Main.java (default package). Tests import Main and call its static API. No external IO, randomness, or additional resources are used. The build uses JUnit 5 via Surefire, and tests run with mvn -q test.",
+  "Task Protocol Audit": {
+    "logic_analysis_covers_all_canonical_files": true,
+    "missing_from_logic_analysis": [],
+    "missing_from_pm_canonical": [],
+    "missing_from_task_list": [],
+    "noncanonical_file_references": [],
+    "pm_canonical_matches_design_file_list": true,
+    "renamed_required_files": [],
+    "required_files_present_exactly": true,
+    "task_list_covers_all_canonical_files": true,
+    "unexpected_additional_test_files": []
+  },
+  "Task list": [
+    "pom.xml",
+    "src/main/java/Main.java",
+    "src/test/java/MainTest.java"
+  ],
+  "Test Include Plan": [
+    [
+      "src/test/java/MainTest.java",
+      "src/main/java/Main.java"
+    ]
+  ],
+  "Test Scope Plan": [
+    [
+      "src/test/java/MainTest.java",
+      "Smoke: call Main.main(String[] args) and ensure it returns without exceptions or IO side effects"
+    ],
+    [
+      "src/test/java/MainTest.java",
+      "Roundtrip: encodeToMatrix(\"HELLO\" or similar), renderAscii for stability and dimensions, validate==true, detectPayload returns original text"
+    ],
+    [
+      "src/test/java/MainTest.java",
+      "Corruption (data cell): flip one non-reserved data bit; expect validate==false and detectPayload to throw IllegalArgumentException"
+    ],
+    [
+      "src/test/java/MainTest.java",
+      "Finder corruption: alter a finder pattern cell; expect validate==false and detectPayload to throw IllegalArgumentException"
+    ]
+  ]
+}

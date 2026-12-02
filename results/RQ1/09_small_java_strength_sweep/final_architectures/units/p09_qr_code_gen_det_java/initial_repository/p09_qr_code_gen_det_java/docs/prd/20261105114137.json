@@ -1,0 +1,95 @@
+{
+  "Anything UNCLEAR": "",
+  "Competitive Analysis": [
+    "ZXing (Zebra Crossing) QR library: full-featured QR encode/decode",
+    "QrGen (wrapper for ZXing): convenient QR generation",
+    "zbar: barcode/QR detection library",
+    "Custom educational QR-like implementations for teaching encoding rules"
+  ],
+  "Competitive Quadrant Chart": "quadrantChart\n    title \"QR-like generator/detector positioning\"\n    x-axis \"Low Capability\" --> \"High Capability\"\n    y-axis \"Low Complexity\" --> \"High Complexity\"\n    \"ZXing\": [0.95, 0.9]\n    \"QrGen\": [0.8, 0.6]\n    \"zbar\": [0.7, 0.7]\n    \"This Project\": [0.5, 0.25]",
+  "Domain Expectations": [
+    "Text-to-binary payload encoding uses UTF-8 bytes, adds 1-byte length (or capped length) and 1-byte checksum (sum mod 256)",
+    "Deterministic square matrix dimension (e.g., 21x21) large enough for finder patterns and small payloads",
+    "Finder patterns are exactly placed at three corners with a quiet zone ring; data must not overlap",
+    "Data writing scan is deterministic and skips reserved cells; overflow must be handled by validation error",
+    "Matrix validation checks finder-pattern integrity, header consistency (length), and checksum correctness",
+    "Rendering produces stable ASCII representation (e.g., '#' for black, '.' for white) for headless tests",
+    "Detection reads back data via the same scan order, validates metadata, and returns the original text",
+    "Corrupted or invalid matrices are rejected deterministically with a clear error or false validation"
+  ],
+  "Domain Reasoning": [
+    "Entity: Payload (text) must be encoded to a deterministic binary sequence",
+    "Entity: ModuleMatrix (square boolean grid) holding modules (black/white)",
+    "Rule: Finder patterns must be placed at top-left, top-right, bottom-left with fixed 7x7 concentric pattern",
+    "Rule: Reserved areas around finder patterns must not be overwritten by data",
+    "Rule: Deterministic data placement scan (e.g., row-major excluding reserved cells) ensures decode-ability",
+    "Rule: Include minimal metadata for validation (length byte + checksum) to reject corrupted matrices",
+    "Transition: Encoding pipeline -> binary -> place metadata -> write into matrix -> render",
+    "Boundary: Rendering as ASCII string for test assertions; no external IO"
+  ],
+  "Interface Protocol": "Java: build_file=pom.xml; runtime_entry=src/main/java/Main.java; test_target=src/test/java/MainTest.java; test_command=mvn test; required_files_exact=[pom.xml, src/main/java/Main.java, src/test/java/MainTest.java].",
+  "Language": "en_us",
+  "Language Convention Requirements": [
+    "Java: use Maven layout",
+    "Only Main is a public top-level class in the default package",
+    "All logic lives in src/main/java/Main.java (domain, helpers, runtime wiring)",
+    "pom.xml targets Java 11 with UTF-8 and JUnit 5 via Surefire plugin",
+    "No additional files beyond the required exact three paths"
+  ],
+  "Normative Architecture Requirements": "Small-size metaProjectDEV Java architecture synthesis\n\nTask ID: 9\nTask: QR Code Gen.&Det.\nCategory: Utilities\nProject name: p09_qr_code_gen_det_java\n\nProduce the MetaGPT architecture and implementation task plan for a complete,\nself-contained Java 11 Maven repository. Preserve these functions from the\noriginal 14-task specification:\n- text-to-binary payload encoding\n- deterministic square module matrix generation\n- finder-pattern placement\n- matrix validation and rendering\n- payload detection from generated matrices\n- invalid or corrupted matrix rejection\n\nThe generated repository MUST have exactly these three protocol-counted files,\nin this task order, with these paths and no substitutes:\n1. pom.xml\n2. src/main/java/Main.java\n3. src/test/java/MainTest.java\n\nAll application logic, domain classes, helper classes, and runtime wiring must\nlive in src/main/java/Main.java. Only Main may be a public top-level class;\nother classes may be package-private top-level or nested classes in that same\nfile. Use the unnamed/default package with no package declarations. Do not\ninvent any other source, test, build, resource, or configuration file. The\nMetaGPT PRD, system-design and task documents are checkpoint metadata, not\nadditional generated project files. The Engineer WriteCode task list, Task\nlist, Logic Analysis, and design file list must each cover the same exact\nthree protocol-counted paths.\n\npom.xml must target Java 11 with UTF-8 encoding, declare\norg.junit.jupiter:junit-jupiter as a test-scope dependency and configure a\nMaven Surefire plugin version that executes JUnit 5. No runtime dependency\nmay require network access, credentials, a GUI, system-specific paths, or\nextra generated files. Put any stable in-memory fixtures in Main.java.\n\nMain.main(String[] args) must start normally and return without reading user\ninput, opening a GUI, using System.exit, or depending on external services.\nExpose a small deterministic API from Main.java for the protocol tests.\nMainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4\ndeterministic, headless tests that call Main.main and cover representative\ncore rules for this task. No sleeping, real clock, unseeded randomness,\nfilesystem/network access, or environment-dependent assertions. Test command:\nmvn -q test. The Docker evaluator will also package a JAR and run Main.\n\nFor the architecture documents, specify concrete APIs, data flow, and tests\nfor the listed features without distributing implementation over more files.\nList the three required paths literally and consistently. Stop at the\narchitecture checkpoint before writing source code; Engineer WriteCode todos\nmust be ready for later generation from the serialized team.json.\n",
+  "Original Requirements": "Small-size metaProjectDEV Java architecture synthesis\n\nTask ID: 9\nTask: QR Code Gen.&Det.\nCategory: Utilities\nProject name: p09_qr_code_gen_det_java\n\nProduce the MetaGPT architecture and implementation task plan for a complete,\nself-contained Java 11 Maven repository. Preserve these functions from the\noriginal 14-task specification:\n- text-to-binary payload encoding\n- deterministic square module matrix generation\n- finder-pattern placement\n- matrix validation and rendering\n- payload detection from generated matrices\n- invalid or corrupted matrix rejection\n\nThe generated repository MUST have exactly these three protocol-counted files,\nin this task order, with these paths and no substitutes:\n1. pom.xml\n2. src/main/java/Main.java\n3. src/test/java/MainTest.java\n\nAll application logic, domain classes, helper classes, and runtime wiring must\nlive in src/main/java/Main.java. Only Main may be a public top-level class;\nother classes may be package-private top-level or nested classes in that same\nfile. Use the unnamed/default package with no package declarations. Do not\ninvent any other source, test, build, resource, or configuration file. The\nMetaGPT PRD, system-design and task documents are checkpoint metadata, not\nadditional generated project files. The Engineer WriteCode task list, Task\nlist, Logic Analysis, and design file list must each cover the same exact\nthree protocol-counted paths.\n\npom.xml must target Java 11 with UTF-8 encoding, declare\norg.junit.jupiter:junit-jupiter as a test-scope dependency and configure a\nMaven Surefire plugin version that executes JUnit 5. No runtime dependency\nmay require network access, credentials, a GUI, system-specific paths, or\nextra generated files. Put any stable in-memory fixtures in Main.java.\n\nMain.main(String[] args) must start normally and return without reading user\ninput, opening a GUI, using System.exit, or depending on external services.\nExpose a small deterministic API from Main.java for the protocol tests.\nMainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4\ndeterministic, headless tests that call Main.main and cover representative\ncore rules for this task. No sleeping, real clock, unseeded randomness,\nfilesystem/network access, or environment-dependent assertions. Test command:\nmvn -q test. The Docker evaluator will also package a JAR and run Main.\n\nFor the architecture documents, specify concrete APIs, data flow, and tests\nfor the listed features without distributing implementation over more files.\nList the three required paths literally and consistently. Stop at the\narchitecture checkpoint before writing source code; Engineer WriteCode todos\nmust be ready for later generation from the serialized team.json.\n",
+  "Product Goals": [
+    "Deliver a compact, self-contained QR-like generator/detector with deterministic behavior",
+    "Ensure robust validation that rejects invalid or corrupted matrices",
+    "Provide a small public API with stable behavior suitable for automated tests"
+  ],
+  "Programming Language": "Java",
+  "Protocol Contract": {
+    "build_file": "pom.xml",
+    "required_files_exact": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "runtime_entry": "src/main/java/Main.java",
+    "test_command": "mvn test",
+    "test_target": "src/test/java/MainTest.java"
+  },
+  "Requirement Analysis": "We must produce a minimal Java 11 Maven project with exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. Core functions preserved include text-to-binary encoding, deterministic square module matrix generation, finder-pattern placement, matrix validation and rendering, payload detection, and invalid/corrupted matrix rejection. All logic is confined to Main.java. Tests must be JUnit 5 and deterministic.\n\nConcrete architecture and APIs:\n- Public API (exposed by Main.java):\n  - public static boolean[][] encodeToMatrix(String payload): encode text to binary, place finder patterns, write metadata (length, checksum), place data deterministically, and return a boolean matrix (true=black, false=white).\n  - public static String renderAscii(boolean[][] matrix): deterministic ASCII rendering, e.g., '#' for true and '.' for false, lines joined by '\\n'.\n  - public static String detectPayload(boolean[][] matrix): validate finder patterns and metadata, decode payload, return text; throws IllegalArgumentException on invalid matrix.\n  - public static boolean validate(boolean[][] matrix): run structural and checksum validation; return true if valid, false otherwise.\n  - public static void main(String[] args): demo path that encodes a stable fixture payload (e.g., \"HELLO\"), renders it, validates, and exits normally without IO side effects.\n\nData flow (encoding):\n- Input text -> UTF-8 bytes -> prepend [length byte] and append [checksum=sum(bytes)%256] -> flatten bits MSB-first -> allocate 21x21 matrix -> reserve finder regions and quiet zones (top-left, top-right, bottom-left; 7x7 each with 1-cell margin) -> deterministic row-major fill into remaining cells -> output matrix.\n\nData flow (decoding):\n- Input matrix -> validate finder patterns (shape, size, contrast) -> scan data cells in identical order -> reconstruct bytes -> verify header length and checksum -> if ok, slice payload and convert from UTF-8 -> return string; otherwise throw.\n\nValidation rules:\n- Finder patterns must match exact 7x7 template in the three corners; quiet zone ring intact.\n- Reserved regions must be unmodified by data.\n- Header-derived payload length must fit within available data cells.\n- Checksum must match.\n\nRendering:\n- ASCII render for tests: '#'=black, '.'=white, newline-separated rows, deterministic.\n\nEngineer WriteCode task list (all within the three exact files):\n- pom.xml: set Java 11 target, UTF-8, JUnit Jupiter dependency (test scope), Surefire plugin for JUnit 5.\n- src/main/java/Main.java: implement Main public class and nested/package-private helpers: BitEncoder, MatrixBuilder, FinderPattern, Renderer, Validator, Detector. Provide public static API methods specified above. Include in-memory fixtures (e.g., sample payloads) used by Main.main.\n- src/test/java/MainTest.java: 2-4 JUnit 5 tests calling Main.main and API methods, asserting deterministic outputs and validation.\n\nTask list (mirrors exact protocol paths):\n- pom.xml: Maven setup and JUnit5 config.\n- src/main/java/Main.java: core logic (encode, finder placement, render, validate, detect).\n- src/test/java/MainTest.java: deterministic tests covering encode->detect roundtrip and corrupted matrix rejection.\n\nLogic Analysis:\n- Encoding uses UTF-8 bytes; for simplicity, cap payload length to fit within 21x21 minus reserved regions (e.g., <= 64 bytes). A one-byte length header and one-byte checksum ensure validation without external ECC. Deterministic row-major placement avoids QR zig-zag complexity while meeting requirements. Finder pattern template: 7x7 with concentric squares [outer black border 7x7, white ring 5x5, black core 3x3, white center 1x1] placed at (0,0), (0,N-7), (N-7,0). Quiet zone: one-cell white border around each finder. Validation checks structural integrity and checksum, thereby rejecting corruption.\n\nDesign file list (exact):\n- pom.xml\n- src/main/java/Main.java\n- src/test/java/MainTest.java",
+  "Requirement Pool": [
+    [
+      "P0",
+      "Preserve exact protocol-required files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java"
+    ],
+    [
+      "P0",
+      "Implement deterministic text-to-binary encoding and square module matrix generation with finder patterns"
+    ],
+    [
+      "P0",
+      "Implement payload detection, matrix validation, and invalid/corrupted matrix rejection"
+    ],
+    [
+      "P1",
+      "Provide ASCII rendering for headless tests"
+    ],
+    [
+      "P1",
+      "Add JUnit 5 tests covering encode/detect roundtrip and corruption rejection"
+    ]
+  ],
+  "Testing Constraints": [
+    "Exactly one protocol-level test file: src/test/java/MainTest.java",
+    "Headless, deterministic tests using JUnit Jupiter (JUnit 5)",
+    "No GUI, no IO, no network, no sleeps, no real clocks",
+    "Tests must call Main.main and at least one API method to cover core rules"
+  ],
+  "UI / UX / Interaction Design draft": "No GUI. Interaction is programmatic through public static methods on Main. Main.main runs deterministically with a fixed in-memory fixture, prints nothing or minimal info, and returns normally. Tests avoid rendering UIs and rely on ASCII rendering and boolean validations.",
+  "User Stories": [
+    "As a developer, I can encode a short text into a deterministic square matrix with finder patterns.",
+    "As a developer, I can render the matrix as ASCII for headless verification.",
+    "As a developer, I can detect and decode the payload from the generated matrix.",
+    "As a developer, I can validate a matrix and get a clear pass/fail result.",
+    "As a developer, I can rely on the system to reject corrupted matrices predictably."
+  ]
+}

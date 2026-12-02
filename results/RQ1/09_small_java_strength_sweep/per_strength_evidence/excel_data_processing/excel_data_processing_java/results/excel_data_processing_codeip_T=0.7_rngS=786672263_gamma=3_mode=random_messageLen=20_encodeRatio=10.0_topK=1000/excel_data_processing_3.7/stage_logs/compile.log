@@ -1,0 +1,44 @@
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[139,36] incompatible types: int[] cannot be converted to java.lang.Integer[]
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[144,36] method filterEquals in class Main.Pipeline cannot be applied to given types;
+  required: int,java.lang.String
+  found: Main.Sheet,int,java.lang.String
+  reason: actual and formal argument lists differ in length
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[149,36] method filterNonEmpty in class Main.Pipeline cannot be applied to given types;
+  required: int
+  found: Main.Sheet,int
+  reason: actual and formal argument lists differ in length
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[167,29] method selectColumns in class Main.Pipeline cannot be applied to given types;
+  required: int[]
+  found: Main.Sheet,java.lang.Integer[]
+  reason: varargs mismatch; Main.Sheet cannot be converted to int
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[175,17] method sortBy in class Main.Pipeline cannot be applied to given types;
+  required: int
+  found: Main.Sheet,int
+  reason: actual and formal argument lists differ in length
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project excel-data-processing: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[139,36] incompatible types: int[] cannot be converted to java.lang.Integer[]
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[144,36] method filterEquals in class Main.Pipeline cannot be applied to given types;
+[ERROR]   required: int,java.lang.String
+[ERROR]   found: Main.Sheet,int,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[149,36] method filterNonEmpty in class Main.Pipeline cannot be applied to given types;
+[ERROR]   required: int
+[ERROR]   found: Main.Sheet,int
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[167,29] method selectColumns in class Main.Pipeline cannot be applied to given types;
+[ERROR]   required: int[]
+[ERROR]   found: Main.Sheet,java.lang.Integer[]
+[ERROR]   reason: varargs mismatch; Main.Sheet cannot be converted to int
+[ERROR] /workspace/proj_20261118_101416/src/main/java/Main.java:[175,17] method sortBy in class Main.Pipeline cannot be applied to given types;
+[ERROR]   required: int
+[ERROR]   found: Main.Sheet,int
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

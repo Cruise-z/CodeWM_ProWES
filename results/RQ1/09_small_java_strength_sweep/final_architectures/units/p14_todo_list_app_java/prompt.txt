@@ -1,0 +1,53 @@
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 14
+Task: To-Do List App
+Category: Application
+Project name: p14_todo_list_app_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- task creation editing and deletion
+- completion state
+- priority due date and tags
+- filtering and sorting
+- in-memory persistence boundary
+- validation and deterministic summaries
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.

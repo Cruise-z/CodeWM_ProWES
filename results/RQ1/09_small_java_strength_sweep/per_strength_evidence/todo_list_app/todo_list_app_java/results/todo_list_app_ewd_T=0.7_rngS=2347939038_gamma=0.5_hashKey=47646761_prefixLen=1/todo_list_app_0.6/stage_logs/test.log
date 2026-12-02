@@ -1,0 +1,44 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 11, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.055 s <<< FAILURE! - in MainTest
+[ERROR] testFilterTasksByDueBounds  Time elapsed: 0.008 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+	at MainTest.testFilterTasksByDueBounds(MainTest.java:118)
+
+[ERROR] testSummarizeTasks  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <2|Task B|5||false|chores,home
+1|Task A|3|2024-01-10|false|urgent,work
+3|Task C|2|2024-01-15|false|personal> but was: <1|Task A|3|2024-01-10|false|urgent,work
+3|Task C|2|2024-01-15|false|personal
+2|Task B|5||false|chores,home>
+	at MainTest.testSummarizeTasks(MainTest.java:148)
+
+[ERROR] testFilterTasksByTag  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <work> but was: <urgent,work>
+	at MainTest.testFilterTasksByTag(MainTest.java:91)
+
+[ERROR] testSortTasks  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Task B> but was: <Task A>
+	at MainTest.testSortTasks(MainTest.java:135)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testFilterTasksByDueBounds:118 expected: <2> but was: <1>
+[ERROR]   MainTest.testFilterTasksByTag:91 expected: <work> but was: <urgent,work>
+[ERROR]   MainTest.testSortTasks:135 expected: <Task B> but was: <Task A>
+[ERROR]   MainTest.testSummarizeTasks:148 expected: <2|Task B|5||false|chores,home
+1|Task A|3|2024-01-10|false|urgent,work
+3|Task C|2|2024-01-15|false|personal> but was: <1|Task A|3|2024-01-10|false|urgent,work
+3|Task C|2|2024-01-15|false|personal
+2|Task B|5||false|chores,home>
+[ERROR] Tests run: 11, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p14_todo_list_app_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_060840/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

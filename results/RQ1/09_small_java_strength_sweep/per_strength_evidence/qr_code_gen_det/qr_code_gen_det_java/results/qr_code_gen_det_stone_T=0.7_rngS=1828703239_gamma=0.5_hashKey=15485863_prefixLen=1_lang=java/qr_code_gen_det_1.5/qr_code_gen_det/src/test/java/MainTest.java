@@ -1,0 +1,49 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class MainTest {
+
+    @Test
+    public void testMainSmoke() {
+        // This test ensures that Main.main() runs without throwing any exceptions.
+        Main.main(new String[]{});
+    }
+
+    @Test
+    public void testEncodeDetectRoundtrip() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        String asciiRender = Main.renderAscii(matrix);
+        boolean isValid = Main.validate(matrix);
+        String detectedPayload = Main.detectPayload(matrix);
+
+        assertEquals(21, matrix.length);
+        assertEquals(21, matrix[0].length);
+        assertTrue(isValid);
+        assertEquals(payload, detectedPayload);
+        assertEquals(payload, detectedPayload); // Ensure payload is correctly detected
+        assertEquals(421, asciiRender.length()); // 21 lines of 21 characters each plus 20 newlines
+    }
+
+    @Test
+    public void testDataBitCorruptionRejection() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        // Flip a data bit
+        matrix[1][1] = !matrix[1][1];
+
+        assertFalse(Main.validate(matrix));
+        assertThrows(IllegalArgumentException.class, () -> Main.detectPayload(matrix));
+    }
+
+    @Test
+    public void testFinderPatternCorruptionRejection() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        // Alter a finder pattern cell
+        matrix[3][3] = !matrix[3][3];
+
+        assertFalse(Main.validate(matrix));
+        assertThrows(IllegalArgumentException.class, () -> Main.detectPayload(matrix));
+    }
+}

@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant T as MainTest
+    participant M as Main
+    participant API as Main.API
+    participant R as InMemoryRepository
+    participant V as Validator
+    participant F as Filters
+    participant S as Sorters
+    T->>M: main([])
+    T->>API: reset()
+    API->>R: reset(); IdGenerator.reset()
+    T->>API: create("Task A", 3, "2024-01-10", "Work", "Urgent")
+    API->>V: normalizeTitle/validatePriority/parseDate/normalizeTags
+    API->>R: create(Task)
+    R-->>API: id=1
+    T->>API: create("Task B", 5, null, "home")
+    API->>R: create(Task)
+    R-->>API: id=2
+    T->>API: setCompleted(2, true)
+    API->>R: update(Task)
+    T->>API: list(completed=false, minP=null, maxP=null, tag="work", dueBeforeIso=null, dueAfterIso=null, sortSpec=null)
+    API->>F: build predicates
+    API->>S: defaultComparator()
+    API->>R: all()
+    API-->>T: List<TaskView>
+    T->>API: summarize(list)
+    API-->>T: "id|title|priority|due|done|tags..."

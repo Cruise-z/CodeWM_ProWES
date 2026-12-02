@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>p04_caro_game_java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <properties>
+        <!-- Specify the encoding -->
+        <maven.compiler.sourceEncoding>UTF-8</maven.compiler.sourceEncoding>
+        <!-- Specify the compiler version to ensure Java 11 compliance -->
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <!-- Optionally define a property for Surefire -->
+        <maven.surefire.plugin.version>2.22.2</maven.surefire.plugin.version>
+        <!-- Optionally define a property for JUnit Jupiter -->
+        <junit.jupiter.version>5.7.0</junit.jupiter.version>
+    </properties>
+
+    <dependencies>
+        <!-- Add the dependency for JUnit Jupiter -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Add the dependency for running the tests with JUnit Jupiter -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- Specify the compiler plugins -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <!-- Specify the version of the compiler-plugin -->
+                <version>3.8.1</version>
+                <!-- Specify the compiler source and target version to ensure Java 11 compliance -->
+            </plugin>
+            <!-- Specify the Surefire Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <!-- Specify the version of the Surefire Plugin that is compatible with JUnit 5 -->
+                <version>${maven.surefire.plugin.version}</version>
+                <!-- Specify the configurations of the Surefire Plugin, if any necessary -->
+            </plugin>
+        </plugins>
+    </build>
+</project>

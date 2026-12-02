@@ -1,0 +1,25 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.052 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testNavigationBounds  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <PLAYING> but was: <STOPPED>
+	at MainTest.testNavigationBounds(MainTest.java:80)
+
+[ERROR] MainTest.testTickProgression  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2000> but was: <0>
+	at MainTest.testTickProgression(MainTest.java:48)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testNavigationBounds:80 expected: <PLAYING> but was: <STOPPED>
+[ERROR]   MainTest.testTickProgression:48 expected: <2000> but was: <0>
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p12_video_player_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_060331/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>p13_video_downloader_java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <!-- Set default value for source and target compatibility with Java 11 -->
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <!-- Encoding settings to ensure consistent behavior across platforms -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Define JUnit dependency for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.7.2</version> <!-- Version 5.x is necessary for JUnit 5 compatibility -->
+            <scope>test</scope>
+        </dependency>
+        <!-- Runtime artifact for JUnit tests -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.7.2</version> <!-- Matching the junit-jupiter-api version for consistency -->
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- Configure plugins to manage the build lifecycle and execution -->
+        <plugins>
+            <!-- Maven Compiler Plugin to ensure Java source code is correctly compiled with Java 11 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version> <!-- Stable version of the plugin for reliable builds -->
+                <configuration>
+                    <!-- Enforce compliance to Java 11 source code -->
+                    <source>11</source>
+                    <!-- Compile bytecode for Java 11 runtime -->
+                    <target>11</target>
+                    <!-- Encoding settings for source code -->
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <!-- Maven Surefire Plugin to handle the execution and reporting of JUnit tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version> <!-- Version 2.22.2 and later supports JUnit Platform (JUnit 5+) -->
+                <configuration>
+                    <!-- Disable parallel test execution for deterministic results in CI environments -->
+                    <parallel>false</parallel>
+                    <!-- Configure system properties or other runtime settings as needed -->
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

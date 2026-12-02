@@ -1,0 +1,392 @@
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 5
+Task: Brick breaker game
+Category: Games
+Project name: p05_brick_breaker_game_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- ball motion
+- paddle control
+- wall paddle and brick collision
+- brick durability or removal
+- score and lives
+- level completion and reset
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+Public Java API and test binding (normative for the PRD, system design,
+task document, and all three later generated files):
+
+1. Use one unambiguous Java type layout. Main is the only public top-level
+   class. Every domain type that MainTest may name, instantiate, or receive
+   is a public static nested type of Main. A nested enum is public. In
+   MainTest, spell these types as Main.TypeName, including constructors,
+   parameter types, collections, and enum constants. Do not make a
+   test-visible type package-private or private, and do not refer to it as
+   an unqualified top-level type.
+2. Put a Public API Contract table in the system design and task document.
+   For each test-visible constructor, method, field, or constant, give its
+   exact Java 11 declaration, owning type, visibility, static/instance
+   status, parameter types, return type, and observable behavior. Include
+   Main.main(String[] args). All other state and constants are private.
+   MainTest may call or inspect only members explicitly listed as public in
+   this table. Prefer public getters and deterministic fixture methods to
+   exposing mutable fields or implementation constants.
+3. Put a Test-to-API Binding table in the task document. List exactly 2-4
+   JUnit Jupiter test methods; for each test list only public API entries
+   from the Public API Contract and state its expected observable result.
+   Before writing MainTest.java, inspect the already generated Main.java
+   and use its actual public declarations. Never invent a type, member,
+   visibility, or argument shape absent from the declared contract.
+4. Every test must establish its own complete initial state, using its own
+   object and any required clear/reset call or @BeforeEach. Do not assume
+   JUnit test order or history left by a different test. Main.main must
+   return without leaving persistent mutable state that affects later
+   tests; a demonstration must clean up its own state.
+5. For seeded randomness, define the seed and observable deterministic
+   contract. Prefer repeatability and invariant assertions over fixed
+   coordinates or values. Use an exact expected random position only when
+   the architecture also specifies the complete PRNG and spawn algorithm
+   that yields it. Tests of moves must include any required post-move
+   random spawn in their expected state, or use a public deterministic
+   fixture operation whose behavior is fully specified.
+6. Tests may not access private implementation fields or constants, use
+   reflection, sleep, rely on system time, or assume an incidental dump
+   string format. If a string snapshot is tested, specify its exact format
+   in the Public API Contract. All identifiers and numeric literals in the
+   design and test plan must be valid Java 11. Preserve the original task
+   features and the exact three-file protocol.
+7. Fix the language level for the entire repository at Java 11. pom.xml must
+   set maven.compiler.release=11 or both maven.compiler.source=11 and
+   maven.compiler.target=11. Main.java and MainTest.java must use only Java 11
+   syntax and APIs compatible with the evaluator JDK. In particular, do not
+   use Java 14+ switch expressions or arrow-case syntax (`case X ->`),
+   records, sealed classes, text blocks, or pattern matching. Every code
+   example, API declaration, and test in the architecture documents must
+   obey the same language level; never use syntax newer than the pom.xml
+   compiler release/source setting.
+
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.
+
+
+V2.2 architecture-document format (mandatory; use the existing MetaGPT JSON
+fields rather than inventing new top-level fields):
+
+In the system-design field `Data structures and interfaces`, include a
+`Public API Contract` heading followed by a Markdown table with exactly the
+columns `ID | Owner | Declaration | Behavior`. The owner is `Main` or a
+public static nested type such as `Main.Game`. Give every test-visible Java 11
+constructor, method, and field a unique ID (for example A01). Write its exact
+public Java declaration, including parameter names and types, without a final
+semicolon. Include `public static void main(String[] args)` owned by Main.
+Keep this table consistent with any Mermaid diagram in the same field.
+
+In the task-document field `Full API spec`, repeat that complete table with
+the same IDs, owners, and declarations. Then include a
+`Test-to-API Binding` heading and a Markdown table with exactly the columns
+`Test method | API declarations | Expected`. Give 2-4 distinct JUnit test
+methods. In `API declarations`, list each call as `A01 = public static void
+main(String[] args)`. Separate multiple entries with `<br>`. Copy the
+declaration text exactly from the Public API Contract, including the method
+name and parameter types. At least one test binds Main.main. `Expected` must
+state a deterministic observable result rather than a trivial assertion.
+
+These two tables are the sole source of test-visible signatures. MainTest
+must use exactly those public declarations; do not rename a method, change a
+parameter, or call an unlisted member. Before writing MainTest, compare it
+with the actual saved Main.java. Retain all original task features and the
+exact three-file Java 11 protocol.
+
+V2.2 executable design requirements:
+
+The immediate objective is a complete Java 11 repository that passes the
+specified Maven/Docker protocol while implementing every listed task feature.
+Keep the architecture small enough to implement consistently in one Main.java.
+Use one owner for mutable application state. Put helpers and constants in that
+owner; prefer private helpers over a network of peer types with circular
+references. Any nested type that MainTest names must be a public static nested
+type of Main, and any test-visible enum must actually be declared `public enum`
+inside Main. Do not describe a class as an enum in one document and a class in
+another. Do not let a nested type refer to an undeclared enclosing-instance
+field or undefined state variable.
+
+Before freezing the Public API Contract, specify a consistent state-transition
+order and preconditions for each action the tests will exercise. For each test,
+write a concrete fixture, action sequence, and observable expected result that
+follows from that order. Use fresh state per test. Prefer a deterministic
+fixture or an invariant over asserting exact seeded random positions, physical
+coordinates, elapsed time, or a representation string. Test both the entry
+point and at least one meaningful task rule; never use a trivial assertion as
+the sole evidence of behavior. Two or three concise JUnit tests are preferred.
+All other task features still belong in the implementation plan, even when
+the small test suite does not exercise every branch.
+
+Keep the public API limited to methods and getters that the tests or task
+consumer need. Do not expose private geometry constants or mutable fields
+merely to support tests. Where a method returns a domain object, choose its
+exact public nested type and getter signatures once. Avoid overloads that
+differ only in generic List element type because Java erasure makes them
+identical. Keep result types consistent from Main.main through every pipeline
+stage. Avoid external runtime dependencies, real network/filesystem access,
+GUI, threads, and timers. Any task-specific adapter is an in-memory fake
+whose behavior is fully specified.
+
+Treat compilation and test agreement as design constraints. In the task's
+Logic Analysis, map each of the three files to the same public declarations
+and test sequence. The future Engineer should implement Main.java completely,
+check every referenced identifier and method signature against the contract,
+then create MainTest.java from the saved Main.java declarations. Ensure pom.xml
+has the Java 11 compiler setting, JUnit Jupiter, and JUnit-5-capable Surefire.
+Do not add generated files or relax the protocol to gain a Pass.
+
+Project-specific executable contract for p05_brick_breaker_game_java:
+- Use one public static Main.Engine state owner with ball, paddle, bricks, score, lives and level state. If Ball, Paddle or Brick appear in public declarations, make them distinct public static nested types and never pass one where another is expected.
+- Define discrete tick order: paddle move, ball motion, wall/paddle/brick collision, brick durability/removal, score/life update, level completion. Every collision helper must have one exact parameter signature and use declared state fields.
+- Provide a public fixture to place the ball and one brick in a deterministic collision path, plus score/brick/life getters. Test one short brick hit or life loss from that fixture; do not reference private geometry constants.
+
+V2.3 fallback for a project that still has no Docker Pass after the v2.2
+architecture is activated. This addendum is not part of v2.2 and must be used
+only in a separately frozen v2.3 architecture attempt.
+
+Keep every original task feature and the exact Java 11 three-file protocol.
+Make the JUnit suite small and meaningful: one entrypoint test and one or two
+deterministic rule tests. Do not use a full demo-text or multi-line CSV string
+snapshot when direct getters can prove the same rule.
+
+For EACH test method in the Test-to-API Binding table, include an Executable
+Test Vector directly below the table with all of these fields:
+The `Test method` cell must contain only the bare Java method identifier,
+for example `testMovement`, without a `MainTest.` prefix or parentheses.
+
+1. Fixture: concrete constructor arguments, complete initial collection or
+   board contents, and exact strings/numbers. Never write only "three records"
+   or "a sample board". Tests must start with a fresh object.
+2. Calls: the ordered public API calls with exact arguments, using only IDs and
+   declarations in the Public API Contract.
+3. Expected: every asserted getter/result value, record count, item order and
+   error tag, with exact types and values. Avoid random coordinates and time.
+4. Derivation: walk through the declared validation and transition rules to
+   compute those expected values from the fixture. In particular, evaluate
+   every query against every fixture item before claiming a match count.
+
+Then perform a cross-document consistency audit. The PRD, system design,
+task document, Main.java implementation plan, and MainTest plan must use the
+same fixture, same method signatures, same validation order, and same expected
+values. A test that expects a different value from the written rules is an
+invalid architecture even if it is syntactically valid.
+
+The Engineer must implement Main.java first. Before writing MainTest.java,
+read the saved Main.java and check every test call's owner, visibility,
+argument types and return type. Copy the Executable Test Vectors exactly;
+do not invent additional fixtures, assumptions, constants, or expected values.
+In the task document, instruct the later Engineer to compile the exact three
+files with Java 11 and run `mvn -q test` after source generation. Keep the
+architecture checkpoint before source writing unchanged.
+
+Project-specific review of earlier Docker failures:
+The original Brick Breaker architecture produced 50 completed Docker
+evaluations with zero Pass: 48 build errors and 2 test errors. Saved evaluator
+logs show undeclared `DT` and `BOARD_WIDTH` in Main.java (attempt 000001),
+incompatible `Main.Brick` and `Main.Paddle` values (attempt 000006), a
+`setBall` signature used by tests but not implemented with those arguments
+(attempt 000003), and tests naming a private `Main.Engine` or private geometry
+constants (attempts 000005 and 000008).
+
+Use one `public static class Engine` inside Main as the sole mutable state
+owner. Make Ball, Paddle and Brick separate public static nested classes only
+if a public test/API actually needs their types. Freeze exactly one public
+`setBall` signature and copy it identically into implementation, API table and
+tests. Keep internal geometry constants private and test observable state via
+public score, lives and brick-count getters. Define all variables and constants
+before use, with Java 11-compatible numeric types. Specify a tiny exact
+fixture: board dimensions, paddle location, ball position/velocity, one brick
+position and durability, one tick, and exact getter results. Derive expected
+results from the tick order; avoid a full demo-string snapshot. Before writing
+MainTest.java, verify every named nested type, owner, signature and visibility
+against the saved Main.java.
+
+
+
+V2.4 p05 Brick Breaker architecture correction from four verified Docker
+attempts. Keep one public static Main.Engine state owner. To eliminate
+undefined Paddle/Brick methods or fields, use simple private integer and
+boolean fields inside Engine for ball, paddle, and the single-brick fixture;
+additional entity classes are unnecessary. Every identifier used in
+Main.java must be declared before it is referenced. MainTest must use only
+the exact public Engine API listed in both design and task documents.
+
+Define a small, fixed 10x10 grid with valid x=0..9, y=0..9 and y increasing
+downward. Put the paddle at y=8. The brick-hit fixture installs one brick at
+(5,3), places the ball at (5,4) with velocity (0,-1), and performs one tick
+with Move.NONE. The ball reaches the brick; that tick must remove it, add
+exactly 100 score, leave lives at 3, and set levelCleared=true. The ball-drop
+fixture has no bricks, puts the ball at (5,9) with velocity (0,+1), and
+performs one tick with Move.NONE. The ball crosses the bottom boundary y=10;
+that tick must decrement lives from 3 to 2, keep score at 0, and keep
+levelCleared=false. A mere zero brick count must not mark the level cleared;
+the last brick must actually be removed by a collision in that tick.
+
+Write tick order and these fixture vectors in the Public API Contract and
+Test-to-API Binding Expected cells. The physical collision and expected
+getter values must agree. Retain wall/paddle collisions, score, lives, level
+state, paddle control, reset and a safe main demo, all in Main.java. Produce
+the same three-file Java 11 Maven plan, 2-4 deterministic JUnit tests, bare
+test method names, and no external dependencies or extra source files.
+
+Project-specific review of actual Docker failures:
+# p05 Brick Breaker v21 Docker failure review
+
+The first four completed v21 Docker attempts were verified against their
+`docker_record.json` and `evaluator.log` hashes. All are preserved unchanged.
+
+Three generated `Main.java` files failed compilation because their entity
+representations drifted: attempt 1 referenced nonexistent
+`Main.Engine.Paddle.getY()`, attempt 3 referenced nonexistent
+`Main.Paddle.height`, and attempt 4 referenced nonexistent
+`Main.Brick.getWidth()`. The public test-facing API does not require
+separate Paddle or Brick classes. A single `Main.Engine` owning primitive
+board, paddle, ball, brick, score, and life state avoids these undefined
+cross-class calls while retaining the required game behavior.
+
+Attempt 2 compiled but its deterministic one-tick fixtures failed: the
+single-brick hit yielded score 0 rather than 100, and the ball-drop fixture
+left lives 3 rather than decrementing to 2. The architecture needs exact
+start coordinates, velocities, tick order, and expected getters that are
+physically consistent. For example, on a 10x10 board, a brick at (5,3)
+and a ball starting at (5,4) with velocity (0,-1) collide in one tick;
+a ball at (5,9) with velocity (0,+1) crosses the bottom y=10 in one tick.
+The paddle can sit at y=8, so that falling ball is already below it.
+If no brick was present, a life-loss tick must not set levelCleared=true.
+
+Keep the exact three-file Java 11 Maven protocol and all task features.
+This diagnosis motivates a new GPT-5 architecture version; prior generated
+repositories and Docker records are never patched.
+
+
+V2.9 positive-only API-table syntax instruction:
+
+In each Test-to-API Binding `API declarations` cell, separate complete
+`Axx = declaration` entries with the literal HTML token `<br/>`. A valid
+two-entry cell is `A01 = public static void main(String[] args)<br/>A02 =
+public Engine()`. The separator has its closing angle bracket. Copy each
+ID and declaration exactly from the Public API Contract. Use bare Java
+identifiers in the `Test method` column. Keep every file body as raw Java
+or XML content, without Markdown headings or fences.
+
+This syntax rule complements the following Brick Breaker life-loss state
+contract. Preserve the three protocol files, all original task features,
+and the existing deterministic brick-hit and ball-drop fixtures.
+
+V2.8 p05 Brick Breaker life-loss state contract:
+
+The deterministic test uses a fresh `Main.Engine`, calls `reset()`, then
+`setBall(5,9,0,1)` and `tick(Main.Move.NONE)` on the 10x10 board. State the
+exact transition in the PRD, system design, Public API Contract, Test-to-API
+Binding expected value, and executable test vector: the next ball y is 10,
+which crosses the bottom. Starting lives 3 becomes 2, score stays 0, and
+`isLevelCleared()` stays false. The test must assert these direct getters.
+
+Define two separate operations with separate effects:
+* `reset()` starts a new game, setting lives to 3 and score to 0.
+* On a bottom-crossing life loss, `tick()` decrements lives once and may call
+  only a private `repositionBallAndPaddleAfterLoss()` helper. That helper may
+  move the ball and paddle to safe positions, but MUST NOT assign `lives`,
+  `score`, `levelCleared`, or the brick set. Do not call public `reset()` from
+  this branch. Do not save a life by restoring it after decrement.
+
+After advancing the ball, handle `ballY >= 10` as a terminal branch for that
+tick, before ordinary top/side-wall, paddle, or brick collision. Decrement
+`lives`, preserve the new count, leave `levelCleared=false` when no brick was
+removed, reposition if desired, then return. This order prevents a wall
+reflection or a later level-completion condition from undoing the loss.
+The brick-hit fixture remains one brick at (5,3), ball (5,4) with velocity
+(0,-1), one tick to score 100, brick count 0, lives 3, and level cleared.
+
+In the Engineer task plan, explicitly require these two reset paths and
+verify the generated Main.java before writing MainTest.java. Keep all other
+task rules and exactly pom.xml, src/main/java/Main.java, and
+src/test/java/MainTest.java. Use bare test method names and the same exact
+public declarations in both API tables. Write each `API declarations` cell
+using valid `<br>` or `<br/>` separators between complete `Axx = declaration`
+entries; include no whitespace inside an HTML separator. Keep file bodies
+as raw Java or XML without Markdown headings or fences.
+
+# p05 Brick Breaker v22 Docker failure review
+
+The first two completed v22 seed attempts both compiled and ran all three
+JUnit tests. Their evaluator logs and completed Docker records are retained
+unchanged in `data/qualification_v22/p05_brick_breaker_game_java/attempts/`.
+Both failed only `testBallDropDecrementsLives`: the expected remaining life
+count was 2, while `getLives()` returned 3.
+
+The generated `Main.java` in both attempts advances the ball from (5,9) to
+(5,10), decrements `lives`, and then invokes the public `reset()` method.
+That method assigns `lives = 3`; it also clears score and level state. Thus
+the observed test failure is a reset-state defect, not an absence of bottom
+crossing. The next architecture must distinguish a new-game reset from the
+post-loss ball/paddle reposition operation. On a loss tick, preserve the
+decremented remaining lives and score, and keep `levelCleared` false unless a
+brick was actually removed. The bottom-cross decision should be made before
+any wall or paddle reflection, with no later branch undoing the life loss.
+
+Retain the same 10x10 deterministic fixture, Java 11 three-file contract,
+entrypoint and brick-hit tests, and the full Brick Breaker task features.
+This review motivates a new GPT-5 architecture version; it does not edit the
+two generated repositories, their tests, or their Docker logs.
+
+V3.1 positive Test-to-API table syntax instruction:
+
+The `Full API spec` must contain a `Test-to-API Binding` table with exactly
+three columns. Use this literal three-column header and separator, retaining
+exactly three `---` entries on the separator line:
+
+Test-to-API Binding
+
+Test method | API declarations | Expected
+--- | --- | ---
+testMainEntrypoint | A01 = public static void main(String[] args) | Main returns normally without an exception.
+testBrickHitScoresAndClearsLevel | A02 = public Engine()<br/>A03 = public void reset() | The representative brick-hit fixture produces the declared score and cleared-level state.
+testBallDropDecrementsLives | A02 = public Engine()<br/>A03 = public void reset() | The bottom-crossing fixture leaves two lives and does not clear the level.
+
+For the two fixture rows, expand the `API declarations` cells to list every
+public API actually used by each test. Copy each ID and declaration exactly
+from the Public API Contract and separate entries only with `<br/>`. The
+three-column table structure above must remain intact. Preserve the
+specified Brick Breaker behavior and all three protocol file paths.

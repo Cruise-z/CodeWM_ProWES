@@ -74,6 +74,12 @@ def classify(relative: str) -> tuple[str, str, str, str]:
         or "figures/RQ1/applicability" in relative
     ):
         mapping = "RQ1 applicability; medium-project strength-sweep derived outputs"
+    elif (relative.startswith("results/RQ1/09_small_java_strength_sweep/")
+          or relative.startswith("paper_reproduction/tables/RQ1/small_java/")):
+        mapping = (
+            "RQ1 small Java strength sweep; 14 three-file projects, 280 batches, "
+            "280 baselines, and 9702 changed-source snapshots"
+        )
     elif (
         "RQ1/08_detectability" in relative
         or "tables/RQ1/detectability" in relative

@@ -1,0 +1,40 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+Current position: 1500ms, Current track: Demo Track 1
+Current position: 0ms, Current track: Demo Track 2
+Seeked position: 1000ms
+Set volume: 75
+Effective volume: 75
+Is muted: true
+Effective volume after mute: 0
+Is muted after unmute: false
+Effective volume after unmute: 75
+Player state after stop: STOPPED
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.062 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testPlayAndTick  Time elapsed: 0.022 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2000> but was: <0>
+	at MainTest.testPlayAndTick(MainTest.java:29)
+
+[ERROR] MainTest.testVolumeControl  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <75> but was: <0>
+	at MainTest.testVolumeControl(MainTest.java:103)
+
+[ERROR] MainTest.testSeekAndNavigation  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at MainTest.testSeekAndNavigation(MainTest.java:69)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testPlayAndTick:29 expected: <2000> but was: <0>
+[ERROR]   MainTest.testSeekAndNavigation:69 expected: <false> but was: <true>
+[ERROR]   MainTest.testVolumeControl:103 expected: <75> but was: <0>
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p12_video_player_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_084513/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

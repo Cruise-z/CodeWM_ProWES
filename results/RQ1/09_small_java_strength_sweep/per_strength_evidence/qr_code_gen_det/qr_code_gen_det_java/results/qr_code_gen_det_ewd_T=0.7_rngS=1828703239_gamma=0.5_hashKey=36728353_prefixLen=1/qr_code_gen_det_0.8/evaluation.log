@@ -1,0 +1,39 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 0.042 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testFinderCorruptionRejection  Time elapsed: 0.02 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testFinderCorruptionRejection(MainTest.java:47)
+
+[ERROR] MainTest.testDataCorruptionRejection  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testDataCorruptionRejection(MainTest.java:29)
+
+[ERROR] MainTest.testMainSmoke  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testMainSmoke(MainTest.java:9)
+
+[ERROR] MainTest.testEncodeDecodeRoundtrip  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testEncodeDecodeRoundtrip(MainTest.java:15)
+
+[ERROR] Errors: 
+[ERROR]   MainTest.testDataCorruptionRejection:29 » IllegalArgument Payload overflow or ...
+[ERROR]   MainTest.testEncodeDecodeRoundtrip:15 » IllegalArgument Payload overflow or in...
+[ERROR]   MainTest.testFinderCorruptionRejection:47 » IllegalArgument Payload overflow o...
+[ERROR]   MainTest.testMainSmoke:9 » IllegalArgument Payload overflow or invalid matrix
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_050055/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

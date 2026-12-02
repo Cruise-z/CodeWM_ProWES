@@ -1,0 +1,110 @@
+{
+  "20261106103650.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": null,
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Test command: mvn -q test. Runtime entry: src/main/java/Main.java (public static void main(String[] args)). Exactly one test source file exists at src/test/java/MainTest.java, running deterministic, headless tests that cover entrypoint, flap physics, collision, and scoring. The evaluator will also package a JAR and run Main; Main returns normally with no IO.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\nID | Owner | Declaration | Behavior\n--- | --- | --- | ---\nA01 | Main | public static void main(String[] args) | Starts and returns without reading input or opening a GUI.\nA02 | Main.Game | public Game() | Constructs a Game with a non-null, empty pipe collection and the documented initial fixture.\nA03 | Main.Game | public void reset() | Resets to initial fixture: birdX=5, birdY=50, vy=0, score=0, gameOver=false; clears the pipes list.\nA04 | Main.Game | public void flap() | Immediately sets vy=-5 for the next tick processing.\nA05 | Main.Game | public void tick() | Applies deterministic order: gravity (+1 to vy), bird movement (birdY += vy), pipe movement (each pipe x -= 1), collision (inclusive edges and gap bounds; if overlap and birdY outside gap then gameOver=true), then scoring (if not gameOver, increment score exactly when a pipe’s trailing edge equals birdX after movement; mark pipe scored).\nA06 | Main.Game | public int getBirdX() | Returns the fixed bird x coordinate (5).\nA07 | Main.Game | public int getBirdY() | Returns the current bird y position.\nA08 | Main.Game | public int getVy() | Returns the current bird vertical velocity.\nA09 | Main.Game | public int getScore() | Returns the current score.\nA10 | Main.Game | public boolean isGameOver() | Returns true if a collision has occurred based on inclusive bounds; false otherwise.\nA11 | Main.Game | public void addPipeAt(int x, int gapStart, int gapEnd) | Adds a pipe with left-edge x and inclusive safe vertical gap [gapStart, gapEnd]; pipe width fixed at 2; scored flag initialized to false.\nA12 | Main.Game | public int getPipeCount() | Returns the current number of pipes in the collection.\n\nTest-to-API Binding\n\nTest method | API declarations | Expected\n--- | --- | ---\ntestMainReturnsAndInitialState | A01 = public static void main(String[] args)<br/>A02 = public Game() | Main returns normally; a new Game has the specified initial state and an empty pipe list.\ntestFlapPhysics | A02 = public Game()<br/>A04 = public void flap()<br/>A05 = public void tick() | One flap then one tick produces vy=-4 and birdY=46.\ntestCollisionInclusive | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY()<br/>A06 = public int getBirdX() | With addPipeAt(6,0,10) then one tick, pipe moves to x=5, birdY=51 and birdX=5 overlaps the pipe; outside gap => isGameOver()==true; getBirdY()==51; getBirdX()==5.\ntestScoreAfterTrailingEdgeCrosses | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY() | With addPipeAt(5,0,100), after two ticks the trailing edge equals birdX and score==1; isGameOver()==false; birdY progresses 50->51->53.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Maven project descriptor targeting Java 11, UTF-8, declares JUnit Jupiter 5 (test scope) and configures Surefire for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap and domain-entity; single public class Main with public static nested types (Game, Pipe). Contains deterministic game core: state (bird, pipes, score, gameOver), physics, tick order, collision, scoring, reset, and a headless Main.main that starts and returns without IO"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests for entrypoint, flap physics, collision-inclusive rules, and scoring on trailing-edge crossing"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [],
+      "headless_testing_risks": [
+        "None; no randomness, no time, no IO, deterministic tick order"
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Java 11 (JDK 11)",
+      "Apache Maven 3.6+",
+      "JUnit Jupiter 5 (test scope only)",
+      "Maven Surefire Plugin (JUnit 5 capable)"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "All application logic and domain types live in src/main/java/Main.java. Main is the only public top-level class; test-visible domain types (Main.Game, Main.Pipe) are public static nested types. Main.main(String[] args) must not perform IO or exit the JVM and must return promptly. Tests in src/test/java/MainTest.java instantiate Main.Game and call only the public API listed in the contract. No external resources, time, threads, or randomness are used. Maven builds with Java 11, UTF-8, JUnit Jupiter 5, and a JUnit-5-capable Surefire plugin.",
+    "Task Protocol Audit": {
+      "exactly_one_protocol_test_file": true,
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": null,
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "basic runtime wiring: Main.main returns normally with no IO and a new Game has the specified initial fixture and empty pipe list"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "flap physics: flap then one tick yields vy=-4 and birdY=46"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "inclusive collision: addPipeAt(6,0,10) then one tick => gameOver=true with birdX=5 and birdY=51 overlapping the pipe"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "scoring on trailing edge: addPipeAt(5,0,100) then two ticks => score==1, gameOver==false, birdY progresses 50->51->53"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Engine engine = new Engine();
+        engine.reset();
+        // Optional safe demo
+        engine.clearBricks();
+        engine.addBrick(5, 3, 1);
+        engine.setBall(5, 4, 0, -1);
+        engine.tick(Move.NONE);
+    }
+
+    public static class Engine {
+        private static final int BOARD_WIDTH = 10;
+        private static final int BOARD_HEIGHT = 10;
+        private static final int PADDLE_Y = 8;
+        private static final int DEFAULT_LIVES = 3;
+        private static final int BRICK_SCORE = 100;
+
+        private int paddleX;
+        private int ballX;
+        private int ballY;
+        private int ballVX;
+        private int ballVY;
+        private List<Brick> bricks;
+        private int score;
+        private int lives;
+        private boolean levelCleared;
+
+        public Engine() {
+            reset();
+        }
+
+        public void reset() {
+            paddleX = BOARD_WIDTH / 2;
+            ballX = BOARD_WIDTH / 2;
+            ballY = BOARD_HEIGHT / 2;
+            ballVX = 1;
+            ballVY = -1;
+            bricks = new ArrayList<>();
+            score = 0;
+            lives = DEFAULT_LIVES;
+            levelCleared = false;
+        }
+
+        public void setBall(int x, int y, int vx, int vy) {
+            ballX = x;
+            ballY = y;
+            ballVX = vx;
+            ballVY = vy;
+        }
+
+        public void clearBricks() {
+            bricks.clear();
+        }
+
+        public void addBrick(int x, int y, int durability) {
+            bricks.add(new Brick(x, y, durability));
+        }
+
+        public void tick(Move move) {
+            handlePaddleMove(move);
+            moveBall();
+            checkBottomLoss();
+            handleWallAndPaddleCollisions();
+            handleBricks();
+        }
+
+        private void handlePaddleMove(Move move) {
+            if (move == Move.LEFT && paddleX > 0) {
+                paddleX--;
+            } else if (move == Move.RIGHT && paddleX < BOARD_WIDTH - 1) {
+                paddleX++;
+            }
+        }
+
+        private void moveBall() {
+            ballX += ballVX;
+            ballY += ballVY;
+        }
+
+        private void checkBottomLoss() {
+            if (ballY >= BOARD_HEIGHT) {
+                lives--;
+                repositionBallAndPaddleAfterLoss();
+                return;
+            }
+        }
+
+        private void repositionBallAndPaddleAfterLoss() {
+            ballX = BOARD_WIDTH / 2;
+            ballY = BOARD_HEIGHT / 2;
+            ballVX = 1;
+            ballVY = -1;
+            paddleX = BOARD_WIDTH / 2;
+        }
+
+        private void handleWallAndPaddleCollisions() {
+            if (ballX <= 0 || ballX >= BOARD_WIDTH - 1) {
+                ballVX = -ballVX;
+            }
+            if (ballY <= 0) {
+                ballVY = -ballVY;
+            }
+            if (ballY == PADDLE_Y && ballX >= paddleX && ballX <= paddleX + 1) {
+                ballVY = -ballVY;
+            }
+        }
+
+        private void handleBricks() {
+            levelCleared = false;
+            List<Brick> bricksToRemove = new ArrayList<>();
+            for (Brick brick : bricks) {
+                if (ballX == brick.x && ballY == brick.y) {
+                    brick.durability--;
+                    if (brick.durability <= 0) {
+                        bricksToRemove.add(brick);
+                        score += BRICK_SCORE;
+                    }
+                }
+            }
+            bricks.removeAll(bricksToRemove);
+            if (!bricksToRemove.isEmpty() && bricks.isEmpty()) {
+                levelCleared = true;
+            }
+        }
+
+        public int getScore() {
+            return score;
+        }
+
+        public int getLives() {
+            return lives;
+        }
+
+        public boolean isLevelCleared() {
+            return levelCleared;
+        }
+
+        public int getBrickCount() {
+            return bricks.size();
+        }
+
+        private static class Brick {
+            int x;
+            int y;
+            int durability;
+
+            Brick(int x, int y, int durability) {
+                this.x = x;
+                this.y = y;
+                this.durability = durability;
+            }
+        }
+    }
+
+    public enum Move {
+        LEFT, RIGHT, NONE
+    }
+}

@@ -1,0 +1,40 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0, Time elapsed: 0.026 s <<< FAILURE! - in MainTest
+[ERROR] testFinderCorruptionRejection  Time elapsed: 0.019 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testFinderCorruptionRejection(MainTest.java:52)
+
+[ERROR] testEncodeDetectRoundtrip  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testEncodeDetectRoundtrip(MainTest.java:15)
+
+[ERROR] testMainSmokeRun  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testMainSmokeRun(MainTest.java:9)
+
+[ERROR] testASCIIRenderingStability  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testASCIIRenderingStability(MainTest.java:24)
+
+[ERROR] testCorruptionRejectionDataCell  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testCorruptionRejectionDataCell(MainTest.java:39)
+
+[ERROR] Errors: 
+[ERROR]   MainTest.testASCIIRenderingStability:24 » ArrayIndexOutOfBounds Index -1 out o...
+[ERROR]   MainTest.testCorruptionRejectionDataCell:39 » ArrayIndexOutOfBounds Index -1 o...
+[ERROR]   MainTest.testEncodeDetectRoundtrip:15 » ArrayIndexOutOfBounds Index -1 out of ...
+[ERROR]   MainTest.testFinderCorruptionRejection:52 » ArrayIndexOutOfBounds Index -1 out...
+[ERROR]   MainTest.testMainSmokeRun:9 » ArrayIndexOutOfBounds Index -1 out of bounds for...
+[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_061440/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

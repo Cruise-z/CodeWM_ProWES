@@ -16,6 +16,8 @@ input/configuration -> intermediate artifact -> raw observation
 # Check the released RQ1 bundles and the formal RQ2 evidence.
 python tools/verify_release_layout.py
 python tools/verify_rq1_evidence.py
+python results/RQ1/09_small_java_strength_sweep/scripts/recompute.py --verify
+python results/RQ1/09_small_java_strength_sweep/final_architectures/verify.py
 python tools/verify_rq2_evidence.py
 
 # Regenerate all supported paper outputs, including Table X from raw timings.
@@ -45,7 +47,7 @@ experiment reproduction commands are documented in `RQ2/source/README.md`.
 | `RQ1/` | Logits-bias implementation, task specifications, 42 Stage-0 prompts, 480 accepted-run Stage-1 prompts/contexts, serialized architecture checkpoints, initial repositories, and evaluator. |
 | `RQ2/` | Fresh-training, rule attack, MBXP, LLM+RAG, detector, and statistics source code. |
 | `RQ3/` | Non-intrusive paired WM-OFF timing, standalone final-text extraction, semantic end-to-end timing, raw/token ledgers, training logs, normalization, and Table X reproduction. |
-| `results/RQ1/` | Baseline qualification, applicability, and detectability evidence. |
+| `results/RQ1/` | Baseline qualification, medium-size applicability, archived detectability, and the independent small-size Java strength sweep. |
 | `results/RQ2/` | Formal RQ2 datasets/splits, checkpoints, logs, raw attacks, predictions, MBXP executions, LLM manifests/responses, statistics, tables, and figures. |
 | `paper_reproduction/` | Reviewer entry points and final outputs, partitioned as `tables/{RQ1,RQ2,RQ3}` and `figures/{RQ1,RQ2,RQ3}`. |
 | `ARTIFACT_MANIFEST.csv/json` | Machine-readable file-to-RQ/evidence map. |
@@ -82,11 +84,21 @@ entry points.
   and 1,669 positions without a recorded effective response.
   The 19 archived score groups remain independently verifiable. The
   Snake Game/WLLM row uses 100 finite detector scores;
-  99 sources generated completely and one hit the token limit. RDSC
-  high-resolution scores are absent from this archive. The available
-  small-project snapshots follow the two-file generation protocol,
-  which differs from the manuscript's three-file Java testing interface. The
+  99 sources generated completely and one hit the token limit. In the
+  `08_detectability/` archive, RDSC high-resolution scores are absent and
+  the small-project snapshots follow a two-file generation protocol.
   Docker execution logs are not detector scores.
+- The independent `results/RQ1/09_small_java_strength_sweep/` dataset covers
+  14 Java projects and 280 method-parameter batches. It contains 280
+  strength-0.0 baselines and 9,702 complete, changed-source positive-strength
+  repository snapshots under the three-file Java protocol (`pom.xml`,
+  `Main.java`, and `MainTest.java`). Each retained point is indexed by project,
+  method parameters, RNG seed, and strength, with per-file detector records,
+  Docker stage evidence, and a final stage-based outcome or `unclassified`
+  status. The 9,702 point outcomes are 2,202 Pass, 4,595 BE, 2,900 TE,
+  4 RE, and one unclassified. `final_architectures/` supplies the 14 selected
+  architecture checkpoints, qualified seeds, and their Docker-Pass baseline records. Batch,
+  point, and architecture indexes support independent hash verification.
 - RQ2 is complete for the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort
@@ -107,9 +119,11 @@ entry points.
 Eight `models_best.pt` files are tracked with Git LFS. Together they are about
 4.3 GB and are the exact checkpoints used for final RQ2 detection. Eight large
 RQ1 point evaluation logs also use Git LFS; the other 9,769 point logs are
-ordinary Git files. Reviewers who only need the reported tables can skip LFS
-checkout and use the already released statistics. Checkpoint verification,
-detector execution, and complete point-log inspection require the LFS objects.
+ordinary Git files. The global artifact manifest and SHA-256 ledger also use
+Git LFS because they index every released point file. Reviewers who only need
+the reported tables can skip LFS checkout and use the released statistics.
+Complete integrity verification, checkpoint inspection, detector execution,
+and complete medium-size point-log inspection require the LFS objects.
 
 ## Source revisions
 

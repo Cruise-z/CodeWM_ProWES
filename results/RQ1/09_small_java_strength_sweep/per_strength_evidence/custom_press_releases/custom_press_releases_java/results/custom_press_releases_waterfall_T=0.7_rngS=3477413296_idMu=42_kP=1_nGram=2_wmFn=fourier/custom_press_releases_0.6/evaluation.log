@@ -1,0 +1,34 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.061 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testUpdateField  Time elapsed: 0.008 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hello, John Doe! Contact us at test@example.com.> but was: <Hello, John Doe! Contact us at {contact}.>
+	at MainTest.testUpdateField(MainTest.java:49)
+
+[ERROR] MainTest.testRenderPlainText  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hello, Jane Doe! Contact us at test@example.com.> but was: <Hello, Jane Doe! Contact us at {contact}.>
+	at MainTest.testRenderPlainText(MainTest.java:41)
+
+[ERROR] MainTest.testSearchByAudience  Time elapsed: 0.003 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+	at MainTest.testSearchByAudience(MainTest.java:86)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testRenderPlainText:41 expected: <Hello, Jane Doe! Contact us at test@example.com.> but was: <Hello, Jane Doe! Contact us at {contact}.>
+[ERROR]   MainTest.testSearchByAudience:86 expected: <0> but was: <1>
+[ERROR]   MainTest.testUpdateField:49 expected: <Hello, John Doe! Contact us at test@example.com.> but was: <Hello, John Doe! Contact us at {contact}.>
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p11_custom_press_releases_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_084105/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

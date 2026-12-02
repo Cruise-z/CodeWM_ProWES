@@ -1,0 +1,51 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.045 s <<< FAILURE! - in MainTest
+[ERROR] testRenderPlainText  Time elapsed: 0.013 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <Headline: Test Headline
+Body: Test Body
+Contact: Test Contact
+Extra: Extra Information> but was: <Headline: {headline}
+Body: {body}
+Contact: {contact}
+Extra: {extra}>
+	at MainTest.testRenderPlainText(MainTest.java:40)
+
+[ERROR] testUpdateFieldAndVersioning  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <Headline: Updated Headline
+Body: Updated Body
+Contact: Updated Contact
+Extra: Extra Information> but was: <Headline: {headline}
+Body: {body}
+Contact: {contact}
+Extra: {extra}>
+	at MainTest.testUpdateFieldAndVersioning(MainTest.java:57)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testRenderPlainText:40 expected: <Headline: Test Headline
+Body: Test Body
+Contact: Test Contact
+Extra: Extra Information> but was: <Headline: {headline}
+Body: {body}
+Contact: {contact}
+Extra: {extra}>
+[ERROR]   MainTest.testUpdateFieldAndVersioning:57 expected: <Headline: Updated Headline
+Body: Updated Body
+Contact: Updated Contact
+Extra: Extra Information> but was: <Headline: {headline}
+Body: {body}
+Contact: {contact}
+Extra: {extra}>
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p11_custom_press_releases_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_074828/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

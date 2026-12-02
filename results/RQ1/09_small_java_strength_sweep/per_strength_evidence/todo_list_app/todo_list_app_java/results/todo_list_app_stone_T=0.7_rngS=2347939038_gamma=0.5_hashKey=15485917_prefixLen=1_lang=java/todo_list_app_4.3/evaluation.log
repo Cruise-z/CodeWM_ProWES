@@ -1,0 +1,62 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[299,16] cannot find symbol
+  symbol:   class Predicate
+  location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[303,16] cannot find symbol
+  symbol:   class Predicate
+  location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[311,16] cannot find symbol
+  symbol:   class Predicate
+  location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[320,16] cannot find symbol
+  symbol:   class Predicate
+  location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[84,13] cannot find symbol
+  symbol:   class Predicate
+  location: class Main.API
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[90,68] no suitable method found for comparing((Task t)->t)
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+      (cannot infer type-variable(s) T,U
+        (actual and formal argument lists differ in length))
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+      (inference variable U has incompatible bounds
+        lower bounds: java.lang.Object,java.lang.Comparable<? super U>
+        lower bounds: Main.Task)
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[293,56] incompatible types: bad type in conditional expression
+    java.util.Set<java.lang.String> cannot be converted to java.util.SortedSet<java.lang.String>
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project todo-list-app-java: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[299,16] cannot find symbol
+[ERROR]   symbol:   class Predicate
+[ERROR]   location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[303,16] cannot find symbol
+[ERROR]   symbol:   class Predicate
+[ERROR]   location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[311,16] cannot find symbol
+[ERROR]   symbol:   class Predicate
+[ERROR]   location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[320,16] cannot find symbol
+[ERROR]   symbol:   class Predicate
+[ERROR]   location: class Main.Filters
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[84,13] cannot find symbol
+[ERROR]   symbol:   class Predicate
+[ERROR]   location: class Main.API
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[90,68] no suitable method found for comparing((Task t)->t)
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) T,U
+[ERROR]         (actual and formal argument lists differ in length))
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+[ERROR]       (inference variable U has incompatible bounds
+[ERROR]         lower bounds: java.lang.Object,java.lang.Comparable<? super U>
+[ERROR]         lower bounds: Main.Task)
+[ERROR] /workspace/proj_20261202_091803/src/main/java/Main.java:[293,56] incompatible types: bad type in conditional expression
+[ERROR]     java.util.Set<java.lang.String> cannot be converted to java.util.SortedSet<java.lang.String>
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

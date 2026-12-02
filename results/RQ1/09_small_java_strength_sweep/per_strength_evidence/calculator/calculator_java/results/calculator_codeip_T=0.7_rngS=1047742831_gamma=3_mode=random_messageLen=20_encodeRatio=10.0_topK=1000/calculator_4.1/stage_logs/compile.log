@@ -1,0 +1,62 @@
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[63,28] no suitable constructor found for Token(Main.Operator,int)
+    constructor Main.Token.Token(Main.TokenType,java.lang.Integer) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+    constructor Main.Token.Token(Main.TokenType,Main.Operator) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+    constructor Main.Token.Token(Main.TokenType,java.math.BigDecimal) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[65,28] reference to Token is ambiguous
+  both constructor Token(Main.TokenType,Main.Operator) in Main.Token and constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token match
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[67,28] reference to Token is ambiguous
+  both constructor Token(Main.TokenType,Main.Operator) in Main.Token and constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token match
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[177,20] cannot find symbol
+  symbol:   method precedence()
+  location: variable top of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[177,40] cannot find symbol
+  symbol:   method precedence()
+  location: variable curr of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,20] cannot find symbol
+  symbol:   method precedence()
+  location: variable top of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,41] cannot find symbol
+  symbol:   method precedence()
+  location: variable curr of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,61] cannot find symbol
+  symbol:   method leftAssociative()
+  location: variable top of type Main.Token
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project calculator: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[63,28] no suitable constructor found for Token(Main.Operator,int)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,java.lang.Integer) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,Main.Operator) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,java.math.BigDecimal) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[65,28] reference to Token is ambiguous
+[ERROR]   both constructor Token(Main.TokenType,Main.Operator) in Main.Token and constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token match
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[67,28] reference to Token is ambiguous
+[ERROR]   both constructor Token(Main.TokenType,Main.Operator) in Main.Token and constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token match
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[177,20] cannot find symbol
+[ERROR]   symbol:   method precedence()
+[ERROR]   location: variable top of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[177,40] cannot find symbol
+[ERROR]   symbol:   method precedence()
+[ERROR]   location: variable curr of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,20] cannot find symbol
+[ERROR]   symbol:   method precedence()
+[ERROR]   location: variable top of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,41] cannot find symbol
+[ERROR]   symbol:   method precedence()
+[ERROR]   location: variable curr of type Main.Token
+[ERROR] /workspace/proj_20261118_083152/src/main/java/Main.java:[178,61] cannot find symbol
+[ERROR]   symbol:   method leftAssociative()
+[ERROR]   location: variable top of type Main.Token
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

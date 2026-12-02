@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant J as JRE
+    participant M as Main
+    participant A as Main.Arena
+    J->>M: main(String[] args)
+    activate M
+    M->>A: new Arena()
+    note right of A: Default fixture created: bounds, obstacles, 2 tanks
+    M-->>J: return
+    deactivate M
+    
+    participant T as JUnit Test
+    T->>A: new Arena()
+    T->>A: reset()
+    T->>A: turnLeft(1) / moveForward(1) / fire(1)
+    T->>A: tick()
+    T->>A: getTank(2), getProjectiles(), getWinnerId()
+    A-->>T: Deterministic state for assertions

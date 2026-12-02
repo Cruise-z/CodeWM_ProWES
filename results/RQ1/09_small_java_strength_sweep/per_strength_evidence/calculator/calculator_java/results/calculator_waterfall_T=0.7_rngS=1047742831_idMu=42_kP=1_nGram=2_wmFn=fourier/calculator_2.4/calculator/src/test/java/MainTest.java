@@ -1,0 +1,59 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+
+    @Test
+    void testEvaluate_OperatorPrecedence() {
+        // Given
+        String expression = "2+3*4";
+        
+        // When
+        BigDecimal result = Main.evaluate(expression);
+        
+        // Then
+        assertEquals(new BigDecimal("14"), result);
+        assertEquals("2+3*4 = 14", Main.getHistory().get(0));
+    }
+
+    @Test
+    void testEvaluate_ParenthesesAndDecimals() {
+        // Given
+        String expression = "(2+3)*4.5";
+        
+        // When
+        BigDecimal result = Main.evaluate(expression);
+        
+        // Then
+        assertEquals(new BigDecimal("22.5"), result);
+        assertEquals("(2+3)*4.5 = 22.5", Main.getHistory().get(0));
+    }
+
+    @Test
+    void testEvaluate_DivisionByZero() {
+        // Given
+        String expression = "1/0";
+        
+        // When and Then
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            Main.evaluate(expression);
+        });
+        assertEquals("Division by zero", exception.getMessage());
+        assertTrue(Main.getHistory().isEmpty()); // History should not record failed evaluations
+    }
+
+    @Test
+    void testClearHistory() {
+        // Given
+        String expression1 = "2+3*4";
+        String expression2 = "(2+3)*4.5";
+        Main.evaluate(expression1);
+        Main.evaluate(expression2);
+        
+        // When
+        Main.clearHistory();
+        
+        // Then
+        assertTrue(Main.getHistory().isEmpty());
+    }
+}

@@ -1,0 +1,57 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class MainTest {
+
+    @Test
+    public void testMainSmoke() {
+        // Run the main method to ensure it executes without exceptions
+        Main.main(new String[]{});
+    }
+
+    @Test
+    public void testEncodeDecodeRoundtrip() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        String rendered = Main.renderAscii(matrix);
+        assertTrue(rendered.length() > 0, "Rendered ASCII should not be empty");
+
+        boolean isValid = Main.validate(matrix);
+        assertTrue(isValid, "Matrix should be valid");
+
+        String detectedPayload = Main.detectPayload(matrix);
+        assertEquals(payload, detectedPayload, "Detected payload should match the original");
+    }
+
+    @Test
+    public void testDataCellCorruptionRejection() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        // Flip a non-reserved data bit
+        matrix[1][1] = !matrix[1][1];
+
+        boolean isValid = Main.validate(matrix);
+        assertFalse(isValid, "Matrix should be invalid after bit flip");
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            Main.detectPayload(matrix);
+        });
+        assertNotNull(exception.getMessage(), "Exception should have a message");
+    }
+
+    @Test
+    public void testFinderPatternCorruptionRejection() {
+        String payload = "HELLO";
+        boolean[][] matrix = Main.encodeToMatrix(payload);
+        // Alter a finder pattern cell
+        matrix[3][3] = !matrix[3][3];
+
+        boolean isValid = Main.validate(matrix);
+        assertFalse(isValid, "Matrix should be invalid after finder pattern alteration");
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            Main.detectPayload(matrix);
+        });
+        assertNotNull(exception.getMessage(), "Exception should have a message");
+    }
+}

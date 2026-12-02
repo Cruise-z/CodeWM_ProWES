@@ -1,0 +1,114 @@
+{
+  "20261106092832.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [
+        "Single-file architecture required by protocol concentrates multiple responsibilities in Main.java."
+      ],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": [
+        "Within Main.java, keep responsibilities separated via public static nested types: Store (state/CRUD), Result and Page (typed wrappers), Record/AuditEvent/EventType (domain types)."
+      ]
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Build and run tests with: mvn -q test. Runtime entrypoint is src/main/java/Main.java (Main.main). The single test source is src/test/java/MainTest.java using JUnit Jupiter. Tests are headless, deterministic, and do not depend on system time, environment, network, or filesystem. The Docker evaluator will also package a JAR and run Main.main; it must print the exact string and exit normally.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\n| ID | Owner | Declaration | Behavior |\n| --- | --- | --- | --- |\n| A01 | Main | public static void main(String[] args) | Prints \"p10_crud_system_java OK\" followed by a newline to stdout and returns. No side effects, no input, no exit calls. |\n| A02 | Main.Store | public Store() | Constructs a fresh in-memory Store with empty state; next assigned id starts at 1; audit seq starts at 1. |\n| A03 | Main.Store | public Main.Result<Main.Record> create(String code, String name) | Validates code against [A-Za-z0-9_-]{2,20}; normalization uses code.toUpperCase(Locale.ROOT). On duplicate normalized code, returns error(\"duplicate\"). On success, assigns next id, stores immutable code and name, appends CREATE audit event, and returns ok(record). |\n| A04 | Main.Store | public Main.Result<Main.Record> readById(long id) | Returns ok(record) if present, else error(\"not_found\"). |\n| A05 | Main.Store | public Main.Result<Main.Record> readByCode(String code) | Normalizes input code; returns ok(record) if present, else error(\"not_found\"). |\n| A06 | Main.Store | public Main.Result<Main.Record> updateName(long id, String newName) | If id exists, updates only the name (code immutable), appends UPDATE audit, returns ok(updatedRecord). Else error(\"not_found\"). |\n| A07 | Main.Store | public Main.Result<Boolean> delete(long id) | If id exists, removes record and its normalized-code index, appends DELETE audit, returns ok(Boolean.TRUE). Else error(\"not_found\"). |\n| A08 | Main.Store | public Main.Page<Main.Record> list(String query, int offset, int limit) | Case-insensitive substring match on code or name; results sorted by normalized code asc then id asc; returns Page with total count and items for [offset, offset+limit). Non-negative offset/limit; out-of-range yields empty items. |\n| A09 | Main.Store | public java.util.List<Main.AuditEvent> audit() | Returns the audit event list in append order with seq starting at 1. Events reflect CREATE, UPDATE, DELETE with recorded id, code, name at operation time. |\n| A10 | Main.Result | public boolean isOk() | True iff the operation succeeded. |\n| A11 | Main.Result | public T getValue() | The value when isOk()==true; otherwise null. |\n| A12 | Main.Result | public String getError() | The error tag (e.g., \"invalid\", \"duplicate\", \"not_found\") when isOk()==false; otherwise null. |\n| A13 | Main.Record | public long getId() | Stable identifier assigned at creation. |\n| A14 | Main.Record | public String getCode() | Immutable business code as originally provided (case preserved from creation). |\n| A15 | Main.Record | public String getName() | Current mutable name. |\n| A16 | Main.Page | public java.util.List<T> getItems() | The page slice items in defined sort order. |\n| A17 | Main.Page | public int getTotal() | Total count of matching items before pagination. |\n| A18 | Main.AuditEvent | public long getSeq() | Monotonic sequence number starting at 1, incremented per operation. |\n| A19 | Main.AuditEvent | public Main.EventType getType() | Event type: CREATE, UPDATE, DELETE. |\n| A20 | Main.AuditEvent | public long getRecordId() | The affected record id. |\n| A21 | Main.AuditEvent | public String getCode() | The record code captured at event time. |\n| A22 | Main.AuditEvent | public String getName() | The record name captured at event time. |\n| A23 | Main.EventType | public enum EventType | Enum with constants CREATE, UPDATE, DELETE; used in AuditEvent.getType(). |\n\nTest-to-API Binding\n\n| Test method | API declarations | Expected |\n| --- | --- | --- |\n| test_main_prints_ok | A01 = public static void main(String[] args) | Captured stdout equals exactly \"p10_crud_system_java OK\\n\"; no exceptions or exit calls. |\n| test_duplicate_rejection | A02 = public Store()<br>A03 = public Main.Result<Main.Record> create(String code, String name)<br>A10 = public boolean isOk()<br>A12 = public String getError() | After new Store(), create(\"ABC\", \"First\") yields isOk()==true. Then create(\"abc\", \"Second\") yields isOk()==false and getError().equals(\"duplicate\"). Validation accepts both as valid codes; normalization uses toUpperCase(Locale.ROOT). |\n| test_crud_audit_list | A02 = public Store()<br>A03 = public Main.Result<Main.Record> create(String code, String name)<br>A04 = public Main.Result<Main.Record> readById(long id)<br>A05 = public Main.Result<Main.Record> readByCode(String code)<br>A06 = public Main.Result<Main.Record> updateName(long id, String newName)<br>A07 = public Main.Result<Boolean> delete(long id)<br>A08 = public Main.Page<Main.Record> list(String query, int offset, int limit)<br>A09 = public java.util.List<Main.AuditEvent> audit()<br>A10 = public boolean isOk()<br>A11 = public T getValue()<br>A12 = public String getError()<br>A13 = public long getId()<br>A14 = public String getCode()<br>A15 = public String getName()<br>A16 = public java.util.List<T> getItems()<br>A17 = public int getTotal()<br>A18 = public long getSeq()<br>A19 = public Main.EventType getType()<br>A20 = public long getRecordId()<br>A21 = public String getCode()<br>A22 = public String getName() | Deterministic sequence: create two records, update name of first, delete second. Reads reflect state; list(\"\", 0, large) returns total matching count and items sorted by normalized code asc then id asc; audit() returns 3 events in order with seq 1..3 of types CREATE, UPDATE, DELETE with captured id/code/name at event time. |\n",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Maven project descriptor targeting Java 11, declares JUnit Jupiter test dependency and configures Surefire for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap + domain-entity + pure-rule; single public top-level class Main with public static nested types (Store, Record, Result, Page, AuditEvent, EventType). Main.main prints deterministic line. Store owns in-memory state and implements CRUD, validation, case-insensitive normalization via toUpperCase(Locale.ROOT), duplicate handling, list/pagination, and audit capture. Result and Page are pure data/result wrappers with getters."
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests (2-4) that invoke Main.main and exercise Store API for duplicate handling, CRUD, audit, and list behavior deterministically"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [
+        "Main.java contains both entrypoint and core logic by protocol mandate; mitigate by keeping Main.main side-effect-free aside from stdout and having Store as the sole state owner instantiated fresh in each test."
+      ],
+      "headless_testing_risks": []
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Java 11 (JDK 11)",
+      "Maven 3.6+",
+      "JUnit 5 (Jupiter) as test-scope dependency",
+      "Maven Surefire Plugin (JUnit 5 capable, e.g., 2.22.2+)"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "Exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. All domain and runtime logic are implemented in src/main/java/Main.java with Main as the only public top-level class and all test-visible types as public static nested types (Main.Store, Main.Record, Main.Result, Main.Page, Main.AuditEvent, Main.EventType). Tests in src/test/java/MainTest.java import Main and use only Public API Contract members. Main.main prints a deterministic line and has no side effects. Store is the sole owner of mutable in-memory state, created fresh per test. No filesystem/network/GUI/time usage. Duplicate detection uses normalization via toUpperCase(Locale.ROOT) with plain HashMap keys (no comparator constructors for HashMap).",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "src/main/java/Main.java"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "basic runtime wiring: assert Main.main prints exactly \"p10_crud_system_java OK\\n\""
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "duplicate handling: create code \"ABC\" then \"abc\" (valid codes) and assert the second returns error(\"duplicate\")"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "CRUD/audit/list: create, update name, delete; assert audit event order/types/seq and list filtering/pagination and read behaviors"
+      ]
+    ]
+  }
+}

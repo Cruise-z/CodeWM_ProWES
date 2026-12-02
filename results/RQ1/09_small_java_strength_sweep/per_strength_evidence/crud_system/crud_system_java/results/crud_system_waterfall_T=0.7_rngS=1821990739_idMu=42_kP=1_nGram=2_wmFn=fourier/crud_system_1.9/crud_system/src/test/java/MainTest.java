@@ -1,0 +1,109 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class MainTest {
+
+    @Test
+    public void test_main_prints_ok() {
+        // Capture the standard output
+        final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(outContent));
+
+        // Call the main method
+        Main.main(new String[]{});
+
+        // Reset the standard output
+        System.setOut(System.out);
+
+        // Assert the output
+        assertEquals("p10_crud_system_java OK\n", outContent.toString());
+    }
+
+    @Test
+    public void test_duplicate_rejection() {
+        Main.Store store = new Main.Store();
+
+        // Create the first record
+        Main.Result<Main.Record> result1 = store.create("ABC", "First");
+        assertTrue(result1.isOk());
+        assertNotNull(result1.getValue());
+
+        // Try to create a duplicate record with different case
+        Main.Result<Main.Record> result2 = store.create("abc", "Second");
+        assertFalse(result2.isOk());
+        assertEquals("duplicate", result2.getError());
+    }
+
+    @Test
+    public void test_crud_audit_list() {
+        Main.Store store = new Main.Store();
+
+        // Create two records
+        Main.Result<Main.Record> resultCreate1 = store.create("XYZ", "First");
+        assertTrue(resultCreate1.isOk());
+        Main.Record record1 = resultCreate1.getValue();
+
+        Main.Result<Main.Record> resultCreate2 = store.create("UVW", "Second");
+        assertTrue(resultCreate2.isOk());
+        Main.Record record2 = resultCreate2.getValue();
+
+        // Update the name of the first record
+        Main.Result<Main.Record> resultUpdate = store.updateName(record1.getId(), "UpdatedFirst");
+        assertTrue(resultUpdate.isOk());
+        assertEquals("UpdatedFirst", resultUpdate.getValue().getName());
+
+        // Delete the second record
+        Main.Result<Boolean> resultDelete = store.delete(record2.getId());
+        assertTrue(resultDelete.isOk());
+        assertTrue(resultDelete.getValue());
+
+        // Read the first record by ID
+        Main.Result<Main.Record> resultReadById = store.readById(record1.getId());
+        assertTrue(resultReadById.isOk());
+        assertEquals("XYZ", resultReadById.getValue().getCode());
+        assertEquals("UpdatedFirst", resultReadById.getValue().getName());
+
+        // Read the second record by ID (should not found)
+        Main.Result<Main.Record> resultReadByIdNotFound = store.readById(record2.getId());
+        assertFalse(resultReadByIdNotFound.isOk());
+        assertEquals("not_found", resultReadByIdNotFound.getError());
+
+        // Read the first record by Code
+        Main.Result<Main.Record> resultReadByCode = store.readByCode("XYZ");
+        assertTrue(resultReadByCode.isOk());
+        assertEquals("XYZ", resultReadByCode.getValue().getCode());
+        assertEquals("UpdatedFirst", resultReadByCode.getValue().getName());
+
+        // List all records
+        Main.Page<Main.Record> resultList = store.list("", 0, 10);
+        assertEquals(1, resultList.getTotal());
+        assertEquals(1, resultList.getItems().size());
+        assertEquals("XYZ", resultList.getItems().get(0).getCode());
+        assertEquals("UpdatedFirst", resultList.getItems().get(0).getName());
+
+        // Audit events
+        List<Main.AuditEvent> auditEvents = store.audit();
+        assertEquals(3, auditEvents.size());
+
+        // First event: CREATE
+        assertEquals(1L, auditEvents.get(0).getSeq());
+        assertEquals(Main.EventType.CREATE, auditEvents.get(0).getType());
+        assertEquals(record1.getId(), auditEvents.get(0).getRecordId());
+        assertEquals("XYZ", auditEvents.get(0).getCode());
+        assertEquals("First", auditEvents.get(0).getName());
+
+        // Second event: CREATE
+        assertEquals(2L, auditEvents.get(1).getSeq());
+        assertEquals(Main.EventType.CREATE, auditEvents.get(1).getType());
+        assertEquals(record2.getId(), auditEvents.get(1).getRecordId());
+        assertEquals("UVW", auditEvents.get(1).getCode());
+        assertEquals("Second", auditEvents.get(1).getName());
+
+        // Third event: DELETE
+        assertEquals(3L, auditEvents.get(2).getSeq());
+        assertEquals(Main.EventType.DELETE, auditEvents.get(2).getType());
+        assertEquals(record2.getId(), auditEvents.get(2).getRecordId());
+        assertEquals("UVW", auditEvents.get(2).getCode());
+        assertEquals("Second", auditEvents.get(2).getName());
+    }
+}

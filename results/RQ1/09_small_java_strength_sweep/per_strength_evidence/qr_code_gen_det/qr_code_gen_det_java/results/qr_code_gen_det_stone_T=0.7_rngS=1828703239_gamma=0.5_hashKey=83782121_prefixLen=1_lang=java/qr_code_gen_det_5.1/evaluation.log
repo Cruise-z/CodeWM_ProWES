@@ -1,0 +1,17 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[WARNING] 'build.plugins.plugin.version' for org.apache.maven.plugins:maven-compiler-plugin is missing. @ line 29, column 21
+[ERROR] 'build.plugins.plugin[org.apache.maven.plugins:maven-surefire-plugin].dependencies.dependency.version' for org.junit.platform:junit-platform-surefire-provider:jar must be a valid version but is '${surefire.plugin.jup.version}'. @ line 51, column 34
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project com.example:p09-qr-code-gen-det-java:1.0-SNAPSHOT (/workspace/proj_20261118_125256/pom.xml) has 1 error
+[ERROR]     'build.plugins.plugin[org.apache.maven.plugins:maven-surefire-plugin].dependencies.dependency.version' for org.junit.platform:junit-platform-surefire-provider:jar must be a valid version but is '${surefire.plugin.jup.version}'. @ line 51, column 34
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException

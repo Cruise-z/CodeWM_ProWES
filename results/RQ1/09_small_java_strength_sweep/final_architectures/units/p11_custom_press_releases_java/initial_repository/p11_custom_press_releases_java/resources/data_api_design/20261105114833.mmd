@@ -1,0 +1,64 @@
+classDiagram
+    class Main {
+        +static void main(String[] args)
+        +static void resetInMemoryStore()
+        +static String apiCreateTemplate(name, templateText)
+        +static String apiCreateRelease(headline, body, contact, Map~String,String~, String templateId, Set~String~ tags)
+        +static String apiRenderPlainText(releaseId)
+        +static void apiUpdateField(releaseId, fieldKey, newValue)
+        +static void apiSubmit(releaseId)
+        +static void apiPublish(releaseId)
+        +static String apiGetState(releaseId)
+        +static List~Integer~ apiGetVersionNumbers(releaseId)
+        +static List~String~ apiSearchByAudience(Set~String~ tags, boolean matchAll)
+    }
+    class Store {
+        -Map~String,Template~ templates
+        -Map~String,Release~ releases
+        -int templateSeq
+        -int releaseSeq
+        +void reset()
+        +String nextTemplateId()
+        +String nextReleaseId()
+    }
+    class Template {
+        +String id
+        +String name
+        +String text
+    }
+    class Release {
+        +String id
+        +String templateId
+        +String headline
+        +String body
+        +String contact
+        +Map~String,String~ custom
+        +Set~String~ tags
+        +State state
+        +List~Version~ versions
+        +int nextVersionNumber
+        +void snapshot()
+    }
+    class Version {
+        +int number
+        +String headline
+        +String body
+        +String contact
+        +Map~String,String~ customCopy
+    }
+    class Validator {
+        +static void validateFields(headline, body, contact)
+    }
+    class PlaceholderEngine {
+        +static String render(templateText, Release)
+    }
+    enum State {
+        DRAFT, REVIEW, PUBLISHED
+    }
+    Main --> Store
+    Release --> Template
+    Release --> Version
+    Main ..> Validator
+    Main ..> PlaceholderEngine
+    Store --> Template
+    Store --> Release

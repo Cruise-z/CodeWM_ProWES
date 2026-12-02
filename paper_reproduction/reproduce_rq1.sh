@@ -4,11 +4,12 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 BASE="$ROOT/results/RQ1/05_baseline_qualification"
 APP="$ROOT/results/RQ1/07_strength_sweep"
 DET="$ROOT/results/RQ1/08_detectability"
+SMALL="$ROOT/results/RQ1/09_small_java_strength_sweep"
 TABLES="$ROOT/paper_reproduction/tables/RQ1"
 FIGURES="$ROOT/paper_reproduction/figures/RQ1"
 WORK=$(mktemp -d /tmp/prowes-rq1-reproduction-XXXXXX)
 
-if [[ ! -d "$BASE" || ! -d "$APP" || ! -d "$DET" ]]; then
+if [[ ! -d "$BASE" || ! -d "$APP" || ! -d "$DET" || ! -d "$SMALL" ]]; then
   echo "RQ1 evidence is missing; expected baseline qualification," \
     "Applicability, and Detectability." >&2
   exit 2
@@ -18,6 +19,7 @@ mkdir -p \
   "$TABLES/baseline" \
   "$TABLES/applicability" \
   "$TABLES/detectability" \
+  "$TABLES/small_java" \
   "$FIGURES/applicability" \
   "$FIGURES/detectability"
 mkdir -p "$WORK/matplotlib" "$WORK/cache"
@@ -77,9 +79,22 @@ for name in snake_wllm_scores.csv attempt_history.csv snake_wllm_metrics.csv \
   exclude_truncated_sensitivity.csv wllm_four_project_macro.csv \
   wllm_score_ecdf.pdf wllm_score_ecdf.png \
   snake_wllm_score_boxplot.pdf snake_wllm_score_boxplot.png \
-  snake_wllm_analysis.md analysis_manifest.json; do
+  snake_wllm_analysis.md; do
   cmp "$WORK/Detectability/derived/$name" "$DET/derived/$name"
 done
+python3 - "$WORK/Detectability/derived/analysis_manifest.json" \
+  "$DET/derived/analysis_manifest.json" <<'PY'
+import json
+import sys
+
+regenerated = json.load(open(sys.argv[1], encoding="utf-8"))
+released = json.load(open(sys.argv[2], encoding="utf-8"))
+# Compare evidence and output identities independently of launcher identity.
+for manifest in (regenerated, released):
+    manifest["source_code_sha256"].pop("this_script")
+if regenerated != released:
+    raise SystemExit("Detectability analysis manifest contents differ")
+PY
 python3 "$WORK/Detectability/scripts/build_unified_auroc.py" >/dev/null
 for name in per_sample_scores.csv metrics_with_uncertainty.csv; do
   cmp "$WORK/Detectability/derived/$name" "$DET/derived/$name"
@@ -111,4 +126,13 @@ for name in score_distribution.csv metrics_with_uncertainty.csv \
   cmp "$WORK/original_auroc/$name" "$DET/original_auroc/analysis/$name"
 done
 
-printf 'RQ1 reproduction complete: 42 Stage-0 prompts, 480 Stage-1 prompts, 3 baseline ledgers, 8 applicability tables, 18 applicability figures, 3 detectability outputs, and 20 detectability score groups.\n'
+python3 "$SMALL/final_architectures/verify.py"
+python3 "$SMALL/scripts/recompute.py" --verify --output "$WORK/small_java"
+for name in point_outcomes.csv summary_by_batch.csv summary_by_method.csv; do
+  cmp "$WORK/small_java/$name" "$SMALL/derived/$name"
+done
+for name in summary_by_batch.csv summary_by_method.csv; do
+  cp "$WORK/small_java/$name" "$TABLES/small_java/$name"
+done
+
+printf 'RQ1 reproduction complete: medium-size baseline, applicability and detectability outputs; 14 small Java baselines, 280 strength batches, and two small Java summary tables.\n'

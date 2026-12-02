@@ -1,0 +1,38 @@
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[68,35] no suitable method found for comparing(sheet::getValueAt)
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+      (cannot infer type-variable(s) T,U
+        (actual and formal argument lists differ in length))
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+      (cannot infer type-variable(s) T,U
+        (argument mismatch; invalid method reference
+          method getValueAt in class Main.Sheet cannot be applied to given types
+            required: int,int
+            found: T
+            reason: actual and formal argument lists differ in length))
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[162,40] incompatible types: int[] cannot be converted to java.lang.Integer[]
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[168,25] incompatible types: incompatible parameter types in lambda expression
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[173,25] incompatible types: incompatible parameter types in lambda expression
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project excel-data-processing: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[68,35] no suitable method found for comparing(sheet::getValueAt)
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) T,U
+[ERROR]         (actual and formal argument lists differ in length))
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) T,U
+[ERROR]         (argument mismatch; invalid method reference
+[ERROR]           method getValueAt in class Main.Sheet cannot be applied to given types
+[ERROR]             required: int,int
+[ERROR]             found: T
+[ERROR]             reason: actual and formal argument lists differ in length))
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[162,40] incompatible types: int[] cannot be converted to java.lang.Integer[]
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[168,25] incompatible types: incompatible parameter types in lambda expression
+[ERROR] /workspace/proj_20261118_103525/src/main/java/Main.java:[173,25] incompatible types: incompatible parameter types in lambda expression
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

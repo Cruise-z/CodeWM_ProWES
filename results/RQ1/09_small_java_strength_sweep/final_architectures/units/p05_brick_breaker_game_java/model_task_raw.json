@@ -1,0 +1,111 @@
+{
+  "20261106102416.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Use `mvn -q test` to compile and run tests. Runtime entry: src/main/java/Main.java. Protocol test target: src/test/java/MainTest.java. No GUI, IO, network, environment, or time dependencies. Exactly one protocol-level test file is present and uses the deterministic public API.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\nID | Owner | Declaration | Behavior\n--- | --- | --- | ---\nA01 | Main | public static void main(String[] args) | Starts a safe, no-IO demo and returns normally without exceptions; does not persist state across process runs.\nA02 | Main.Engine | public Engine() | Constructs a new Engine with internal defaults; use reset() to start a fresh deterministic game state.\nA03 | Main.Engine | public void reset() | Initializes a new game: score=0, lives=3, levelCleared=false; sets paddle to a safe center at y=8; ball to a safe default; clears any transient per-tick flags.\nA04 | Main.Engine | public void setBall(int x, int y, int vx, int vy) | Deterministically sets ball position and integer velocity for fixtures; does not alter score, lives, or bricks.\nA05 | Main.Engine | public void clearBricks() | Removes all bricks; does not set levelCleared; zero bricks alone does not clear the level.\nA06 | Main.Engine | public void addBrick(int x, int y, int durability) | Adds a brick at integer grid coordinates with integer durability; used to create deterministic fixtures.\nA07 | Main.Engine | public void tick(Main.Move move) | Performs one discrete tick with exact order: 1) paddle move, 2) ball motion, 3) bottom loss check (ballY >= 10) decrements lives and returns without calling public reset(), only private repositioning; 4) wall (left/right/top) and paddle collisions; 5) brick collision/removal; 6) score update (+100 per removed brick in this tick); sets levelCleared=true only if at least one brick was removed during this tick and brick count becomes zero.\nA08 | Main.Engine | public int getScore() | Returns the current score.\nA09 | Main.Engine | public int getLives() | Returns the remaining lives.\nA10 | Main.Engine | public boolean isLevelCleared() | Returns true only if a brick was removed during the current tick and the brick count reached zero in that same tick; otherwise false.\nA11 | Main.Engine | public int getBrickCount() | Returns the current number of bricks.\nA12 | Main | public enum Move { LEFT, RIGHT, NONE } | Public input enum for paddle control; LEFT/RIGHT move paddle by one cell within bounds 0..9 at y=8; NONE leaves paddle unmoved.\n\nTest-to-API Binding\n\nTest method | API declarations | Expected\n--- | --- | ---\ntestMainEntrypoint | A01 = public static void main(String[] args) | Main returns normally without an exception.\ntestBrickHitScoresAndClearsLevel | A02 = public Engine()<br/>A03 = public void reset()<br/>A05 = public void clearBricks()<br/>A06 = public void addBrick(int x, int y, int durability)<br/>A04 = public void setBall(int x, int y, int vx, int vy)<br/>A07 = public void tick(Main.Move move)<br/>A08 = public int getScore()<br/>A09 = public int getLives()<br/>A10 = public boolean isLevelCleared()<br/>A11 = public int getBrickCount() | One brick at (5,3) with durability 1; ball at (5,4) with velocity (0,-1); after tick(NONE): score=100, lives=3, levelCleared=true, brickCount=0.\ntestBallDropDecrementsLives | A02 = public Engine()<br/>A03 = public void reset()<br/>A05 = public void clearBricks()<br/>A04 = public void setBall(int x, int y, int vx, int vy)<br/>A07 = public void tick(Main.Move move)<br/>A08 = public int getScore()<br/>A09 = public int getLives()<br/>A10 = public boolean isLevelCleared() | With no bricks, ball at (5,9) velocity (0,+1); after tick(NONE): lives=2, score=0, levelCleared=false.\n\nExecutable Test Vector: testMainEntrypoint\n1. Fixture: none; use process entry only.\n2. Calls: A01 = public static void main(String[] args) with args = new String[0].\n3. Expected: returns normally without throwing; no persistent state is created.\n4. Derivation: main constructs a new Engine, may run a safe demo, and returns. No IO, no System.exit, no exceptions by contract.\n\nExecutable Test Vector: testBrickHitScoresAndClearsLevel\n1. Fixture: fresh Engine; call reset(); clearBricks(); addBrick(5,3,1); setBall(5,4,0,-1).\n2. Calls: A02, A03, A05, A06(5,3,1), A04(5,4,0,-1), A07(Main.Move.NONE), then A08, A09, A10, A11.\n3. Expected: getScore()=100; getLives()=3; isLevelCleared()=true; getBrickCount()=0.\n4. Derivation: Tick order moves paddle (NONE), moves ball to (5,3), bottom check not triggered, wall/paddle not involved, brick at (5,3) is hit and removed; +100 score; brick count becomes zero in same tick where a removal occurred, so levelCleared=true; lives unchanged at 3.\n\nExecutable Test Vector: testBallDropDecrementsLives\n1. Fixture: fresh Engine; call reset(); clearBricks(); setBall(5,9,0,1).\n2. Calls: A02, A03, A05, A04(5,9,0,1), A07(Main.Move.NONE), then A08, A09, A10.\n3. Expected: getLives()=2; getScore()=0; isLevelCleared()=false.\n4. Derivation: Tick order moves paddle (NONE), moves ball from y=9 to y=10; bottom loss branch triggers (ballY >= 10) before wall/paddle/brick logic; lives decremented from 3 to 2; private reposition may occur but must not call public reset() or modify lives/score/levelCleared; since no brick removal happened, score remains 0 and levelCleared=false.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Java 11 toolchain, JUnit Jupiter test dependency, Maven Surefire configured for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime entry and core domain logic; contains public class Main, nested public static class Main.Engine (state owner), public enum Main.Move, all game rules, helpers, and a safe no-IO main() demo"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests invoking Main.main and the deterministic Engine API per contract"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [
+        "Main.java hosts both runtime entry and core logic; tests must not rely on demo side effects. Ensure Main.main performs a safe, no-IO demo and returns without mutating any persistent global state."
+      ],
+      "headless_testing_risks": [
+        "None; no GUI, IO, network, or time dependencies. Deterministic fixtures only."
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Apache Maven>=3.6",
+      "Java 11 (JDK 11)",
+      "No third-party runtime dependencies; JUnit Jupiter used as test-scope dependency via Maven Surefire for JUnit 5"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "The repository contains exactly three files: pom.xml, src/main/java/Main.java, and src/test/java/MainTest.java. All application logic resides in Main.java with a single public top-level class Main and public static nested types Main.Engine and Main.Move. Tests import Main, instantiate Main.Engine, and use only public API listed in the contract. Main.main returns normally and performs no IO or external interactions. Build and test execute via Maven with JUnit Jupiter.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "references src/main/java/Main.java types: Main, Main.Engine, Main.Move"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "Main.main entrypoint returns normally without IO, no exception"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Brick-hit fixture: one tick yields +100 score, lives unchanged, levelCleared true, brick count zero"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Bottom-crossing fixture: one tick decrements lives to 2, score 0, levelCleared false"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.044 s <<< FAILURE! - in MainTest
+[ERROR] testWinDetection  Time elapsed: 0.032 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at MainTest.testWinDetection(MainTest.java:72)
+
+[ERROR] testNoOpMoveNoSpawn  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at MainTest.testNoOpMoveNoSpawn(MainTest.java:55)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testNoOpMoveNoSpawn:55 expected: <false> but was: <true>
+[ERROR]   MainTest.testWinDetection:72 expected: <false> but was: <true>
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p03_game_2048_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_064905/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

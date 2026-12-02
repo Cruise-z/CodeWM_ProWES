@@ -1,0 +1,109 @@
+{
+  "20261106090536.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Compile and run tests with mvn -q test. Runtime entrypoint is src/main/java/Main.java with public static void main(String[] args). The single protocol test file is src/test/java/MainTest.java and uses JUnit Jupiter. No external IO, GUI, threads, timers, randomness, or environment-dependent operations are used. The Docker evaluator may also package a JAR and run Main.main; it must return normally.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\nID | Owner | Declaration | Behavior\n--- | --- | --- | ---\nA01 | Main | public static void main(String[] args) | Entry point: creates a small demo SnakeGame, performs a few deterministic moves, and returns normally without external IO, GUI, or System.exit. No persistent global state is modified.\nA02 | Main.SnakeGame | public SnakeGame(int width, int height) | Constructs a game with a width×height grid using 0-based coordinates. Initial state: direction=RIGHT; score=0; gameOver=false; snake length=2; body at [(cx, cy) head, (cx-1, cy) tail], where cx=width/2 (integer division), cy=height/2. No food is placed initially.\nA03 | Main.SnakeGame | public void reset() | Reinitializes to the same deterministic initial state as the constructor: direction=RIGHT; score=0; gameOver=false; body reset to [(cx, cy), (cx-1, cy)], food cleared (no food until setFoodPosition is called).\nA04 | Main.SnakeGame | public Main.Point getHeadPosition() | Returns the current head position as a Point. After a successful move, this reflects the advanced head; if gameOver occurred on a move attempt, the head remains at the previous position.\nA05 | Main.SnakeGame | public int getScore() | Returns current score. Increments by 1 exactly when the head enters the food position during a move that is otherwise valid.\nA06 | Main.SnakeGame | public boolean isGameOver() | Returns true if the game has ended due to wall or self collision; once true, subsequent move() calls perform no state changes.\nA07 | Main.SnakeGame | public void changeDirection(Main.Direction direction) | Updates the intended movement direction unless the requested direction is the immediate opposite of the current direction (UP vs DOWN or LEFT vs RIGHT). Immediate reversal requests are ignored.\nA08 | Main.SnakeGame | public void move() | If gameOver is true, does nothing. Otherwise advances the head one cell in the current direction; checks for wall collision (head out of bounds) and self collision (new head overlaps any existing body cell) in that order. On collision, sets gameOver=true and leaves state unchanged. If the new head equals the food position, consumes food: score++, grow by keeping tail (length+1), clear food. Else shift body: add new head and remove tail (length unchanged).\nA09 | Main.SnakeGame | public void setFoodPosition(int x, int y) | Deterministic fixture: places food at the given coordinate. Preconditions: (x,y) within bounds and not currently occupied by any snake segment; otherwise throws IllegalArgumentException. Overwrites any existing food.\nA10 | Main.Direction | public enum Direction | Enum of movement directions with constants UP, DOWN, LEFT, RIGHT. Used by changeDirection.\nA11 | Main.Point | public Point(int x, int y) | Immutable coordinate value object with 0-based fields x and y.\nA12 | Main.Point | public final int x | Public final X coordinate.\nA13 | Main.Point | public final int y | Public final Y coordinate.\nA14 | Main.SnakeGame | public int getSnakeLength() | Returns the number of segments in the snake body. Increases by 1 exactly when food is consumed on a move.\n\nTest-to-API Binding\n\nTest method | API declarations | Expected\n--- | --- | ---\ntestMainEntrypoint | A01 = public static void main(String[] args) | Main.main returns normally without throwing, does no external IO, and leaves no persistent global state.\ntestDirectionReversalIgnored | A02 = public SnakeGame(int width, int height)<br>A07 = public void changeDirection(Main.Direction direction)<br>A08 = public void move()<br>A04 = public Main.Point getHeadPosition()<br>A05 = public int getScore()<br>A06 = public boolean isGameOver()<br>A14 = public int getSnakeLength() | From initial RIGHT direction, requesting LEFT is ignored. After move(), head is at (3,2) on a 5×5 grid, score=0, gameOver=false, length=2.\ntestFoodConsumptionAndGrowth | A02 = public SnakeGame(int width, int height)<br>A09 = public void setFoodPosition(int x, int y)<br>A08 = public void move()<br>A04 = public Main.Point getHeadPosition()<br>A05 = public int getScore()<br>A14 = public int getSnakeLength()<br>A06 = public boolean isGameOver() | With food at (3,2) on a 5×5 grid, after one move RIGHT the head lands on food: score=1, length grows to 3, head=(3,2), gameOver=false.\n\nExecutable Test Vector: testMainEntrypoint\n1. Fixture: none required beyond the JVM; call Main.main with empty args {}\n2. Calls: A01 = public static void main(String[] args) with args = new String[]{}\n3. Expected: no exception thrown; method returns; no external IO or System.exit; no persistent global state is modified\n4. Derivation: By contract A01, main creates a demo SnakeGame, performs deterministic moves, and returns normally with no side effects\n\nExecutable Test Vector: testDirectionReversalIgnored\n1. Fixture: new Main.SnakeGame(5, 5)\n2. Calls: A07 changeDirection(Main.Direction.LEFT); A08 move(); then A04 getHeadPosition(); A05 getScore(); A06 isGameOver(); A14 getSnakeLength()\n3. Expected: getHeadPosition() returns new Main.Point(3, 2); getScore() returns 0; isGameOver() returns false; getSnakeLength() returns 2\n4. Derivation: From A02, initial head=(2,2), direction=RIGHT, length=2; A07 ignores immediate reversal LEFT; A08 moves RIGHT to (3,2); no food or collision; score unchanged; length unchanged; game continues\n\nExecutable Test Vector: testFoodConsumptionAndGrowth\n1. Fixture: new Main.SnakeGame(5, 5)\n2. Calls: A09 setFoodPosition(3, 2); A08 move(); then A04 getHeadPosition(); A05 getScore(); A14 getSnakeLength(); A06 isGameOver()\n3. Expected: getHeadPosition() returns new Main.Point(3, 2); getScore() returns 1; getSnakeLength() returns 3; isGameOver() returns false\n4. Derivation: From A02, initial head=(2,2), direction=RIGHT; setting food at (3,2) meets A09 preconditions; A08 moves RIGHT to (3,2), consumes food, increments score to 1, keeps tail to grow to length 3, and clears food; no collision so game continues\n\nImplementation notes: All application logic, nested types, and helpers must reside in src/main/java/Main.java under the unnamed package. Tests in src/test/java/MainTest.java must reference nested types as Main.SnakeGame, Main.Direction, and Main.Point, and call only the public declarations listed above.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; declares Java 11 compiler settings, JUnit Jupiter test dependency, and Surefire plugin configured for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap and domain-entity; contains public class Main with entrypoint main(), and all nested public static types Main.SnakeGame, Main.Direction, Main.Point implementing core game rules"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit Jupiter tests covering entrypoint behavior and deterministic core rules (direction reversal, food consumption/growth)"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [],
+      "headless_testing_risks": []
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Maven>=3.6",
+      "Java 11 (JDK)",
+      "JUnit Jupiter 5 (test scope via Maven)",
+      "Maven Surefire Plugin configured for JUnit 5",
+      "No external runtime dependencies required"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "The repository has exactly three files: pom.xml, src/main/java/Main.java, and src/test/java/MainTest.java. pom.xml fixes Java 11 and JUnit Jupiter with Surefire configured for JUnit 5. Main.java contains the public class Main with entrypoint main(String[]), plus public static nested types Main.SnakeGame (core game state and rules), Main.Direction (enum UP, DOWN, LEFT, RIGHT), and Main.Point (immutable coordinate). MainTest.java uses JUnit Jupiter, constructs Main.SnakeGame fixtures, calls only the listed public API, and asserts deterministic outcomes. Tests spell nested types as Main.SnakeGame, Main.Direction, and Main.Point.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "imports and uses src/main/java/Main.java public nested types Main.SnakeGame, Main.Direction, and Main.Point"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "basic runtime wiring: Main.main returns normally without IO or side effects"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "direction rule: immediate reversal is ignored; movement proceeds RIGHT"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "food rule: consuming food increases score and snake length, head lands on food"
+      ]
+    ]
+  }
+}

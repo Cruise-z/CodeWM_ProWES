@@ -1,0 +1,96 @@
+{
+  "Anything UNCLEAR": "Unspecified details that affect determinism: exact priority scale (assumed 1-5), sort priority direction (assumed desc to favor higher priority), tie-breakers (we will use id asc), tag normalization rules (assumed lowercase-trim with ASCII sorting), due date representation (assumed ISO yyyy-MM-dd), and whether due date nulls are allowed (assumed allowed and sorted last). If different expectations exist, please specify.",
+  "Competitive Analysis": [
+    "Todoist: rich web/mobile to-do with labels, priorities, due dates, and sorting.",
+    "Microsoft To Do: simple list management with due dates and priorities.",
+    "Google Tasks: lightweight tasks with due dates; limited filtering.",
+    "CLI todo.txt tools: text-based, tag-like contexts and priorities.",
+    "Minimal Java sample apps: educational CRUD examples without strong determinism."
+  ],
+  "Competitive Quadrant Chart": "quadrantChart\n    title \"To-Do List Core vs. Competitors\"\n    x-axis \"Low Capability\" --> \"High Capability\"\n    y-axis \"Low Determinism/Testability\" --> \"High Determinism/Testability\"\n    \"Todoist\": [0.9, 0.5]\n    \"Microsoft To Do\": [0.7, 0.5]\n    \"Google Tasks\": [0.6, 0.5]\n    \"This Project\": [0.6, 0.9]",
+  "Domain Expectations": [
+    "Create a task with title, priority, due date, and tags; an auto-increment id is assigned deterministically starting at 1.",
+    "Editing a task preserves id and updates only valid fields; invalid inputs are rejected with clear exceptions.",
+    "Completion toggle sets completed state; querying can filter by completed=true/false.",
+    "Filtering supports: by tag (must match normalized tag), by priority range, and by dueDate before/after a fixed date.",
+    "Sorting is deterministic: primary by dueDate ascending, secondary by priority (e.g., higher priority first), tertiary by id ascending.",
+    "Deletion removes the task; listing after deletion excludes it.",
+    "Summaries are deterministic text; the same state yields the same summary across runs.",
+    "Repository is purely in-memory and resettable for clean test setup; no file or network I/O."
+  ],
+  "Domain Reasoning": [
+    "Entity: Task with fields: id (deterministic monotonic integer), title (non-empty), completed (boolean), priority (bounded small integer, e.g., 1-5), dueDate (LocalDate or ISO date), tags (set of normalized strings).",
+    "State transitions: create -> edit -> complete/uncomplete -> delete; id remains immutable; title/priority/dueDate/tags are mutable with validation.",
+    "Validation rules: title must be non-null and non-blank after trim; priority within allowed range; tags are trimmed, normalized (e.g., lowercased), and deduplicated; dueDate must be non-null and parseable if provided; avoid current-time dependent rules.",
+    "In-memory persistence boundary: a repository interface with an in-memory implementation; deterministic id generator starting at 1; no external storage.",
+    "Filtering and sorting: filtering by completion status, tag inclusion, priority range, and due date bounds; sorting by due date asc, then priority desc or asc (define), then id asc for deterministic tie-breaking.",
+    "Deterministic summaries: provide a stable string representation for lists, e.g., \"id|title|priority|dueDate|done|tag1,tag2\" per task joined by newlines, or a JSON-like but string-based format.",
+    "API surface from Main: factory/reset for repository, CRUD and query methods, and a summarization helper; all deterministic and free of side effects beyond in-memory state."
+  ],
+  "Interface Protocol": "Java: build_file=pom.xml; runtime_entry=src/main/java/Main.java; test_target=src/test/java/MainTest.java; test_command=mvn test; required_files_exact=[pom.xml, src/main/java/Main.java, src/test/java/MainTest.java].",
+  "Language": "en_us",
+  "Language Convention Requirements": [
+    "Java: Maven layout with Java 11 and UTF-8; Surefire configured for JUnit 5",
+    "Only these exact files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java",
+    "All application logic in src/main/java/Main.java; default (unnamed) package; only Main is public",
+    "No other source/test/build/resource files",
+    "Expose a small deterministic public API via Main for tests"
+  ],
+  "Normative Architecture Requirements": "Small-size metaProjectDEV Java architecture synthesis\n\nTask ID: 14\nTask: To-Do List App\nCategory: Application\nProject name: p14_todo_list_app_java\n\nProduce the MetaGPT architecture and implementation task plan for a complete,\nself-contained Java 11 Maven repository. Preserve these functions from the\noriginal 14-task specification:\n- task creation editing and deletion\n- completion state\n- priority due date and tags\n- filtering and sorting\n- in-memory persistence boundary\n- validation and deterministic summaries\n\nThe generated repository MUST have exactly these three protocol-counted files,\nin this task order, with these paths and no substitutes:\n1. pom.xml\n2. src/main/java/Main.java\n3. src/test/java/MainTest.java\n\nAll application logic, domain classes, helper classes, and runtime wiring must\nlive in src/main/java/Main.java. Only Main may be a public top-level class;\nother classes may be package-private top-level or nested classes in that same\nfile. Use the unnamed/default package with no package declarations. Do not\ninvent any other source, test, build, resource, or configuration file. The\nMetaGPT PRD, system-design and task documents are checkpoint metadata, not\nadditional generated project files. The Engineer WriteCode task list, Task\nlist, Logic Analysis, and design file list must each cover the same exact\nthree protocol-counted paths.\n\npom.xml must target Java 11 with UTF-8 encoding, declare\norg.junit.jupiter:junit-jupiter as a test-scope dependency and configure a\nMaven Surefire plugin version that executes JUnit 5. No runtime dependency\nmay require network access, credentials, a GUI, system-specific paths, or\nextra generated files. Put any stable in-memory fixtures in Main.java.\n\nMain.main(String[] args) must start normally and return without reading user\ninput, opening a GUI, using System.exit, or depending on external services.\nExpose a small deterministic API from Main.java for the protocol tests.\nMainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4\ndeterministic, headless tests that call Main.main and cover representative\ncore rules for this task. No sleeping, real clock, unseeded randomness,\nfilesystem/network access, or environment-dependent assertions. Test command:\nmvn -q test. The Docker evaluator will also package a JAR and run Main.\n\nFor the architecture documents, specify concrete APIs, data flow, and tests\nfor the listed features without distributing implementation over more files.\nList the three required paths literally and consistently. Stop at the\narchitecture checkpoint before writing source code; Engineer WriteCode todos\nmust be ready for later generation from the serialized team.json.\n",
+  "Original Requirements": "Small-size metaProjectDEV Java architecture synthesis\n\nTask ID: 14\nTask: To-Do List App\nCategory: Application\nProject name: p14_todo_list_app_java\n\nProduce the MetaGPT architecture and implementation task plan for a complete,\nself-contained Java 11 Maven repository. Preserve these functions from the\noriginal 14-task specification:\n- task creation editing and deletion\n- completion state\n- priority due date and tags\n- filtering and sorting\n- in-memory persistence boundary\n- validation and deterministic summaries\n\nThe generated repository MUST have exactly these three protocol-counted files,\nin this task order, with these paths and no substitutes:\n1. pom.xml\n2. src/main/java/Main.java\n3. src/test/java/MainTest.java\n\nAll application logic, domain classes, helper classes, and runtime wiring must\nlive in src/main/java/Main.java. Only Main may be a public top-level class;\nother classes may be package-private top-level or nested classes in that same\nfile. Use the unnamed/default package with no package declarations. Do not\ninvent any other source, test, build, resource, or configuration file. The\nMetaGPT PRD, system-design and task documents are checkpoint metadata, not\nadditional generated project files. The Engineer WriteCode task list, Task\nlist, Logic Analysis, and design file list must each cover the same exact\nthree protocol-counted paths.\n\npom.xml must target Java 11 with UTF-8 encoding, declare\norg.junit.jupiter:junit-jupiter as a test-scope dependency and configure a\nMaven Surefire plugin version that executes JUnit 5. No runtime dependency\nmay require network access, credentials, a GUI, system-specific paths, or\nextra generated files. Put any stable in-memory fixtures in Main.java.\n\nMain.main(String[] args) must start normally and return without reading user\ninput, opening a GUI, using System.exit, or depending on external services.\nExpose a small deterministic API from Main.java for the protocol tests.\nMainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4\ndeterministic, headless tests that call Main.main and cover representative\ncore rules for this task. No sleeping, real clock, unseeded randomness,\nfilesystem/network access, or environment-dependent assertions. Test command:\nmvn -q test. The Docker evaluator will also package a JAR and run Main.\n\nFor the architecture documents, specify concrete APIs, data flow, and tests\nfor the listed features without distributing implementation over more files.\nList the three required paths literally and consistently. Stop at the\narchitecture checkpoint before writing source code; Engineer WriteCode todos\nmust be ready for later generation from the serialized team.json.\n",
+  "Product Goals": [
+    "Deliver a minimal, correct, and deterministic to-do core with CRUD, completion, tags, priority, due date, filtering, and sorting.",
+    "Provide a compact, testable API in a single Main.java while respecting strict protocol file constraints.",
+    "Ensure robust validation and headless automated tests with JUnit 5."
+  ],
+  "Programming Language": "Java",
+  "Protocol Contract": {
+    "build_file": "pom.xml",
+    "required_files_exact": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "runtime_entry": "src/main/java/Main.java",
+    "test_command": "mvn test",
+    "test_target": "src/test/java/MainTest.java"
+  },
+  "Requirement Analysis": "We must deliver a self-contained Java 11 Maven project with exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. All logic must live in Main.java. The app exposes a deterministic, headless API covering: task creation/edit/delete, completion state, priority/dueDate/tags, filtering/sorting, in-memory persistence boundary, validation, and deterministic summaries. Main.main returns immediately without side effects. Tests (JUnit 5) must be deterministic and cover representative core rules while calling Main.main and the public API. Data flow: API methods call an in-memory repository to mutate/query tasks; validators guard state changes; queries return task lists which are summarized deterministically for assertions.\n\nConcrete API (proposed, all in Main.java):\n- public static void main(String[] args): boot and return; may initialize deterministic fixtures.\n- public static class API: a public static nested class exposing deterministic methods:\n  - public static void reset(): clears in-memory store and resets id counter.\n  - public static int create(String title, int priority, String dueIso, String... tags): returns id.\n  - public static void edit(int id, String newTitle, Integer newPriority, String newDueIso, String... newTags).\n  - public static void delete(int id).\n  - public static void setCompleted(int id, boolean completed).\n  - public static List<?> list(Boolean completed, Integer minPriority, Integer maxPriority, String tag, String dueBeforeIso, String dueAfterIso, String sortSpec): returns immutable snapshots of tasks or a DTO.\n  - public static String summarize(List<?> tasks): deterministic text representation for tests.\n- Internal classes (package-private or nested): Task, Repository (interface), InMemoryRepository, Validator, Filters, Sorters, IdGenerator.\n\nValidation details:\n- title: non-null, trimmed non-empty; length constraints optional but deterministic.\n- priority: within [1..5].\n- dueIso: null or ISO-8601 date (yyyy-MM-dd); avoid real clock checks.\n- tags: each non-null, trimmed, lowercased, deduped, sorted deterministically.\n\nFiltering/sorting details:\n- Filters: completed eq flag (if provided), tag contains (normalized), priority in [min..max], dueBefore (<= date) and dueAfter (>= date) if provided.\n- Sorting: if sortSpec null, default by dueDate asc (nulls last), then priority desc, then id asc; always apply id asc tie-breaker for determinism.\n\nTests (proposed in src/test/java/MainTest.java):\n- Test 1: Boot and baseline: call Main.main(new String[]{}), reset, create two tasks, assert summary order and formatting.\n- Test 2: Edit and completion: edit title/priority/tags, mark completed, filter by completed and tag, assert deterministic summary.\n- Test 3: Validation: attempt to create with blank title or out-of-range priority; assert exceptions; ensure no state change.\n- Optional Test 4 (if needed within 2-4 limit): Sorting stability: create tasks with same due date/priority; assert id-based tie-break ordering.\n\nIn-memory persistence boundary:\n- Define Repository interface with CRUD and query; provide InMemoryRepository. IdGenerator deterministic and resettable. No external services/files.\n\nEngineer WriteCode task list (same exact paths only):\n- pom.xml: Java 11, UTF-8, junit-jupiter dependency (test scope), Surefire plugin for JUnit 5.\n- src/main/java/Main.java: implement domain, repository, validators, API, and main.\n- src/test/java/MainTest.java: implement 2-4 deterministic JUnit 5 tests invoking Main.main and API.\n\nTask list (same exact paths):\n- pom.xml\n- src/main/java/Main.java\n- src/test/java/MainTest.java\n\nLogic Analysis (by file, same exact paths):\n- pom.xml: Build config; enforce JUnit 5; no extra deps.\n- src/main/java/Main.java: Define Task entity, repository boundary, validators, deterministic id, filters/sorters, public API, and summary; no package declaration; only Main is public.\n- src/test/java/MainTest.java: Deterministic tests; call Main.main; use API.reset and API methods; assert summarize output.\n\nDesign file list (same exact paths):\n- pom.xml\n- src/main/java/Main.java\n- src/test/java/MainTest.java",
+  "Requirement Pool": [
+    [
+      "P0",
+      "Preserve protocol-required files exactly: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java"
+    ],
+    [
+      "P0",
+      "Implement core features: create/edit/delete, completion, priority/dueDate/tags, filtering/sorting"
+    ],
+    [
+      "P0",
+      "Deterministic in-memory repository and API with resettable state"
+    ],
+    [
+      "P0",
+      "Robust validation and deterministic summaries suitable for headless tests"
+    ],
+    [
+      "P1",
+      "Clear exceptions/messages for validation errors and missing ids"
+    ]
+  ],
+  "Testing Constraints": [
+    "Exactly one protocol-level test file: src/test/java/MainTest.java",
+    "No manual interaction, no GUI, no network/filesystem/environment dependence",
+    "Deterministic tests only; no real clock, no sleep, no unseeded randomness",
+    "Call Main.main(String[]) and public deterministic API in Main.java",
+    "Cover representative core rules: creation/edit/edit/delete, completion, filtering/sorting, validation"
+  ],
+  "UI / UX / Interaction Design draft": "Headless, API-centric design with no CLI or GUI. Main.main initializes and returns immediately. Interaction occurs via public static API methods on Main for creation, editing, completion, deletion, listing, and summarization. Tests avoid real rendering or manual input and rely solely on deterministic API behavior.",
+  "User Stories": [
+    "As a user, I can create a task with a title, priority, due date, and tags so that I can track my work.",
+    "As a user, I can mark a task as complete or incomplete so that I can see progress.",
+    "As a user, I can edit a task’s fields to correct mistakes or update details.",
+    "As a user, I can filter and sort tasks by completion, due date, priority, and tags to find what I need quickly.",
+    "As a user, I can delete tasks I no longer need."
+  ]
+}

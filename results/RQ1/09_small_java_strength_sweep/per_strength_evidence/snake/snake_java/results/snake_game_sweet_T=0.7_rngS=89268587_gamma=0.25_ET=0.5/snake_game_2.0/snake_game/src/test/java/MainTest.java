@@ -1,0 +1,55 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class MainTest {
+
+    @Test
+    public void testMainEntrypoint() {
+        // A01 = public static void main(String[] args)
+        // Call the main method with empty arguments
+        Main.main(new String[]{});
+        // No assertions needed as the main method should return normally without side effects
+    }
+
+    @Test
+    public void testDirectionReversalIgnored() {
+        // A02 = public SnakeGame(int width, int height)
+        // A07 = public void changeDirection(Main.Direction direction)
+        // A08 = public void move()
+        // A04 = public Main.Point getHeadPosition()
+        // A05 = public int getScore()
+        // A06 = public boolean isGameOver()
+        // A14 = public int getSnakeLength()
+
+        Main.SnakeGame game = new Main.SnakeGame(5, 5);
+        game.changeDirection(Main.Direction.LEFT); // This should be ignored
+        game.move(); // Move RIGHT from initial position
+
+        Main.Point headPosition = game.getHeadPosition();
+        assertEquals(new Main.Point(3, 2), headPosition);
+        assertEquals(0, game.getScore());
+        assertFalse(game.isGameOver());
+        assertEquals(2, game.getSnakeLength());
+    }
+
+    @Test
+    public void testFoodConsumptionAndGrowth() {
+        // A02 = public SnakeGame(int width, int height)
+        // A09 = public void setFoodPosition(int x, int y)
+        // A08 = public void move()
+        // A04 = public Main.Point getHeadPosition()
+        // A05 = public int getScore()
+        // A14 = public int getSnakeLength()
+        // A06 = public boolean isGameOver()
+
+        Main.SnakeGame game = new Main.SnakeGame(5, 5);
+        game.setFoodPosition(3, 2); // Place food at (3,2)
+        game.move(); // Move RIGHT from initial position, which is (2,2)
+
+        Main.Point headPosition = game.getHeadPosition();
+        assertEquals(new Main.Point(3, 2), headPosition);
+        assertEquals(1, game.getScore());
+        assertEquals(3, game.getSnakeLength());
+        assertFalse(game.isGameOver());
+    }
+}

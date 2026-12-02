@@ -1,0 +1,32 @@
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261202_080237/src/main/java/Main.java:[90,58] no suitable method found for comparing(TaskView::new,java.util.Comparator<Main.Task>)
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+      (inference variable U has incompatible bounds
+        lower bounds: Main.Task,java.lang.Object
+        lower bounds: Main.TaskView)
+    method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+      (cannot infer type-variable(s) T,U
+        (actual and formal argument lists differ in length))
+[ERROR] /workspace/proj_20261202_080237/src/main/java/Main.java:[291,52] cannot find symbol
+  symbol:   variable t
+  location: class Main.Filters
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project todo-list-app: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261202_080237/src/main/java/Main.java:[90,58] no suitable method found for comparing(TaskView::new,java.util.Comparator<Main.Task>)
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>,java.util.Comparator<? super U>) is not applicable
+[ERROR]       (inference variable U has incompatible bounds
+[ERROR]         lower bounds: Main.Task,java.lang.Object
+[ERROR]         lower bounds: Main.TaskView)
+[ERROR]     method java.util.Comparator.<T,U>comparing(java.util.function.Function<? super T,? extends U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) T,U
+[ERROR]         (actual and formal argument lists differ in length))
+[ERROR] /workspace/proj_20261202_080237/src/main/java/Main.java:[291,52] cannot find symbol
+[ERROR]   symbol:   variable t
+[ERROR]   location: class Main.Filters
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

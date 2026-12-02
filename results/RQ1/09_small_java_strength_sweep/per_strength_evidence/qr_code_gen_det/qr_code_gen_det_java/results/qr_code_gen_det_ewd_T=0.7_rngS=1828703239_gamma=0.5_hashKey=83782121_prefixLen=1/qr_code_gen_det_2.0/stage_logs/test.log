@@ -1,0 +1,40 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0, Time elapsed: 0.024 s <<< FAILURE! - in MainTest
+[ERROR] testAsciiRendering  Time elapsed: 0.011 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testAsciiRendering(MainTest.java:26)
+
+[ERROR] testCorruptionRejectionDataBit  Time elapsed: 0 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testCorruptionRejectionDataBit(MainTest.java:35)
+
+[ERROR] testEncodeDetectRoundTrip  Time elapsed: 0 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testEncodeDetectRoundTrip(MainTest.java:17)
+
+[ERROR] testMain  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testMain(MainTest.java:9)
+
+[ERROR] testCorruptionRejectionFinderPattern  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IllegalArgumentException: Payload overflow or invalid matrix
+	at MainTest.testCorruptionRejectionFinderPattern(MainTest.java:51)
+
+[ERROR] Errors: 
+[ERROR]   MainTest.testAsciiRendering:26 » IllegalArgument Payload overflow or invalid m...
+[ERROR]   MainTest.testCorruptionRejectionDataBit:35 » IllegalArgument Payload overflow ...
+[ERROR]   MainTest.testCorruptionRejectionFinderPattern:51 » IllegalArgument Payload ove...
+[ERROR]   MainTest.testEncodeDetectRoundTrip:17 » IllegalArgument Payload overflow or in...
+[ERROR]   MainTest.testMain:9 » IllegalArgument Payload overflow or invalid matrix
+[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_084011/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

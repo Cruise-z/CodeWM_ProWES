@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant R as Main.main
+    participant PL as Playlist
+    participant T1 as MediaTrack
+    participant P as Player
+    R->>PL: new Playlist()
+    R->>T1: new MediaTrack("t1","Demo",1000)
+    R->>PL: add(T1)
+    R->>P: new Player(PL)
+    R->>P: play()
+    R->>P: tick(500)
+    R->>P: stop()
+    R-->>R: return cleanly

@@ -1,0 +1,46 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[220,29] incompatible types: cannot infer type-variable(s) R
+    (argument mismatch; invalid method reference
+      no suitable method found for stream(java.lang.String)
+          method java.util.Arrays.<T>stream(T[]) is not applicable
+            (cannot infer type-variable(s) T
+              (argument mismatch; java.lang.String cannot be converted to T[]))
+          method java.util.Arrays.<T>stream(T[],int,int) is not applicable
+            (cannot infer type-variable(s) T
+              (actual and formal argument lists differ in length))
+          method java.util.Arrays.stream(int[]) is not applicable
+            (argument mismatch; java.lang.String cannot be converted to int[])
+          method java.util.Arrays.stream(long[]) is not applicable
+            (argument mismatch; java.lang.String cannot be converted to long[])
+          method java.util.Arrays.stream(double[]) is not applicable
+            (argument mismatch; java.lang.String cannot be converted to double[]))
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[251,21] illegal forward reference
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[252,22] illegal forward reference
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project p11-custom-press-releases-java: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[220,29] incompatible types: cannot infer type-variable(s) R
+[ERROR]     (argument mismatch; invalid method reference
+[ERROR]       no suitable method found for stream(java.lang.String)
+[ERROR]           method java.util.Arrays.<T>stream(T[]) is not applicable
+[ERROR]             (cannot infer type-variable(s) T
+[ERROR]               (argument mismatch; java.lang.String cannot be converted to T[]))
+[ERROR]           method java.util.Arrays.<T>stream(T[],int,int) is not applicable
+[ERROR]             (cannot infer type-variable(s) T
+[ERROR]               (actual and formal argument lists differ in length))
+[ERROR]           method java.util.Arrays.stream(int[]) is not applicable
+[ERROR]             (argument mismatch; java.lang.String cannot be converted to int[])
+[ERROR]           method java.util.Arrays.stream(long[]) is not applicable
+[ERROR]             (argument mismatch; java.lang.String cannot be converted to long[])
+[ERROR]           method java.util.Arrays.stream(double[]) is not applicable
+[ERROR]             (argument mismatch; java.lang.String cannot be converted to double[]))
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[251,21] illegal forward reference
+[ERROR] /workspace/proj_20261118_095430/src/main/java/Main.java:[252,22] illegal forward reference
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

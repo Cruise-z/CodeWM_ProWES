@@ -1,0 +1,40 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.047 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.demoPipelineDeterministicCountsAndSum  Time elapsed: 0.026 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Filtered count should be 3 ==> expected: <3> but was: <6>
+	at MainTest.demoPipelineDeterministicCountsAndSum(MainTest.java:15)
+
+[ERROR] MainTest.csvSnapshotMatchesExpected  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+CSV snapshot should match expected ==> expected: <US,Widget,1
+US,Widget,3
+US,Widget,foo> but was: <US,Widget,1
+EU,Widget,2
+US,Widget,3
+APAC,Widget,5
+US,Widget,foo
+region,product,qty>
+	at MainTest.csvSnapshotMatchesExpected(MainTest.java:23)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.csvSnapshotMatchesExpected:23 CSV snapshot should match expected ==> expected: <US,Widget,1
+US,Widget,3
+US,Widget,foo> but was: <US,Widget,1
+EU,Widget,2
+US,Widget,3
+APAC,Widget,5
+US,Widget,foo
+region,product,qty>
+[ERROR]   MainTest.demoPipelineDeterministicCountsAndSum:15 Filtered count should be 3 ==> expected: <3> but was: <6>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p08_excel_data_processing_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_104932/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

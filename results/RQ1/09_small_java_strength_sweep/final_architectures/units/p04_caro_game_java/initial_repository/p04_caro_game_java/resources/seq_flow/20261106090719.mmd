@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant T as JUnit Test
+    participant M as Main
+    participant G as Main.CaroGame
+    T->>M: main(String[] args)
+    M-->>T: returns
+    T->>G: new CaroGame(10)
+    T->>G: play(r,c)
+    G->>G: validate bounds, emptiness, terminal
+    G->>G: place symbol, history++
+    G->>G: scan 4 directions from last move for 5-in-a-row
+    alt win detected
+        G->>G: set winner, draw=false; keep currentPlayer as mover
+    else no win
+        G->>G: check draw (board full)
+        alt not terminal
+            G->>G: toggle currentPlayer
+        end
+    end
+    T->>G: getWinner(), isDraw(), getHistorySize(), getCell()
+    G-->>T: returns deterministic values

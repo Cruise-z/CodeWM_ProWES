@@ -1,0 +1,39 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! - in MainTest
+[ERROR] testMain  Time elapsed: 0.02 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testMain(MainTest.java:9)
+
+[ERROR] testFinderCorruption  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testFinderCorruption(MainTest.java:54)
+
+[ERROR] testRoundTrip  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testRoundTrip(MainTest.java:15)
+
+[ERROR] testCorruptionDataCell  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testCorruptionDataCell(MainTest.java:32)
+
+[ERROR] Errors: 
+[ERROR]   MainTest.testCorruptionDataCell:32 » ArrayIndexOutOfBounds Index -1 out of bou...
+[ERROR]   MainTest.testFinderCorruption:54 » ArrayIndexOutOfBounds Index -1 out of bound...
+[ERROR]   MainTest.testMain:9 » ArrayIndexOutOfBounds Index -1 out of bounds for length ...
+[ERROR]   MainTest.testRoundTrip:15 » ArrayIndexOutOfBounds Index -1 out of bounds for l...
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_073658/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant T as Test/Runtime
+    participant M as Main
+    participant G as Main.Game
+    T->>M: main(String[] args)
+    M->>G: new Game()
+    Note right of G: Seeds RNG (123456789L)
+    G->>G: spawn() twice deterministically
+    M-->>T: return
+    Note over T: Tests then construct their own Game and call API methods deterministically

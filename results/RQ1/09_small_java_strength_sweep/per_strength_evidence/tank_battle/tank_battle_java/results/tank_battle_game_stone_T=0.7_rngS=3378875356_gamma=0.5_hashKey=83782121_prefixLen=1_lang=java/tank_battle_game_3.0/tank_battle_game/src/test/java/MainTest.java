@@ -1,0 +1,91 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import java.util.List;
+
+public class MainTest {
+
+    @Test
+    public void testMainEntry() {
+        // Fixture: None; tests entrypoint behavior. Then constructs a fresh Arena via A02.
+        Main.Arena arena = new Main.Arena();
+        
+        // Calls:
+        // A01: Main.main(new String[]{}). Not called here as it does not affect test state.
+        // A02: new Main.Arena().
+        // A13: arena.getWinnerId().
+        // A10: arena.getTanks().
+
+        // Expected:
+        // No exception thrown by main.
+        // getWinnerId() returns -1.
+        // getTanks().size() returns 2.
+
+        // Derivation: A01 constructs an Arena and returns; no global state persists. A02/A03 default fixture defines two alive tanks and no winner; thus winnerId == -1 and list size == 2.
+        assertEquals(-1, arena.getWinnerId());
+        assertEquals(2, arena.getTanks().size());
+    }
+
+    @Test
+    public void testMovementObstacleBlocking() {
+        // Fixture: Fresh Arena with reset default fixture. Tank 1 at (1,1), facing EAST. Obstacles include (1,2).
+        Main.Arena arena = new Main.Arena();
+        arena.reset();
+
+        // Calls:
+        // A02: new Main.Arena(). (Already done in fixture setup)
+        // A03: arena.reset().
+        // A06: arena.turnRight(1) to face SOUTH.
+        // A07: arena.moveForward(1) attempts to move into (1,2).
+        // A11/A17/A18: arena.getTank(1).getX()/getY().
+
+        arena.turnRight(1);
+        arena.moveForward(1);
+
+        Main.Tank tank = arena.getTank(1);
+        
+        // Expected:
+        // getX() == 1, getY() == 1 (unchanged).
+        
+        // Derivation: The forward cell for Tank 1 after turning SOUTH is (1,2). A14 reports an obstacle at (1,2); A07 blocks movement into obstacles; thus coordinates remain (1,1).
+        assertEquals(1, tank.getX());
+        assertEquals(1, tank.getY());
+    }
+
+    @Test
+    public void testProjectileHitAndWinner() {
+        // Fixture: Fresh Arena with default fixture. Tank 1 at (1,1), facing EAST. Tank 2 at (5,1), facing WEST. Both with health=2.
+        Main.Arena arena = new Main.Arena();
+        arena.reset();
+
+        // Calls:
+        // A02: new Main.Arena(). (Already done in fixture setup)
+        // A03: arena.reset().
+        // First attack: A08: arena.fire(1); then A09: arena.tick() three times.
+        // Observe: A11/A20: arena.getTank(2).getHealth(). A12: arena.getProjectiles().size().
+        // Second attack: A08: arena.fire(1); then A09: arena.tick() three times.
+        // Observe: A11/A21: arena.getTank(2).isAlive(); A13: arena.getWinnerId(). A12: arena.getProjectiles().size().
+
+        arena.fire(1);
+        arena.tick();
+        arena.tick();
+        arena.tick();
+
+        Main.Tank tank2 = arena.getTank(2);
+        
+        // After first hit: Tank 2 health == 1; projectiles size == 0.
+        assertEquals(1, tank2.getHealth());
+        assertEquals(0, arena.getProjectiles().size());
+
+        arena.fire(1);
+        arena.tick();
+        arena.tick();
+        arena.tick();
+
+        tank2 = arena.getTank(2);
+        
+        // After second hit: Tank 2 isAlive == false; getWinnerId() == 1; projectiles size == 0.
+        assertFalse(tank2.isAlive());
+        assertEquals(1, arena.getWinnerId());
+        assertEquals(0, arena.getProjectiles().size());
+    }
+}

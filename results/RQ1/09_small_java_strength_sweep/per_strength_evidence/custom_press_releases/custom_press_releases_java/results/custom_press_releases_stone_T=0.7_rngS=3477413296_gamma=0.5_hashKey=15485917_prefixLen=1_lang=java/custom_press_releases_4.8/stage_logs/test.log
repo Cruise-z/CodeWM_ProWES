@@ -1,0 +1,26 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.01 s <<< FAILURE! - in MainTest
+[ERROR] testDeterministicInitializationAndRendering  Time elapsed: 0 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Hello Test Headline. Test Body. Contact us at: test@example.com. Custom Value> but was: <Hello Test Headline. Test Body. Contact us at: test@example.com.>
+	at MainTest.testDeterministicInitializationAndRendering(MainTest.java:37)
+
+[ERROR] testLifecycleAndVersioning  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.UnsupportedOperationException: Update not allowed in current state: DRAFT
+	at MainTest.testLifecycleAndVersioning(MainTest.java:57)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testDeterministicInitializationAndRendering:37 expected: <Hello Test Headline. Test Body. Contact us at: test@example.com. Custom Value> but was: <Hello Test Headline. Test Body. Contact us at: test@example.com.>
+[ERROR] Errors: 
+[ERROR]   MainTest.testLifecycleAndVersioning:57 » UnsupportedOperation Update not allow...
+[ERROR] Tests run: 3, Failures: 1, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p11_custom_press_releases_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_083250/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,59 @@
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        <<entrypoint>>
+    }
+    class Game {
+        -int[][] board
+        -java.util.Random rng
+        -int score
+        -boolean spawnEnabled
+        +Game()
+        +int[][] getBoard()
+        +int getScore()
+        +boolean isWon()
+        +boolean isLost()
+        +boolean move(Direction dir)
+        +void reset()
+        +void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)
+    }
+    class Direction {
+        <<enum>>
+        UP
+        DOWN
+        LEFT
+        RIGHT
+    }
+    Main ..> Game : public static nested type
+    Main ..> Direction : public enum
+
+Public API Contract
+
+| ID | Owner | Declaration | Behavior |
+| --- | --- | --- | --- |
+| A01 | Main | public static void main(String[] args) | Headless entrypoint. Constructs a new Main.Game with default deterministic seed and returns immediately without reading input or exiting the JVM. Leaves no persistent static state. |
+| A02 | Main.Game | public Game() | Initializes a 4x4 board of zeros, score 0, spawnEnabled true. Seeds PRNG with a fixed default seed (123456789L). Spawns exactly two tiles via the deterministic spawn algorithm. |
+| A03 | Main.Direction | public enum Direction { UP, DOWN, LEFT, RIGHT } | Direction constants for moves. |
+| A04 | Main.Game | public int[][] getBoard() | Returns a defensive deep copy of the 4x4 board. Zero denotes empty cells. |
+| A05 | Main.Game | public int getScore() | Returns the cumulative score (sum of merged tile values across all moves). |
+| A06 | Main.Game | public boolean isWon() | Returns true if any tile is at least 2048 (win condition). |
+| A07 | Main.Game | public boolean isLost() | Returns true when no moves are possible: no zero cells and no adjacent equal tiles horizontally or vertically. |
+| A08 | Main.Game | public boolean move(Main.Direction dir) | Applies a move in the given direction with 2048 rules: compress toward dir, one merge per tile per move, and score increases by sum of merged values in this move. Returns true if the board changed. After a change and if spawnEnabled is true, spawns exactly one new tile deterministically. A no-op move does not spawn. |
+| A09 | Main.Game | public void reset() | Resets to initial deterministic state: clears board, sets score 0, spawnEnabled true, re-seeds PRNG to the default seed, and spawns exactly two tiles deterministically. |
+| A10 | Main.Game | public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn) | Replaces all 16 cells of the board from the provided 4x4 array (row-major). Sets score to 0 and sets spawnEnabled according to the parameter. Does not spawn a tile upon setting. Defensive copy taken from input. |
+
+Deterministic spawn algorithm (normative):
+- PRNG: java.util.Random seeded with 123456789L at construction and on reset.
+- Spawn value: 4 with probability 1/10 (rng.nextInt(10) == 0), otherwise 2.
+- Spawn position: collect empty cells in row-major order (r=0..3, c=0..3), pick index k = rng.nextInt(emptyCount), place the new value at empty[k].
+- Initial state: exactly two spawns using the above algorithm.
+- Post-move spawning: occurs only if move changed the board and spawnEnabled is true.
+
+Test-to-API Binding
+
+| Test method | API declarations | Expected |
+| --- | --- | --- |
+| testMainAndInitialStateInvariant | A01 = public static void main(String[] args)<br>A02 = public Game()<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | After creating a Game, board has exactly two non-zero tiles and score is 0. No reliance on their coordinates or values beyond invariants. |
+| testSingleMergeNoDoubleMergeAndScore | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A08 = public boolean move(Main.Direction dir)<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | With fixture row [2,2,2,0] and spawn disabled, move LEFT results in row [4,2,0,0] and score increases by 4. No additional spawn occurs. |
+| testNoOpMoveNoSpawn | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A08 = public boolean move(Main.Direction dir)<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | With fixture row [2,0,0,0] and spawn enabled, move LEFT is a no-op: board unchanged and score unchanged (0). No tile spawns on a no-op. |
+| testWinDetection | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A06 = public boolean isWon() | With a board containing a 2048 tile and spawn disabled, isWon() returns true deterministically. |

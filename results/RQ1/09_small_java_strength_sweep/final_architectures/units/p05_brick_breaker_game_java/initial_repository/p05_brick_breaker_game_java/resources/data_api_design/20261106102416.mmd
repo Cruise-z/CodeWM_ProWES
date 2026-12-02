@@ -1,0 +1,58 @@
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        +public static class Engine
+        +public enum Move
+    }
+    class Engine {
+        +Engine()
+        +reset()
+        +setBall(x:int, y:int, vx:int, vy:int)
+        +clearBricks()
+        +addBrick(x:int, y:int, durability:int)
+        +tick(move: Main.Move)
+        +getScore() int
+        +getLives() int
+        +isLevelCleared() boolean
+        +getBrickCount() int
+        -boardWidth: int
+        -boardHeight: int
+        -paddleX: int
+        -paddleY: int
+        -ballX: int
+        -ballY: int
+        -ballVX: int
+        -ballVY: int
+        -bricks: List
+        -score: int
+        -lives: int
+        -levelCleared: boolean
+        -repositionBallAndPaddleAfterLoss()
+        -handleWallAndPaddle()
+        -handleBricks()
+    }
+    Main *-- Engine
+    Main o-- "enum" Move
+
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts a safe, no-IO demo and returns normally without exceptions; does not persist state across process runs.
+A02 | Main.Engine | public Engine() | Constructs a new Engine with internal defaults; use reset() to start a fresh deterministic game state.
+A03 | Main.Engine | public void reset() | Initializes a new game: score=0, lives=3, levelCleared=false; sets paddle to a safe center at y=8; ball to a safe default; clears any transient per-tick flags.
+A04 | Main.Engine | public void setBall(int x, int y, int vx, int vy) | Deterministically sets ball position and integer velocity for fixtures; does not alter score, lives, or bricks.
+A05 | Main.Engine | public void clearBricks() | Removes all bricks; does not set levelCleared; zero bricks alone does not clear the level.
+A06 | Main.Engine | public void addBrick(int x, int y, int durability) | Adds a brick at integer grid coordinates with integer durability; used to create deterministic fixtures.
+A07 | Main.Engine | public void tick(Main.Move move) | Performs one discrete tick with exact order: 1) paddle move, 2) ball motion, 3) bottom loss check (ballY >= 10) decrements lives and returns without calling public reset(), only private repositioning; 4) wall (left/right/top) and paddle collisions; 5) brick collision/removal; 6) score update (+100 per removed brick in this tick); sets levelCleared=true only if at least one brick was removed during this tick and brick count becomes zero.
+A08 | Main.Engine | public int getScore() | Returns the current score.
+A09 | Main.Engine | public int getLives() | Returns the remaining lives.
+A10 | Main.Engine | public boolean isLevelCleared() | Returns true only if a brick was removed during the current tick and the brick count reached zero in that same tick; otherwise false.
+A11 | Main.Engine | public int getBrickCount() | Returns the current number of bricks.
+A12 | Main | public enum Move { LEFT, RIGHT, NONE } | Public input enum for paddle control; LEFT/RIGHT move paddle by one cell within bounds 0..9 at y=8; NONE leaves paddle unmoved.
+
+Tick geometry and deterministic fixtures
+- Board is a discrete 10x10 grid, valid x=0..9, y=0..9; y increases downward. Paddle resides at fixed y=8, x within 0..9.
+- Bottom boundary crossing occurs when, after ball motion, ballY >= 10; lives decremented once, levelCleared remains false unless a brick was removed in that tick; do not call public reset() from this branch.
+- Brick-hit fixture: addBrick(5,3,1), setBall(5,4,0,-1), tick(NONE) => ball moves to (5,3), collides with brick, brick removed, score += 100, lives stays 3, levelCleared=true, brickCount=0.
+- Ball-drop fixture: clearBricks(), setBall(5,9,0,1), tick(NONE) => ball moves to y=10, bottom-cross detected, decrement lives from 3 to 2, score remains 0, levelCleared=false.

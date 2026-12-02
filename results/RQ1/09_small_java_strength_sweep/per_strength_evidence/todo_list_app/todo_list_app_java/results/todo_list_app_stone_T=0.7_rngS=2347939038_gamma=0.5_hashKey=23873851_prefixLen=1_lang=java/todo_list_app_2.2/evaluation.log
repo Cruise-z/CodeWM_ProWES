@@ -1,0 +1,44 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 6, Failures: 2, Errors: 1, Skipped: 0, Time elapsed: 0.055 s <<< FAILURE! - in MainTest
+[ERROR] testSummarize  Time elapsed: 0.036 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <1|Task M|3|2024-01-10|false|work
+2|Task N|2||false|home
+3|Task O|1|2024-01-10|true|work> but was: <1|Task M|3|2024-01-10|false|work
+3|Task O|1|2024-01-10|true|work
+2|Task N|2||false|home>
+	at MainTest.testSummarize(MainTest.java:120)
+
+[ERROR] testFiltering  Time elapsed: 0.004 s  <<< ERROR!
+java.time.DateTimeException: Invalid value for EpochDay (valid values -365243219162 - 365241780471): -365243219163
+	at MainTest.testFiltering(MainTest.java:76)
+
+[ERROR] testSorting  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <I> but was: <Task H>
+	at MainTest.testSorting(MainTest.java:99)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testSorting:99 expected: <I> but was: <Task H>
+[ERROR]   MainTest.testSummarize:120 expected: <1|Task M|3|2024-01-10|false|work
+2|Task N|2||false|home
+3|Task O|1|2024-01-10|true|work> but was: <1|Task M|3|2024-01-10|false|work
+3|Task O|1|2024-01-10|true|work
+2|Task N|2||false|home>
+[ERROR] Errors: 
+[ERROR]   MainTest.testFiltering:76 » DateTime Invalid value for EpochDay (valid values ...
+[ERROR] Tests run: 6, Failures: 2, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project todo-list-app: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_052150/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

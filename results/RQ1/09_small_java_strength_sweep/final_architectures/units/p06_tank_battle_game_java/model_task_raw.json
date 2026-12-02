@@ -1,0 +1,104 @@
+{
+  "20261106091800.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Build and test with: mvn -q test. Runtime entry: src/main/java/Main.java (Main.main). Only one protocol-level test file exists: src/test/java/MainTest.java. Tests do not perform I/O, sleep, use system time, or access files/network. They create fresh Arena instances and assert deterministic getters and state transitions.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\nID | Owner | Declaration | Behavior\n--- | --- | --- | ---\nA01 | Main | public static void main(String[] args) | Entry point; constructs a fresh Arena and returns immediately without I/O or external effects.\nA02 | Main.Arena | public Arena() | Constructs a new arena with fixed dimensions and deterministic default fixture: two tanks and fixed obstacles.\nA03 | Main.Arena | public void reset() | Resets the arena to the initial deterministic fixture (bounds, obstacles, tanks, projectiles cleared, winner cleared).\nA04 | Main.Arena | public void resetWithSeed(long seed) | Deterministic reset honoring the provided seed; for this fixture, behaves the same as reset() but stores the seed for reproducibility.\nA05 | Main.Arena | public void turnLeft(int tankId) | Rotates the specified tank 90 degrees left; no movement.\nA06 | Main.Arena | public void turnRight(int tankId) | Rotates the specified tank 90 degrees right; no movement.\nA07 | Main.Arena | public void moveForward(int tankId) | Attempts to move the tank one cell forward; blocked by arena bounds or obstacles; no partial moves.\nA08 | Main.Arena | public void fire(int tankId) | Spawns a projectile one cell in front of the tank if that cell is in-bounds and not an obstacle; otherwise no projectile is created.\nA09 | Main.Arena | public void tick() | Advances every projectile one cell in deterministic order of creation; resolves collisions with tanks/obstacles; projectile is removed upon collision; tank takes fixed damage; when a tank's health drops to 0, it is destroyed and winner id is set to the surviving tank.\nA10 | Main.Arena | public java.util.List<Main.Tank> getTanks() | Returns an unmodifiable snapshot list of all tanks for observation.\nA11 | Main.Arena | public Main.Tank getTank(int tankId) | Returns the tank with the given id for observation; never null in the default fixture.\nA12 | Main.Arena | public java.util.List<Main.Projectile> getProjectiles() | Returns an unmodifiable snapshot list of projectiles in deterministic order of creation.\nA13 | Main.Arena | public int getWinnerId() | Returns the winning tank id when only one tank remains alive; returns -1 if no winner yet.\nA14 | Main.Arena | public boolean isObstacle(int x, int y) | Returns true if the fixed obstacle map contains an obstacle at (x, y), otherwise false.\nA15 | Main.Direction | public enum Direction { NORTH, EAST, SOUTH, WEST } | Four cardinal directions used by tanks and projectiles.\nA16 | Main.Tank | public int getId() | Returns the tank's id (1 or 2 in the default fixture).\nA17 | Main.Tank | public int getX() | Returns the tank's current x-coordinate (0-based).\nA18 | Main.Tank | public int getY() | Returns the tank's current y-coordinate (0-based).\nA19 | Main.Tank | public Main.Direction getDirection() | Returns the tank's current facing direction.\nA20 | Main.Tank | public int getHealth() | Returns the tank's current health (initially fixed at setup; damage reduces it deterministically).\nA21 | Main.Tank | public boolean isAlive() | Returns true if health > 0.\nA22 | Main.Projectile | public int getOwnerId() | Returns id of the firing tank.\nA23 | Main.Projectile | public int getX() | Returns projectile x-coordinate (0-based).\nA24 | Main.Projectile | public int getY() | Returns projectile y-coordinate (0-based).\nA25 | Main.Projectile | public Main.Direction getDirection() | Returns projectile direction.\n\nDeterministic fixture and rules (implementation-visible but test-observable via getters):\n- Arena bounds: width=7, height=7 (valid x in [0,6], y in [0,6]).\n- Obstacles (fixed): {(1,2), (3,3), (0,5)}. A14 reports true exactly at these coordinates.\n- Tanks at reset (A02, A03, A04):\n  - Tank 1: id=1, position (1,1), direction EAST, health=2.\n  - Tank 2: id=2, position (5,1), direction WEST, health=2.\n  Both tanks are alive at reset; A13 returns -1 until one is destroyed.\n- Movement/turret rules: A05/A06 rotate without moving; A07 moves one cell forward if in-bounds and not an obstacle (A14); otherwise position unchanged.\n- Firing/tick rules: A08 spawns a projectile at the cell one step ahead of the firing tank (if in-bounds and not obstacle). Each A09 tick advances all projectiles exactly one cell in the deterministic order they were created. On entering a cell with an obstacle or arena boundary, the projectile is removed. On entering a tank cell, the projectile is removed and that tank takes 1 damage; if health reaches 0, the tank is destroyed (isAlive=false). When only one tank remains alive, A13 returns that tank's id as winner. No randomness beyond a stored seed for reproducibility; A04 behaves identically to A03 for this fixture.\n\nTest-to-API Binding\n\nTest method | API declarations | Expected\n--- | --- | ---\ntestMainEntry | A01 = public static void main(String[] args)<br>A02 = public Arena()<br>A13 = public int getWinnerId()<br>A10 = public java.util.List<Main.Tank> getTanks() | Main.main returns without side effects; a fresh Arena has winnerId == -1 and exactly 2 tanks\ntestMovementObstacleBlocking | A02 = public Arena()<br>A03 = public void reset()<br>A06 = public void turnRight(int tankId)<br>A07 = public void moveForward(int tankId)<br>A11 = public Main.Tank getTank(int tankId)<br>A17 = public int getX()<br>A18 = public int getY() | Turning Tank 1 from EAST to SOUTH then moving forward attempts to enter obstacle at (1,2); position remains (1,1)\ntestProjectileHitAndWinner | A02 = public Arena()<br>A03 = public void reset()<br>A08 = public void fire(int tankId)<br>A09 = public void tick()<br>A11 = public Main.Tank getTank(int tankId)<br>A20 = public int getHealth()<br>A21 = public boolean isAlive()<br>A12 = public java.util.List<Main.Projectile> getProjectiles()<br>A13 = public int getWinnerId() | Two successive hits from Tank 1 to Tank 2 reduce health from 2 to 0; after the second hit, Tank 2 is not alive and winnerId == 1; projectiles list is empty\n\nExecutable Test Vectors\n\n- Test method: testMainEntry\n1. Fixture: None; tests entrypoint behavior. Then constructs a fresh Arena via A02.\n2. Calls:\n   - A01: Main.main(new String[]{}).\n   - A02: new Main.Arena().\n   - A13: arena.getWinnerId().\n   - A10: arena.getTanks().\n3. Expected:\n   - No exception thrown by main.\n   - getWinnerId() returns -1.\n   - getTanks().size() returns 2.\n4. Derivation: A01 constructs an Arena and returns; no global state persists. A02/A03 default fixture defines two alive tanks and no winner; thus winnerId == -1 and list size == 2.\n\n- Test method: testMovementObstacleBlocking\n1. Fixture: Fresh Arena with reset default fixture. Tank 1 at (1,1), facing EAST. Obstacles include (1,2).\n2. Calls:\n   - A02: new Main.Arena().\n   - A03: arena.reset().\n   - A06: arena.turnRight(1) to face SOUTH.\n   - A07: arena.moveForward(1) attempts to move into (1,2).\n   - A11/A17/A18: arena.getTank(1).getX()/getY().\n3. Expected:\n   - getX() == 1, getY() == 1 (unchanged).\n4. Derivation: The forward cell for Tank 1 after turning SOUTH is (1,2). A14 reports an obstacle at (1,2); A07 blocks movement into obstacles; thus coordinates remain (1,1).\n\n- Test method: testProjectileHitAndWinner\n1. Fixture: Fresh Arena with default fixture. Tank 1 at (1,1), facing EAST. Tank 2 at (5,1), facing WEST. Both with health=2.\n2. Calls:\n   - A02: new Main.Arena().\n   - A03: arena.reset().\n   - First attack: A08: arena.fire(1); then A09: arena.tick() three times.\n   - Observe: A11/A20: arena.getTank(2).getHealth(). A12: arena.getProjectiles().size().\n   - Second attack: A08: arena.fire(1); then A09: arena.tick() three times.\n   - Observe: A11/A21: arena.getTank(2).isAlive(); A13: arena.getWinnerId(). A12: arena.getProjectiles().size().\n3. Expected:\n   - After first hit: Tank 2 health == 1; projectiles size == 0.\n   - After second hit: Tank 2 isAlive == false; getWinnerId() == 1; projectiles size == 0.\n4. Derivation: A08 spawns a projectile at (2,1). Each A09 advances it: (3,1), then (4,1), then (5,1) where Tank 2 resides; collision removes the projectile and applies 1 damage (health: 2->1). Repeat sequence yields health: 1->0; Tank 2 destroyed; only Tank 1 remains alive, setting winnerId to 1.\n\nImplementation notes and constraints:\n- All public nested types reside in Main.java and match the Public API Contract exactly. Only these listed methods and types are accessed by tests. No I/O, threads, or external services.\n- Tests must construct their own Arena, call reset() as required, and avoid reliance on unspecified private fields or constants.\n- Java language level is fixed at 11; do not use newer syntax.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Maven project descriptor targeting Java 11, declares JUnit Jupiter (test scope) and Surefire plugin configured for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap and single-file domain; public Main entrypoint plus all public static nested domain types (Arena, Tank, Projectile, Direction); houses all game logic, deterministic fixtures, and public getters"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit Jupiter tests that exercise Main.main and deterministic Arena rules: movement blocking, projectile movement/collision/damage, winner state"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [],
+      "headless_testing_risks": [
+        "All logic is contained in Main.java by protocol; ensure tests restrict themselves to public nested types and listed getters to avoid reliance on private state"
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Maven>=3.6",
+      "Java 11 (JDK 11)",
+      "No additional runtime dependencies; JUnit Jupiter provided via pom.xml (test scope)"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "Repository has exactly three files: pom.xml (Maven Java 11, JUnit 5/Surefire), src/main/java/Main.java (only public top-level class Main plus public static nested types Arena, Tank, Projectile, Direction), and src/test/java/MainTest.java (JUnit 5). Tests use only public APIs declared in the Public API Contract. Main.main constructs an Arena and returns immediately. Tests are headless and deterministic, invoking Main.Arena methods and getters to assert behavior.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "Entrypoint wiring: call Main.main(String[] args) and validate it returns without side effects; then construct a fresh Arena and observe default deterministic state (winner=-1, two tanks)"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Movement/obstacle blocking: attempt to move a tank into a known obstacle cell; assert position unchanged"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Projectile travel and damage leading to winner: fire, tick deterministically to hit opponent twice; assert projectile removal, target health and isAlive, and winner id"
+      ]
+    ]
+  }
+}

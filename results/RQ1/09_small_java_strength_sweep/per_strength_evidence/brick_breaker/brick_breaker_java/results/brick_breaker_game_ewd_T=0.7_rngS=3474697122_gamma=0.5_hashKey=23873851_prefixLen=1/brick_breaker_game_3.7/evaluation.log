@@ -1,0 +1,24 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.037 s <<< FAILURE! - in MainTest
+[ERROR] testBrickHitScoresAndClearsLevel  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Score should be 100 after brick hit ==> expected: <100> but was: <0>
+	at MainTest.testBrickHitScoresAndClearsLevel(MainTest.java:21)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testBrickHitScoresAndClearsLevel:21 Score should be 100 after brick hit ==> expected: <100> but was: <0>
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project brick-breaker-game-java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_041954/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

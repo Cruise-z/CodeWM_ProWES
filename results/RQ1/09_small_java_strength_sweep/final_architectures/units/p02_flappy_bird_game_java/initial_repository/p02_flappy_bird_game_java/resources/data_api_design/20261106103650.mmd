@@ -1,0 +1,64 @@
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+        <<entrypoint>>
+    }
+    class Game {
+        +Game()
+        +reset()
+        +flap()
+        +tick()
+        +getBirdX() int
+        +getBirdY() int
+        +getVy() int
+        +getScore() int
+        +isGameOver() boolean
+        +addPipeAt(x int, gapStart int, gapEnd int)
+        +getPipeCount() int
+        -birdX : int = 5
+        -birdY : int
+        -vy : int
+        -score : int
+        -gameOver : boolean
+        -pipes : List<Pipe>
+        -PIPE_WIDTH : int = 2
+        -SPEED : int = 1
+        -tickGravityMove()
+        -movePipes()
+        -checkCollision()
+        -updateScore()
+    }
+    class Pipe {
+        +x : int
+        +gapStart : int
+        +gapEnd : int
+        +scored : boolean
+    }
+    Main ..> Game : public static nested type
+    Main ..> Pipe : public static nested type used by Game
+
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts and returns without reading input or opening a GUI.
+A02 | Main.Game | public Game() | Constructs a Game with a non-null, empty pipe collection and the documented initial fixture.
+A03 | Main.Game | public void reset() | Resets to initial fixture: birdX=5, birdY=50, vy=0, score=0, gameOver=false; clears the pipes list.
+A04 | Main.Game | public void flap() | Immediately sets vy=-5 for the next tick processing.
+A05 | Main.Game | public void tick() | Applies deterministic order: gravity (+1 to vy), bird movement (birdY += vy), pipe movement (each pipe x -= 1), collision (inclusive edges and gap bounds; if overlap and birdY outside gap then gameOver=true), then scoring (if not gameOver, increment score exactly when a pipe’s trailing edge equals birdX after movement; mark pipe scored).
+A06 | Main.Game | public int getBirdX() | Returns the fixed bird x coordinate (5).
+A07 | Main.Game | public int getBirdY() | Returns the current bird y position.
+A08 | Main.Game | public int getVy() | Returns the current bird vertical velocity.
+A09 | Main.Game | public int getScore() | Returns the current score.
+A10 | Main.Game | public boolean isGameOver() | Returns true if a collision has occurred based on inclusive bounds; false otherwise.
+A11 | Main.Game | public void addPipeAt(int x, int gapStart, int gapEnd) | Adds a pipe with left-edge x and inclusive safe vertical gap [gapStart, gapEnd]; pipe width fixed at 2; scored flag initialized to false.
+A12 | Main.Game | public int getPipeCount() | Returns the current number of pipes in the collection.
+
+Test-to-API Binding
+
+Test method | API declarations | Expected
+--- | --- | ---
+testMainReturnsAndInitialState | A01 = public static void main(String[] args)<br/>A02 = public Game()<br/>A06 = public int getBirdX()<br/>A07 = public int getBirdY()<br/>A08 = public int getVy()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A12 = public int getPipeCount() | Main returns normally; a new Game reports birdX=5, birdY=50, vy=0, score=0, gameOver=false, and pipeCount=0.
+testFlapPhysics | A02 = public Game()<br/>A04 = public void flap()<br/>A05 = public void tick()<br/>A07 = public int getBirdY()<br/>A08 = public int getVy() | One flap then one tick produces vy=-4 and birdY=46.
+testCollisionInclusive | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY()<br/>A06 = public int getBirdX() | With addPipeAt(6,0,10) then one tick, pipe moves to x=5, birdY=51 and birdX=5 overlaps the pipe; outside gap => isGameOver()==true; getBirdY()==51; getBirdX()==5.
+testScoreAfterTrailingEdgeCrosses | A02 = public Game()<br/>A11 = public void addPipeAt(int x, int gapStart, int gapEnd)<br/>A05 = public void tick()<br/>A09 = public int getScore()<br/>A10 = public boolean isGameOver()<br/>A07 = public int getBirdY() | With addPipeAt(5,0,100), after two ticks the trailing edge equals birdX and score==1; isGameOver()==false; birdY progresses 50->51->53.

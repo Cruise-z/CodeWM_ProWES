@@ -1,0 +1,38 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[63,28] no suitable constructor found for Token(Main.Operator,int)
+    constructor Main.Token.Token(Main.TokenType,Main.Operator) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+    constructor Main.Token.Token(Main.TokenType,java.math.BigDecimal) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+    constructor Main.Token.Token(Main.TokenType,java.lang.Integer) is not applicable
+      (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[65,28] reference to Token is ambiguous
+  both constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token and constructor Token(Main.TokenType,java.lang.Integer) in Main.Token match
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[67,28] reference to Token is ambiguous
+  both constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token and constructor Token(Main.TokenType,java.lang.Integer) in Main.Token match
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[98,49] incompatible types: Main.Operator cannot be converted to Main.TokenType
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[191,28] incompatible types: <nulltype> cannot be converted to int
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project calculator: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[63,28] no suitable constructor found for Token(Main.Operator,int)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,Main.Operator) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,java.math.BigDecimal) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR]     constructor Main.Token.Token(Main.TokenType,java.lang.Integer) is not applicable
+[ERROR]       (argument mismatch; Main.Operator cannot be converted to Main.TokenType)
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[65,28] reference to Token is ambiguous
+[ERROR]   both constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token and constructor Token(Main.TokenType,java.lang.Integer) in Main.Token match
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[67,28] reference to Token is ambiguous
+[ERROR]   both constructor Token(Main.TokenType,java.math.BigDecimal) in Main.Token and constructor Token(Main.TokenType,java.lang.Integer) in Main.Token match
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[98,49] incompatible types: Main.Operator cannot be converted to Main.TokenType
+[ERROR] /workspace/proj_20261118_131204/src/main/java/Main.java:[191,28] incompatible types: <nulltype> cannot be converted to int
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

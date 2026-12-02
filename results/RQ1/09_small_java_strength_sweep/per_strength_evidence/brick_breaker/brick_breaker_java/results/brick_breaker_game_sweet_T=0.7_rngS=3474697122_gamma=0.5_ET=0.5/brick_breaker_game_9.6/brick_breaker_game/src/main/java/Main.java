@@ -1,0 +1,176 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        // Start a safe, no-IO demo and return normally without exceptions
+        Engine engine = new Engine();
+        engine.reset();
+
+        // Optional safe demo ticks
+        engine tick(Move.NONE);
+        engine.tick(Move.NONE);
+    }
+
+    public static class Engine {
+        private static final int BOARD_WIDTH = 10;
+        private static final int BOARD_HEIGHT = 10;
+        private static final int INITIAL_PADDLE_X = 4;
+        private static final int INITIAL_PADDLE_Y = 8;
+        private static final int INITIAL_BALL_X = 4;
+        private static final int INITIAL_BALL_Y = 7;
+        private static final int INITIAL_BALL_VX = 0;
+        private static final int INITIAL_BALL_VY = 1;
+        private static final int INITIAL_SCORE = 0;
+        private static final int INITIAL_LIVES = 3;
+
+        private int ballX;
+        private int ballY;
+        private int ballVX;
+        private int ballVY;
+        private int paddleX;
+        private int paddleY;
+        private int score;
+        private int lives;
+        private boolean levelCleared;
+        private List<Brick> bricks;
+
+        public Engine() {
+            reset();
+        }
+
+        public void reset() {
+            ballX = INITIAL_BALL_X;
+            ballY = INITIAL_BALL_Y;
+            ballVX = INITIAL_BALL_VX;
+            ballVY = INITIAL_BALL_VY;
+            paddleX = INITIAL_PADDLE_X;
+            paddleY = INITIAL_PADDLE_Y;
+            score = INITIAL_SCORE;
+            lives = INITIAL_LIVES;
+            levelCleared = false;
+            bricks = new ArrayList<>();
+        }
+
+        public void setBall(int x, int y, int vx, int vy) {
+            ballX = x;
+            ballY = y;
+            ballVX = vx;
+            ballVY = vy;
+        }
+
+        public void clearBricks() {
+            bricks.clear();
+        }
+
+        public void addBrick(int x, int y, int durability) {
+            bricks.add(new Brick(x, y, durability));
+        }
+
+        public void tick(Move move) {
+            levelCleared = false;
+
+            // 1) Handle paddle move
+            if (move == Move.LEFT && paddleX > 0) {
+                paddleX--;
+            } else if (move == Move.RIGHT && paddleX < BOARD_WIDTH - 1) {
+                paddleX++;
+            }
+
+            // 2) Advance ball position
+            ballX += ballVX;
+            ballY += ballVY;
+
+            // 3) Check for bottom-crossing (ballY >= 10)
+            if (ballY >= BOARD_HEIGHT) {
+                lives--;
+                repositionBallAndPaddleAfterLoss();
+                return;
+            }
+
+            // 4) Handle collision with walls
+            if (ballX <= 0 || ballX >= BOARD_WIDTH - 1) {
+                ballVX *= -1;
+            }
+            if (ballY <= 0) {
+                ballVY *= -1;
+            }
+
+            // 5) Handle collision with paddle
+            if (ballY == paddleY && ballX >= paddleX && ballX <= paddleX + 1) {
+                ballVY *= -1;
+            }
+
+            // 6) Handle collision with bricks
+            List<Brick> bricksToRemove = new ArrayList<>();
+            for (Brick brick : bricks) {
+                if (ballX == brick.getX() && ballY == brick.getY()) {
+                    if (brick.durability > 0) {
+                        brick.durability--;
+                    }
+                    if (brick.durability == 0) {
+                        bricksToRemove.add(brick);
+                        score += 100;
+                    }
+                }
+            }
+            bricks.removeAll(bricksToRemove);
+
+            // 7) Check for level cleared condition
+            if (bricks.isEmpty()) {
+                levelCleared = !bricksToRemove.isEmpty();
+            }
+        }
+
+        private void repositionBallAndPaddleAfterLoss() {
+            ballX = INITIAL_BALL_X;
+            ballY = INITIAL_BALL_Y;
+            ballVX = INITIAL_BALL_VX;
+            ballVY = INITIAL_BALL_VY;
+            paddleX = INITIAL_PADDLE_X;
+            paddleY = INITIAL_PADDLE_Y;
+        }
+
+        public int getScore() {
+            return score;
+        }
+
+        public int getLives() {
+            return lives;
+        }
+
+        public boolean isLevelCleared() {
+            return levelCleared;
+        }
+
+        public int getBrickCount() {
+            return bricks.size();
+        }
+
+        private static class Brick {
+            private int x;
+            private int y;
+            private int durability;
+
+            public Brick(int x, int y, int durability) {
+                this.x = x;
+                this.y = y;
+                this.durability = durability;
+            }
+
+            public int getX() {
+                return x;
+            }
+
+            public int getY() {
+                return y;
+            }
+        }
+    }
+
+    public enum Move {
+        LEFT,
+        RIGHT,
+        NONE
+    }
+}

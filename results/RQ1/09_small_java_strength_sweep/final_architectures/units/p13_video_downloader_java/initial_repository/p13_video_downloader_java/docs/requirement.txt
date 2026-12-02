@@ -1,0 +1,240 @@
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 13
+Task: Video Downloader
+Category: Application
+Project name: p13_video_downloader_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- URL validation
+- download request and format selection
+- queue lifecycle
+- progress and cancellation
+- safe output naming
+- offline deterministic transfer adapter for tests
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+Public Java API and test binding (normative for the PRD, system design,
+task document, and all three later generated files):
+
+1. Use one unambiguous Java type layout. Main is the only public top-level
+   class. Every domain type that MainTest may name, instantiate, or receive
+   is a public static nested type of Main. A nested enum is public. In
+   MainTest, spell these types as Main.TypeName, including constructors,
+   parameter types, collections, and enum constants. Do not make a
+   test-visible type package-private or private, and do not refer to it as
+   an unqualified top-level type.
+2. Put a Public API Contract table in the system design and task document.
+   For each test-visible constructor, method, field, or constant, give its
+   exact Java 11 declaration, owning type, visibility, static/instance
+   status, parameter types, return type, and observable behavior. Include
+   Main.main(String[] args). All other state and constants are private.
+   MainTest may call or inspect only members explicitly listed as public in
+   this table. Prefer public getters and deterministic fixture methods to
+   exposing mutable fields or implementation constants.
+3. Put a Test-to-API Binding table in the task document. List exactly 2-4
+   JUnit Jupiter test methods; for each test list only public API entries
+   from the Public API Contract and state its expected observable result.
+   Before writing MainTest.java, inspect the already generated Main.java
+   and use its actual public declarations. Never invent a type, member,
+   visibility, or argument shape absent from the declared contract.
+4. Every test must establish its own complete initial state, using its own
+   object and any required clear/reset call or @BeforeEach. Do not assume
+   JUnit test order or history left by a different test. Main.main must
+   return without leaving persistent mutable state that affects later
+   tests; a demonstration must clean up its own state.
+5. For seeded randomness, define the seed and observable deterministic
+   contract. Prefer repeatability and invariant assertions over fixed
+   coordinates or values. Use an exact expected random position only when
+   the architecture also specifies the complete PRNG and spawn algorithm
+   that yields it. Tests of moves must include any required post-move
+   random spawn in their expected state, or use a public deterministic
+   fixture operation whose behavior is fully specified.
+6. Tests may not access private implementation fields or constants, use
+   reflection, sleep, rely on system time, or assume an incidental dump
+   string format. If a string snapshot is tested, specify its exact format
+   in the Public API Contract. All identifiers and numeric literals in the
+   design and test plan must be valid Java 11. Preserve the original task
+   features and the exact three-file protocol.
+7. Fix the language level for the entire repository at Java 11. pom.xml must
+   set maven.compiler.release=11 or both maven.compiler.source=11 and
+   maven.compiler.target=11. Main.java and MainTest.java must use only Java 11
+   syntax and APIs compatible with the evaluator JDK. In particular, do not
+   use Java 14+ switch expressions or arrow-case syntax (`case X ->`),
+   records, sealed classes, text blocks, or pattern matching. Every code
+   example, API declaration, and test in the architecture documents must
+   obey the same language level; never use syntax newer than the pom.xml
+   compiler release/source setting.
+
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.
+
+
+V2.2 architecture-document format (mandatory; use the existing MetaGPT JSON
+fields rather than inventing new top-level fields):
+
+In the system-design field `Data structures and interfaces`, include a
+`Public API Contract` heading followed by a Markdown table with exactly the
+columns `ID | Owner | Declaration | Behavior`. The owner is `Main` or a
+public static nested type such as `Main.Game`. Give every test-visible Java 11
+constructor, method, and field a unique ID (for example A01). Write its exact
+public Java declaration, including parameter names and types, without a final
+semicolon. Include `public static void main(String[] args)` owned by Main.
+Keep this table consistent with any Mermaid diagram in the same field.
+
+In the task-document field `Full API spec`, repeat that complete table with
+the same IDs, owners, and declarations. Then include a
+`Test-to-API Binding` heading and a Markdown table with exactly the columns
+`Test method | API declarations | Expected`. Give 2-4 distinct JUnit test
+methods. In `API declarations`, list each call as `A01 = public static void
+main(String[] args)`. Separate multiple entries with `<br>`. Copy the
+declaration text exactly from the Public API Contract, including the method
+name and parameter types. At least one test binds Main.main. `Expected` must
+state a deterministic observable result rather than a trivial assertion.
+
+These two tables are the sole source of test-visible signatures. MainTest
+must use exactly those public declarations; do not rename a method, change a
+parameter, or call an unlisted member. Before writing MainTest, compare it
+with the actual saved Main.java. Retain all original task features and the
+exact three-file Java 11 protocol.
+
+V2.2 executable design requirements:
+
+The immediate objective is a complete Java 11 repository that passes the
+specified Maven/Docker protocol while implementing every listed task feature.
+Keep the architecture small enough to implement consistently in one Main.java.
+Use one owner for mutable application state. Put helpers and constants in that
+owner; prefer private helpers over a network of peer types with circular
+references. Any nested type that MainTest names must be a public static nested
+type of Main, and any test-visible enum must actually be declared `public enum`
+inside Main. Do not describe a class as an enum in one document and a class in
+another. Do not let a nested type refer to an undeclared enclosing-instance
+field or undefined state variable.
+
+Before freezing the Public API Contract, specify a consistent state-transition
+order and preconditions for each action the tests will exercise. For each test,
+write a concrete fixture, action sequence, and observable expected result that
+follows from that order. Use fresh state per test. Prefer a deterministic
+fixture or an invariant over asserting exact seeded random positions, physical
+coordinates, elapsed time, or a representation string. Test both the entry
+point and at least one meaningful task rule; never use a trivial assertion as
+the sole evidence of behavior. Two or three concise JUnit tests are preferred.
+All other task features still belong in the implementation plan, even when
+the small test suite does not exercise every branch.
+
+Keep the public API limited to methods and getters that the tests or task
+consumer need. Do not expose private geometry constants or mutable fields
+merely to support tests. Where a method returns a domain object, choose its
+exact public nested type and getter signatures once. Avoid overloads that
+differ only in generic List element type because Java erasure makes them
+identical. Keep result types consistent from Main.main through every pipeline
+stage. Avoid external runtime dependencies, real network/filesystem access,
+GUI, threads, and timers. Any task-specific adapter is an in-memory fake
+whose behavior is fully specified.
+
+Treat compilation and test agreement as design constraints. In the task's
+Logic Analysis, map each of the three files to the same public declarations
+and test sequence. The future Engineer should implement Main.java completely,
+check every referenced identifier and method signature against the contract,
+then create MainTest.java from the saved Main.java declarations. Ensure pom.xml
+has the Java 11 compiler setting, JUnit Jupiter, and JUnit-5-capable Surefire.
+Do not add generated files or relax the protocol to gain a Pass.
+
+Project-specific executable contract for p13_video_downloader_java:
+- Use a public static Main.Downloader or Main.Api state owner and make every test-visible Format and TaskStatus a real public nested enum. MainTest must use exact qualified names and never call a private Api.
+- Model URL validation, format selection, safe output naming, queue, running/completed/failed/canceled lifecycle and progress through a deterministic in-memory transfer adapter. Define exact status and progress after cancellation; canceled must not silently become completed.
+- Test a fresh fake-transfer queue with one valid request and one cancellation or completion transition. Assert the documented status/progress via public getters. No real network, filesystem, timing or external process.
+
+
+V2.4 p13 downloader architecture correction based on three verified Docker
+test failures. Use one small, fixed state machine for every fixture:
+PENDING --(one tick)--> RUNNING at 0; then four further ticks change progress
+to 25, 50, 75, and 100; status becomes COMPLETED at 100. A CANCELED task
+never advances again. After canceling a task, a next PENDING task still needs
+one start tick plus four progress ticks before a test may assert COMPLETED.
+Write the exact tick count and observable value in each test's Expected
+column; do not invent an inconsistent shorter completion path.
+
+Define safe output names concretely: lowercase with Locale.ROOT, replace
+unsafe characters consistently, and append collision suffix _1 before the
+lowercase extension of the second identical desired name. Make both
+Main.java and MainTest.java use that exact behavior. State one precise URL
+validity rule and make tests follow it. A host-only http(s) URL is valid if
+the rule requires only a nonempty host; a path can be required only if the
+public contract explicitly says so.
+
+Retain all downloader task features, in-memory queue, public nested types,
+bare Java test method identifiers and exact test-to-API declarations. Produce
+the required three-file Java 11 Maven plan without real network or timers.
+
+Project-specific review of actual Docker failures:
+# p13 downloader v21 Docker failure review
+
+The first three complete v21 Docker attempts were verified against their
+`docker_record.json` and `evaluator.log` hashes. All three compiled but
+failed tests; no generated repository or prior log is edited here.
+
+Attempt 1: `testCancellationFreezesProgressAndSafeNames` expected
+`demo_file_1.mp4`, but got `Demo_File_1.mp4`. The architecture required
+unsafe-character replacement and collision suffixes, but its prose did not
+pin case folding. Explicitly define safe-name normalization and use the same
+rule in Main.java and MainTest.java. A simple rule is lowercase with
+`Locale.ROOT`, replace each run of unsafe characters by `_`, then add `_1`
+before the lower-case extension for the second collision.
+
+Attempt 2: `testProgressLifecycleToCompleted` expected RUNNING after one
+tick but got COMPLETED. The public API states that one tick starts a PENDING
+task at progress 0 and each of the next four ticks increments by 25, with
+COMPLETED only at progress 100. Test and implementation must use precisely
+this transition order.
+
+Attempt 3: the generated `testCancellationFreezesProgressAndSafeNames`
+expected the second queued task COMPLETED after just three ticks following
+the first task's cancellation. Under the public API, a second task needs
+one start tick plus four progress ticks to complete. The test's expected
+completion after three ticks contradicts its own specified transition rule.
+Use five ticks after cancellation if asserting completion, or avoid that
+extra completion assertion and test only the canceled task's frozen progress.
+
+The generated URL test also expected a host-only URL to be invalid although
+the API only specified http(s) and a nonempty host. If path is required,
+state that in the public API; otherwise do not assert host-only invalidity.
+Use in-memory offline behavior, no real network, exact three-file Java 11
+protocol, and no timing-dependent test assertion.
+

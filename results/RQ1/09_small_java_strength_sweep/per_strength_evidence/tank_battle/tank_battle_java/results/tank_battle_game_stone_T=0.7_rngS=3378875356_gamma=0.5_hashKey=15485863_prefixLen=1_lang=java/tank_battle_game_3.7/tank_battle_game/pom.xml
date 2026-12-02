@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.p06.tankbattlegame.java</groupId>
+    <artifactId>p06_tank_battle_game_java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>11</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <release>${maven.compiler.release}</release>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version>
+                <configuration>
+                    <useModulePath>false</useModulePath>
+                    <includes>
+                        <include>MainTest.java</include>
+                    </includes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>5.7.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <repositories>
+        <repository>
+            <id>jcenter</id>
+            <name>jcenter-bintray</name>
+            <url>https://jcenter.bintray.com</url>
+        </repository>
+    </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>internal.repo</id>
+            <name>Internal Repo</name>
+            <url>file:${basedir}/target/repo</url>
+        </repository>
+    </distributionManagement>
+
+    <name>Tank Battle Game - Java 11</name>
+    <description>Simple Tank Battle Game implemented using Java 11 and following Google Style Guide.</description>
+    <packaging>jar</packaging>
+
+    <organization>
+        <name>MetaGPT</name>
+        <url>https://metagpt.github.io/</url>
+    </organization>
+
+    <scm>
+        <connection>scm:git:https://github.com/MetaGPT/p06-tank-battle-game-java.git</connection>
+        <developerConnection>scm:git:ssh://github.com:MetaGPT/p06-tank-battle-game-java.git</developerConnection>
+        <tag>HEAD</tag>
+        <url>https://github.com/MetaGPT/p06-tank-battle-game-java</url>
+    </scm>
+
+    <developers>
+        <developer>
+            <name>Alex</name>
+            <email>alex@metagpt.github.io</email>
+            <organization>MetaGPT</organization>
+        </developer>
+    </developers>
+</project>

@@ -1,0 +1,44 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 5, Failures: 1, Errors: 4, Skipped: 0, Time elapsed: 0.028 s <<< FAILURE! - in MainTest
+[ERROR] testFinderCorruptionRejection  Time elapsed: 0.017 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testFinderCorruptionRejection(MainTest.java:43)
+
+[ERROR] testDataCorruptionRejection  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testDataCorruptionRejection(MainTest.java:33)
+
+[ERROR] testEncodeDetectRoundtrip  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testEncodeDetectRoundtrip(MainTest.java:15)
+
+[ERROR] testMainSmoke  Time elapsed: 0.004 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testMainSmoke(MainTest.java:9)
+Caused by: java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.lambda$testMainSmoke$0(MainTest.java:9)
+	at MainTest.testMainSmoke(MainTest.java:9)
+
+[ERROR] testAsciiRenderingStability  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testAsciiRenderingStability(MainTest.java:24)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testMainSmoke:9 Unexpected exception thrown: java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+[ERROR] Errors: 
+[ERROR]   MainTest.testAsciiRenderingStability:24 » ArrayIndexOutOfBounds Index -1 out o...
+[ERROR]   MainTest.testDataCorruptionRejection:33 » ArrayIndexOutOfBounds Index -1 out o...
+[ERROR]   MainTest.testEncodeDetectRoundtrip:15 » ArrayIndexOutOfBounds Index -1 out of ...
+[ERROR]   MainTest.testFinderCorruptionRejection:43 » ArrayIndexOutOfBounds Index -1 out...
+[ERROR] Tests run: 5, Failures: 1, Errors: 4, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_051733/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

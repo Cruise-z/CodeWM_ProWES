@@ -1,0 +1,60 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[139,28] method addAll in class java.util.Collections cannot be applied to given types;
+  required: java.util.Collection<? super T>,T[]
+  found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+  reason: inference variable T has incompatible bounds
+    lower bounds: java.lang.Integer,java.lang.Object
+    lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[159,28] method addAll in class java.util.Collections cannot be applied to given types;
+  required: java.util.Collection<? super T>,T[]
+  found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+  reason: inference variable T has incompatible bounds
+    lower bounds: java.lang.Integer,java.lang.Object
+    lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[179,28] method addAll in class java.util.Collections cannot be applied to given types;
+  required: java.util.Collection<? super T>,T[]
+  found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+  reason: inference variable T has incompatible bounds
+    lower bounds: java.lang.Integer,java.lang.Object
+    lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[199,28] method addAll in class java.util.Collections cannot be applied to given types;
+  required: java.util.Collection<? super T>,T[]
+  found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+  reason: inference variable T has incompatible bounds
+    lower bounds: java.lang.Integer,java.lang.Object
+    lower bounds: java.util.List<java.lang.Integer>
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.8.1:compile (default-compile) on project p03_game_2048_java: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[139,28] method addAll in class java.util.Collections cannot be applied to given types;
+[ERROR]   required: java.util.Collection<? super T>,T[]
+[ERROR]   found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+[ERROR]   reason: inference variable T has incompatible bounds
+[ERROR]     lower bounds: java.lang.Integer,java.lang.Object
+[ERROR]     lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[159,28] method addAll in class java.util.Collections cannot be applied to given types;
+[ERROR]   required: java.util.Collection<? super T>,T[]
+[ERROR]   found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+[ERROR]   reason: inference variable T has incompatible bounds
+[ERROR]     lower bounds: java.lang.Integer,java.lang.Object
+[ERROR]     lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[179,28] method addAll in class java.util.Collections cannot be applied to given types;
+[ERROR]   required: java.util.Collection<? super T>,T[]
+[ERROR]   found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+[ERROR]   reason: inference variable T has incompatible bounds
+[ERROR]     lower bounds: java.lang.Integer,java.lang.Object
+[ERROR]     lower bounds: java.util.List<java.lang.Integer>
+[ERROR] /workspace/proj_20261118_071858/src/main/java/Main.java:[199,28] method addAll in class java.util.Collections cannot be applied to given types;
+[ERROR]   required: java.util.Collection<? super T>,T[]
+[ERROR]   found: java.util.List<java.lang.Integer>,java.util.List<java.lang.Integer>
+[ERROR]   reason: inference variable T has incompatible bounds
+[ERROR]     lower bounds: java.lang.Integer,java.lang.Object
+[ERROR]     lower bounds: java.util.List<java.lang.Integer>
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

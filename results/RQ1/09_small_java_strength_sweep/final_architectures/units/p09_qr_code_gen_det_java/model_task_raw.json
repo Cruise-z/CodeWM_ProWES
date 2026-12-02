@@ -1,0 +1,117 @@
+{
+  "20261105114137.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [
+        "All helpers reside in Main.java by protocol requirement; mitigate by clearly separated package-private helper classes (BitEncoder, ModuleMatrix, FinderPattern, Renderer, Validator, Detector) with single responsibilities"
+      ],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Test command: mvn -q test. Runtime entry: src/main/java/Main.java with public static void main(String[] args). The single protocol test file is src/test/java/MainTest.java and contains 2-4 deterministic tests. No GUI, network, filesystem, or environment-dependent behavior is allowed. The Docker evaluator may package a JAR and run Main.main; it should return normally without output.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "src/main/java/Main.java:\nPublic API (default package, only public top-level class):\n- public final class Main {\n    public static boolean[][] encodeToMatrix(String payload)\n      - Input: payload is a non-null String. Encoded as UTF-8 bytes.\n      - Behavior: Forms a packet [length:1 byte][payload bytes][checksum:1 byte], where length is payload byte count (0..255) and checksum = sum(payload bytes) mod 256. Serializes packet bytes to a bit stream MSB-first per byte. Creates a 21x21 boolean matrix (true=black, false=white). Reserves and places three 7x7 finder patterns with a 1-cell white quiet zone at positions: top-left (row 0, col 0), top-right (row 0, col 14), bottom-left (row 14, col 0). Writes bits deterministically in row-major scan from (0,0) to (20,20), skipping all reserved cells (finder+quiet zones). If bits exceed available data cells, throws IllegalArgumentException.\n      - Output: 21x21 boolean matrix.\n      - Errors: IllegalArgumentException if payload is too long for capacity or null.\n\n    public static String renderAscii(boolean[][] matrix)\n      - Input: a boolean matrix. Must be 21x21 for stable output.\n      - Behavior: Renders '#' for true and '.' for false, rows separated by '\\n'. Returns exactly 21 lines when dimensions are 21x21.\n      - Output: ASCII string representation.\n      - Errors: IllegalArgumentException if matrix is null or not rectangular or empty.\n\n    public static boolean validate(boolean[][] matrix)\n      - Input: a boolean matrix.\n      - Behavior: Validates dimensions (21x21), exact finder pattern templates and positions, intact 1-cell white quiet zones, data scan order consistency, and header+checksum integrity. Uses same row-major data cell order (excluding reserved) to reconstruct packet and verify: length fits available bytes, decoded payload size matches length, and checksum matches.\n      - Output: true if valid; false otherwise.\n\n    public static String detectPayload(boolean[][] matrix)\n      - Input: a boolean matrix.\n      - Behavior: Validates as per validate(). If valid, decodes the packet via the same scan order and returns the original UTF-8 text.\n      - Output: decoded String.\n      - Errors: IllegalArgumentException on any invalid condition (dimensions, finder mismatch, overflow/underflow, length mismatch, checksum failure).\n\n    public static void main(String[] args)\n      - Behavior: Deterministically encodes a fixed fixture payload (e.g., \"HELLO\"), renders ASCII, validates, decodes, and returns without printing or IO. No System.exit, no randomness.\n  }\n\nPackage-private helpers (all in src/main/java/Main.java, default package):\n- final class BitEncoder {\n    static byte[] utf8Bytes(String s)\n    static byte[] buildPacket(byte[] payload)  // returns [len][payload][checksum]\n    static boolean[] toBitsMSB(byte[] packet)  // MSB-first per byte\n    static byte[] fromBitsToBytes(boolean[] bits)  // groups 8 bits MSB-first\n  }\n\n- final class ModuleMatrix {\n    static boolean[][] newMatrix(int size)  // creates size x size false-filled matrix\n    static void reserveFinderZones(boolean[][] m)  // marks/reserves quiet zones (implicit via placement logic)\n    static void placeFinderPatterns(boolean[][] m)  // applies 7x7 templates at TL (0,0), TR (0,14), BL (14,0)\n    static java.util.List<int[]> dataCellsOrder(int size)  // returns row-major coordinates excluding reserved cells\n    static void writeBits(boolean[][] m, boolean[] bits)  // writes bits to data cells in order\n    static boolean[] readBits(boolean[][] m, int bitCount)  // reads bits from data cells in order\n  }\n\n- final class FinderPattern {\n    static void apply(boolean[][] m, int row, int col)  // writes exact template: 7x7 black border, 5x5 inner white ring, 3x3 black core, 1x1 white center; 1-cell white quiet zone around\n    static boolean validate(boolean[][] m, int row, int col)  // checks exact pattern and surrounding quiet zone\n    static java.util.List<int[]> quietZoneCells(int row, int col)  // returns coordinates of quiet zone cells around the 7x7 pattern\n  }\n\n- final class Renderer {\n    static String toAscii(boolean[][] m)\n  }\n\n- final class Validator {\n    static boolean isValid(boolean[][] m)\n    static boolean checkDimensions(boolean[][] m)\n    static boolean checkFindersAndQuietZones(boolean[][] m)\n    static boolean checkHeaderAndChecksum(boolean[][] m)  // reconstruct packet via readBits and validate len/checksum\n  }\n\n- final class Detector {\n    static String decode(boolean[][] m)  // validates and returns payload; throws IllegalArgumentException on invalid\n  }\n\nData and placement rules:\n- Matrix size: 21x21.\n- Finder positions: TL at (0,0), TR at (0,14), BL at (14,0). Each finder is 7x7 with: outermost 7x7 black border (true), 5x5 white ring (false) inside, 3x3 black core (true), 1x1 white center (false). A 1-cell white quiet zone fully surrounds each 7x7 pattern.\n- Data placement: row-major iteration over all cells (0..20 rows, 0..20 cols), skipping any cell that belongs to a finder pattern or its quiet zone. No zigzag.\n- Encoding: payload UTF-8 bytes; packet = [length byte][payload bytes][checksum byte], checksum = sum(payload bytes) % 256; serialized to bits MSB-first per byte.\n- Validation: dimensions exactly 21x21; finders exactly match template; quiet zones must be white; header length within available bytes; decoded payload length matches; checksum matches; reject otherwise.\n- Errors: IllegalArgumentException used for invalid inputs or matrices.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; declares Java 11, UTF-8 encoding, JUnit Jupiter in test scope, and Maven Surefire configured for JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap and pure-rule domain logic; single public class Main exposes deterministic API and contains package-private helpers BitEncoder, ModuleMatrix, FinderPattern, Renderer, Validator, Detector; main(String[] args) runs a headless, deterministic flow"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests exercising main smoke, roundtrip encode/detect and ASCII rendering, and corruption rejection paths"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [
+        "Main.main is present but must remain side-effect-free; tests should call API methods directly to avoid environment coupling"
+      ],
+      "headless_testing_risks": [
+        "None; no filesystem/network/GUI access; deterministic in-memory operations only"
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Maven>=3.6",
+      "Java 11 (JDK 11)",
+      "JUnit Jupiter 5.x (test scope)",
+      "No runtime third-party dependencies"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "This project is a small Java 11 Maven repo with exactly three files: pom.xml, src/main/java/Main.java, src/test/java/MainTest.java. All application logic and helper classes reside inside Main.java (default package). Tests import Main and call its static API. No external IO, randomness, or additional resources are used. The build uses JUnit 5 via Surefire, and tests run with mvn -q test.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "src/main/java/Main.java"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "Smoke: call Main.main(String[] args) and ensure it returns without exceptions or IO side effects"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Roundtrip: encodeToMatrix(\"HELLO\" or similar), renderAscii for stability and dimensions, validate==true, detectPayload returns original text"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Corruption (data cell): flip one non-reserved data bit; expect validate==false and detectPayload to throw IllegalArgumentException"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Finder corruption: alter a finder pattern cell; expect validate==false and detectPayload to throw IllegalArgumentException"
+      ]
+    ]
+  }
+}

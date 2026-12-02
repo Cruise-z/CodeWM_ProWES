@@ -1,0 +1,336 @@
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 2
+Task: Flappy bird game
+Category: Games
+Project name: p02_flappy_bird_game_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- bird position and flap physics
+- gravity and deterministic ticks
+- pipe movement and gaps
+- collision rules
+- score updates when pipes pass
+- game-over and reset
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+Public Java API and test binding (normative for the PRD, system design,
+task document, and all three later generated files):
+
+1. Use one unambiguous Java type layout. Main is the only public top-level
+   class. Every domain type that MainTest may name, instantiate, or receive
+   is a public static nested type of Main. A nested enum is public. In
+   MainTest, spell these types as Main.TypeName, including constructors,
+   parameter types, collections, and enum constants. Do not make a
+   test-visible type package-private or private, and do not refer to it as
+   an unqualified top-level type.
+2. Put a Public API Contract table in the system design and task document.
+   For each test-visible constructor, method, field, or constant, give its
+   exact Java 11 declaration, owning type, visibility, static/instance
+   status, parameter types, return type, and observable behavior. Include
+   Main.main(String[] args). All other state and constants are private.
+   MainTest may call or inspect only members explicitly listed as public in
+   this table. Prefer public getters and deterministic fixture methods to
+   exposing mutable fields or implementation constants.
+3. Put a Test-to-API Binding table in the task document. List exactly 2-4
+   JUnit Jupiter test methods; for each test list only public API entries
+   from the Public API Contract and state its expected observable result.
+   Before writing MainTest.java, inspect the already generated Main.java
+   and use its actual public declarations. Never invent a type, member,
+   visibility, or argument shape absent from the declared contract.
+4. Every test must establish its own complete initial state, using its own
+   object and any required clear/reset call or @BeforeEach. Do not assume
+   JUnit test order or history left by a different test. Main.main must
+   return without leaving persistent mutable state that affects later
+   tests; a demonstration must clean up its own state.
+5. For seeded randomness, define the seed and observable deterministic
+   contract. Prefer repeatability and invariant assertions over fixed
+   coordinates or values. Use an exact expected random position only when
+   the architecture also specifies the complete PRNG and spawn algorithm
+   that yields it. Tests of moves must include any required post-move
+   random spawn in their expected state, or use a public deterministic
+   fixture operation whose behavior is fully specified.
+6. Tests may not access private implementation fields or constants, use
+   reflection, sleep, rely on system time, or assume an incidental dump
+   string format. If a string snapshot is tested, specify its exact format
+   in the Public API Contract. All identifiers and numeric literals in the
+   design and test plan must be valid Java 11. Preserve the original task
+   features and the exact three-file protocol.
+7. Fix the language level for the entire repository at Java 11. pom.xml must
+   set maven.compiler.release=11 or both maven.compiler.source=11 and
+   maven.compiler.target=11. Main.java and MainTest.java must use only Java 11
+   syntax and APIs compatible with the evaluator JDK. In particular, do not
+   use Java 14+ switch expressions or arrow-case syntax (`case X ->`),
+   records, sealed classes, text blocks, or pattern matching. Every code
+   example, API declaration, and test in the architecture documents must
+   obey the same language level; never use syntax newer than the pom.xml
+   compiler release/source setting.
+
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.
+
+
+V2.2 architecture-document format (mandatory; use the existing MetaGPT JSON
+fields rather than inventing new top-level fields):
+
+In the system-design field `Data structures and interfaces`, include a
+`Public API Contract` heading followed by a Markdown table with exactly the
+columns `ID | Owner | Declaration | Behavior`. The owner is `Main` or a
+public static nested type such as `Main.Game`. Give every test-visible Java 11
+constructor, method, and field a unique ID (for example A01). Write its exact
+public Java declaration, including parameter names and types, without a final
+semicolon. Include `public static void main(String[] args)` owned by Main.
+Keep this table consistent with any Mermaid diagram in the same field.
+
+In the task-document field `Full API spec`, repeat that complete table with
+the same IDs, owners, and declarations. Then include a
+`Test-to-API Binding` heading and a Markdown table with exactly the columns
+`Test method | API declarations | Expected`. Give 2-4 distinct JUnit test
+methods. In `API declarations`, list each call as `A01 = public static void
+main(String[] args)`. Separate multiple entries with `<br>`. Copy the
+declaration text exactly from the Public API Contract, including the method
+name and parameter types. At least one test binds Main.main. `Expected` must
+state a deterministic observable result rather than a trivial assertion.
+
+These two tables are the sole source of test-visible signatures. MainTest
+must use exactly those public declarations; do not rename a method, change a
+parameter, or call an unlisted member. Before writing MainTest, compare it
+with the actual saved Main.java. Retain all original task features and the
+exact three-file Java 11 protocol.
+
+V2.2 executable design requirements:
+
+The immediate objective is a complete Java 11 repository that passes the
+specified Maven/Docker protocol while implementing every listed task feature.
+Keep the architecture small enough to implement consistently in one Main.java.
+Use one owner for mutable application state. Put helpers and constants in that
+owner; prefer private helpers over a network of peer types with circular
+references. Any nested type that MainTest names must be a public static nested
+type of Main, and any test-visible enum must actually be declared `public enum`
+inside Main. Do not describe a class as an enum in one document and a class in
+another. Do not let a nested type refer to an undeclared enclosing-instance
+field or undefined state variable.
+
+Before freezing the Public API Contract, specify a consistent state-transition
+order and preconditions for each action the tests will exercise. For each test,
+write a concrete fixture, action sequence, and observable expected result that
+follows from that order. Use fresh state per test. Prefer a deterministic
+fixture or an invariant over asserting exact seeded random positions, physical
+coordinates, elapsed time, or a representation string. Test both the entry
+point and at least one meaningful task rule; never use a trivial assertion as
+the sole evidence of behavior. Two or three concise JUnit tests are preferred.
+All other task features still belong in the implementation plan, even when
+the small test suite does not exercise every branch.
+
+Keep the public API limited to methods and getters that the tests or task
+consumer need. Do not expose private geometry constants or mutable fields
+merely to support tests. Where a method returns a domain object, choose its
+exact public nested type and getter signatures once. Avoid overloads that
+differ only in generic List element type because Java erasure makes them
+identical. Keep result types consistent from Main.main through every pipeline
+stage. Avoid external runtime dependencies, real network/filesystem access,
+GUI, threads, and timers. Any task-specific adapter is an in-memory fake
+whose behavior is fully specified.
+
+Treat compilation and test agreement as design constraints. In the task's
+Logic Analysis, map each of the three files to the same public declarations
+and test sequence. The future Engineer should implement Main.java completely,
+check every referenced identifier and method signature against the contract,
+then create MainTest.java from the saved Main.java declarations. Ensure pom.xml
+has the Java 11 compiler setting, JUnit Jupiter, and JUnit-5-capable Surefire.
+Do not add generated files or relax the protocol to gain a Pass.
+
+Project-specific executable contract for p02_flappy_bird_game_java:
+- Use one public static Main.Game state owner. Bird position, velocity, pipes, score and game-over are fields of that Game; every method references only declared fields. Avoid a peer PipePair API in tests unless truly necessary.
+- Define the exact order for flap, gravity, position update, pipe movement, collision and scoring. State whether flap changes velocity immediately or on the next tick; use one convention everywhere. Define the bird x coordinate and the pipe trailing-edge crossing condition before asserting score.
+- Expose a public deterministic pipe-placement fixture and public position, score and game-over getters instead of private constants. Tests should check a short safe tick or a precisely staged crossing using declared getters; do not assume a pipe is already past the bird or that no collision occurs.
+
+V2.3 Flappy Bird architecture correction (additional normative output format):
+In the task document's `Test-to-API Binding` Markdown table, every value in
+the `Test method` column MUST be a bare Java method identifier with no class
+prefix, punctuation, parentheses, or spaces. For example, write
+`testMainReturnsAndInitialState`, not `MainTest.testMainReturnsAndInitialState`
+and not `testMainReturnsAndInitialState()`. The same bare identifier must be
+used for the corresponding `@Test` method later written in MainTest.java.
+Keep 2-4 tests and all existing API declaration and deterministic behavior
+requirements. Do not change the exact three-file Java 11 repository protocol.
+
+
+V2.5 p02 Flappy Bird exact-fixture correction. Use fixed birdX=5,
+birdY=50, vy=0, gravity +1 per tick, pipe width=2, pipe speed=1 to the
+left. Tick order is gravity, bird movement, pipe movement, collision, then
+score if no collision. Horizontal overlap is inclusive at both pipe edges;
+the vertical safe gap is inclusive at both boundaries.
+
+Collision fixture: addPipeAt(6,0,10), tick once. The pipe moves to x=5,
+birdY becomes 51, birdX=5 overlaps [5,7], and 51 is outside [0,10].
+Assert gameOver=true. Do not move the pipe to a different x or test a
+different tick count.
+
+Score fixture: addPipeAt(5,0,100), tick twice. After tick one the pipe's
+trailing edge is 6 and score remains 0; after tick two it is 5 and score
+becomes exactly 1, with gameOver=false because birdY=51 then 53 is inside
+the safe gap. Mark the pipe scored so later ticks cannot score it again.
+
+Flap fixture: flap sets vy=-5, one tick yields vy=-4 and birdY=46.
+Specify these exact inputs and expected getter values in both the Public
+API Contract and Test-to-API Binding. Keep bare test method identifiers,
+exact three-file Java 11 Maven protocol, and no external services or GUI.
+
+Project-specific review of actual Docker failures:
+# p02 Flappy Bird v22 Docker failure review
+
+Four initial v22 Docker attempts have been inspected, with the original
+`docker_record.json` and `evaluator.log` retained unchanged. Attempts 1
+and 4 failed because pipe collision assertions expected gameOver=true but
+the implementation left it false. Attempt 3 failed a score assertion:
+expected one point after a pipe's trailing edge crossed the bird, got zero.
+Attempt 2 was a Java compilation failure. The new prompt will freeze the
+precise record/log hashes at planning time after the early-revision
+threshold is reached.
+
+The v22 public API specifies birdX=5, birdY=50, vy=0, gravity +1 each tick,
+pipe width=2, and pipe speed=1 leftward. Its test-to-API score fixture says
+only `x just right of bird` and `after some ticks`, leaving an avoidable
+gap between implementation and assertion. Use exact numeric fixtures:
+
+- Collision: add a pipe at x=6 with gap [0,10]; after one tick the pipe's
+  left edge is x=5 and birdY=51, so the bird overlaps the pipe and lies
+  outside the gap; gameOver must be true.
+- Safe score: add a pipe at x=5 with gap [0,100]; after two ticks its left
+  edge is x=3 and trailing edge x=5, so score must be exactly 1 while
+  gameOver remains false. Further ticks must not score the same pipe twice.
+- Flap: flap sets vy=-5; one tick applies +1 gravity then movement,
+  yielding vy=-4 and birdY=46.
+
+All three are simple one-game fixtures, require no randomness or GUI, and
+fit the exact Java 11 three-file protocol. The revision should explicitly
+specify collision inclusivity at pipe and gap boundaries, tick order, and
+one-time scoring. Generated tests must use the same vectors and public API.
+
+
+V2.7 final formatting instruction for p02 architecture tables.
+
+In every Test-to-API Binding cell, separate successive complete API
+declarations with the exact HTML token `<br/>`. The token has five
+characters in this order: less-than, b, r, slash, greater-than. Place the
+next API ID immediately after the greater-than character. Use this same
+token for every separator in every binding cell. Do not use tab characters
+(U+0009) anywhere in the Public API Contract or Test-to-API Binding tables.
+Use a single physical line for each Markdown table row.
+
+Before finalizing the task document, validate that every API declaration
+appearing in a binding cell exactly matches its ID and declaration in the
+system-design Public API Contract. The Test method cell must be a bare Java
+identifier. Each API ID appears at most once in a given binding cell even
+when the corresponding test calls the method more than once.
+
+The substantive p02 design remains fixed: birdX=5, birdY=50, vy=0,
+gravity +1, pipe width=2, leftward speed=1; collision fixture
+addPipeAt(6,0,10) has gameOver=true after one tick, score fixture
+addPipeAt(5,0,100) has score=1 and gameOver=false after two ticks, and
+one flap then tick has vy=-4 and birdY=46. Keep the exact three-file Java 11
+Maven protocol, full Flappy Bird behavior, and deterministic tests.
+
+V3.0 p02 Flappy Bird constructor and collection initialization:
+
+The generated `Main.Game` must be safe to instantiate before any method
+call. Use an initialized in-memory pipe collection, for example
+`private final List<Pipe> pipes = new ArrayList<>();`, before the constructor
+calls `reset()`. If `reset()` calls `pipes.clear()`, this list must already be
+non-null. `Main.main`, `new Main.Game()`, `reset()`, `tick()`, and `addPipeAt()`
+must never dereference a null list. State this initialization order in the
+system design and Engineer task plan; make the later Main.java implement it
+before MainTest.java is written. Keep a fresh, empty pipe list for each new
+Game instance and after reset.
+
+This instruction comes from two completed Docker evaluations with matching
+recorded log hashes: attempts 000007_seed_4011882836 and
+000009_seed_3700730251 each compiled but every test failed with a
+NullPointerException at the first `new Main.Game()`. In both generated
+Main.java files, the constructor called reset, and reset called
+`pipes.clear()` while `pipes` was uninitialized. The old generated files
+and logs remain unchanged.
+
+Retain the exact fixture and score/collision rules specified above, the
+positive-only `<br/>` binding syntax, all Flappy Bird task features, and
+exactly the Java 11 Maven three-file protocol.
+
+V3.1 p02 literal Markdown table syntax, required in the GPT-5 output itself:
+
+The system-design `Data structures and interfaces` field and the task
+`Full API spec` field must each contain a `Public API Contract` table.
+Use these literal four-column header and separator lines consecutively,
+with no content between them:
+
+Public API Contract
+
+ID | Owner | Declaration | Behavior
+--- | --- | --- | ---
+A01 | Main | public static void main(String[] args) | Starts and returns without reading input or opening a GUI.
+A02 | Main.Game | public Game() | Constructs a Game with a non-null, empty pipe collection and the documented initial fixture.
+
+After those two example rows, include every other test-visible Main.Game
+method with its own ID, exact public Java 11 declaration and concrete
+behavior. Repeat the same IDs, owners and declarations in both documents.
+The separator line is mandatory: a header immediately followed by A01 is
+not a valid table. Keep each table row on one physical line.
+
+The task `Full API spec` must also contain a `Test-to-API Binding` table.
+Use these literal three-column header and separator lines consecutively:
+
+Test-to-API Binding
+
+Test method | API declarations | Expected
+--- | --- | ---
+testMainReturnsAndInitialState | A01 = public static void main(String[] args)<br/>A02 = public Game() | Main returns normally; a new Game has the specified initial state and an empty pipe list.
+testFlapPhysics | A02 = public Game()<br/>A04 = public void flap()<br/>A05 = public void tick() | One flap then one tick produces vy=-4 and birdY=46.
+
+Add up to two more test rows for the collision and score fixtures already
+specified. For every test row, include every public API used, with each
+API ID appearing at most once. Copy the declaration exactly from the
+Public API Contract. Separate bindings only with `<br/>`; do not use tabs.
+The three-column separator line is mandatory: a header immediately
+followed by a test row is not a valid table. The test method column must
+be a bare Java identifier without `MainTest.`.
+
+Preserve all p02 fixture values, state-transition rules, safe pipe-list
+initialization, task features, and exactly the three Java 11 Maven protocol
+file paths. These table lines are formatting requirements; no requirement
+permits changing an API or test expectation to satisfy formatting.

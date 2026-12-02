@@ -1,0 +1,55 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>p13_video_downloader_java</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>P13 Video Downloader Java</name>
+
+  <properties>
+    <maven.compiler.release>11</maven.compiler.release>
+    <junit.jupiter.version>5.8.1</junit.jupiter.version>
+    <maven.surefire.plugin.version>3.0.0-M7</maven.surefire.plugin.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.jupiter.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven.surefire.plugin.version}</version>
+        <configuration>
+          <!-- Configurations for Surefire Plugin, using UTF-8 as encoding. -->
+          <encoding>UTF-8</encoding>
+          <!-- Disables the use of JVM forking to speed up tests. This is suitable for small projects. -->
+          <useModulePath>false</useModulePath>
+          <!-- Skips the test failures to continue with the build. This can be useful during development. -->
+          <!-- Uncomment below to enable this feature -->
+          <!-- <testFailureIgnore>false</testFailureIgnore> -->
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <!-- Sets the source and target version to match the defined release version. -->
+          <source>11</source>
+          <target>11</target>
+          <!-- Enables debug information to help with debugging. This is typically used for debugging purposes -->
+          <!-- Uncomment below to enable this feature -->
+          <!-- <debug>true</debug> -->
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

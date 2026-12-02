@@ -1,0 +1,233 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Playlist playlist = new Playlist();
+        playlist.add(new MediaTrack("t1", "Demo", 1000L));
+        Player player = new Player(playlist);
+        
+        player.play();
+        player.tick(500L);
+        player.stop();
+    }
+
+    static class MediaTrack {
+        private final String id;
+        private final String title;
+        private final long durationMs;
+
+        public MediaTrack(String id, String title, long durationMs) {
+            this.id = id;
+            this.title = title;
+            this.durationMs = durationMs;
+            if (durationMs < 0) {
+                throw new IllegalArgumentException("Duration cannot be negative");
+            }
+        }
+
+        public String getId() {
+            return id;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public long getDurationMs() {
+            return durationMs;
+        }
+    }
+
+    static class Playlist {
+        private final List<MediaTrack> tracks;
+
+        public Playlist() {
+            this.tracks = new ArrayList<>();
+        }
+
+        public void add(MediaTrack track) {
+            tracks.add(track);
+        }
+
+        public int size() {
+            return tracks.size();
+        }
+
+        public MediaTrack get(int index) {
+            if (index < 0 || index >= tracks.size()) {
+                throw new IndexOutOfBoundsException("Index out of bounds");
+            }
+            return tracks.get(index);
+        }
+
+        public List<MediaTrack> all() {
+            return new ArrayList<>(tracks); // Return a copy to prevent external modification
+        }
+    }
+
+    static class DeterministicClock {
+        private long nowMs;
+
+        public DeterministicClock() {
+            this.nowMs = 0L;
+        }
+
+        public long now() {
+            return nowMs;
+        }
+
+        public void reset() {
+            nowMs = 0L;
+        }
+
+        public long advance(long deltaMs) {
+            if (deltaMs < 0) {
+                throw new IllegalArgumentException("Advance value cannot be negative");
+            }
+            nowMs += deltaMs;
+            return nowMs;
+        }
+    }
+
+    static class Player {
+        private final Playlist playlist;
+        private int currentIndex;
+        private State state;
+        private long positionMs;
+        private int volume;
+        private boolean muted;
+
+        public Player(Playlist playlist) {
+            this.playlist = playlist;
+            this.currentIndex = 0;
+            this.state = State.STOPPED;
+            this.positionMs = 0L;
+            this.volume = 50; // Default volume set to 50%
+            this.muted = false;
+        }
+
+        public State getState() {
+            return state;
+        }
+
+        public void play() {
+            if (!playlist.all().isEmpty() && state != State.PLAYING) {
+                state = State.PLAYING;
+            }
+        }
+
+        public void pause() {
+            if (state == State.PLAYING) {
+                state = State.PAUSED;
+            }
+        }
+
+        public void stop() {
+            state = State.STOPPED;
+            positionMs = 0L;
+            currentIndex = 0;
+        }
+
+        public long getPositionMs() {
+            return positionMs;
+        }
+
+        public long getDurationMs() {
+            if (currentIndex < playlist.size() && playlist.get(currentIndex) != null) {
+                return playlist.get(currentIndex).getDurationMs();
+            }
+            return 0L;
+        }
+
+        public MediaTrack getCurrentTrack() {
+            if (currentIndex >= 0 && currentIndex < playlist.size()) {
+                return playlist.get(currentIndex);
+            }
+            return null;
+        }
+
+        public int getCurrentIndex() {
+            return currentIndex;
+        }
+
+        public long seek(long targetMs) {
+            if (targetMs < 0) {
+                positionMs = 0L;
+            } else if (targetMs > getDurationMs()) {
+                positionMs = getDurationMs();
+            } else {
+                positionMs = targetMs;
+            }
+            return positionMs;
+        }
+
+        public boolean next() {
+            if (currentIndex + 1 < playlist.size()) {
+                currentIndex++;
+                state = State.STOPPED;
+                positionMs = 0L;
+                return true;
+            }
+            return false;
+        }
+
+        public boolean previous() {
+            if (currentIndex - 1 >= 0) {
+                currentIndex--;
+                state = State.STOPPED;
+                positionMs = 0L;
+                return true;
+            }
+            return false;
+        }
+
+        public void tick(long deltaMs) {
+            if (state == State.PLAYING) {
+                positionMs += deltaMs;
+                if (positionMs >= getDurationMs()) {
+                    positionMs = 0L;
+                    if (!next()) {
+                        state = State.STOPPED;
+                    }
+                }
+            }
+        }
+
+        public void setVolume(int volume) {
+            if (volume < 0) {
+                this.volume = 0;
+            } else if (volume > 100) {
+                this.volume = 100;
+            } else {
+                this.volume = volume;
+            }
+        }
+
+        public int getVolume() {
+            return volume;
+        }
+
+        public void mute() {
+            this.muted = true;
+        }
+
+        public void unmute() {
+            this.muted = false;
+        }
+
+        public boolean isMuted() {
+            return muted;
+        }
+
+        public int getEffectiveVolume() {
+            return muted ? 0 : volume;
+        }
+    }
+
+    enum State {
+        STOPPED,
+        PLAYING,
+        PAUSED
+    }
+}

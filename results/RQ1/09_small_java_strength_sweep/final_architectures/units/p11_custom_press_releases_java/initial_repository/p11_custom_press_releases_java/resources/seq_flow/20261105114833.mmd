@@ -1,0 +1,29 @@
+sequenceDiagram
+    participant T as Test/MainTest
+    participant M as Main
+    participant S as Store
+    participant V as Validator
+    participant P as PlaceholderEngine
+    T->>M: main([])
+    M->>S: initialize/reset in-memory structures
+    T->>M: apiCreateTemplate(name, text)
+    M->>S: allocate templateId
+    M-->>T: templateId
+    T->>M: apiCreateRelease(fields, templateId, tags)
+    M->>V: validateFields(headline, body, contact)
+    V-->>M: ok
+    M->>S: allocate releaseId; create Release; snapshot v1
+    M-->>T: releaseId
+    T->>M: apiUpdateField(releaseId, fieldKey, newValue)
+    M->>V: validate if headline/body/contact updated
+    M->>S: update Release; snapshot vN
+    T->>M: apiSubmit(releaseId); apiPublish(releaseId)
+    M->>M: enforce lifecycle transitions
+    T->>M: apiRenderPlainText(releaseId)
+    M->>S: load Release and Template
+    M->>P: render(template.text, release fields)
+    P-->>M: rendered text
+    M-->>T: rendered text
+    T->>M: apiSearchByAudience(tags, matchAll)
+    M->>S: iterate releases and filter deterministically
+    M-->>T: matching releaseIds

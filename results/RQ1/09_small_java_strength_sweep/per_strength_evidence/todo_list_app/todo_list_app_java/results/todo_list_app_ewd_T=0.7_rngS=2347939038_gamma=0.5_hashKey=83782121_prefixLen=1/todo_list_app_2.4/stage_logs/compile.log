@@ -1,0 +1,34 @@
+[INFO] Build timeout limit: 300s (kill-after 5s)
+[ERROR] COMPILATION ERROR : 
+[ERROR] /workspace/proj_20261202_082553/src/main/java/Main.java:[76,69] non-static method comparatorFromSpec(java.lang.String) cannot be referenced from a static context
+[ERROR] /workspace/proj_20261202_082553/src/main/java/Main.java:[292,21] no suitable method found for thenComparing(java.util.Comparator<T>)
+    method java.util.Comparator.thenComparing(java.util.Comparator<? super Main.Task>) is not applicable
+      (argument mismatch; inference variable T has incompatible bounds
+          lower bounds: T,java.lang.Comparable<? super T>,java.lang.Object
+          lower bounds: Main.Task)
+    method java.util.Comparator.<U>thenComparing(java.util.function.Function<? super Main.Task,? extends U>,java.util.Comparator<? super U>) is not applicable
+      (cannot infer type-variable(s) U
+        (actual and formal argument lists differ in length))
+    method java.util.Comparator.<U>thenComparing(java.util.function.Function<? super Main.Task,? extends U>) is not applicable
+      (cannot infer type-variable(s) U
+        (argument mismatch; no instance(s) of type variable(s) T,T exist so that java.util.Comparator<T> conforms to java.util.function.Function<? super Main.Task,? extends U>))
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project p14_todo_list_app_java: Compilation failure: Compilation failure: 
+[ERROR] /workspace/proj_20261202_082553/src/main/java/Main.java:[76,69] non-static method comparatorFromSpec(java.lang.String) cannot be referenced from a static context
+[ERROR] /workspace/proj_20261202_082553/src/main/java/Main.java:[292,21] no suitable method found for thenComparing(java.util.Comparator<T>)
+[ERROR]     method java.util.Comparator.thenComparing(java.util.Comparator<? super Main.Task>) is not applicable
+[ERROR]       (argument mismatch; inference variable T has incompatible bounds
+[ERROR]           lower bounds: T,java.lang.Comparable<? super T>,java.lang.Object
+[ERROR]           lower bounds: Main.Task)
+[ERROR]     method java.util.Comparator.<U>thenComparing(java.util.function.Function<? super Main.Task,? extends U>,java.util.Comparator<? super U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) U
+[ERROR]         (actual and formal argument lists differ in length))
+[ERROR]     method java.util.Comparator.<U>thenComparing(java.util.function.Function<? super Main.Task,? extends U>) is not applicable
+[ERROR]       (cannot infer type-variable(s) U
+[ERROR]         (argument mismatch; no instance(s) of type variable(s) T,T exist so that java.util.Comparator<T> conforms to java.util.function.Function<? super Main.Task,? extends U>))
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

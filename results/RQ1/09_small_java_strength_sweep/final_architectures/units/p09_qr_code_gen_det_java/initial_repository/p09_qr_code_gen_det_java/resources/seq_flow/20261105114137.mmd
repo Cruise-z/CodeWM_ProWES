@@ -1,0 +1,31 @@
+sequenceDiagram
+    participant MainCls as Main
+    participant Enc as BitEncoder
+    participant Mat as ModuleMatrix
+    participant FP as FinderPattern
+    participant Val as Validator
+    participant Ren as Renderer
+    participant Det as Detector
+
+    MainCls->>MainCls: main(args)
+    MainCls->>MainCls: encodeToMatrix("HELLO")
+    MainCls->>Enc: utf8Bytes("HELLO")
+    Enc-->>MainCls: payload bytes
+    MainCls->>Enc: buildPacket(payload)
+    Enc-->>MainCls: packet bytes
+    MainCls->>Enc: toBitsMSB(packet)
+    Enc-->>MainCls: bits
+    MainCls->>Mat: newMatrix(21)
+    Mat-->>MainCls: matrix
+    MainCls->>Mat: reserveFinderZones(matrix)
+    MainCls->>Mat: placeFinderPatterns(matrix)
+    Mat->>FP: apply(matrix, TL/TR/BL)
+    FP-->>Mat: finder placed
+    MainCls->>Mat: writeBits(matrix, bits)
+    MainCls->>Ren: toAscii(matrix)
+    Ren-->>MainCls: ascii string
+    MainCls->>Val: isValid(matrix)
+    Val-->>MainCls: boolean
+    MainCls->>Det: decode(matrix)
+    Det-->>MainCls: decoded text
+    MainCls-->>MainCls: return

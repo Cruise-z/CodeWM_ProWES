@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant Main
+    participant Game as Main.SnakeGame
+    Main->>Game: new SnakeGame(width=5, height=5)
+    Main->>Game: changeDirection(Direction.RIGHT) (no-op since default RIGHT)
+    Main->>Game: move()
+    Note over Game: Deterministic demo: advance, check collisions, update body/score
+    Main-->>Main: return from main()
+
+    participant T as JUnit Test
+    T->>Game: new SnakeGame(5, 5)
+    T->>Game: setFoodPosition(3, 2)
+    T->>Game: move()
+    T-->>T: assert score/head/length per contract

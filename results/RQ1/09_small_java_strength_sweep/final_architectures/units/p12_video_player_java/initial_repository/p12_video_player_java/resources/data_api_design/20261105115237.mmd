@@ -1,0 +1,63 @@
+classDiagram
+    class Main {
+        +main(args String[]) void
+        <<runtime-entry>>
+    }
+    class MediaTrack {
+        +id String
+        +title String
+        +durationMs long
+        +MediaTrack(id:String, title:String, durationMs:long)
+    }
+    class Playlist {
+        -tracks List~MediaTrack~
+        +Playlist()
+        +add(t:MediaTrack) void
+        +size() int
+        +get(idx:int) MediaTrack
+        +all() List~MediaTrack~
+    }
+    class DeterministicClock {
+        -nowMs long
+        +DeterministicClock()
+        +now() long
+        +reset() void
+        +advance(deltaMs:long) long
+    }
+    class Player {
+        -playlist Playlist
+        -currentIndex int
+        -state State
+        -positionMs long
+        -volume int
+        -muted boolean
+        +Player(pl:Playlist)
+        +getState() State
+        +play() void
+        +pause() void
+        +stop() void
+        +getPositionMs() long
+        +getDurationMs() long
+        +getCurrentTrack() MediaTrack
+        +getCurrentIndex() int
+        +seek(targetMs:long) long
+        +next() boolean
+        +previous() boolean
+        +tick(deltaMs:long) void
+        +setVolume(v:int) void
+        +getVolume() int
+        +mute() void
+        +unmute() void
+        +isMuted() boolean
+        +getEffectiveVolume() int
+    }
+    enum State {
+        STOPPED
+        PLAYING
+        PAUSED
+    }
+    Main ..> Player : demo usage
+    Player --> Playlist
+    Player --> MediaTrack
+    Player ..> State
+    DeterministicClock ..> Player : optional driver via tick() parameters

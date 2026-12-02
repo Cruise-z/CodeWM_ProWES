@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>p02_flappy_bird_game_java</groupId>
+  <artifactId>FlappyBirdGame</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <properties>
+    <maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+  </properties>
+
+  <build>
+    <plugins>
+      <!-- Maven Compiler Plugin to set source and target compatibility levels and encoding -->
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version> <!-- Version 3.8.1 is chosen to ensure compatibility with Java 11 -->
+        <configuration>
+          <source>11</source> <!-- Source code version set to 11 for full Java 11 compliance -->
+          <target>11</target> <!-- Bytecode version set to 11 for full Java 11 compliance -->
+        </configuration>
+      </plugin>
+      <!-- Maven Surefire Plugin to handle the execution of JUnit tests -->
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.22.2</version> <!-- Version 2.22.2 supports JUnit Platform and JUnit 5 by default -->
+        <configuration>
+          <useModulePath>false</useModulePath> <!-- Disable module path for better compatibility with JUnit -->
+        </configuration>
+      </plugin>
+      <!-- Maven Shade Plugin to create a single deployable JAR with all dependencies -->
+      <!-- Plugin omitted here as the requirement only includes runtime without packaging -->
+    </plugins>
+  </build>
+
+  <dependencies>
+    <!-- Unit Testing Framework: JUnit Jupiter for JUnit 5 testing -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId> <!-- Provides the core annotations, assertions, etc. -->
+      <version>5.7.2</version> <!-- Version 5.7.2 is stable and widely used for JUnit 5 tests -->
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

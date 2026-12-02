@@ -1,0 +1,34 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.045 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testVolumeControl  Time elapsed: 0.024 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <50> but was: <0>
+	at MainTest.testVolumeControl(MainTest.java:71)
+
+[ERROR] MainTest.testPlayerStateTransitions  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <PLAYING> but was: <PAUSED>
+	at MainTest.testPlayerStateTransitions(MainTest.java:26)
+
+[ERROR] MainTest.testTickDrivenProgression  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1000> but was: <0>
+	at MainTest.testTickDrivenProgression(MainTest.java:37)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testPlayerStateTransitions:26 expected: <PLAYING> but was: <PAUSED>
+[ERROR]   MainTest.testTickDrivenProgression:37 expected: <1000> but was: <0>
+[ERROR]   MainTest.testVolumeControl:71 expected: <50> but was: <0>
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p12_video_player_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_081109/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

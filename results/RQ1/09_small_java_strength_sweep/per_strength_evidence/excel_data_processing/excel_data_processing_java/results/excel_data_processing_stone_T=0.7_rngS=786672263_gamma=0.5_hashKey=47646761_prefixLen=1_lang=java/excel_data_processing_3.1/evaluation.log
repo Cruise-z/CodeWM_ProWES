@@ -1,0 +1,38 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 1, Errors: 2, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! - in MainTest
+[ERROR] demoPipelineDeterministicCountsAndSum  Time elapsed: 0.017 s  <<< ERROR!
+java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 4
+	at MainTest.demoPipelineDeterministicCountsAndSum(MainTest.java:15)
+
+[ERROR] runMainEntrypointReturnsNormally  Time elapsed: 0.004 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 4
+	at MainTest.runMainEntrypointReturnsNormally(MainTest.java:9)
+Caused by: java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 4
+	at MainTest.lambda$runMainEntrypointReturnsNormally$0(MainTest.java:9)
+	at MainTest.runMainEntrypointReturnsNormally(MainTest.java:9)
+
+[ERROR] csvSnapshotMatchesExpected  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 4
+	at MainTest.csvSnapshotMatchesExpected(MainTest.java:23)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.runMainEntrypointReturnsNormally:9 Unexpected exception thrown: java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 4
+[ERROR] Errors: 
+[ERROR]   MainTest.csvSnapshotMatchesExpected:23 » IndexOutOfBounds Index -1 out of boun...
+[ERROR]   MainTest.demoPipelineDeterministicCountsAndSum:15 » IndexOutOfBounds Index -1 ...
+[ERROR] Tests run: 3, Failures: 1, Errors: 2, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p08_excel_data_processing_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_052234/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

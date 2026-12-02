@@ -1,0 +1,38 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.071 s <<< FAILURE! - in MainTest
+[ERROR] MainTest.testInitializationAndRendering  Time elapsed: 0.046 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+expected: <Headline: Test Headline
+Body: Test Body
+Contact: Test Contact> but was: <Headline: ${headline}
+Body: ${body}
+Contact: ${contact}>
+	at MainTest.testInitializationAndRendering(MainTest.java:39)
+
+[ERROR] MainTest.testLifecycleAndVersioning  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <[1, 2, 3]> but was: <[1, 2, 3, 4, 5]>
+	at MainTest.testLifecycleAndVersioning(MainTest.java:68)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testInitializationAndRendering:39 expected: <Headline: Test Headline
+Body: Test Body
+Contact: Test Contact> but was: <Headline: ${headline}
+Body: ${body}
+Contact: ${contact}>
+[ERROR]   MainTest.testLifecycleAndVersioning:68 expected: <[1, 2, 3]> but was: <[1, 2, 3, 4, 5]>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (default-test) on project p11_custom_press_releases_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_111145/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

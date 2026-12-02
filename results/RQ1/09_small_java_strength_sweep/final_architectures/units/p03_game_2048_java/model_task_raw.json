@@ -1,0 +1,112 @@
+{
+  "20261106082722.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [],
+      "generic_bucket_modules": [],
+      "has_generic_bucket_modules": false,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": []
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Build and run tests with: mvn -q test. The evaluator will also package a JAR and run Main; Main.main must return headlessly with no I/O, no System.exit, and no persistent static state. There is exactly one protocol-level test file: src/test/java/MainTest.java. Tests are deterministic, headless, and avoid filesystem/network access, sleeping, real time, or environment-dependent assertions.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Public API Contract\n\n| ID | Owner | Declaration | Behavior |\n| --- | --- | --- | --- |\n| A01 | Main | public static void main(String[] args) | Headless entrypoint. Constructs a new Main.Game with default deterministic seed and returns immediately without reading input or exiting the JVM. Leaves no persistent static state. |\n| A02 | Main.Game | public Game() | Initializes a 4x4 board of zeros, score 0, spawnEnabled true. Seeds PRNG with a fixed default seed (123456789L). Spawns exactly two tiles via the deterministic spawn algorithm. |\n| A03 | Main.Direction | public enum Direction { UP, DOWN, LEFT, RIGHT } | Direction constants for moves. |\n| A04 | Main.Game | public int[][] getBoard() | Returns a defensive deep copy of the 4x4 board. Zero denotes empty cells. |\n| A05 | Main.Game | public int getScore() | Returns the cumulative score (sum of merged tile values across all moves). |\n| A06 | Main.Game | public boolean isWon() | Returns true if any tile is at least 2048 (win condition). |\n| A07 | Main.Game | public boolean isLost() | Returns true when no moves are possible: no zero cells and no adjacent equal tiles horizontally or vertically. |\n| A08 | Main.Game | public boolean move(Main.Direction dir) | Applies a move in the given direction with 2048 rules: compress toward dir, one merge per tile per move, and score increases by sum of merged values in this move. Returns true if the board changed. After a change and if spawnEnabled is true, spawns exactly one new tile deterministically. A no-op move does not spawn. |\n| A09 | Main.Game | public void reset() | Resets to initial deterministic state: clears board, sets score 0, spawnEnabled true, re-seeds PRNG to the default seed, and spawns exactly two tiles deterministically. |\n| A10 | Main.Game | public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn) | Replaces all 16 cells of the board from the provided 4x4 array (row-major). Sets score to 0 and sets spawnEnabled according to the parameter. Does not spawn a tile upon setting. Defensive copy taken from input. |\n\nDeterministic spawn algorithm (normative):\n- PRNG: java.util.Random seeded with 123456789L at construction and on reset.\n- Spawn value: 4 with probability 1/10 (rng.nextInt(10) == 0), otherwise 2.\n- Spawn position: collect empty cells in row-major order (r=0..3, c=0..3), pick index k = rng.nextInt(emptyCount), place the new value at empty[k].\n- Initial state: exactly two spawns using the above algorithm.\n- Post-move spawning: occurs only if move changed the board and spawnEnabled is true.\n\nTest-to-API Binding\n\n| Test method | API declarations | Expected |\n| --- | --- | --- |\n| testMainAndInitialStateInvariant | A01 = public static void main(String[] args)<br>A02 = public Game()<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | After creating a Game, board has exactly two non-zero tiles and score is 0. No reliance on their coordinates or values beyond invariants. |\n| testSingleMergeNoDoubleMergeAndScore | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A08 = public boolean move(Main.Direction dir)<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | With fixture row [2,2,2,0] and spawn disabled, move LEFT results in row [4,2,0,0] and score increases by 4. No additional spawn occurs. |\n| testNoOpMoveNoSpawn | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A08 = public boolean move(Main.Direction dir)<br>A04 = public int[][] getBoard()<br>A05 = public int getScore() | With fixture row [2,0,0,0] and spawn enabled, move LEFT is a no-op: board unchanged and score unchanged (0). No tile spawns on a no-op. |\n| testWinDetection | A02 = public Game()<br>A10 = public void setBoardFixture(int[][] board, boolean enablePostMoveSpawn)<br>A06 = public boolean isWon() | With a board containing a 2048 tile and spawn disabled, isWon() returns true deterministically. |",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; Java 11 compiler settings, JUnit Jupiter dependency, JUnit-5-capable Surefire config"
+      ],
+      [
+        "src/main/java/Main.java",
+        "domain-entity; owns 2048 core logic (board, moves, scoring, deterministic RNG), deterministic fixture, and thin runtime/bootstrap entrypoint"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit Jupiter tests for entrypoint and core rules deterministically"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [],
+      "headless_testing_risks": []
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Java 11 (JDK 11)",
+      "Apache Maven 3.8+",
+      "org.junit.jupiter:junit-jupiter (test scope)",
+      "maven-surefire-plugin (JUnit 5 capable)"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "This Java 11 Maven project has exactly three files: pom.xml, src/main/java/Main.java, and src/test/java/MainTest.java. All application logic resides in Main.java with a single public top-level class Main that contains two public static nested types: Main.Game (state owner) and Main.Direction (enum). Main.main(String[] args) is a thin, headless entrypoint that constructs a deterministic Game and returns immediately without I/O or exiting the JVM. Main.Game implements 2048 rules: a 4x4 board, deterministic spawning with a fixed seed Random, moves with single-merge-per-move, score accumulation, win/loss detection, reset, a defensive board getter, and a deterministic full-board fixture setter with a spawn toggle. MainTest.java (JUnit Jupiter) is the sole test source file; it imports Main and exercises entrypoint and representative core rules deterministically without relying on seeded random coordinates.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "uses src/main/java/Main.java (Main, Main.Game, Main.Direction) only; no other sources imported"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "basic runtime wiring: Main.main returns headlessly, no I/O, no persistent static state"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "initial deterministic state invariants: new Game has exactly two non-zero tiles; score is 0"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "single-merge-per-move and score accumulation with spawn disabled via fixture"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "no-op move does not change board/score and does not spawn; win detection with 2048 tile"
+      ]
+    ]
+  }
+}

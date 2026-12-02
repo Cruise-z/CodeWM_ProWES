@@ -1,0 +1,31 @@
+classDiagram
+    class Main {
+        +static BigDecimal evaluate(expr: String) throws IllegalArgumentException
+        +static List~String~ getHistory()
+        +static void clearHistory()
+        +static void main(args: String[])
+        -static List~String~ HISTORY
+        -static List~Token~ tokenize(input: String) throws IllegalArgumentException
+        -static List~Token~ toRPN(tokens: List~Token~) throws IllegalArgumentException
+        -static BigDecimal evalRPN(rpn: List~Token~) throws IllegalArgumentException
+        -static boolean isUnaryMinus(prev: Token, currentChar: char): boolean
+        -static BigDecimal divide(BigDecimal a, BigDecimal b)
+    }
+    class Token {
+        +type: TokenType
+        +value: BigDecimal
+        +op: Operator
+        +pos: int
+    }
+    enum TokenType {
+        NUMBER, OPERATOR, LPAREN, RPAREN
+    }
+    enum Operator {
+        PLUS, MINUS, MULTIPLY, DIVIDE
+        +symbol: char
+        +precedence: int
+        +leftAssociative: boolean
+    }
+    Main --> Token
+    Token --> TokenType
+    Token --> Operator

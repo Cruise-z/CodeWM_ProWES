@@ -1,0 +1,35 @@
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 11, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.044 s <<< FAILURE! - in MainTest
+[ERROR] testEditTask  Time elapsed: 0.022 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <home,personal> but was: <personal>
+	at MainTest.testEditTask(MainTest.java:46)
+
+[ERROR] testFilterByDueBounds  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <3> but was: <2>
+	at MainTest.testFilterByDueBounds(MainTest.java:117)
+
+[ERROR] testSortTasks  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Task Q> but was: <Task O>
+	at MainTest.testSortTasks(MainTest.java:128)
+
+[ERROR] testFilterByPriorityRange  Time elapsed: 0.002 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+	at MainTest.testFilterByPriorityRange(MainTest.java:104)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testEditTask:46 expected: <home,personal> but was: <personal>
+[ERROR]   MainTest.testFilterByDueBounds:117 expected: <3> but was: <2>
+[ERROR]   MainTest.testFilterByPriorityRange:104 expected: <2> but was: <1>
+[ERROR]   MainTest.testSortTasks:128 expected: <Task Q> but was: <Task O>
+[ERROR] Tests run: 11, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p14_todo_list_app_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_055054/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant R as Runtime
+    participant M as Main
+    participant P as Main.Pipeline
+    participant PR as Main.PipelineResult
+    R->>M: main(String[] args)
+    M->>M: demoPipeline()
+    M->>P: new Pipeline(demoCsv)
+    P->>P: selectColumns(...), filterEquals(...), sortBy(...), aggregateSum(...)
+    P->>PR: run()
+    PR-->>M: PipelineResult
+    M-->>R: return

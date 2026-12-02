@@ -1,0 +1,69 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] WARNING: package jdk.internal.reflection not in java.base
+Winner: X
+Is draw: false
+History size: 9
+Game cell (0, 0) to (0, 4): 
+XXXXX
+First move (0, 0) valid: true
+Second move (0, 0) valid: false
+Current player: O
+History size: 1
+Game cell (0, 0): X
+Winner: null
+Is draw: false
+After reset:
+Is draw: false
+History size: 0
+Game cell (0, 0) to (0, 4): 
+     
+After reset:
+Is draw: false
+History size: 0
+Game cell (0, 0) to (0, 4): 
+   
+Main method returned normally.
+>>> Packaging Java project
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Copy Java artifacts
+>>> Java packaged artifacts:
+/workspace/proj_20261118_072430/DTResults/artifacts/p04_caro_game_java-1.0-SNAPSHOT.jar
+>>> Running Java project via Maven exec:java
+>>> Running packaged artifact smart runtime check (5s)
+[INFO] Runtime command: mvn -q -DskipTests exec:java -Dexec.mainClass=Main  
+[INFO] Runtime output is captured in: /workspace/proj_20261118_072430/DTResults/runtime/java.log
+[INFO] Runtime thresholds: max_bytes=262144, max_lines=200, max_same_line=30, max_consecutive_same_line=10, cpu_busy_check=0
+[INFO] Packaged artifact exited normally during runtime check.
+[INFO] Runtime log sample follows: /workspace/proj_20261118_072430/DTResults/runtime/java.log
+----- BEGIN runtime log tail (40 lines) -----
+Winner: X
+Is draw: false
+History size: 9
+Game cell (0, 0) to (0, 4): 
+XXXXX
+First move (0, 0) valid: true
+Second move (0, 0) valid: false
+Current player: O
+History size: 1
+Game cell (0, 0): X
+Winner: null
+Is draw: false
+After reset:
+Is draw: false
+History size: 0
+Game cell (0, 0) to (0, 4): 
+     
+After reset:
+Is draw: false
+History size: 0
+Game cell (0, 0) to (0, 4): 
+   
+Main method returned normally.
+----- END runtime log tail -----
+[RUNTIME_STATUS] {"phase":"runtime_check","status":"success","reason":"normal_exit","evaluator_exit_code":0,"process_exit_code":0,"output_bytes":407,"output_lines":23,"max_same_line":4,"max_consecutive_same_line":1,"cpu_busy_samples":0}
+[INFO] Evaluation, packaging, and smart runtime check finished successfully.
+[INFO] Packaged artifacts are stored in: /workspace/proj_20261118_072430/DTResults/artifacts

@@ -1,0 +1,53 @@
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import java.math.BigDecimal;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class MainTest {
+
+    @BeforeEach
+    void setUp() {
+        // Clear history before each test
+        Main.clearHistory();
+    }
+
+    @Test
+    void testOperatorPrecedence() {
+        BigDecimal result = Main.evaluate("2+3*4");
+        assertEquals(new BigDecimal("14"), result);
+        List<String> history = Main.getHistory();
+        assertTrue(history.contains("2+3*4 = 14"));
+    }
+
+    @Test
+    void testParenthesesAndDecimals() {
+        BigDecimal result = Main.evaluate("(2+3)*4.5");
+        assertEquals(new BigDecimal("22.5"), result);
+        List<String> history = Main.getHistory();
+        assertTrue(history.contains("(2+3)*4.5 = 22.5"));
+    }
+
+    @Test
+    void testErrorHandlingDivisionByZero() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Main.evaluate("10/0");
+        });
+        List<String> history = Main.getHistory();
+        assertTrue(history.isEmpty()); // History should only contain successful evaluations
+    }
+
+    @Test
+    void testUnsuccessfulEvaluationNotRecordedInHistory() {
+        try {
+            Main.evaluate("10/0");
+        } catch (IllegalArgumentException e) {
+            // Expected exception
+        }
+        List<String> history = Main.getHistory();
+        assertTrue(history.isEmpty()); // History should only contain successful evaluations
+    }
+}

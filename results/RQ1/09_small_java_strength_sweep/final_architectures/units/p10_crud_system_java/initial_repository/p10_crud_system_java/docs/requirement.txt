@@ -1,0 +1,245 @@
+Small-size metaProjectDEV Java architecture synthesis
+
+Task ID: 10
+Task: CRUD system
+Category: Application
+Project name: p10_crud_system_java
+
+Produce the MetaGPT architecture and implementation task plan for a complete,
+self-contained Java 11 Maven repository. Preserve these functions from the
+original 14-task specification:
+- typed records with stable identifiers
+- create read update and delete operations
+- validation and duplicate handling
+- search filtering and pagination
+- in-memory repository boundary
+- audit events and deterministic tests
+
+The generated repository MUST have exactly these three protocol-counted files,
+in this task order, with these paths and no substitutes:
+1. pom.xml
+2. src/main/java/Main.java
+3. src/test/java/MainTest.java
+
+All application logic, domain classes, helper classes, and runtime wiring must
+live in src/main/java/Main.java. Only Main may be a public top-level class;
+other classes may be package-private top-level or nested classes in that same
+file. Use the unnamed/default package with no package declarations. Do not
+invent any other source, test, build, resource, or configuration file. The
+MetaGPT PRD, system-design and task documents are checkpoint metadata, not
+additional generated project files. The Engineer WriteCode task list, Task
+list, Logic Analysis, and design file list must each cover the same exact
+three protocol-counted paths.
+
+pom.xml must target Java 11 with UTF-8 encoding, declare
+org.junit.jupiter:junit-jupiter as a test-scope dependency and configure a
+Maven Surefire plugin version that executes JUnit 5. No runtime dependency
+may require network access, credentials, a GUI, system-specific paths, or
+extra generated files. Put any stable in-memory fixtures in Main.java.
+
+Main.main(String[] args) must start normally and return without reading user
+input, opening a GUI, using System.exit, or depending on external services.
+Expose a small deterministic API from Main.java for the protocol tests.
+MainTest.java is the sole test source and uses JUnit Jupiter. Give it 2-4
+deterministic, headless tests that call Main.main and cover representative
+core rules for this task. No sleeping, real clock, unseeded randomness,
+filesystem/network access, or environment-dependent assertions. Test command:
+mvn -q test. The Docker evaluator will also package a JAR and run Main.
+
+Public Java API and test binding (normative for the PRD, system design,
+task document, and all three later generated files):
+
+1. Use one unambiguous Java type layout. Main is the only public top-level
+   class. Every domain type that MainTest may name, instantiate, or receive
+   is a public static nested type of Main. A nested enum is public. In
+   MainTest, spell these types as Main.TypeName, including constructors,
+   parameter types, collections, and enum constants. Do not make a
+   test-visible type package-private or private, and do not refer to it as
+   an unqualified top-level type.
+2. Put a Public API Contract table in the system design and task document.
+   For each test-visible constructor, method, field, or constant, give its
+   exact Java 11 declaration, owning type, visibility, static/instance
+   status, parameter types, return type, and observable behavior. Include
+   Main.main(String[] args). All other state and constants are private.
+   MainTest may call or inspect only members explicitly listed as public in
+   this table. Prefer public getters and deterministic fixture methods to
+   exposing mutable fields or implementation constants.
+3. Put a Test-to-API Binding table in the task document. List exactly 2-4
+   JUnit Jupiter test methods; for each test list only public API entries
+   from the Public API Contract and state its expected observable result.
+   Before writing MainTest.java, inspect the already generated Main.java
+   and use its actual public declarations. Never invent a type, member,
+   visibility, or argument shape absent from the declared contract.
+4. Every test must establish its own complete initial state, using its own
+   object and any required clear/reset call or @BeforeEach. Do not assume
+   JUnit test order or history left by a different test. Main.main must
+   return without leaving persistent mutable state that affects later
+   tests; a demonstration must clean up its own state.
+5. For seeded randomness, define the seed and observable deterministic
+   contract. Prefer repeatability and invariant assertions over fixed
+   coordinates or values. Use an exact expected random position only when
+   the architecture also specifies the complete PRNG and spawn algorithm
+   that yields it. Tests of moves must include any required post-move
+   random spawn in their expected state, or use a public deterministic
+   fixture operation whose behavior is fully specified.
+6. Tests may not access private implementation fields or constants, use
+   reflection, sleep, rely on system time, or assume an incidental dump
+   string format. If a string snapshot is tested, specify its exact format
+   in the Public API Contract. All identifiers and numeric literals in the
+   design and test plan must be valid Java 11. Preserve the original task
+   features and the exact three-file protocol.
+7. Fix the language level for the entire repository at Java 11. pom.xml must
+   set maven.compiler.release=11 or both maven.compiler.source=11 and
+   maven.compiler.target=11. Main.java and MainTest.java must use only Java 11
+   syntax and APIs compatible with the evaluator JDK. In particular, do not
+   use Java 14+ switch expressions or arrow-case syntax (`case X ->`),
+   records, sealed classes, text blocks, or pattern matching. Every code
+   example, API declaration, and test in the architecture documents must
+   obey the same language level; never use syntax newer than the pom.xml
+   compiler release/source setting.
+
+
+For the architecture documents, specify concrete APIs, data flow, and tests
+for the listed features without distributing implementation over more files.
+List the three required paths literally and consistently. Stop at the
+architecture checkpoint before writing source code; Engineer WriteCode todos
+must be ready for later generation from the serialized team.json.
+
+
+V2.2 architecture-document format (mandatory; use the existing MetaGPT JSON
+fields rather than inventing new top-level fields):
+
+In the system-design field `Data structures and interfaces`, include a
+`Public API Contract` heading followed by a Markdown table with exactly the
+columns `ID | Owner | Declaration | Behavior`. The owner is `Main` or a
+public static nested type such as `Main.Game`. Give every test-visible Java 11
+constructor, method, and field a unique ID (for example A01). Write its exact
+public Java declaration, including parameter names and types, without a final
+semicolon. Include `public static void main(String[] args)` owned by Main.
+Keep this table consistent with any Mermaid diagram in the same field.
+
+In the task-document field `Full API spec`, repeat that complete table with
+the same IDs, owners, and declarations. Then include a
+`Test-to-API Binding` heading and a Markdown table with exactly the columns
+`Test method | API declarations | Expected`. Give 2-4 distinct JUnit test
+methods. In `API declarations`, list each call as `A01 = public static void
+main(String[] args)`. Separate multiple entries with `<br>`. Copy the
+declaration text exactly from the Public API Contract, including the method
+name and parameter types. At least one test binds Main.main. `Expected` must
+state a deterministic observable result rather than a trivial assertion.
+
+These two tables are the sole source of test-visible signatures. MainTest
+must use exactly those public declarations; do not rename a method, change a
+parameter, or call an unlisted member. Before writing MainTest, compare it
+with the actual saved Main.java. Retain all original task features and the
+exact three-file Java 11 protocol.
+
+V2.2 executable design requirements:
+
+The immediate objective is a complete Java 11 repository that passes the
+specified Maven/Docker protocol while implementing every listed task feature.
+Keep the architecture small enough to implement consistently in one Main.java.
+Use one owner for mutable application state. Put helpers and constants in that
+owner; prefer private helpers over a network of peer types with circular
+references. Any nested type that MainTest names must be a public static nested
+type of Main, and any test-visible enum must actually be declared `public enum`
+inside Main. Do not describe a class as an enum in one document and a class in
+another. Do not let a nested type refer to an undeclared enclosing-instance
+field or undefined state variable.
+
+Before freezing the Public API Contract, specify a consistent state-transition
+order and preconditions for each action the tests will exercise. For each test,
+write a concrete fixture, action sequence, and observable expected result that
+follows from that order. Use fresh state per test. Prefer a deterministic
+fixture or an invariant over asserting exact seeded random positions, physical
+coordinates, elapsed time, or a representation string. Test both the entry
+point and at least one meaningful task rule; never use a trivial assertion as
+the sole evidence of behavior. Two or three concise JUnit tests are preferred.
+All other task features still belong in the implementation plan, even when
+the small test suite does not exercise every branch.
+
+Keep the public API limited to methods and getters that the tests or task
+consumer need. Do not expose private geometry constants or mutable fields
+merely to support tests. Where a method returns a domain object, choose its
+exact public nested type and getter signatures once. Avoid overloads that
+differ only in generic List element type because Java erasure makes them
+identical. Keep result types consistent from Main.main through every pipeline
+stage. Avoid external runtime dependencies, real network/filesystem access,
+GUI, threads, and timers. Any task-specific adapter is an in-memory fake
+whose behavior is fully specified.
+
+Treat compilation and test agreement as design constraints. In the task's
+Logic Analysis, map each of the three files to the same public declarations
+and test sequence. The future Engineer should implement Main.java completely,
+check every referenced identifier and method signature against the contract,
+then create MainTest.java from the saved Main.java declarations. Ensure pom.xml
+has the Java 11 compiler setting, JUnit Jupiter, and JUnit-5-capable Surefire.
+Do not add generated files or relax the protocol to gain a Pass.
+
+Project-specific executable contract for p10_crud_system_java:
+- Use one public static Main.Store state owner with fresh in-memory records per test. Every test-visible record/result type is a public static nested type, for example Main.Record and Main.Result; no unqualified Result or direct access to private fields.
+- Specify stable identifier assignment, validation, duplicate handling, create/read/update/delete effects, search/filter/pagination order and audit event order. Public isOk(), getValue() or equivalent getter signatures must be listed exactly if tests use them.
+- Use a fresh Store fixture and test create then read/update or duplicate rejection through public getters. No database, persistent filesystem or wall-clock timestamps.
+
+
+V2.4 p10 CRUD architecture correction based on five hash-verified Docker runs:
+The previous architecture's code validation and duplicate fixture conflict
+in actual generated code. Specify that `"ABC"` and `"abc"` are both VALID
+business codes, but the second is a case-insensitive duplicate of the first.
+The exact public result for `create("abc", "Second")` after creating `"ABC"`
+is `isOk()==false` and `getError()=="duplicate"`, not `"invalid"`.
+State whether code normalization uses `Locale.ROOT` uppercase or lowercase,
+and use exactly that normalization in create, update, delete, and lookup.
+
+Never specify or demonstrate `new HashMap<>(String.CASE_INSENSITIVE_ORDER)`:
+HashMap has no comparator constructor in Java 11. A plain HashMap with
+normalized string keys or a TreeMap comparator is valid. The eventual
+Main.java must compile under the prescribed Maven Java 11 build.
+
+Before completing system design and task documents, cross-check all public
+nested types, test calls, validation order, fixture values, and expected
+error tags. Use only bare Java identifiers in the Test method column. Keep
+the required three-file protocol and the full CRUD, search, and audit scope.
+
+Project-specific review of actual Docker failures:
+# p10 CRUD v21 Docker failure review
+
+Five complete v21 qualification attempts were verified against their original
+`docker_record.json` and `evaluator.log` hashes before this early retry.
+Attempts 2, 3, and 5 failed compilation because generated `Main.java` used
+`new HashMap<>(String.CASE_INSENSITIVE_ORDER)`. `HashMap` has no constructor
+that accepts a comparator. Use normalized map keys, for example
+`code.toUpperCase(Locale.ROOT)` in a plain `HashMap`, or a `TreeMap` with
+`String.CASE_INSENSITIVE_ORDER`. State one choice in the architecture and use
+it consistently for create, update, delete, and duplicate checks.
+
+Attempts 1 and 4 compiled but `test_duplicate_rejection` failed: creating
+`"ABC"` succeeded, creating `"abc"` returned `"invalid"`, while the test
+expected `"duplicate"`. The code pattern `^[A-Z0-9_-]{2,20}$` was applied
+case-sensitively before checking duplicate codes, contrary to the v21 public
+API contract's case-insensitive validation and uniqueness. Make lowercase
+letters valid and perform case-insensitive duplicate detection. The exact
+fixture `"ABC"` then `"abc"` must yield `isOk()==false` and
+`getError().equals("duplicate")`.
+
+Retain the three-file Java 11 protocol and functional CRUD, pagination, and
+audit features. Use a small number of deterministic tests with public nested
+types and exact API bindings. Do not patch generated repositories or prior
+attempt logs; this diagnosis is an input to a new GPT-5 architecture version.
+
+
+V2.5 correction of the immediately preceding p10 architecture checkpoint:
+Its system-design Public API Contract used `Main.Result<T>` in the Owner
+column. That is not a valid API owner in the frozen three-file contract.
+For a generic public static nested class Result<T>, write the Owner cell
+as the raw class name `Main.Result`, without `<T>`. Likewise use
+`Main.Page`, not `Main.Page<T>`, for that nested class's Owner cell. Generic
+type parameters may appear in Java method return declarations and class
+descriptions, but never in the Owner column. The only valid Owner values
+are `Main` or the exact names of public static nested types of Main.
+
+Copy each Owner, ID, declaration, and Test-to-API Binding identically
+between system design and task document. The Test method column contains
+bare Java method identifiers. Preserve the fixed `ABC`/`abc` duplicate
+fixture, case-insensitive code validation, legal map construction, Java 11,
+and exactly three required repository files from the prior prompt.

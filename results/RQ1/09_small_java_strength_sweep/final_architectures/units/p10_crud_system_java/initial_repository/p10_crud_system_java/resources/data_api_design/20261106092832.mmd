@@ -1,0 +1,73 @@
+classDiagram
+    class Main {
+        +public static void main(String[] args)
+    }
+    class Store {
+        +create(code: String, name: String) Result~Record~
+        +readById(id: long) Result~Record~
+        +readByCode(code: String) Result~Record~
+        +updateName(id: long, newName: String) Result~Record~
+        +delete(id: long) Result~Boolean~
+        +list(query: String, offset: int, limit: int) Page~Record~
+        +audit() java.util.List~AuditEvent~
+    }
+    class Record {
+        +getId() long
+        +getCode() String
+        +getName() String
+    }
+    class Result~T~ {
+        +isOk() boolean
+        +getValue() T
+        +getError() String
+    }
+    class Page~T~ {
+        +getItems() java.util.List~T~
+        +getTotal() int
+    }
+    class AuditEvent {
+        +getSeq() long
+        +getType() EventType
+        +getRecordId() long
+        +getCode() String
+        +getName() String
+    }
+    class EventType {
+        <<enum>> CREATE
+        <<enum>> UPDATE
+        <<enum>> DELETE
+    }
+    Main ..> Store
+    Store --> Record
+    Store --> Result
+    Store --> Page
+    Store --> AuditEvent
+    AuditEvent --> EventType
+
+Public API Contract
+
+| ID | Owner | Declaration | Behavior |
+| --- | --- | --- | --- |
+| A01 | Main | public static void main(String[] args) | Prints "p10_crud_system_java OK" followed by a newline to stdout and returns. No side effects, no input, no exit calls. |
+| A02 | Main.Store | public Store() | Constructs a fresh in-memory Store with empty state; next assigned id starts at 1; audit seq starts at 1. |
+| A03 | Main.Store | public Main.Result<Main.Record> create(String code, String name) | Validates code against [A-Za-z0-9_-]{2,20}; normalization uses code.toUpperCase(Locale.ROOT). On duplicate normalized code, returns error("duplicate"). On success, assigns next id, stores immutable code and name, appends CREATE audit event, and returns ok(record). |
+| A04 | Main.Store | public Main.Result<Main.Record> readById(long id) | Returns ok(record) if present, else error("not_found"). |
+| A05 | Main.Store | public Main.Result<Main.Record> readByCode(String code) | Normalizes input code; returns ok(record) if present, else error("not_found"). |
+| A06 | Main.Store | public Main.Result<Main.Record> updateName(long id, String newName) | If id exists, updates only the name (code immutable), appends UPDATE audit, returns ok(updatedRecord). Else error("not_found"). |
+| A07 | Main.Store | public Main.Result<Boolean> delete(long id) | If id exists, removes record and its normalized-code index, appends DELETE audit, returns ok(Boolean.TRUE). Else error("not_found"). |
+| A08 | Main.Store | public Main.Page<Main.Record> list(String query, int offset, int limit) | Case-insensitive substring match on code or name; results sorted by normalized code asc then id asc; returns Page with total count and items for [offset, offset+limit). Non-negative offset/limit; out-of-range yields empty items. |
+| A09 | Main.Store | public java.util.List<Main.AuditEvent> audit() | Returns the audit event list in append order with seq starting at 1. Events reflect CREATE, UPDATE, DELETE with recorded id, code, name at operation time. |
+| A10 | Main.Result | public boolean isOk() | True iff the operation succeeded. |
+| A11 | Main.Result | public T getValue() | The value when isOk()==true; otherwise null. |
+| A12 | Main.Result | public String getError() | The error tag (e.g., "invalid", "duplicate", "not_found") when isOk()==false; otherwise null. |
+| A13 | Main.Record | public long getId() | Stable identifier assigned at creation. |
+| A14 | Main.Record | public String getCode() | Immutable business code as originally provided (case preserved from creation). |
+| A15 | Main.Record | public String getName() | Current mutable name. |
+| A16 | Main.Page | public java.util.List<T> getItems() | The page slice items in defined sort order. |
+| A17 | Main.Page | public int getTotal() | Total count of matching items before pagination. |
+| A18 | Main.AuditEvent | public long getSeq() | Monotonic sequence number starting at 1, incremented per operation. |
+| A19 | Main.AuditEvent | public Main.EventType getType() | Event type: CREATE, UPDATE, DELETE. |
+| A20 | Main.AuditEvent | public long getRecordId() | The affected record id. |
+| A21 | Main.AuditEvent | public String getCode() | The record code captured at event time. |
+| A22 | Main.AuditEvent | public String getName() | The record name captured at event time. |
+| A23 | Main.EventType | public enum EventType | Enum with constants CREATE, UPDATE, DELETE; used in AuditEvent.getType(). |

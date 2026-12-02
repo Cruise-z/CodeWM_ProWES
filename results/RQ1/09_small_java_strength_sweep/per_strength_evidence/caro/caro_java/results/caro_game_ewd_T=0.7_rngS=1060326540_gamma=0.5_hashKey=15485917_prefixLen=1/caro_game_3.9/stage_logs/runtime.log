@@ -1,0 +1,24 @@
+>>> Running Java project via Maven exec:java
+>>> Running packaged artifact smart runtime check (5s)
+[INFO] Runtime command: mvn -q -DskipTests exec:java -Dexec.mainClass=Main  
+[INFO] Runtime output is captured in: /workspace/proj_20261118_104847/DTResults/runtime/java.log
+[INFO] Runtime thresholds: max_bytes=262144, max_lines=200, max_same_line=30, max_consecutive_same_line=10, cpu_busy_check=0
+[INFO] Packaged artifact exited normally during runtime check.
+[INFO] Runtime log sample follows: /workspace/proj_20261118_104847/DTResults/runtime/java.log
+----- BEGIN runtime log tail (40 lines) -----
+Winner: X
+Is draw: false
+History size: 9
+Is cell (0, 0) 'X': true
+Is cell (0, 4) 'X': true
+Is cell (1, 0) 'O': true
+Is cell (1, 4) 'O': false
+Reset: History size: 0
+Reset: Current player: X
+Reset: Winner: null
+Reset: Draw: false
+Reset: Is cell (0, 0) ' ': true
+Reset: Is cell (1, 0) ' ': true
+Reset: Is cell (1, 4) ' ': true
+----- END runtime log tail -----
+[RUNTIME_STATUS] {"phase":"runtime_check","status":"success","reason":"normal_exit","evaluator_exit_code":0,"process_exit_code":0,"output_bytes":325,"output_lines":14,"max_same_line":1,"max_consecutive_same_line":1,"cpu_busy_samples":0}

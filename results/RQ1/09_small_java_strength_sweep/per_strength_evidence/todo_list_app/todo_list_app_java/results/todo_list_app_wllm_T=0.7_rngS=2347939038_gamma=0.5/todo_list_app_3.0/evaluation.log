@@ -1,0 +1,47 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.065 s <<< FAILURE! - in MainTest
+[ERROR] testCRUDAndValidation  Time elapsed: 0.033 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2|Updated Task A|2|2024-02-15|false|updated tag> but was: <Main$TaskView@4b168fa9>
+	at MainTest.testCRUDAndValidation(MainTest.java:34)
+
+[ERROR] testDeterministicSummarize  Time elapsed: 0.024 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+The summary string should match the expected output ==> expected: <1|Summary Task A|1|2024-01-31|false|
+2|Summary Task B|2|2024-02-01|false|
+3|Summary Task C|3|null|false|
+4|Summary Task D|4|2024-02-02|false|> but was: <1|Summary Task A|1|2024-01-31|false|
+2|Summary Task B|2|2024-02-01|false|
+4|Summary Task D|4|2024-02-02|false|
+3|Summary Task C|3||false|>
+	at MainTest.testDeterministicSummarize(MainTest.java:99)
+
+[ERROR] testCompletionToggleFilteringSorting  Time elapsed: 0.003 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2|Task D|2|2024-02-02|true|work> but was: <Main$TaskView@6dbb137d>
+	at MainTest.testCompletionToggleFilteringSorting(MainTest.java:66)
+
+[ERROR] Failures: 
+[ERROR]   MainTest.testCRUDAndValidation:34 expected: <2|Updated Task A|2|2024-02-15|false|updated tag> but was: <Main$TaskView@4b168fa9>
+[ERROR]   MainTest.testCompletionToggleFilteringSorting:66 expected: <2|Task D|2|2024-02-02|true|work> but was: <Main$TaskView@6dbb137d>
+[ERROR]   MainTest.testDeterministicSummarize:99 The summary string should match the expected output ==> expected: <1|Summary Task A|1|2024-01-31|false|
+2|Summary Task B|2|2024-02-01|false|
+3|Summary Task C|3|null|false|
+4|Summary Task D|4|2024-02-02|false|> but was: <1|Summary Task A|1|2024-01-31|false|
+2|Summary Task B|2|2024-02-01|false|
+4|Summary Task D|4|2024-02-02|false|
+3|Summary Task C|3||false|>
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p14_todo_list_app_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261202_092304/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,119 @@
+{
+  "20261105114833.json": {
+    "Anything UNCLEAR": "",
+    "Architecture Collapse Audit": {
+      "collapse_risks": [
+        "Single-file consolidation risks mixing orchestration with domain and rules; mitigated by clear nested types and static helper classes within Main.java"
+      ],
+      "generic_bucket_modules": [
+        "src/main/java/Main.java"
+      ],
+      "has_generic_bucket_modules": true,
+      "passes_architecture_quality_gate": true,
+      "recommended_replacements": [
+        "Within Main.java, keep coherent nested classes: Store, Template, Release, Version, Validator, PlaceholderEngine, and enum State to preserve clear boundaries"
+      ]
+    },
+    "C++ Build Link Audit": {},
+    "Canonical File References": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Execution Protocol": "Build/test command: mvn -q test. Runtime entry: src/main/java/Main.java with public static void main(String[] args). The single protocol test file is src/test/java/MainTest.java and it uses JUnit Jupiter to call Main.main and the public static API. No additional files are introduced. No user interaction, sleeping, clocks, randomness, or external services are used. The Docker evaluator will also package a JAR and run Main.main; it must return normally.",
+    "File Coverage Audit": {
+      "coverage_passed": true,
+      "design_file_list_count": 3,
+      "extra_in_pm_canonical": [],
+      "extra_in_task_list": [],
+      "logic_analysis_count": 3,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "pm_canonical_count": 3,
+      "task_list_count": 3
+    },
+    "Full API spec": "Path: src/main/java/Main.java\nPublic class: public class Main\nThread-safety: Not thread-safe; deterministic single-threaded tests only.\nMain.main(String[] args): void\n- Starts the application bootstrap; initializes or resets deterministic in-memory structures; returns immediately; no IO, no System.exit.\n\nPublic static API methods (deterministic):\n- public static void resetInMemoryStore()\n  Semantics: Resets all in-memory structures, including templates, releases, and ID counters. After reset, first template/release IDs are deterministic (e.g., T1, R1).\n  Errors: None.\n\n- public static String apiCreateTemplate(String name, String templateText)\n  Semantics: Registers a Template with deterministic templateId. Stores name and text. Returns templateId.\n  Validation: name and templateText must be non-null and non-empty; otherwise throws IllegalArgumentException.\n  Errors: IllegalArgumentException for invalid inputs.\n\n- public static String apiCreateRelease(String headline, String body, String contact, java.util.Map<String,String> custom, String templateId, java.util.Set<String> tags)\n  Semantics: Validates headline/body/contact via Validator; ensures templateId exists (nullable templateId is allowed only if rendering will not be called). Creates a Release in DRAFT with given fields, custom map (may be null -> treated as empty), tags (may be null -> treated as empty). Allocates deterministic releaseId, initializes nextVersionNumber=1, and takes an initial snapshot (Version 1). Returns releaseId.\n  Errors: IllegalArgumentException if required fields invalid or templateId not found (when provided).\n\n- public static String apiRenderPlainText(String releaseId)\n  Semantics: Loads Release and its Template, runs PlaceholderEngine.render(template.text, release) to produce deterministic plain text. Known placeholders include: {{headline}}, {{body}}, {{contact}}, and any custom placeholders as {{custom.key}} where key is from release.custom. Unknown placeholders are left unchanged.\n  Errors: IllegalArgumentException if releaseId not found; IllegalStateException if release.templateId missing or template not found.\n\n- public static void apiUpdateField(String releaseId, String fieldKey, String newValue)\n  Semantics: Updates one field on an existing Release and takes a new immutable snapshot (incrementing nextVersionNumber). Field keys supported: \"headline\", \"body\", \"contact\"; or custom fields prefixed as \"custom.\" followed by key (e.g., \"custom.note\"). Validation applies to headline/body/contact updates via Validator. Updates are allowed only in DRAFT or REVIEW; rejected in PUBLISHED.\n  Errors: IllegalArgumentException for bad releaseId, unknown fieldKey, or invalid field value; IllegalStateException if state is PUBLISHED or transition guards violated.\n\n- public static void apiSubmit(String releaseId)\n  Semantics: Transition release state from DRAFT to REVIEW. Requires current state DRAFT and that Validator passes for headline/body/contact. Idempotent if already in REVIEW; throws if not in DRAFT/REVIEW.\n  Errors: IllegalStateException for invalid transition; IllegalArgumentException if releaseId missing.\n\n- public static void apiPublish(String releaseId)\n  Semantics: Transition from REVIEW to PUBLISHED. Requires current state REVIEW and valid fields. Idempotent if already PUBLISHED; throws if not in REVIEW/PUBLISHED.\n  Errors: IllegalStateException for invalid transition; IllegalArgumentException if releaseId missing.\n\n- public static String apiGetState(String releaseId)\n  Semantics: Returns the string name of the current State enum (\"DRAFT\", \"REVIEW\", or \"PUBLISHED\").\n  Errors: IllegalArgumentException if releaseId missing.\n\n- public static java.util.List<Integer> apiGetVersionNumbers(String releaseId)\n  Semantics: Returns a deterministic list of version numbers recorded for the release in ascending order. At least one snapshot exists (on create). New snapshot after each valid update.\n  Errors: IllegalArgumentException if releaseId missing.\n\n- public static java.util.List<String> apiSearchByAudience(java.util.Set<String> tags, boolean matchAll)\n  Semantics: Returns deterministic list of releaseIds whose audience tags match. If matchAll=true, release.tags must be a superset of tags (AND). If matchAll=false, any intersecting tag qualifies (OR). Ordering is deterministic by ascending numeric order of release IDs (e.g., R1, R2,...).\n  Errors: None; null or empty tags returns empty list by default.\n\nInternal classes (package-private inside Main.java):\n- final class Store: holds Map<String,Template> templates; Map<String,Release> releases; counters; allocators nextTemplateId(), nextReleaseId(); reset().\n- final class Template: fields id, name, text.\n- final class Release: fields id, templateId, headline, body, contact, Map<String,String> custom, Set<String> tags, State state, List<Version> versions, int nextVersionNumber; method snapshot() creates immutable Version copy.\n- final class Version: number, headline, body, contact, customCopy.\n- final class Validator: static void validateFields(String headline, String body, String contact): ensures non-null, non-empty (and may enforce simple rules such as trimming).\n- final class PlaceholderEngine: static String render(String templateText, Release release): replaces placeholders; unknown placeholders left unchanged.\n- enum State { DRAFT, REVIEW, PUBLISHED }\n\nError behavior: Uses IllegalArgumentException for bad inputs/missing entities; IllegalStateException for invalid lifecycle transitions or prohibited updates. No checked exceptions.\nImport direction contract: tests import only src/main/java/Main.java; no other files exist; all domain types live in Main.java.",
+    "Logic Analysis": [
+      [
+        "pom.xml",
+        "dependency/build; declares Java 11, UTF-8, junit-jupiter as test dependency, and Maven Surefire plugin configured to run JUnit 5"
+      ],
+      [
+        "src/main/java/Main.java",
+        "runtime/bootstrap; single public Main class exposes deterministic public static API; contains in-memory Store, domain entities (Template, Release, Version), Validator, PlaceholderEngine, lifecycle state machine, AND/OR tag search, versioning, and orchestration; no IO and headless main()"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "automated-test; JUnit 5 tests call Main.main and the exposed static API to verify initialization, validation, lifecycle transitions, rendering, version history, and tag search"
+      ]
+    ],
+    "Module Boundary Audit": {
+      "core_domain_logic_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_dependent_modules": [
+        "src/main/java/Main.java"
+      ],
+      "environment_test_coupling_risks": [
+        "All logic resides in Main.java by protocol; ensure Main.main remains headless and tests use only the static API to avoid environment coupling"
+      ],
+      "headless_testing_risks": [
+        "None; no IO, no randomness, no clocks; deterministic in-memory store"
+      ]
+    },
+    "Python Dependency Compatibility Audit": {
+      "headless_test_notes": "",
+      "not_applicable": true,
+      "uses_outdated_pins": false,
+      "version_range_recommendations": []
+    },
+    "Required Other language third-party packages": [
+      "Java 11 (JDK 11)",
+      "Apache Maven 3.6+",
+      "org.junit.jupiter:junit-jupiter-api and junit-jupiter-engine (test scope)",
+      "maven-surefire-plugin configured for JUnit 5",
+      "UTF-8 source/file encoding"
+    ],
+    "Required packages": [],
+    "Shared Knowledge": "This repository has exactly three files: pom.xml; src/main/java/Main.java; src/test/java/MainTest.java. All application logic and domain classes live inside Main.java under the unnamed/default package. Main exposes a deterministic public static API used by MainTest. Main.main initializes the in-memory store and exits without IO. Tests are headless JUnit 5, deterministic, and do not access filesystem or network.",
+    "Task Protocol Audit": {
+      "logic_analysis_covers_all_canonical_files": true,
+      "missing_from_logic_analysis": [],
+      "missing_from_pm_canonical": [],
+      "missing_from_task_list": [],
+      "noncanonical_file_references": [],
+      "pm_canonical_matches_design_file_list": true,
+      "renamed_required_files": [],
+      "required_files_present_exactly": true,
+      "task_list_covers_all_canonical_files": true,
+      "undeclared_file_references": [],
+      "unexpected_additional_test_files": []
+    },
+    "Task list": [
+      "pom.xml",
+      "src/main/java/Main.java",
+      "src/test/java/MainTest.java"
+    ],
+    "Test Include Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "src/main/java/Main.java"
+      ]
+    ],
+    "Test Scope Plan": [
+      [
+        "src/test/java/MainTest.java",
+        "Deterministic bootstrap and rendering: call Main.main([]), reset store, create a template and a release, render plain-text; verify placeholder substitution, unknown placeholders remain unchanged, and deterministic output"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Lifecycle and versioning: update headline/body/contact to trigger version snapshots; submit (DRAFT->REVIEW) then publish (REVIEW->PUBLISHED); verify invalid transitions throw (e.g., publish from DRAFT), and updates are rejected in PUBLISHED"
+      ],
+      [
+        "src/test/java/MainTest.java",
+        "Audience tag search semantics: create releases with tags; verify OR (matchAll=false) returns any with overlapping tags; verify AND (matchAll=true) returns only those containing all requested tags; ensure deterministic ordering"
+      ]
+    ]
+  }
+}

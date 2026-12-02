@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>caro-game-java</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <encoding>UTF-8</encoding>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit 5 for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.7.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Compiler plugin to enforce Java 11 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
+                    <encoding>${encoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- Surefire plugin to execute JUnit 5 tests -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.22.2</version>
+                <configuration>
+                    <includes>
+                        <include>**/MainTest.java</include>
+                    </includes>
+                    <encoding>${encoding}</encoding>
+                    <forkCount>0</forkCount>
+                    <reuseForks>true</reuseForks>
+                    <printSummary>true</printSummary>
+                    <useModulePath>false</useModulePath>
+                    <enableAssertions>true</enableAssertions>
+                    <includes>
+                        <include>**/MainTest.java</include>
+                    </includes>
+                    <excludes>
+                        <exclude>**/IntegrationTest.java</exclude>
+                    </excludes>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                    <testFailureIgnore>false</testFailureIgnore>
+                    <runOrder>filesystem</runOrder>
+                    <testClassesDirectory>${project.build.testOutputDirectory}</testClassesDirectory>
+                    <classpathDependencyExcludes>
+                        <classpathDependencyExclude>junit:junit</classpathDependencyExclude>
+                    </classpathDependencyExcludes>
+                    <detectedJvmOptions>
+                        <detectedJvmOptions>--add-opens</detectedJvmOptions>
+                        <detectedJvmOptions>java.base/java.lang=ALL-UNNAMED</detectedJvmOptions>
+                    </detectedJvmOptions>
+                    <environmentVariables>
+                        <LANG>UTF-8</LANG>
+                    </environmentVariables>
+                    <argLine>--add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --illegal-access=permit</argLine>
+                    <includes>
+                        <include>**/MainTest.java</include>
+                    </includes>
+                    <excludes>
+                        <exclude>**/IntegrationTest.java</exclude>
+                    </excludes>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+                    <testFailureIgnore>false</testFailureIgnore>
+                    <runOrder>filesystem</runOrder>
+                    <testClassesDirectory>${project.build.testOutputDirectory}</testClassesDirectory>
+                    <classpathDependencyExcludes>
+                        <classpathDependencyExclude>junit:junit</classpathDependencyExclude>
+                    </classpathDependencyExcludes>
+                    <detectedJvmOptions>
+                        <detectedJvmOptions>--add-opens</detectedJvmOptions>
+                        <detectedJvmOptions>java.base/java.lang=ALL-UNNAMED</detectedJvmOptions>
+                    </detectedJvmOptions>
+                    <environmentVariables>
+                        <LANG>UTF-8</LANG>
+                    </environmentVariables>
+                    <argLine>--add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --illegal-access=permit</argLine>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

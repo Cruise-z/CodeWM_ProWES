@@ -1,0 +1,49 @@
+>>> Protocol detected: JAVA
+>>> Compiling Java sources and tests without executing tests
+[INFO] Build timeout limit: 300s (kill-after 5s)
+>>> Running Maven tests
+[INFO] Test timeout limit: 300s (kill-after 5s)
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.017 s <<< FAILURE! - in MainTest
+[ERROR] testFinderCorruptionRejection  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testFinderCorruptionRejection(MainTest.java:60)
+
+[ERROR] testMain  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testMain(MainTest.java:10)
+
+[ERROR] testEncodeToMatrixAndDetectPayload  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testEncodeToMatrixAndDetectPayload(MainTest.java:16)
+
+[ERROR] testValidate  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testValidate(MainTest.java:34)
+
+[ERROR] testCorruptionRejection  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testCorruptionRejection(MainTest.java:45)
+
+[ERROR] testRenderAscii  Time elapsed: 0 s  <<< ERROR!
+java.lang.ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 21
+	at MainTest.testRenderAscii(MainTest.java:24)
+
+[ERROR] Errors: 
+[ERROR]   MainTest.testCorruptionRejection:45 » ArrayIndexOutOfBounds Index -1 out of bo...
+[ERROR]   MainTest.testEncodeToMatrixAndDetectPayload:16 » ArrayIndexOutOfBounds Index -...
+[ERROR]   MainTest.testFinderCorruptionRejection:60 » ArrayIndexOutOfBounds Index -1 out...
+[ERROR]   MainTest.testMain:10 » ArrayIndexOutOfBounds Index -1 out of bounds for length...
+[ERROR]   MainTest.testRenderAscii:24 » ArrayIndexOutOfBounds Index -1 out of bounds for...
+[ERROR]   MainTest.testValidate:34 » ArrayIndexOutOfBounds Index -1 out of bounds for le...
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project p09_qr_code_gen_det_java: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /workspace/proj_20261118_093647/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
