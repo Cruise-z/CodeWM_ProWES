@@ -51,19 +51,18 @@ remain conditional on the 1,331 actual tests.
 
 ## Detectability
 
-`08_detectability/` contains four aggregate logs and the final
-per-strength AUROC, pooled AUROC, and FNR@5% FPR derivation. Its shared
-`derived/per_sample_scores.csv` contains 2,000 finite scores across all 20
-project-method groups, with source and detector hashes. The supplied ZIP's
-11,869 files are extracted under `auroc/strength_snapshots/`; the 100
-Snake Game/WLLM score records are under `auroc/runs/`.
-For Snake Game/WLLM,
-99 sources generated fully, while one scored source reached the token limit.
-Its pooled AUROC is 0.826875 and FNR5 is 0.425. The four-project WLLM
-macro AUROC is 0.761875. This older archive does not contain RDSC
-per-strength scores or three-file Java protocol tests. The independent
-`09_small_java_strength_sweep/` dataset has its own paired detector scores
-and three-file Java evidence.
+`08_detectability/auroc_three_file.zip` contains the four-project,
+five-method Java AUROC experiment. Each generation follows the three-file
+protocol (`pom.xml`, `Main.java`, `MainTest.java`); detector scores cover the
+two Java source files. The grid has 20 seeds per project and method and
+strengths 0, 0.5, 1, 2, and 3: 2,000 planned states, of which 1,978 have
+complete source generation and finite scores. The other 22 positive-strength
+states are excluded from score-based metrics and retained in the coverage
+record. The archive includes source and detector evidence, per-sample scores,
+score distributions, per-strength and method-level statistics, and uncertainty
+intervals. EWD negative controls use the same detector intensity as their
+positive comparison. The independent `09_small_java_strength_sweep/` dataset
+provides Docker outcomes and paired RDSC scores for 14 projects.
 
 ## Small Java strength sweep
 
@@ -89,6 +88,7 @@ From the repository root:
 
 ```bash
 python3 tools/verify_rq1_evidence.py
+python3 results/RQ1/08_detectability/verify_auroc_three_file.py --verify
 python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute.py --verify
 python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute_rdsc.py
 python3 results/RQ1/09_small_java_strength_sweep/final_architectures/verify.py
@@ -105,9 +105,10 @@ contains generated repository snapshots in 302 batch ZIP archives for all
 configurations. The
 Caro/Python fixed-grid summaries count 1,331 effective responses over 3,000
 positive-strength positions.
-The `08_detectability/` archive has a unified 2,000-row score ledger and
-matching source evidence, including the extracted strength snapshots and 100
-Snake Game/WLLM point records. RDSC raw trajectories remain absent from that
-older archive. The Docker logs cannot be used as detector scores. The
-independent `09_small_java_strength_sweep/` tree contains three-file Java
-inputs and detector scores for its own RDSC in 280 batch ZIP archives.
+The `08_detectability/auroc_three_file.zip` archive has 400 scored
+strength-0 controls, 1,578 scored positive-strength states, and 22 documented
+incomplete positive-strength states. Its method-level AUROC averages four
+strengths within each project and then averages the four projects equally.
+The 14-project `09_small_java_strength_sweep/` tree contains its own three-file
+Java inputs and paired detector scores for RDSC in 280 batch ZIP archives.
+These are distinct samples and analysis cohorts.

@@ -31,11 +31,9 @@ The result evidence under `../results/RQ1/` includes 88 baseline attempts, 42
 accepted repository snapshots, 42 verified replays, 9,777 point-level
 applicability rows (all evaluated), 9,777 selected Docker
 evaluation logs, 302 batch summaries for the 150-positive-strength protocol
-grid, a Caro/Python breakdown covering 20 configurations, four
-aggregate detectability logs, a shared 2,000-row AUROC score ledger across
-20 groups, 11,869 extracted strength-snapshot files, 100 Snake Game/WLLM
-score observations,
-and the corresponding audit/analysis scripts. Across all 302 configurations,
+grid, a Caro/Python breakdown covering 20 configurations, and the
+four-project, three-file Java AUROC package
+`../results/RQ1/08_detectability/auroc_three_file.zip`. Across all 302 configurations,
 the 45,300-position grid contains 9,777 recorded effective responses and
 35,523 complementary positions without one. Docker outcomes are assigned
 only from the 9,777 actual logs. Run
@@ -44,9 +42,9 @@ outputs.
 
 The baseline qualification chain is complete. The strength-sweep results have
 selected per-point Docker logs and corresponding repository snapshots in 302
-batch ZIP archives for all 9,777 Docker-evaluated points. The separate detectability results contain
-one 2,000-row per-sample ledger with source and detector evidence across all
-20 AUROC project-method groups. RDSC per-strength scores remain absent from
-that older detectability archive; the independent small Java sweep below has
-paired RDSC scores. The exact boundary is recorded in
+batch ZIP archives for all 9,777 Docker-evaluated points. The separate AUROC
+experiment has 2,000 planned states and 1,978 complete scored states across
+20 project-method groups; it includes source, detector, and uncertainty
+evidence. The independent 14-project Java sweep supplies paired RDSC scores.
+The scope of each dataset is recorded in
 `../ARTIFACT_COMPLETENESS.md` and `../results/RQ1/README.md`.

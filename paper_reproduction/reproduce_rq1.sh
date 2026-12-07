@@ -68,77 +68,37 @@ done
 cp "$WORK/applicability_tables"/*.csv "$TABLES/applicability/"
 cp "$WORK/applicability_figures"/*.pdf "$FIGURES/applicability/"
 
-mkdir -p "$WORK/Detectability/scripts" "$WORK/Detectability/raw_logs" \
-  "$WORK/Detectability/auroc" \
-  "$WORK/Detectability/original_auroc/source" \
-  "$WORK/Detectability/original_auroc/derived" \
-  "$WORK/Detectability/original_auroc/analysis"
-cp "$DET/scripts/build_detectability_table.py" "$WORK/Detectability/scripts/"
-cp "$DET/scripts/recompute_historical_auroc.py" "$WORK/Detectability/scripts/"
-cp "$DET/scripts/build_unified_auroc.py" "$WORK/Detectability/scripts/"
-cp "$DET/raw_logs/"*.txt "$WORK/Detectability/raw_logs/"
-cp "$DET/auroc/campaign_plan.json" "$WORK/Detectability/auroc/"
-cp -a "$DET/auroc/runs" "$WORK/Detectability/auroc/"
-cp -a "$DET/auroc/strength_snapshots" "$WORK/Detectability/auroc/"
-cp "$DET/original_auroc/source/AUROC.zip" "$WORK/Detectability/original_auroc/source/"
-cp "$DET/original_auroc/derived/per_sample_file_scores.csv" \
-  "$WORK/Detectability/original_auroc/derived/"
-cp "$DET/original_auroc/analysis/metrics_with_uncertainty.csv" \
-  "$WORK/Detectability/original_auroc/analysis/"
-python3 "$WORK/Detectability/scripts/recompute_historical_auroc.py" \
-  --run-root "$WORK/Detectability" \
-  --artifact-root "$ROOT" \
-  --out "$WORK/Detectability/derived" >/dev/null
-for name in snake_wllm_scores.csv attempt_history.csv snake_wllm_metrics.csv \
-  exclude_truncated_sensitivity.csv wllm_four_project_macro.csv \
-  wllm_score_ecdf.pdf wllm_score_ecdf.png \
-  snake_wllm_score_boxplot.pdf snake_wllm_score_boxplot.png \
-  snake_wllm_analysis.md; do
-  cmp "$WORK/Detectability/derived/$name" "$DET/derived/$name"
-done
-python3 - "$WORK/Detectability/derived/analysis_manifest.json" \
-  "$DET/derived/analysis_manifest.json" <<'PY'
-import json
+# The evidence verifier above checks every archive member and recalculates the
+# AUROC tables from the released per-sample score records without a model service.
+python3 - "$DET/auroc_three_file.zip" "$TABLES/detectability" <<'PY'
+from pathlib import Path
 import sys
+from zipfile import ZipFile
 
-regenerated = json.load(open(sys.argv[1], encoding="utf-8"))
-released = json.load(open(sys.argv[2], encoding="utf-8"))
-# Compare evidence and output identities independently of launcher identity.
-for manifest in (regenerated, released):
-    manifest["source_code_sha256"].pop("this_script")
-if regenerated != released:
-    raise SystemExit("Detectability analysis manifest contents differ")
+archive = Path(sys.argv[1])
+output = Path(sys.argv[2])
+output.mkdir(parents=True, exist_ok=True)
+tables = (
+    "method_summary.csv",
+    "project_intensity_metrics.csv",
+    "score_distributions.csv",
+    "paired_auc_differences.csv",
+    "auc_rank_probabilities.csv",
+)
+with ZipFile(archive) as source:
+    for name in tables:
+        payload = source.read(f"auroc_three_file/derived_matched_intensity/{name}")
+        target = output / name
+        if target.exists() and target.read_bytes() != payload:
+            raise SystemExit(f"Released detectability table differs from archive: {target}")
+        target.write_bytes(payload)
 PY
-python3 "$WORK/Detectability/scripts/build_unified_auroc.py" >/dev/null
-for name in per_sample_scores.csv metrics_with_uncertainty.csv; do
-  cmp "$WORK/Detectability/derived/$name" "$DET/derived/$name"
-done
-cmp "$WORK/Detectability/auroc/strength_snapshots_manifest.csv" \
-  "$DET/auroc/strength_snapshots_manifest.csv"
-python3 "$WORK/Detectability/scripts/build_detectability_table.py" \
-  --snake-metrics "$WORK/Detectability/derived/snake_wllm_metrics.csv" >/dev/null
-for name in all_metrics_long.csv audit_summary.json; do
-  cmp "$WORK/Detectability/derived/$name" "$DET/derived/$name"
-done
-cmp "$WORK/Detectability/derived/detectability_values.csv" \
-  "$DET/derived/detectability_values.csv"
-cmp "$WORK/Detectability/tables/table_per_strength_auroc.tex" \
-  "$DET/tables/table_per_strength_auroc.tex"
-cp "$WORK/Detectability/derived/all_metrics_long.csv" "$TABLES/detectability/"
-cp "$WORK/Detectability/derived/detectability_values.csv" "$TABLES/detectability/"
-cp "$WORK/Detectability/tables/table_per_strength_auroc.tex" "$TABLES/detectability/"
-for name in wllm_score_ecdf.pdf snake_wllm_score_boxplot.pdf; do
-  cmp "$WORK/Detectability/derived/$name" "$FIGURES/detectability/$name"
-  cp "$WORK/Detectability/derived/$name" "$FIGURES/detectability/"
-done
-
-python3 "$DET/original_auroc/scripts/analyze_historical_auroc.py" \
-  --out "$WORK/original_auroc" >/dev/null
-for name in score_distribution.csv metrics_with_uncertainty.csv \
-  macro_metrics_with_uncertainty.csv per_file_vs_repository.csv \
-  analysis_report.json; do
-  cmp "$WORK/original_auroc/$name" "$DET/original_auroc/analysis/$name"
-done
+python3 "$ROOT/paper_reproduction/plot_rq1_auroc_distributions.py" \
+  --archive "$DET/auroc_three_file.zip" \
+  --output "$WORK/auroc_score_distributions.pdf"
+cmp "$WORK/auroc_score_distributions.pdf" \
+  "$FIGURES/detectability/auroc_score_distributions.pdf"
+cp "$WORK/auroc_score_distributions.pdf" "$FIGURES/detectability/"
 
 python3 "$SMALL/final_architectures/verify.py"
 python3 "$SMALL/scripts/recompute.py" --verify --output "$WORK/small_java"
@@ -182,4 +142,4 @@ python3 "$ROOT/paper_reproduction/reproduce_rq1_small_table_vi.py" \
 cmp "$WORK/table_vi_with_rdsc.csv" "$TABLES/small_java/table_vi_with_rdsc.csv"
 cp "$WORK/table_vi_with_rdsc.csv" "$TABLES/small_java/table_vi_with_rdsc.csv"
 
-printf 'RQ1 reproduction complete: Table II/V, medium-size baseline and detectability outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, and paired original/stable small Java RDSC scores.\n'
+printf 'RQ1 reproduction complete: Table II/V, medium-size baseline and three-file AUROC outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, and paired original/stable small Java RDSC scores.\n'

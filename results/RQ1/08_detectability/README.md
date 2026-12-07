@@ -1,59 +1,43 @@
-# RQ1 detectability evidence
+# RQ1 AUROC evidence
 
-This directory holds the four-project, five-method AUROC evidence in one result
-tree. The current score ledger is [`derived/per_sample_scores.csv`](derived/per_sample_scores.csv):
-20 project-method groups, 20 seeds, five strengths, and 2,000 finite scores.
-[`derived/metrics_with_uncertainty.csv`](derived/metrics_with_uncertainty.csv)
-contains the 100 project-method-scope metric rows. The table and plots are
-computed from these source records. High-resolution RDSC scores from this older
-four-project campaign are unavailable. The independent 14-project Java dataset
-under `../09_small_java_strength_sweep/` provides paired baseline and
-positive-strength detector scores for its own RDSC calculation.
+`auroc_three_file.zip` is the four-project, five-method Java AUROC package.
+It contains the frozen experiment design, three-file generated repositories,
+detector observations, per-sample scores, and analysis outputs. Inspect the
+archive with `unzip -l auroc_three_file.zip`; its member paths begin with
+`auroc_three_file/`.
 
-## Layout
+The design has 20 paired seeds (`100`–`119`) per project and method and five
+generation strengths (`0`, `0.5`, `1`, `2`, `3`), totaling 2,000 states.
+All 400 strength-0 states and 1,578 positive-strength states completed and
+have finite scores for `Main.java` and `MainTest.java`. The other 22
+positive-strength generations did not finish and are recorded as missing
+scores. The AUROC calculation does not condition on Docker Pass.
 
-| Path | Content |
-| --- | --- |
-| [`auroc/strength_snapshots/`](auroc/strength_snapshots/) | The 11,869 extracted files in the supplied AUROC ZIP, preserving each archive member path. These include generated Java source, Maven files, and detector sidecars. |
-| [`auroc/strength_snapshots_manifest.csv`](auroc/strength_snapshots_manifest.csv) | ZIP member, extracted path, byte count, and SHA-256 for every extracted file. |
-| [`auroc/runs/`](auroc/runs/) | 102 saved run records with generated source, detector sidecars, and logs for the 100 scored Snake Game/WLLM states. |
-| [`auroc/`](auroc/) | The frozen plan, design, collected score/status CSVs, and model-service records for those runs. |
-| [`original_auroc/`](original_auroc/README.md) | Byte-faithful `AUROC.zip`, its 19 complete score CSV/JSON pairs, and archive coverage ledger. The ZIP is retained alongside its extracted files. |
-| [`raw_logs/`](raw_logs/) | Four aggregate execution logs. The current table uses their values for the 19 groups with complete archived score CSVs. |
-| [`derived/`](derived/) | The unified score and metric ledgers, 20-row table values, per-sample analysis, score distributions, uncertainty intervals, and sensitivity calculation. |
-| [`scripts/`](scripts/) | Import, source verification, score analysis, unified-ledger generation, and table generation scripts. |
-| [`tables/table_per_strength_auroc.tex`](tables/table_per_strength_auroc.tex) | Released per-strength AUROC and FNR₅ table. |
+The principal result is repository-mean AUROC and FNR at 5% empirical FPR.
+For each project and positive strength, the 20 positive scores are compared
+with that project's 20 strength-0 controls. The threshold is selected from
+those controls so no more than one of 20 is called positive. The four
+strengths are averaged within each project, then the four projects are
+averaged equally. The package includes `method_summary.csv`,
+`project_intensity_metrics.csv`, and `cohort_scores.csv`, plus per-file
+analyses, score distributions, coverage and uncertainty records.
 
-The ZIP contains complete per-sample CSVs for 19 groups, or 1,900 scored
-samples. Its Snake Game/WLLM portion has 70 strength snapshots and no complete
-score CSV. The 100 Snake Game/WLLM scores used by the current table have their
-own run records under `auroc/runs/`. The unified score ledger identifies each
-row's source and points to its source file, detector result, and SHA-256.
+EWD uses detector-intensity-dependent entropy weighting. Its strength-0
+controls are scored under each corresponding positive detector intensity
+before comparison. Other methods use their recorded strength-0 scores.
+Confidence intervals use 10,000 project-and-seed bootstrap draws (seed
+20261206). The
+incomplete positive generations are excluded from score-based metrics and
+accounted for in coverage and sensitivity outputs.
 
-For the 100 Snake Game/WLLM states, 99 source generations completed. At
-`seed=115, strength=3`, the Java output reached the 4,096-token limit but has
-a finite detector score. The detector's score-only rule includes it in the
-main AUROC/FNR₅ calculation; `derived/exclude_truncated_sensitivity.csv`
-reports the estimate without that score. The available small-project detector
-inputs have one scored Java file per sample. They do not establish compliance
-with the manuscript's three-file Java testing protocol or functional Pass.
-
-## Recompute and verify
-
-From this directory, with Python, NumPy, and Matplotlib available:
+From the artifact root, verify every archive member hash, source/detector
+record, and recomputed result with:
 
 ```bash
-export SOURCE_DATE_EPOCH=1789538134
-python3 scripts/import_original_auroc.py --source original_auroc/source/AUROC.zip --verify
-python3 scripts/recompute_historical_auroc.py --run-root . --artifact-root ../../.. --out derived
-python3 scripts/build_unified_auroc.py
-python3 scripts/build_detectability_table.py
-sha256sum -c SHA256SUMS.txt
+python3 results/RQ1/08_detectability/verify_auroc_three_file.py --verify
 ```
 
-The fixed epoch makes the regenerated PDF bytes deterministic. The unified
-builder verifies all extracted snapshot hashes against the ZIP and checks
-source and detector hashes for the 100 run-record scores. The table builder
-uses the 19 archived groups and the Snake Game/WLLM per-sample scores. The
-top-level `paper_reproduction/reproduce_rq1.sh` also regenerates the analysis
-and compares all released values and figures.
+These AUROC estimates describe four selected Java projects and the listed
+strengths. The 14-project Java strength sweep under
+`../09_small_java_strength_sweep/` has a separate cohort for applicability
+and RDSC.

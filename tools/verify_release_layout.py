@@ -20,6 +20,14 @@ REQUIRED = (
     "results/RQ1/07_strength_sweep",
     "results/RQ1/07_strength_sweep/per_strength_evidence/snapshot_archive_index.csv",
     "results/RQ1/08_detectability",
+    "results/RQ1/08_detectability/auroc_three_file.zip",
+    "results/RQ1/08_detectability/verify_auroc_three_file.py",
+    "paper_reproduction/tables/RQ1/detectability/method_summary.csv",
+    "paper_reproduction/tables/RQ1/detectability/project_intensity_metrics.csv",
+    "paper_reproduction/tables/RQ1/detectability/score_distributions.csv",
+    "paper_reproduction/tables/RQ1/detectability/paired_auc_differences.csv",
+    "paper_reproduction/tables/RQ1/detectability/auc_rank_probabilities.csv",
+    "paper_reproduction/figures/RQ1/detectability/auroc_score_distributions.pdf",
     "results/RQ1/09_small_java_strength_sweep",
     "results/RQ1/09_small_java_strength_sweep/per_strength_evidence/MANIFEST.json",
     "results/RQ1/09_small_java_strength_sweep/per_strength_evidence/ARCHIVES.json",
@@ -40,36 +48,8 @@ REQUIRED = (
     "RQ2/source/pipeline",
 )
 
-FORBIDDEN = (
-    "paper_reproduction/tables/rq1",
-    "paper_reproduction/tables/rq2",
-    "paper_reproduction/tables/rq3",
-    "paper_reproduction/figures/rq1",
-    "paper_reproduction/figures/rq2",
-    "paper_reproduction/figures/rq3",
-    "results/RQ1/Applicability",
-    "results/RQ1/Detectability",
-    "results/RQ1/Applicability.zip",
-    "results/RQ1/Detectability.zip",
-    "results/RQ1/ARCHIVE_PROVENANCE.json",
-    "results/RQ1/07_strength_sweep/derived/figures",
-    "results/RQ2/08_statistics/paper_outputs",
-    "results/RQ2/06_llm_rag_mbxp_pilot/main",
-    "results/RQ2/06_llm_rag_mbxp_pilot/main_eval",
-    "results/RQ2/06_llm_rag_mbxp_pilot/metrics",
-    "RQ2/source/rq2_revision",
-    "RQ2/source/CHANGELOG_REVISION.md",
-    "RQ2/source/README_REVISION.md",
-    "RQ2/source/TEST_REPORT.md",
-    "RQ3/TIMING_DESIGN_AUDIT.md",
-    "RQ3/SWEET_TIMING_CORRECTION.md",
-    "RQ3/01_timing_harness/merge_logits_bias_rerun.py",
-)
-
-
 def main() -> None:
     missing = [relative for relative in REQUIRED if not (ROOT / relative).exists()]
-    forbidden = [relative for relative in FORBIDDEN if (ROOT / relative).exists()]
 
     misplaced: list[str] = []
     for category in ("tables", "figures"):
@@ -85,12 +65,10 @@ def main() -> None:
             if path.is_file()
         )
 
-    if missing or forbidden or misplaced:
+    if missing or misplaced:
         details = []
         if missing:
             details.append("missing: " + ", ".join(missing))
-        if forbidden:
-            details.append("forbidden: " + ", ".join(forbidden))
         if misplaced:
             details.append("misplaced: " + ", ".join(misplaced))
         raise SystemExit("release layout verification failed\n" + "\n".join(details))

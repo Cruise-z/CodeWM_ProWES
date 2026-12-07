@@ -16,6 +16,7 @@ input/configuration -> intermediate artifact -> raw observation
 # Check the released RQ1 bundles and the formal RQ2 evidence.
 python tools/verify_release_layout.py
 python tools/verify_rq1_evidence.py
+python results/RQ1/08_detectability/verify_auroc_three_file.py --verify
 python results/RQ1/09_small_java_strength_sweep/scripts/recompute.py --verify
 python results/RQ1/09_small_java_strength_sweep/final_architectures/verify.py
 python tools/verify_rq2_evidence.py
@@ -47,7 +48,7 @@ experiment reproduction commands are documented in `RQ2/source/README.md`.
 | `RQ1/` | Logits-bias implementation, task specifications, 42 Stage-0 prompts, 480 accepted-run Stage-1 prompts/contexts, serialized architecture checkpoints, initial repositories, and evaluator. |
 | `RQ2/` | Fresh-training, rule attack, MBXP, LLM+RAG, detector, and statistics source code. |
 | `RQ3/` | Non-intrusive paired WM-OFF timing, standalone final-text extraction, semantic end-to-end timing, raw/token ledgers, training logs, normalization, and Table X reproduction. |
-| `results/RQ1/` | Baseline qualification, medium-size applicability, archived detectability, and the independent small-size Java strength sweep. |
+| `results/RQ1/` | Baseline qualification, medium-size applicability, four-project three-file Java AUROC, and the independent 14-project Java strength sweep. |
 | `results/RQ2/` | Formal RQ2 datasets/splits, checkpoints, logs, raw attacks, predictions, MBXP executions, LLM manifests/responses, statistics, tables, and figures. |
 | `paper_reproduction/` | Reviewer entry points and final outputs, partitioned as `tables/{RQ1,RQ2,RQ3}` and `figures/{RQ1,RQ2,RQ3}`. |
 | `ARTIFACT_MANIFEST.csv/json` | Machine-readable file-to-RQ/evidence map. |
@@ -70,10 +71,7 @@ entry points.
   repository snapshots (grouped into 302 batch ZIP archives), and point-level
   applicability rows are released with 302 strength-0.0 generated repositories
   in the same evidence directory.
-  RQ1 also contains 302 batch summaries for the fixed strength grid, four
-  aggregate detectability logs, a shared 2,000-row AUROC score ledger across
-  all 20 project-method groups, 11,869 extracted strength-snapshot files,
-  and 100 Snake Game/WLLM score observations. The
+  RQ1 also contains 302 batch summaries for the fixed strength grid. The
   applicability outputs include eight tables and 18 figures: six tables and
   18 figures for the 302-configuration strength grid, plus two fixed-grid
   tables for Caro/Python. Each configuration uses 150 positive-strength
@@ -83,11 +81,15 @@ entry points.
   Docker logs receive `Pass`, `BE`, `TE`, or `RE` labels. For Caro/Python, the
   corresponding counts are 3,000 grid positions, 1,331 effective responses,
   and 1,669 positions without a recorded effective response.
-  The 19 archived score groups remain independently verifiable. The
-  Snake Game/WLLM row uses 100 finite detector scores;
-  99 sources generated completely and one hit the token limit. In the
-  `08_detectability/` archive, RDSC high-resolution scores are absent and
-  the small-project snapshots follow a two-file generation protocol.
+- The AUROC evidence in `results/RQ1/08_detectability/auroc_three_file.zip`
+  covers four Java projects, five watermark methods, 20 paired seeds, and five
+  strengths (2,000 planned states). All 400 strength-0 controls and 1,578 of
+  1,600 positive-strength states have complete source generation and two
+  scored Java files; the other 22 positive states are recorded as incomplete
+  and excluded from score-based metrics. EWD strength-0 controls are rescored
+  using the same detector intensity as their positive comparison. The archive
+  contains per-sample scores, project-and-strength metrics, method summaries,
+  uncertainty intervals, and the inputs needed to verify those outputs.
   Docker execution logs are not detector scores.
 - The independent `results/RQ1/09_small_java_strength_sweep/` dataset covers
   14 Java projects and 280 method-parameter batches. It contains 280
@@ -128,10 +130,13 @@ Eight `models_best.pt` files are tracked with Git LFS. Together they are about
 4.3 GB and are the exact checkpoints used for final RQ2 detection. Eight large
 RQ1 point evaluation logs also use Git LFS; the other 9,769 point logs are
 ordinary Git files. The global artifact manifest and SHA-256 ledger also use
-Git LFS because they index every released point file. Reviewers who only need
-the reported tables can skip LFS checkout and use the released statistics.
-Complete integrity verification, checkpoint inspection, detector execution,
-and complete medium-size point-log inspection require the LFS objects.
+Git LFS because they index every released point file. The three-file AUROC
+archive (`results/RQ1/08_detectability/auroc_three_file.zip`) also uses Git
+LFS. Reviewers can read the released tables without downloading
+these objects. Verifying AUROC from per-sample evidence requires the AUROC
+archive; complete integrity verification, checkpoint inspection, detector
+execution, and complete medium-size point-log inspection require the relevant
+LFS objects.
 
 ## Source revisions
 

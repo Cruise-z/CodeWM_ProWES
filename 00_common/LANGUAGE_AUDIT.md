@@ -17,10 +17,7 @@ The check excludes these immutable inputs and evidence:
 - the frozen MetaGPT tree under `RQ1/source/reproduct/framework/metagpt/` and
   its experiment-time patched copy under `RQ1/source/DT/codeGen/MetaGPT/`;
 - frozen auxiliary RAG/sweet-watermark snapshots under
-  `RQ1/source/DT/codeGen/modelDeploy/RAG/`;
-- the frozen detector server under
-  `RQ1/08_detectability/historical_runtime/modelDeployer/`. Its adjacent
-  launcher, provenance manifest, and instructions are checked.
+  `RQ1/source/DT/codeGen/modelDeploy/RAG/`.
 
 These files retain their recorded bytes because changes could alter source
 identity, prompts, exception strings, parsing, or repository hashes. For

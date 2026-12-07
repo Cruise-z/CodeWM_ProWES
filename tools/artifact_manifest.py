@@ -83,14 +83,9 @@ def classify(relative: str) -> tuple[str, str, str, str]:
     elif (
         "RQ1/08_detectability" in relative
         or "tables/RQ1/detectability" in relative
-        or relative in {
-            "tools/run_rq1_detection_evidence.py",
-            "tools/run_rq1_detection_campaign.py",
-            "tools/analyze_rq1_detection.py",
-            "tools/README_RQ1_DETECTION_ANALYSIS.md",
-        }
+        or "figures/RQ1/detectability" in relative
     ):
-        mapping = "RQ1 detectability; per-sample scores, AUROC, and FNR@5% FPR"
+        mapping = "RQ1 three-file Java detectability; per-sample scores, AUROC, and FNR@5% FPR"
     elif "tables/RQ2" in relative:
         mapping = "Main Tables VIII-IX; Supplement Tables VIII-XVII"
     elif "figures/RQ2" in relative:

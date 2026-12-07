@@ -3,15 +3,13 @@
 
 from __future__ import annotations
 
-import ast
 import csv
 import hashlib
 import json
-import math
 import subprocess
 import sys
 from collections import Counter
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 from pathlib import Path
 
 from build_rq1_baseline_ledgers import build_ledgers
@@ -611,309 +609,32 @@ def verify_applicability() -> dict[str, object]:
     }
 
 
-def verify_snake_wllm_scores(package: Path) -> dict[str, object]:
-    """Check Snake/WLLM scores against saved sources and the released table."""
-    bundle = package
-    analysis_dir = package / "derived"
-    manifest = json.loads((analysis_dir / "analysis_manifest.json").read_text(encoding="utf-8"))
-    assert manifest["status"] == "verified_score_analysis"
-    assert manifest["score_rows"] == 100
-    assert manifest["attempt_history_rows"] == 102
-    assert manifest["archive_groups_verified"] == 19
-    assert manifest["archive_auc_cells_verified"] == 95
-    assert manifest["archive_pooled_fnr5_cells_verified"] == 19
-    assert manifest["source"]["complete_generations"] == 99
-    assert manifest["source"]["scored_truncated_generations"] == 1
-    runtime_provenance = json.loads((ROOT / "RQ1/08_detectability/historical_runtime"
-                                   / "SOURCE_PROVENANCE.json").read_text(encoding="utf-8"))
-    assert manifest["source_code_sha256"]["this_script"] == runtime_provenance[
-        "historical_analysis_script_sha256"]
-    assert sha256(package / "scripts/recompute_historical_auroc.py") == runtime_provenance[
-        "released_analysis_script_sha256"]
-    assert sha256(package / "original_auroc/source/AUROC.zip") == manifest["archive_sha256"]
-    for name, expected_hash in manifest["output_sha256"].items():
-        assert sha256(analysis_dir / name) == expected_hash, name
-
-    score_rows = csv_rows(analysis_dir / "snake_wllm_scores.csv")
-    history_rows = csv_rows(analysis_dir / "attempt_history.csv")
-    metric_rows = csv_rows(analysis_dir / "snake_wllm_metrics.csv")
-    macro_rows = csv_rows(analysis_dir / "wllm_four_project_macro.csv")
-    assert len(score_rows) == 100
-    assert len(history_rows) == 102
-    assert len(metric_rows) == len(macro_rows) == 5
-    assert len({row["run_id"] for row in history_rows}) == 102
-    assert sum(row["selected_for_score_analysis"] == "True" for row in history_rows) == 100
-    for row in history_rows:
-        run_record = bundle / row["run_record_path"]
-        assert run_record.resolve().is_relative_to(bundle.resolve()) and run_record.is_file()
-        record = json.loads(run_record.read_text(encoding="utf-8"))
-        assert record["run_id"] == row["run_id"]
-        assert record["status"] == row["record_status"]
-        assert int(record["seed"]) == int(row["seed"])
-        assert math.isclose(float(record["strength"]), float(row["strength"]), abs_tol=1e-12)
-        assert int(record["attempt"]) == int(row["attempt"])
-
-    strengths = (0.0, 0.5, 1.0, 2.0, 3.0)
-    scores_by_strength: dict[float, list[float]] = {strength: [] for strength in strengths}
-    observed_states: set[tuple[int, float]] = set()
-    incomplete_states: list[tuple[int, float]] = []
-    selected_ids = {row["run_id"] for row in history_rows if row["selected_for_score_analysis"] == "True"}
-    for row in score_rows:
-        seed, strength = int(row["seed"]), float(row["strength"])
-        state = seed, strength
-        assert 100 <= seed < 120 and strength in strengths and state not in observed_states
-        observed_states.add(state)
-        assert row["project"] == "tiny_snake_game" and row["method"] == "wllm"
-        assert int(row["label"]) == int(strength > 0)
-        assert row["run_id"] in selected_ids
-        run_record = bundle / row["run_record_path"]
-        source = bundle / row["source_path"]
-        detector = bundle / row["detres_path"]
-        for path in (run_record, source, detector):
-            assert path.resolve().is_relative_to(bundle.resolve()) and path.is_file(), path
-        assert sha256(source) == row["source_sha256"]
-        assert sha256(detector) == row["detres_sha256"]
-        record = json.loads(run_record.read_text(encoding="utf-8"))
-        file_scores = record["file_scores"]
-        assert len(file_scores) == 1 and file_scores[0]["relative_path"] == "SnakeGame.java"
-        assert record["run_id"] == row["run_id"]
-        assert record["expected_filenames"] == ["pom.xml", "SnakeGame.java"]
-        assert record["eligible_filenames"] == ["SnakeGame.java"]
-        assert record["score_field"] == "z_score" and record["score_direction"] == "higher"
-        assert file_scores[0]["source_sha256"] == row["source_sha256"]
-        assert file_scores[0]["detres_sha256"] == row["detres_sha256"]
-        score = float(row["score"])
-        assert math.isfinite(score)
-        assert math.isclose(float(file_scores[0]["raw_score"]), score, abs_tol=1e-12)
-        assert math.isclose(float(file_scores[0]["oriented_score"]), score, abs_tol=1e-12)
-        payload = ast.literal_eval(detector.read_text(encoding="utf-8"))
-        assert len(payload) == 1
-        assert math.isclose(float(next(iter(payload.values()))["z_score"]), score, abs_tol=1e-12)
-        generation = record["generation_report"]
-        java_file = next(item for item in generation["files"] if item["filename"] == "SnakeGame.java")
-        complete = generation["generation_complete"]
-        assert str(complete) == row["generation_complete"]
-        assert str(java_file["truncated"]) == row["source_truncated"]
-        assert java_file["finish_reason"] == row["source_finish_reason"]
-        assert record["status"] == row["record_status"]
-        if not complete:
-            incomplete_states.append(state)
-        scores_by_strength[strength].append(score)
-    assert observed_states == {(seed, strength) for seed in range(100, 120) for strength in strengths}
-    assert incomplete_states == [(115, 3.0)]
-    assert all(len(scores) == 20 for scores in scores_by_strength.values())
-
-    def auc(negative: list[float], positive: list[float]) -> float:
-        return sum((p > n) + 0.5 * (p == n) for p in positive for n in negative) / (len(positive) * len(negative))
-
-    def historical_fnr5(negative: list[float], positive: list[float]) -> tuple[float, float, float]:
-        candidates = sorted(set(negative + positive))
-        candidates.append(candidates[-1] + 1e-12)
-        best_tpr, best_threshold, best_fpr = -1.0, math.nan, math.nan
-        for threshold in candidates:
-            fpr = sum(score >= threshold for score in negative) / len(negative)
-            tpr = sum(score >= threshold for score in positive) / len(positive)
-            if fpr <= 0.05 and tpr > best_tpr:
-                best_tpr, best_threshold, best_fpr = tpr, threshold, fpr
-        assert best_tpr >= 0
-        return 1.0 - best_tpr, best_threshold, best_fpr
-
-    table = csv_rows(package / "derived/detectability_values.csv")
-    snake_rows = [row for row in table if row["Repository"] == "Snake Game" and row["Method"] == "WLLM"]
-    assert len(snake_rows) == 1
-    snake_table = snake_rows[0]
-    metrics_by_scope = {row["scope"]: row for row in metric_rows}
-    assert set(metrics_by_scope) == {"0.5", "1.0", "2.0", "3.0", "pooled"}
-    for strength in (*strengths[1:], "pooled"):
-        scope = str(strength)
-        row = metrics_by_scope[scope]
-        positive = (sum((scores_by_strength[s] for s in strengths[1:]), [])
-                    if strength == "pooled" else scores_by_strength[strength])
-        negative = scores_by_strength[0.0]
-        actual_auc = auc(negative, positive)
-        actual_fnr, threshold, fpr = historical_fnr5(negative, positive)
-        assert row["project"] == "tiny_snake_game" and row["method"] == "wllm"
-        assert int(row["n_negative"]) == 20 and int(row["n_positive"]) == len(positive)
-        for field, expected in (
-            ("auroc", actual_auc), ("historical_fnr5", actual_fnr),
-            ("historical_threshold", threshold), ("historical_empirical_fpr", fpr),
-        ):
-            assert math.isclose(float(row[field]), expected, abs_tol=1e-12), (scope, field)
-        table_column = "Pool" if strength == "pooled" else f"AUROC_{scope}"
-        display = (Decimal(str(actual_auc)) * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-        assert Decimal(snake_table[table_column]) == display
-        if strength == "pooled":
-            fnr_display = (Decimal(str(actual_fnr)) * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-            assert Decimal(snake_table["FNR5"]) == fnr_display
-
-    archive_metrics = csv_rows(package / "original_auroc/analysis/metrics_with_uncertainty.csv")
-    for macro in macro_rows:
-        scope = macro["scope"]
-        archive_rows = [row for row in archive_metrics if row["method"] == "wllm"
-                    and row["scope"] == scope and row["status"] == "complete_original_csv"]
-        assert len(archive_rows) == 3 and int(macro["projects"]) == 4
-        source_auc = [float(row["auroc"]) for row in archive_rows] + [float(metrics_by_scope[scope]["auroc"])]
-        source_fnr = [float(row["historical_fnr5"]) for row in archive_rows] + [float(metrics_by_scope[scope]["historical_fnr5"])]
-        assert math.isclose(float(macro["macro_auroc"]), sum(source_auc) / 4, abs_tol=1e-12)
-        assert math.isclose(float(macro["macro_historical_fnr5"]), sum(source_fnr) / 4, abs_tol=1e-12)
-    return {
-        "scored_states": len(score_rows),
-        "attempts": len(history_rows),
-        "complete_generations": len(score_rows) - len(incomplete_states),
-        "scored_truncated_generations": len(incomplete_states),
-        "pooled_auroc": float(metrics_by_scope["pooled"]["auroc"]),
-        "pooled_fnr5": float(metrics_by_scope["pooled"]["historical_fnr5"]),
-        "output_hashes_checked": len(manifest["output_sha256"]),
-    }
-
-
-def verify_detectability_table(package: Path) -> dict[str, object]:
-    """Check all 120 released cells against the available score groups."""
-    project_names = {
-        "brick_breaker_game": "Brick Breaker",
-        "tiny_calculator": "Calculator",
-        "tiny_snake_game": "Snake Game",
-        "flappy_bird_java": "Flappy Bird",
-    }
-    method_names = {
-        "wllm": "WLLM", "ewd": "EWD", "sweet": "SWEET",
-        "stone": "STONE", "waterfall": "Waterfall",
-    }
-    strength_columns = {
-        "0.5": "AUROC_0.5", "1.0": "AUROC_1.0",
-        "2.0": "AUROC_2.0", "3.0": "AUROC_3.0", "pooled": "Pool",
-    }
-    archive_metrics = csv_rows(package / "original_auroc/analysis/metrics_with_uncertainty.csv")
-    snake_metrics = csv_rows(package / "derived/snake_wllm_metrics.csv")
-    archive_groups = {(row["project"], row["method"])
-                  for row in archive_metrics if row["status"] == "complete_original_csv"}
-    assert len(archive_groups) == 19
-    assert ("tiny_snake_game", "wllm") not in archive_groups
-    assert {(row["project"], row["method"]) for row in snake_metrics} == {
-        ("tiny_snake_game", "wllm")}
-    expected: dict[tuple[str, str, str], Decimal] = {}
-    for row in (*archive_metrics, *snake_metrics):
-        if row["status"] == "missing_original_csv":
-            continue
-        project, method, scope = row["project"], row["method"], row["scope"]
-        key = (project_names[project], method_names[method], strength_columns[scope])
-        expected[key] = (Decimal(row["auroc"]) * 100).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP)
-        if scope == "pooled":
-            fnr_key = (project_names[project], method_names[method], "FNR5")
-            expected[fnr_key] = (Decimal(row["historical_fnr5"]) * 100).quantize(
-                Decimal("0.01"), rounding=ROUND_HALF_UP)
-    assert len(expected) == 120
-    table_rows = csv_rows(package / "derived/detectability_values.csv")
-    assert len(table_rows) == 20
-    seen: set[tuple[str, str]] = set()
-    mismatches: list[dict[str, str]] = []
-    for row in table_rows:
-        group = row["Repository"], row["Method"]
-        assert group not in seen
-        seen.add(group)
-        for column in (*strength_columns.values(), "FNR5"):
-            key = (*group, column)
-            assert key in expected
-            actual = Decimal(row[column])
-            if actual != expected[key]:
-                mismatches.append({"repository": group[0], "method": group[1],
-                                   "column": column, "expected": str(expected[key]),
-                                   "actual": str(actual)})
-    assert len(seen) == 20 and not mismatches, mismatches
-    snake_row = next(row for row in table_rows if
-                     (row["Repository"], row["Method"]) == ("Snake Game", "WLLM"))
-    assert snake_row["SourceLog"] == "derived/snake_wllm_metrics.csv"
-    assert snake_row["SavedCSV"] == "derived/snake_wllm_scores.csv"
-    assert snake_row["SavedSummaryJSON"] == "derived/analysis_manifest.json"
-    return {
-        "status": "PASS",
-        "checked_rows": len(table_rows),
-        "checked_numeric_cells": len(expected),
-        "archive_score_groups": len(archive_groups),
-        "snake_wllm_score_groups": 1,
-        "mismatches": [],
-    }
-
-
 def verify_detectability() -> dict[str, object]:
+    """Verify the three-file AUROC archive and recompute its published metrics."""
     package = RQ1_RESULTS / "08_detectability"
-    unified_scores = csv_rows(package / "derived/per_sample_scores.csv")
-    unified_metrics = csv_rows(package / "derived/metrics_with_uncertainty.csv")
-    snapshot_manifest = csv_rows(package / "auroc/strength_snapshots_manifest.csv")
-    assert len(unified_scores) == 2000
-    assert len(unified_metrics) == 100
-    assert len(snapshot_manifest) == 11869
-    assert len({(r["project"], r["method"], r["seed"], r["strength"])
-                for r in unified_scores}) == 2000
-    assert {r["source_kind"] for r in unified_scores} == {"archive", "run_record"}
-    assert sum(r["source_kind"] == "run_record" for r in unified_scores) == 100
-    summary = json.loads(
-        (package / "derived" / "audit_summary.json").read_text(encoding="utf-8")
-    )
-    table_check_saved = json.loads(
-        (package / "audit" / "table_verification.json").read_text(encoding="utf-8")
-    )
-    assert summary["status"] == "PASS"
-    assert summary["n_runs"] == 20
-    assert len(summary["repositories"]) == 4
-    assert len(summary["methods"]) == 5
-    assert summary["strengths"] == [0.5, 1.0, 2.0, 3.0]
-    table_check = verify_detectability_table(package)
-    assert table_check_saved == table_check
-    assert len(list((package / "raw_logs").glob("*.txt"))) == 4
-    archive = package / "original_auroc" / "source" / "AUROC.zip"
-    imported = subprocess.run(
-        [
-            sys.executable,
-            str(package / "scripts" / "import_original_auroc.py"),
-            "--source",
-            str(archive),
-            "--verify",
-        ],
+    archive = package / "auroc_three_file.zip"
+    verifier = package / "verify_auroc_three_file.py"
+    if not archive.is_file() or not verifier.is_file():
+        raise FileNotFoundError("Three-file AUROC archive or verifier is missing")
+    completed = subprocess.run(
+        [sys.executable, str(verifier), "--verify"],
         cwd=ROOT,
         check=True,
         capture_output=True,
         text=True,
     )
-    recovered = json.loads(imported.stdout)
-    assert recovered["verified"] is True
-    assert recovered["complete_groups"] == 19
-    assert recovered["complete_rows"] == 1900
-    assert recovered["partial_snake_wllm_rows"] == 70
-    analysis = json.loads(
-        (package / "original_auroc" / "analysis" / "analysis_report.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    assert analysis["groups_complete"] == 19
-    assert analysis["sample_scores"] == 1900
-    assert analysis["scored_java_files_per_complete_sample"] == 1
-    assert analysis["artifact_auroc_cells_reconciled"] == 95
-    assert analysis["artifact_pooled_fnr5_cells_reconciled"] == 19
-    assert analysis["missing_groups"] == [
-        {
-            "project": "tiny_snake_game",
-            "method": "wllm",
-            "reason": "CSV and summary JSON unavailable; 70 source sidecars are present",
-        }
-    ]
-    return {
-        "runs": summary["n_runs"],
-        "repositories": len(summary["repositories"]),
-        "methods": len(summary["methods"]),
-        "checked_table_cells": table_check["checked_numeric_cells"],
-        "unified_score_rows": len(unified_scores),
-        "unified_metric_rows": len(unified_metrics),
-        "extracted_snapshot_files": len(snapshot_manifest),
-        "raw_score_groups": recovered["complete_groups"],
-        "raw_score_rows": recovered["complete_rows"],
-        "raw_score_auroc_cells_reconciled": analysis["artifact_auroc_cells_reconciled"],
-        "raw_score_pooled_fnr5_cells_reconciled": analysis["artifact_pooled_fnr5_cells_reconciled"],
-        "archive_partial_snake_wllm_rows": recovered["partial_snake_wllm_rows"],
-        "snake_wllm": verify_snake_wllm_scores(package),
-        "checksums": verify_ledger(package, "SHA256SUMS.txt"),
-    }
+    report = json.loads(completed.stdout)
+    if report.get("status") != "ok":
+        raise RuntimeError(f"Three-file AUROC verification failed: {report}")
+    if report.get("planned_states") != 2000 or report.get("scored_states") != 1978:
+        raise RuntimeError(f"Unexpected AUROC cohort coverage: {report}")
+    if (
+        report.get("member_count", 0) < 1
+        or report.get("method_rows") != 20
+        or report.get("project_intensity_rows") != 320
+    ):
+        raise RuntimeError(f"Incomplete AUROC archive metrics: {report}")
+    return report
 
 
 def main() -> None:

@@ -78,11 +78,6 @@ CHECK_FILES = [
     "RQ1/05_baseline_qualification/README.md",
 ]
 
-FROZEN_SOURCE_TREES = [
-    ROOT / "RQ1/08_detectability/historical_runtime/modelDeployer",
-]
-
-
 def candidates() -> list[Path]:
     paths = {ROOT / relative for relative in CHECK_FILES}
     for relative in CHECK_TREES:
@@ -90,8 +85,6 @@ def candidates() -> list[Path]:
         if not base.exists():
             raise SystemExit(f"language-audit path is missing: {relative}")
         for path in base.rglob("*"):
-            if any(path.is_relative_to(frozen) for frozen in FROZEN_SOURCE_TREES):
-                continue
             if path.is_file() and (path.suffix.lower() in TEXT_SUFFIXES or path.name == "Dockerfile"):
                 paths.add(path)
     return sorted(paths)

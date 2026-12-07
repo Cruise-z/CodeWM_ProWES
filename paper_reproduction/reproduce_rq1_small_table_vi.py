@@ -4,9 +4,10 @@
 The non-detection columns come from `reproduce_rq1_small_java.py`; original
 RDSC comes from `09_small_java_strength_sweep/scripts/recompute_rdsc.py`, and
 the baseline-scale and strict |s0|-floor q25 sensitivity results come from
-that package's `scripts/recompute_rdsc_stability.py`. AUROC is intentionally
-left empty. The sensitivity columns are not silent replacements for the
-original Table VI definition.
+that package's `scripts/recompute_rdsc_stability.py`. The AUROC cohort has
+separate four-project tables under `tables/RQ1/detectability/`, so AUROC is
+left empty in this 14-project table. The sensitivity columns retain their
+own names and do not replace the original Table VI definition.
 """
 
 from __future__ import annotations
@@ -104,7 +105,7 @@ def main() -> None:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Combined Table VI inputs for {len(rows)} methods; AUROC deferred")
+    print(f"Combined Table VI inputs for {len(rows)} methods; AUROC reported separately")
 
 
 if __name__ == "__main__":

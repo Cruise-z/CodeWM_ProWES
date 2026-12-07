@@ -16,13 +16,15 @@ paper_reproduction/
 ```
 
 - `reproduce_rq1.sh` verifies the 88/42/42 baseline ledger, regenerates the
-  medium-size applicability and archived detectability outputs, and checks the
+  medium-size applicability outputs, and checks the
   independent three-file small Java sweep against its per-point source,
   Docker evidence, and paired detector scores. It also rebuilds the
   source-derived Java dataset statistics (Table II), current small Java
   outcomes (Table IV), current medium-size outcomes (Table V), and original
   and separately labeled stabilized RDSC analyses for Table VI. The small
-  Java tables are under `tables/RQ1/small_java/`.
+  Java tables are under `tables/RQ1/small_java/`. The four-project Java AUROC
+  result and its per-sample evidence are packaged separately in
+  `../results/RQ1/08_detectability/auroc_three_file.zip`.
 - `reproduce_rq2.sh` verifies the formal per-sample evidence and regenerates
   the final robustness tables and figures under `tables/RQ2/` and
   `figures/RQ2/`. It independently recalculates the eight Table IX LLM+RAG
@@ -42,13 +44,13 @@ method counts use Universal Ctags JSON output. The recorded evaluation
 environment includes Universal Ctags 5.9.0 under
 `00_common/environment/preflight.json`.
 
-The RQ1 detectability table covers 20 project-method groups. The shared
-`../results/RQ1/08_detectability/derived/per_sample_scores.csv` contains all
-2,000 scored states, with links to extracted strength snapshots or point-run
-source and detector files. For Snake Game/WLLM, 99 source generations
-completed and one scored source reached the output token limit. The score-only
-rule includes that score in the table; the sensitivity analysis reports the
-estimate after excluding it.
+The AUROC package covers 20 project-method groups (four Java projects and
+five methods), 20 paired seeds, and generation strengths 0, 0.5, 1, 2, and 3.
+Of 2,000 planned states, 1,978 have complete generation and detector scores;
+the other 22 positive-strength states are recorded as incomplete. The main
+AUROC averages four strength-specific comparisons within each project and
+then averages the four projects equally. For EWD, each strength-0 control is
+rescored with the detector intensity used for its positive comparison.
 
 The RQ1 applicability analyses use the fixed positive-strength grid:
 302 configurations × 150 positions. A recorded effective response requires a
@@ -78,6 +80,6 @@ project-cluster intervals. It also reports a threshold-only sensitivity with
 denominator `max(|s0|, τ)`, distinct from the file-scale normalization
 `max(a0, τ)`; `rdsc_abs_s0_floor_sensitivity.csv` reports the strict variant
 for baseline-only `τ` at the 5th, 10th, 25th, and 50th percentiles of `a0`.
-The Table
-VI input leaves AUROC empty pending a
-matching-cohort analysis.
+The Table VI RDSC input comes from the independent 14-project Java sweep.
+The AUROC package uses a separate four-project generation cohort; its values
+should be identified as such when reported alongside that table.

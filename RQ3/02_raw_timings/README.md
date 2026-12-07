@@ -1,6 +1,6 @@
 # Raw timing records
 
-- `logits_bias_raw.json` is the sole authoritative v2 logits campaign. It holds
+- `logits_bias_raw.json` contains the logits-bias timing campaign. It holds
   180 measured watermarked generations and 180 adjacent WM-OFF baselines (30
   pairs per method), six formal RQ1 prompts, the randomized schedule, generated
   text, zero-observation processor metrics, standalone detector outputs, raw
