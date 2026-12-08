@@ -5,7 +5,7 @@ specified limits; **missing** inputs are required for a fuller reproduction.
 
 | Evidence item | Status | Location / action |
 |---|---|---|
-| Exact source revisions | Present | `00_common/upstream_commits/METHODS.md` |
+| Released source snapshots and available upstream revisions | Present | `RQ1/source/`, `RQ2/source/`, and `00_common/upstream_commits/METHODS.md` document the frozen implementations and upstream revisions where recorded. |
 | Software/hardware records | Present | `00_common/environment/`, `00_common/hardware/` |
 | RQ1 14-task specification | Present | `RQ1/01_task_specs/manifest.json` |
 | RQ1 formal prompts | Present | `RQ1/02_prompts/` contains 42 exact Stage-0 payloads plus 480 exact accepted-run Stage-1 system/user prompts, contexts, hashes, model/response metadata, and a deterministic builder. |
@@ -34,3 +34,22 @@ specified limits; **missing** inputs are required for a fuller reproduction.
 | RQ3 raw timings/token counts/repetition statistics | Present | `RQ3/02_raw_timings/`, `RQ3/04_token_counts/`, 180 adjacent WM-ON/WM-OFF pairs (30 per logits method), and recomputed 95% bootstrap intervals. |
 | RQ3 training cost evidence | Present | Canonical CSN-JavaScript fresh-training logs and parsed durations in `RQ3/03_training_logs/`. |
 | RQ3 Table X reproduction | Present | `paper_reproduction/reproduce_rq3.sh` regenerates CSV/JSON/LaTeX from raw records. |
+
+## RQ1 fixed-grid coverage
+
+The applicability archives retain complete generations whose source changed
+effectively and whose Docker outcome enters the reported point counts. In the
+medium-size runner, a complete generation with the same source snapshot as the
+previous completed generation skips Docker. In the small-Java analysis, only
+complete changed-source generations enter the released point archives and
+Docker outcome counts. Generations that do not finish the required repository,
+including some reaching the configured
+4,096-token per-file output limit, have no evaluable Docker outcome. Their
+partial repositories are omitted because they would substantially increase
+archive size without supplying a complete protocol input.
+
+The small-Java batch stops after 10 consecutive adjacent strengths that are
+either complete but unchanged or generation-incomplete; a complete changed
+generation resets the count. Later planned strengths are unexecuted. Fixed-grid
+complements therefore count positions without a retained effective response;
+they do not provide a separately observed reason for every omitted position.

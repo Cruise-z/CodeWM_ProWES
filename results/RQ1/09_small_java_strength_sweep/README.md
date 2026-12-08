@@ -6,6 +6,18 @@ fixed positive-strength grid of 0.1 through 15.0. The per-strength evidence
 tree contains the complete generated repositories whose Java source changed
 from the preceding complete generation in the same batch.
 
+For the reported evaluation, Docker-test eligibility requires a complete
+generation with an effective Java source change. A completed generation with
+no such change is treated as a skipped point and has no reported Docker
+outcome; it is not archived as a positive-strength snapshot. Some
+attempts do not finish all three required files; these partial repositories
+are also omitted. A batch stops after 10 consecutive adjacent strengths
+that either complete without an effective Java source change or do not
+complete generation; a complete changed generation resets the count. Later
+planned strengths were not generated. Only retained complete, changed points
+have point-level source, detector, and Docker evidence; omitted grid positions
+are not individually labeled as unchanged or as Docker errors.
+
 `final_architectures/` contains replay inputs for the 14 selected Java
 architectures, their qualified baselines, seeds, and saved Docker Pass evidence.
 Run

@@ -42,6 +42,14 @@ positive-strength grid across 302 configurations contains 45,300 positions:
 classification auditing, validation, statistics, and plotting scripts. Docker
 outcome counts derive from classifiable point logs under the paper's stage rules.
 
+The archived positive-strength snapshots are limited to complete generations
+with an effective source change. A completed generation whose source hashes
+match the previous completed output is not Docker-tested. Incomplete
+generations have no Docker outcome. Where a batch stops
+before the full grid, later strengths are unexecuted. The fixed-grid
+complement combines these positions without assigning them a Docker outcome;
+the archive does not contain a separate state record for every omitted position.
+
 For Caro/Python, 20 configurations each have a fixed grid of 150 positive
 strengths at `δ=0.1,0.2,…,15.0`. The 1,331 complete, changed responses
 received Docker tests (329 `Pass`, 168 `BE`, 834 `TE`); 1,669 positions are
@@ -81,6 +89,19 @@ per-file strength-0.0 scores and original detector sidecars, together with the
 positive-strength score records in the batch ZIPs, allow RDSC to be recomputed
 for this independent Java dataset. Coverage and exclusions are recorded in
 `derived/rdsc_coverage.json`.
+
+For this sweep, Docker-test eligibility in the reported evaluation requires
+a complete generation with an effective Java source change. Completed
+generations without such a change are treated as skipped points and do not
+enter the point archives or Docker outcome counts.
+Generations that did not finish the required three files likewise have no
+Docker outcome. Strengths beyond an
+adaptive batch stop were not generated. The stop rule counts 10 consecutive
+adjacent strengths that either complete without an effective Java source
+change or do not complete generation; a complete changed generation resets
+the count. The 150-position denominator per batch includes all planned
+positions, while the point archives substantiate only the retained complete,
+changed, evaluated positions.
 
 ## Reproduce and verify
 

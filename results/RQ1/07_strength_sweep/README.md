@@ -61,6 +61,14 @@ one; equal snapshots skip the Docker test and have no Docker outcome. The
 baseline snapshots provide the comparison input for the first positive-strength
 transition.
 
+Other attempted strengths may not finish a complete repository and therefore
+cannot receive a Docker result. Their partial repositories are not included
+in the snapshot archives. A planned strength
+not executed by a batch likewise has no observed result. Thus an omitted
+position is not, by itself, evidence that a complete generated source snapshot
+matched the previous one; the fixed-grid complement groups all positions
+without a recorded complete, changed, Docker-tested response.
+
 The 20 Caro/Python configurations each use 150 positive strengths
 (`δ=0.1,…,15.0`), giving 3,000 fixed-grid positions. An effective source
 response requires a complete generated repository whose language-specific

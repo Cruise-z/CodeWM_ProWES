@@ -35,7 +35,8 @@ effective response under this calculation.
 
 ## Caro/Python breakdown
 
-The 20 Caro/Python configurations each cover 150 positive strengths within
+The 20 Caro/Python configurations are summarized against a planned grid of
+150 positive strengths within
 `δ=0.1,…,15.0`, yielding 3,000 fixed-grid positions. There are 1,331
 effective source responses (complete generation and changed source hash), all
 with a Docker result. The complement is 1,669 positions without an effective

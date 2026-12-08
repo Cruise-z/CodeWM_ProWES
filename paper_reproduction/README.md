@@ -1,6 +1,6 @@
 # Paper reproduction
 
-This directory contains the final paper-output entry points. Each output type
+This directory contains entry points for the released paper outputs. Each output type
 is partitioned by research question:
 
 ```text
@@ -36,8 +36,8 @@ paper_reproduction/
   `figures/RQ3/README.md`.
 - `reproduce_all.sh` runs all three final reproduction stages.
 
-All committed files in these output directories are generated from the final
-released observations.
+The committed numerical tables and figures in these output directories are
+generated from released observations and summary inputs.
 
 Table II file and line counts come from the selected Java repositories; Java
 method counts use Universal Ctags JSON output. The recorded evaluation

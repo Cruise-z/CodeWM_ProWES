@@ -10,7 +10,8 @@ hashes, one-to-one baseline linkage, paired subtraction, fixed lengths, 15/15
 within-method pair balance, zero generation-time observation, standalone
 detector state, internal semantic token counts, run counts, and both released
 semantic checkpoint digests. It also verifies the released parser digest,
-Tree-sitter 0.20.1 runtime, and complete transformation-metadata manifests.
+Tree-sitter 0.20.1 runtime, and the transformation-metadata manifest fields
+and digest format. The transformation-metadata source files are not bundled.
 SWEET must use `ET=0.5`, score positive tokens, and report independent
 model-forward entropy provenance.
 

@@ -1,6 +1,7 @@
 # RQ3 — performance overhead
 
-This directory closes the Table X evidence chain:
+This directory supports Table X recomputation from the released timing and
+token-count records:
 
 ```text
 fixed workload + checkpoint + method configuration

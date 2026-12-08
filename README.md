@@ -2,8 +2,8 @@
 
 This repository is the reviewer-facing artifact for *Beyond Snippets: A
 Project-Structured Empirical Study of Watermarking for LLM-Generated Code*.
-It is organized around the paper's research questions and preserves the
-evidence chain
+It is organized around the paper's research questions and provides the
+following evidence chain where the underlying inputs are released:
 
 ```text
 input/configuration -> intermediate artifact -> raw observation
@@ -54,8 +54,8 @@ experiment reproduction commands are documented in `RQ2/source/README.md`.
 | `ARTIFACT_MANIFEST.csv/json` | Machine-readable file-to-RQ/evidence map. |
 | `SHA256SUMS.txt` | Integrity digests for the released payload. |
 
-This release contains only the final experiment implementation, authoritative
-observations, and current paper outputs. Failed trials that belong to a
+This release contains the frozen experiment implementation, retained
+observations, and released paper outputs. Failed trials that belong to a
 paper-defined selection protocol, such as RQ1 baseline qualification, remain
 part of the final evidence.
 
@@ -81,6 +81,11 @@ entry points.
   Docker logs receive `Pass`, `BE`, `TE`, or `RE` labels. For Caro/Python, the
   corresponding counts are 3,000 grid positions, 1,331 effective responses,
   and 1,669 positions without a recorded effective response.
+  Completed generations with no effective source change skip Docker testing.
+  Incomplete generations and strengths not executed after a batch stop have
+  no observed Docker outcome.
+  These cases are counted only as positions without a recorded effective
+  response, not as observed `Pass`, `BE`, `TE`, or `RE` outcomes.
 - The AUROC evidence in `results/RQ1/08_detectability/auroc_three_file.zip`
   covers four Java projects, five watermark methods, 20 paired seeds, and five
   strengths (2,000 planned states). All 400 strength-0 controls and 1,578 of
@@ -104,6 +109,12 @@ entry points.
   for the 14 selected architectures, qualified seeds, and their saved Docker-Pass
   baseline records. Batch,
   point, and architecture indexes support independent hash verification.
+  A batch stops after 10 consecutive adjacent strengths that either complete
+  without an effective Java source change or fail to complete generation;
+  a complete changed generation resets this count. Later planned strengths
+  were not run. Only complete changed outputs enter the released
+  positive-strength snapshots and reported Docker outcome counts; unchanged
+  and incomplete outputs are excluded from those counts.
   The released detector evidence pairs 265 zero-strength continuous-score
   baselines with 9,138 changed-source positive-strength points. One EWD
   baseline and its 32 positive-strength points have no usable detector score;
