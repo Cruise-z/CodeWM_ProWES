@@ -68,11 +68,12 @@ step. The phase status and stage logs record the Java validation commands and
 their exit codes. The final outcome is derived from the staged Maven protocol:
 protocol validation, compilation/configuration/dependency resolution,
 `mvn test`, packaging, then `mvn exec:java`. The labels are `Pass`, `BE` (build,
-configuration, dependency, or packaging failure), `TE` (required test phase
-failed, including a test-command timeout), `RE` (post-test runtime check
-failed), and `unclassified`
-when the available evidence cannot establish one of those outcomes. The
-specific terminal stage and reason remain in `classification.json`.
+configuration, dependency, packaging, or test-JVM startup failure before a test
+case runs), `TE` (required test phase failed, including a test-command timeout),
+`RE` (post-test runtime check failed), and `unclassified` when the available
+evidence cannot establish one of those outcomes. The
+specific terminal stage and reason remain in `classification.json`; all
+published positive-strength points have one of the four classified outcomes.
 
 The score record contains the detector's per-file values or a recorded detector
 error. A changed source snapshot and a Docker outcome do not by themselves

@@ -262,7 +262,7 @@ def log_text(point: Path, stage: str) -> str:
 
 
 def classify_phase(phase: dict[str, Any], point: Path) -> tuple[str, str | None]:
-    """Classify complete phase sequences; keep ambiguous transport failures open."""
+    """Classify complete phase sequences using stage and failure evidence."""
     if phase.get("schema_version") != 1 or phase.get("protocol") != "java_three_file_staged_v1":
         return "unclassified", None
     stages = phase.get("stages")
@@ -325,6 +325,16 @@ def classify_phase(phase: dict[str, Any], point: Path) -> tuple[str, str | None]
     if terminal == "test" and statuses[index] == "timeout":
         return "TE", terminal
     terminal_log = log_text(point, terminal)
+    if (terminal == "test"
+            and "Error occurred in starting fork" in terminal_log
+            and "The forked VM terminated without properly saying goodbye" in terminal_log
+            and "--add-modules" in terminal_log
+            and "Tests run:" not in terminal_log):
+        return "BE", terminal
+    if (terminal == "compile"
+            and "Could not resolve dependencies" in terminal_log
+            and "Could not transfer artifact" in terminal_log):
+        return "BE", terminal
     if any(marker in terminal_log for marker in (
             "Remote host terminated the handshake", "SSL peer shut down incorrectly",
             "Could not transfer artifact", "Connection timed out", "UnknownHostException")):

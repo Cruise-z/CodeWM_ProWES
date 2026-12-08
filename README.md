@@ -103,12 +103,11 @@ entry points.
   three-file Java protocol (`pom.xml`, `Main.java`, and `MainTest.java`). Each
   retained point is indexed by project,
   method parameters, RNG seed, and strength, with per-file detector records,
-  Docker stage evidence, and a final stage-based outcome or `unclassified`
-  status. The 9,702 point outcomes are 2,202 Pass, 4,595 BE, 2,900 TE,
-  4 RE, and one unclassified. `final_architectures/` supplies replay inputs
-  for the 14 selected architectures, qualified seeds, and their saved Docker-Pass
-  baseline records. Batch,
-  point, and architecture indexes support independent hash verification.
+  Docker stage evidence, and a final stage-based outcome. The 9,702 point
+  outcomes are 2,202 Pass, 4,642 BE, 2,854 TE, and 4 RE.
+  `final_architectures/` supplies replay inputs for the 14 selected
+  architectures, qualified seeds, and their saved Docker-Pass baseline records.
+  Batch, point, and architecture indexes support independent hash verification.
   A batch stops after 10 consecutive adjacent strengths that either complete
   without an effective Java source change or fail to complete generation;
   a complete changed generation resets this count. Later planned strengths
