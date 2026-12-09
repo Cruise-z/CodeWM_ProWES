@@ -142,4 +142,11 @@ python3 "$ROOT/paper_reproduction/reproduce_rq1_small_table_vi.py" \
 cmp "$WORK/table_vi_with_rdsc.csv" "$TABLES/small_java/table_vi_with_rdsc.csv"
 cp "$WORK/table_vi_with_rdsc.csv" "$TABLES/small_java/table_vi_with_rdsc.csv"
 
-printf 'RQ1 reproduction complete: Table II/V, medium-size baseline and three-file AUROC outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, and paired original/stable small Java RDSC scores.\n'
+# Check every radar axis from the regenerated tables without requiring a
+# locally installed Times New Roman font to verify the numerical figure data.
+python3 "$ROOT/paper_reproduction/plot_rq1_radar.py" \
+  --data-only --data-output "$WORK/radar_data.csv" >/dev/null
+cmp "$WORK/radar_data.csv" "$TABLES/radar_data.csv"
+cp "$WORK/radar_data.csv" "$TABLES/radar_data.csv"
+
+printf 'RQ1 reproduction complete: Table II/V, medium-size baseline and three-file AUROC outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, paired original/stable small Java RDSC scores, and radar plot values.\n'

@@ -45,6 +45,8 @@ def sha256(path: Path) -> str:
 def classify(relative: str) -> tuple[str, str, str, str]:
     parts = relative.split("/")
     rq = next((part for part in parts if part in {"RQ1", "RQ2", "RQ3"}), "Common")
+    if relative == "paper_reproduction/plot_rq1_radar.py":
+        rq = "RQ1"
     if relative.startswith("results/"):
         role = "result"
     elif relative.startswith(("RQ1/", "RQ2/", "RQ3/")):
@@ -58,7 +60,13 @@ def classify(relative: str) -> tuple[str, str, str, str]:
     else:
         stage = parts[0]
     mapping = ""
-    if "05_baseline_qualification" in relative or "tables/RQ1/baseline" in relative:
+    if relative in {
+        "paper_reproduction/plot_rq1_radar.py",
+        "paper_reproduction/tables/RQ1/radar_data.csv",
+        "paper_reproduction/figures/RQ1/radar.pdf",
+    }:
+        mapping = "RQ1 radar figure; small Java Table VI and four-project AUROC inputs"
+    elif "05_baseline_qualification" in relative or "tables/RQ1/baseline" in relative:
         mapping = (
             "RQ1 baseline qualification; 88 attempts, 42 accepted repositories, "
             "42 verified replays"

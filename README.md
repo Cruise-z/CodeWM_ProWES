@@ -119,6 +119,12 @@ entry points.
   baseline and its 32 positive-strength points have no usable detector score;
   they are counted as exclusions in the RDSC calculation. The original RDSC
   and a separately labeled denominator-stability analysis are both available.
+- The RQ1 radar figure at `paper_reproduction/figures/RQ1/radar.pdf` combines
+  the original RDSC and applicability values from the 14-project Java sweep
+  with repository-mean AUROC from the separate four-project detection cohort.
+  Its raw and normalized plot values are in
+  `paper_reproduction/tables/RQ1/radar_data.csv`; the plotting source is
+  `paper_reproduction/plot_rq1_radar.py`.
 - RQ2 contains the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort

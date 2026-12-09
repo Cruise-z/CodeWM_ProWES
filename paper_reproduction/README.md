@@ -36,6 +36,28 @@ paper_reproduction/
   `figures/RQ3/README.md`.
 - `reproduce_all.sh` runs all three final reproduction stages.
 
+The RQ1 radar plot is `figures/RQ1/radar.pdf`. Its source is
+`plot_rq1_radar.py`, and its plotted raw and normalized values are in
+`tables/RQ1/radar_data.csv`. The first four axes use the 14-project small Java
+Table VI (`S_delta_pct`, `EEI_upper - EEI_lower`, `EAR_pct`, and the original
+`RDSC_original_pct`). The AUROC axis uses the separate four-project
+`repository_mean` rows of `tables/RQ1/detectability/method_summary.csv`.
+CodeIP has no continuous RDSC or AUROC value. Each available value is mapped
+linearly to `[0,1]` using the bounds in `plot_rq1_radar.py`; the plotted CSV
+is regenerated and compared by `reproduce_rq1.sh` without a font dependency.
+To redraw the PDF, install Matplotlib, NumPy, and fontTools, then provide a
+complete Times New Roman Bold font file:
+
+```bash
+SOURCE_DATE_EPOCH=1789538134 python3 paper_reproduction/plot_rq1_radar.py \
+  --font-file /path/to/Timesbd.TTF \
+  --output paper_reproduction/figures/RQ1/radar.pdf
+```
+
+The distributed PDF embeds its Times New Roman Bold glyphs. The font file is
+not part of the artifact. The Bold font used for this PDF has SHA-256
+`4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff`.
+
 The committed numerical tables and figures in these output directories are
 generated from released observations and summary inputs.
 
