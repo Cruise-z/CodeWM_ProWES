@@ -233,8 +233,7 @@ def plot_panel(ax, data: dict[str, dict[str, float]], methods: tuple[str, ...]) 
         closed = np.ma.masked_invalid(np.r_[radial, radial[0]])
         ax.plot(closed_angles, closed, color=COLORS[method],
                 linewidth=2.0, label=method)
-        if np.isfinite(radial).all():
-            ax.fill(closed_angles, closed, color=COLORS[method], alpha=0.12)
+        ax.fill(closed_angles, closed, color=COLORS[method], alpha=0.12)
 
     ax.legend(loc="upper right", bbox_to_anchor=(1.15, 1.11),
               frameon=False, prop={"weight": "bold", "size": 12},
