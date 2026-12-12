@@ -120,8 +120,9 @@ entry points.
   they are counted as exclusions in the RDSC calculation. The original RDSC
   and a separately labeled denominator-stability analysis are both available.
 - The RQ1 radar figure at `paper_reproduction/figures/RQ1/radar.pdf` combines
-  the original RDSC and applicability values from the 14-project Java sweep
-  with repository-mean AUROC from the separate four-project detection cohort.
+  the method-q25 denominator-stability RDSC and applicability values from the
+  14-project Java sweep with repository-mean AUROC from the separate
+  four-project detection cohort.
   Its raw and normalized plot values are in
   `paper_reproduction/tables/RQ1/radar_data.csv`; the plotting source is
   `paper_reproduction/plot_rq1_radar.py`.

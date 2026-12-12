@@ -51,7 +51,7 @@ BOUNDS = {
     "S_delta": (0.0, 30.0),
     "EEI_span": (0.0, 10.0),
     "EAR": (0.0, 30.0),
-    "RDSC": (0.0, 4500.0),
+    "RDSC": (0.0, 1500.0),
     "AUROC": (50.0, 100.0),
 }
 
@@ -75,7 +75,7 @@ def load_artifact_data() -> dict[str, dict[str, float]]:
             "S_delta": float(row["S_delta_pct"]),
             "EEI_span": upper - lower,
             "EAR": float(row["EAR_pct"]),
-            "RDSC": float(row["RDSC_original_pct"]) if row["RDSC_original_pct"] else math.nan,
+            "RDSC": float(row["RDSC_stable_q25_pct"]) if row["RDSC_stable_q25_pct"] else math.nan,
             "AUROC": math.nan,
         }
 
@@ -263,7 +263,8 @@ def print_notes(data: dict[str, dict[str, float]]) -> None:
     print("\nManuscript figure notes:")
     print("Each metric is linearly mapped to [0,1] with (x-L)/(U-L).")
     print("Bounds: S_delta [0,30]%; EEI_span [0,10]; EAR [0,30]%; "
-          "RDSC [0,4500]%; AUROC [50,100]%.")
+          "RDSC [0,1500]%; AUROC [50,100]%.")
+    print("RDSC uses the method-q25 denominator-stability estimate from Table VI.")
     print("EEI_span = EEI_upper - EEI_lower. CodeIP has no continuous-score RDSC/AUROC.")
     print("The first four axes use the 14-project small-Java cohort; "
           "AUROC uses the independent four-project repository-mean detection cohort.")

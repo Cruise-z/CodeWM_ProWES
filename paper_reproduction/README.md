@@ -39,9 +39,11 @@ paper_reproduction/
 The RQ1 radar plot is `figures/RQ1/radar.pdf`. Its source is
 `plot_rq1_radar.py`, and its plotted raw and normalized values are in
 `tables/RQ1/radar_data.csv`. The first four axes use the 14-project small Java
-Table VI (`S_delta_pct`, `EEI_upper - EEI_lower`, `EAR_pct`, and the original
-`RDSC_original_pct`). The AUROC axis uses the separate four-project
-`repository_mean` rows of `tables/RQ1/detectability/method_summary.csv`.
+Table VI (`S_delta_pct`, `EEI_upper - EEI_lower`, `EAR_pct`, and
+`RDSC_stable_q25_pct`). The RDSC axis uses the method-q25 denominator-stability
+estimate and the `[0,1500]%` plotting range. The AUROC axis uses the separate
+four-project `repository_mean` rows of
+`tables/RQ1/detectability/method_summary.csv`.
 CodeIP has no continuous RDSC or AUROC value. Each available value is mapped
 linearly to `[0,1]` using the bounds in `plot_rq1_radar.py`; the plotted CSV
 is regenerated and compared by `reproduce_rq1.sh` without a font dependency.
