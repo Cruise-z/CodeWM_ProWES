@@ -95,6 +95,9 @@ entry points.
   using the same detector intensity as their positive comparison. The archive
   contains per-sample scores, project-and-strength metrics, method summaries,
   uncertainty intervals, and the inputs needed to verify those outputs.
+  The appendix-ready score distributions are in
+  `paper_reproduction/figures/RQ1/detectability/` as a five-page PDF and five
+  method-specific one-page PDFs.
   Docker execution logs are not detector scores.
 - The independent `results/RQ1/09_small_java_strength_sweep/` dataset covers
   14 Java projects and 280 method-parameter batches. It contains 280

@@ -100,12 +100,25 @@ with ZipFile(archive) as source:
             raise SystemExit(f"Released detectability table differs from archive: {target}")
         target.write_bytes(payload)
 PY
-python3 "$ROOT/paper_reproduction/plot_rq1_auroc_distributions.py" \
-  --archive "$DET/auroc_three_file.zip" \
-  --output "$WORK/auroc_score_distributions.pdf"
-cmp "$WORK/auroc_score_distributions.pdf" \
-  "$FIGURES/detectability/auroc_score_distributions.pdf"
-cp "$WORK/auroc_score_distributions.pdf" "$FIGURES/detectability/"
+AUROC_FONT=${TNR_BOLD_FONT:-"$HOME/.local/share/fonts/CodeWM/Timesbd.TTF"}
+if [[ -f "$AUROC_FONT" ]]; then
+  python3 "$ROOT/paper_reproduction/plot_rq1_auroc_distributions.py" \
+    --archive "$DET/auroc_three_file.zip" \
+    --font-file "$AUROC_FONT" \
+    --output "$WORK/auroc_score_distributions.pdf" \
+    --single-page-dir "$WORK"
+  for name in auroc_score_distributions.pdf \
+    auroc_score_distributions_wllm.pdf \
+    auroc_score_distributions_sweet.pdf \
+    auroc_score_distributions_ewd.pdf \
+    auroc_score_distributions_stone.pdf \
+    auroc_score_distributions_waterfall.pdf; do
+    cmp "$WORK/$name" "$FIGURES/detectability/$name"
+    cp "$WORK/$name" "$FIGURES/detectability/"
+  done
+else
+  printf 'Skipping AUROC PDF redraw: Times New Roman Bold font missing; set TNR_BOLD_FONT. Numerical AUROC evidence was verified.\n' >&2
+fi
 
 python3 "$SMALL/final_architectures/verify.py"
 python3 "$SMALL/scripts/recompute.py" --verify --output "$WORK/small_java"

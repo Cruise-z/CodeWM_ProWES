@@ -71,6 +71,25 @@ The distributed PDF embeds its Times New Roman Bold glyphs. The font file is
 not part of the artifact. The Bold font used for this PDF has SHA-256
 `4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff`.
 
+The AUROC score distributions are provided as a five-page PDF at
+`figures/RQ1/detectability/auroc_score_distributions.pdf` and as five
+one-page PDFs named `auroc_score_distributions_<method>.pdf` in the same
+directory. Each page shows four projects by four detection intensities on a
+7.25 × 9.3 inch appendix figure. The blue and orange curves are the empirical
+distributions of repository-mean detector scores; the dashed line is the
+threshold for 5% FPR. Each panel labels its watermarked sample count. The
+figures use embedded Times New Roman Bold, with the same font file hash as the
+radar plot above. To regenerate them from the released AUROC score archive:
+
+```bash
+python3 paper_reproduction/plot_rq1_auroc_distributions.py \
+  --font-file /path/to/Timesbd.TTF
+```
+
+`reproduce_rq1.sh` verifies the numerical AUROC records independently of the
+font. It also redraws and compares these PDFs when the font is available at
+`~/.local/share/fonts/CodeWM/Timesbd.TTF` or supplied through `TNR_BOLD_FONT`.
+
 The committed numerical tables and figures in these output directories are
 generated from released observations and summary inputs.
 
