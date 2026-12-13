@@ -42,6 +42,11 @@ metadata.json                      Counts, schema, and provenance
 SHA256SUMS                         File-integrity checksums
 ```
 
+The repository-level `paper_reproduction/reproduce_rq1_medium_bootstrap.py`
+exports five-project cluster-bootstrap intervals to
+`paper_reproduction/tables/RQ1/applicability/bootstrap_ci.csv` using this
+package's point table and derived project summaries.
+
 ## Dataset scope and denominator
 
 The table has 9,777 positive-strength Docker evaluations from 302 parameter

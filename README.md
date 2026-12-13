@@ -126,6 +126,9 @@ entry points.
   Its raw and normalized plot values are in
   `paper_reproduction/tables/RQ1/radar_data.csv`; the plotting source is
   `paper_reproduction/plot_rq1_radar.py`.
+- Medium-size project-cluster 95% intervals for the five game tasks per
+  language are in `paper_reproduction/tables/RQ1/applicability/bootstrap_ci.csv`;
+  `paper_reproduction/reproduce_rq1_medium_bootstrap.py` recomputes them.
 - RQ2 contains the paper's formal fresh-checkpoint, rule-based, MBXP,
   and 1,000-request LLM+RAG analyses. The supplied CSN training corpora were
   not present in the release workspace; stable test observations and cohort

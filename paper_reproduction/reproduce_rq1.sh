@@ -50,6 +50,13 @@ for name in table_v.csv table_v.tex; do
   cmp "$WORK/medium_table_v/$name" "$TABLES/applicability/$name"
   cp "$WORK/medium_table_v/$name" "$TABLES/applicability/$name"
 done
+python3 "$ROOT/paper_reproduction/reproduce_rq1_medium_bootstrap.py" \
+  --summary "$WORK/applicability_tables/summary_method_project_language.csv" \
+  --points "$APP/data/watermark_points.csv" \
+  --table-v "$WORK/medium_table_v/table_v.csv" \
+  --output "$WORK/medium_bootstrap_ci.csv"
+cmp "$WORK/medium_bootstrap_ci.csv" "$TABLES/applicability/bootstrap_ci.csv"
+cp "$WORK/medium_bootstrap_ci.csv" "$TABLES/applicability/bootstrap_ci.csv"
 
 export MPLCONFIGDIR="$WORK/matplotlib"
 export XDG_CACHE_HOME="$WORK/cache"
@@ -149,4 +156,4 @@ python3 "$ROOT/paper_reproduction/plot_rq1_radar.py" \
 cmp "$WORK/radar_data.csv" "$TABLES/radar_data.csv"
 cp "$WORK/radar_data.csv" "$TABLES/radar_data.csv"
 
-printf 'RQ1 reproduction complete: Table II/V, medium-size baseline and three-file AUROC outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, paired original/stable small Java RDSC scores, and radar plot values.\n'
+printf 'RQ1 reproduction complete: Table II/V, medium-size project-cluster bootstrap, baseline and three-file AUROC outputs; 14 small Java baselines, 280 strength batches, Table IV/VI applicability, paired original/stable small Java RDSC scores, and radar plot values.\n'

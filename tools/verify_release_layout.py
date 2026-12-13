@@ -27,6 +27,8 @@ REQUIRED = (
     "paper_reproduction/tables/RQ1/detectability/score_distributions.csv",
     "paper_reproduction/tables/RQ1/detectability/paired_auc_differences.csv",
     "paper_reproduction/tables/RQ1/detectability/auc_rank_probabilities.csv",
+    "paper_reproduction/tables/RQ1/applicability/bootstrap_ci.csv",
+    "paper_reproduction/reproduce_rq1_medium_bootstrap.py",
     "paper_reproduction/figures/RQ1/detectability/auroc_score_distributions.pdf",
     "paper_reproduction/figures/RQ1/radar.pdf",
     "paper_reproduction/tables/RQ1/radar_data.csv",
