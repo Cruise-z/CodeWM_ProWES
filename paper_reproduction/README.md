@@ -117,7 +117,8 @@ The RQ1 applicability output has eight tables and 18 figures: six tables and
 The 18 method-by-language scatter figures show every recorded Docker outcome
 through the group's highest effective strength. Their vertical spacing is
 based on the observed count in each one-unit strength interval; the full-grid
-counts remain in the tables.
+counts remain in the tables. The reproduction command fixes the Tinos font
+family used by these PDFs so their regular and bold labels remain consistent.
 
 The independent small Java sweep has 14 qualified baselines, 280 batches, and
 9,702 complete positive-strength repository snapshots whose Java source

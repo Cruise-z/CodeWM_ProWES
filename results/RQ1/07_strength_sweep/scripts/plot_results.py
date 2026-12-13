@@ -77,17 +77,25 @@ def density_scale(strengths):
     return forward, inverse
 
 
-def configure_typography():
-    """Use Times New Roman for all figure text, with a metric-compatible fallback.
+def configure_typography(requested_family=None):
+    """Use Times New Roman when both regular and bold faces are available.
 
-    Times New Roman is preferred whenever it is installed in the rendering
-    environment. Tinos is used only as a metric-compatible fallback so the
-    script remains reproducible on Linux systems without the proprietary font.
+    A bold-only installation would silently render every regular label bold.
+    Tinos preserves the regular/bold distinction in that case.
     """
     available = {font.name for font in font_manager.fontManager.ttflist}
-    font_name = "Times New Roman" if "Times New Roman" in available else "Tinos"
-    if font_name not in available:
-        font_name = "DejaVu Serif"
+    times_faces = [font for font in font_manager.fontManager.ttflist
+                   if font.name == "Times New Roman" and font.style == "normal"]
+    has_regular = any(font.weight == 400 for font in times_faces)
+    has_bold = any(font.weight == 700 for font in times_faces)
+    if requested_family:
+        if requested_family not in available:
+            raise ValueError(f"Requested figure font is not installed: {requested_family}")
+        font_name = requested_family
+    else:
+        font_name = "Times New Roman" if has_regular and has_bold else "Tinos"
+        if font_name not in available:
+            font_name = "DejaVu Serif"
 
     plt.rcParams.update({
         "font.family": font_name,
@@ -117,9 +125,10 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=Path.cwd() / "derived" / "figures")
     parser.add_argument("--format", choices=("png", "pdf"), default="png")
+    parser.add_argument("--font-family", choices=("Times New Roman", "Tinos", "DejaVu Serif"))
     args = parser.parse_args()
 
-    configure_typography()
+    configure_typography(args.font_family)
 
     rows = read_rows(args.input)
     verify_run_inventory(rows, args.run_inventory)
@@ -302,13 +311,16 @@ def plot_method_language(method, language, method_rows, output_dir, output_forma
     )
     legend.get_title().set_fontweight("bold")
 
+    figure.tight_layout(rect=(0.02, 0.025, 0.83, 0.98))
+    figure.canvas.draw()
+    legend_box = legend.get_window_extent().transformed(figure.transFigure.inverted())
     figure.text(
-        0.425, 0.012,
-        f"Density-scaled vertical axis; shown through max effective δ={max_effective_strength:.1f}. "
-        f"Full grid: {GRID_POINTS} strengths/run.",
-        fontsize=8.8, color="#444444", ha="center",
+        legend_box.x0, axis.get_position().y0 + 0.005,
+        "Density-scaled vertical axis;\n"
+        "shown through max effective\n"
+        f"δ={max_effective_strength:.1f}.",
+        fontsize=8.8, color="#444444", ha="left", va="center",
     )
-    figure.tight_layout(rect=(0.02, 0.055, 0.83, 0.98))
     save_kwargs = {
         "dpi": 300,
         "bbox_inches": "tight",

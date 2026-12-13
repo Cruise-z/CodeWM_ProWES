@@ -64,6 +64,7 @@ export SOURCE_DATE_EPOCH=1789538134
 python3 "$APP/scripts/plot_results.py" \
   --input "$APP/data/watermark_points.csv" \
   --format pdf \
+  --font-family Tinos \
   --output "$WORK/applicability_figures"
 python3 "$APP/scripts/compute_attempt_summary.py" \
   --method-output "$WORK/applicability_tables/caro_python_attempt_summary.csv" \
