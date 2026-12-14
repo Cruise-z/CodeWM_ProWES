@@ -29,6 +29,7 @@ audit/                         Direct-log input, classifier evidence,
 scripts/build_log_based_master.py  Rebuild the master from all log labels
 scripts/rebuild_batch_summaries.py Rebuild 302 summaries from the master
 scripts/audit_paper_outcomes.py    Inspect paper-defined terminal-stage evidence
+scripts/ai_log_assist.py            Optional GPT-4o review of one Docker log
 scripts/validate_dataset.py        Table integrity and schema checks
 scripts/compute_statistics.py      Derived applicability tables
 scripts/plot_results.py            Eighteen method-by-language figures
@@ -159,6 +160,23 @@ records the Docker build/configuration subtype of actual Docker `BE` outcomes.
 
 Python 3.10 or later is required for validation and statistics. Plotting also
 requires the packages in `requirements.txt`.
+
+For optional review of one point, select its retained `evaluation.txt`:
+
+```bash
+python3 scripts/ai_log_assist.py --log 'per_strength_evidence/.../evaluation.txt'
+```
+
+This verifies the log against `manifest.csv`, `data/watermark_points.csv`, and
+`audit/classification_audit.csv`, then reports the frozen category and selected
+log length without contacting an API. To request GPT-4o advice, add `--call-ai`,
+`--aiapi-config /path/to/config_aiAPI.ini`, and
+`--output /path/outside/this/package/review.json`. Use a Python environment
+with the `aiAPI` package. Only the selected point's bounded Docker-log lines
+and audit stage markers are sent. The output is a separate diagnostic record
+with exact log-line citations and a consistency flag; it does not change the
+frozen category or derived tables. The audit record may not contain a wrapper
+exit code, in which case the prompt marks it unknown.
 
 ```bash
 python3 scripts/validate_dataset.py
