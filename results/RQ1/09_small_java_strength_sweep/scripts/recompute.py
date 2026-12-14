@@ -597,6 +597,24 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
+def run_ai_assistance(evidence: Path, rows: list[dict[str, Any]], *,
+                      point_path: str, config: Path | None,
+                      output: Path) -> dict[str, Any]:
+    """Request advisory analysis for one point already accepted by this run."""
+    selected = [row for row in rows if row["point_path"] == point_path]
+    if len(selected) != 1:
+        raise ValueError("--ai-point must match exactly one verified point_path")
+    # Import only for an explicitly requested AI call. The helper verifies
+    # the point again and writes a sidecar, never a classification.json.
+    from ai_log_assist import DEFAULT_CONFIG, analyze_point
+    point = evidence / selected[0]["point_path"]
+    record = analyze_point(point, config or DEFAULT_CONFIG, output,
+                           expected_outcome=selected[0]["outcome"])
+    if record["published_outcome"] != selected[0]["outcome"]:
+        raise ValueError("AI advice point differs from the recomputed outcome")
+    return record
+
+
 def main() -> None:
     package = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
@@ -608,23 +626,48 @@ def main() -> None:
                         help="output directory; defaults to <package>/derived")
     parser.add_argument("--verify", action="store_true",
                         help="verify published file SHA-256 and Java source hashes")
+    parser.add_argument("--ai-point", type=str,
+                        help="one point_path from point_outcomes.csv for optional GPT-4o log review")
+    parser.add_argument("--call-ai", action="store_true",
+                        help="explicitly send only --ai-point Docker log excerpt through paid aiAPI")
+    parser.add_argument("--aiapi-config", type=Path,
+                        help="aiAPI INI; only read with --call-ai")
+    parser.add_argument("--ai-output", type=Path,
+                        help="separate JSON advice path outside the artifact package")
     args = parser.parse_args()
+    if args.call_ai:
+        if not args.verify or not args.ai_point or args.ai_output is None:
+            parser.error("--call-ai requires --verify, --ai-point and --ai-output")
+    elif args.ai_point is not None or args.ai_output is not None or args.aiapi_config is not None:
+        parser.error("AI options require --call-ai")
     package = args.package.resolve()
     evidence = args.input_root.resolve() if args.input_root else package / "per_strength_evidence"
     output = args.output.resolve() if args.output else package / "derived"
+    if args.call_ai and args.ai_output.resolve().is_relative_to(package):
+        parser.error("--ai-output must be outside the artifact package")
     if args.input_root is None and (evidence / "ARCHIVES.json").is_file():
         with tempfile.TemporaryDirectory(prefix="rq1-small-java-recompute-") as temporary:
-            rows, inventory = point_rows(
-                package, extract_archives(evidence, Path(temporary)), verify=args.verify)
+            extracted = extract_archives(evidence, Path(temporary))
+            rows, inventory = point_rows(package, extracted, verify=args.verify)
+            if args.call_ai:
+                advice = run_ai_assistance(extracted, rows, point_path=args.ai_point,
+                                           config=args.aiapi_config, output=args.ai_output)
     else:
         rows, inventory = point_rows(package, evidence, verify=args.verify)
+        if args.call_ai:
+            advice = run_ai_assistance(evidence, rows, point_path=args.ai_point,
+                                       config=args.aiapi_config, output=args.ai_output)
     if rows:
         write_csv(output / "point_outcomes.csv", rows)
     write_csv(output / "summary_by_batch.csv", summarize(rows, inventory, group="batch"))
     write_csv(output / "summary_by_method.csv", summarize(rows, inventory, group="method"))
-    print(json.dumps({"batches": len(inventory), "points": len(rows),
-                      "outcomes": dict(Counter(row["outcome"] for row in rows)),
-                      "output": str(output)}, sort_keys=True))
+    result = {"batches": len(inventory), "points": len(rows),
+              "outcomes": dict(Counter(row["outcome"] for row in rows)),
+              "output": str(output)}
+    if args.call_ai:
+        result["ai_advice_output"] = str(args.ai_output.resolve())
+        result["ai_advice_status"] = advice["consistency"]["status"]
+    print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":

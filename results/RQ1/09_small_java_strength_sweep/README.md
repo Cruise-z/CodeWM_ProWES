@@ -81,12 +81,21 @@ For a separate, optional examination of one extracted Docker result,
 `aiAPI` wheel. It verifies the point manifest, source hashes, phase record,
 and published classification before preparing the request. Without
 `--call-ai` it only reports the selected excerpt size and makes no API call.
-The API mode requires an explicit `--output` outside the evidence batch and
+The API mode requires an explicit `--output` outside the artifact package and
 writes a standalone JSON suggestion with exact log-line citations and phase
 consistency checks. It does not change `classification.json` or the
 recomputed tables. The selected log text leaves this machine only when
 `--call-ai` is supplied; this mode uses the paid API configuration and a
 Python environment with the historical `aiAPI` wheel installed.
+
+The same optional review is connected to the full classification and table
+recomputation entrypoint, `scripts/recompute.py`. It requires `--verify`,
+`--call-ai`, and exactly one `--ai-point` matching a `point_path` from
+`derived/point_outcomes.csv`. The entrypoint verifies the complete evidence
+set, checks the selected point's formal stage-based outcome, and writes one
+separate AI suggestion. AI advice never changes the accepted outcome or table
+values. The suggestion includes hashes of the manifest, prompt, and model
+output; `--ai-output` must be outside this artifact package.
 
 ```bash
 unzip '<batch archive>.zip' -d /tmp/rq1-small-java-inspect
@@ -96,6 +105,12 @@ python3 results/RQ1/09_small_java_strength_sweep/scripts/ai_log_assist.py \
   --point '/tmp/rq1-small-java-inspect/<project>/<project>_java/results/<batch>/<task>_<strength>' \
   --call-ai --aiapi-config "$HOME/.config/Personal_config/config_aiAPI.ini" \
   --output /tmp/rq1-small-java-ai-suggestion.json
+
+python3 results/RQ1/09_small_java_strength_sweep/scripts/recompute.py \
+  --verify --call-ai \
+  --ai-point '<point_path copied from derived/point_outcomes.csv>' \
+  --aiapi-config "$HOME/.config/Personal_config/config_aiAPI.ini" \
+  --ai-output /tmp/rq1-small-java-recompute-review.json
 ```
 
 The score record contains the detector's per-file values or a recorded detector

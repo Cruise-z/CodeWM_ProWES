@@ -203,6 +203,24 @@ python3 scripts/build_log_based_master.py --output /tmp/watermark_points.csv
 cmp /tmp/watermark_points.csv data/watermark_points.csv
 ```
 
+The master-table rebuild can also request an optional GPT-4o review of one
+selected Docker log. Set `LOG` to an existing
+`per_strength_evidence/**/evaluation.txt`, then run:
+
+```bash
+python3 scripts/build_log_based_master.py --output /tmp/watermark_points.csv \
+  --ai-review-log "$LOG" --call-ai \
+  --aiapi-config /path/to/config_aiAPI.ini \
+  --ai-output /tmp/rq1-medium-ai-review.json
+```
+
+The review checks that the selected point agrees with the direct-log input,
+point manifest, and classification audit before sending bounded log evidence.
+It writes a separate JSON suggestion and flags disagreements with the formal
+stage-based outcome. The rebuilt master preserves the input's original labels.
+Omitting `--call-ai` verifies the selected point without contacting the API;
+the command never requests AI advice for unselected points.
+
 `audit/classification_audit.csv` records the per-log classifier evidence and
 log hashes. `audit/caro_python_strength_states.csv` records complete generated
 Caro/Python outputs and their source hashes, including 20 baselines. The

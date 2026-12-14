@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import redirect_stdout
+import hashlib
 import io
 import json
 import re
@@ -216,6 +217,41 @@ def check_consistency(suggestion: dict[str, Any], evidence: dict[str, Any]) -> d
             "matches_published": label == evidence["published_outcome"]}
 
 
+def analyze_point(point: Path, config: Path, output: Path, *,
+                  expected_outcome: str | None = None) -> dict[str, Any]:
+    """Write one separate AI advice record after verifying the point evidence."""
+    evidence = load_evidence(point)
+    if (expected_outcome is not None
+            and evidence["published_outcome"] != expected_outcome):
+        raise ValueError("AI advice point differs from the recomputed outcome")
+    phase = evidence["phase"]
+    lines = excerpt_logs(evidence["logs"], phase["terminal_stage"])
+    if not lines:
+        raise ValueError("no usable log lines are available for AI assistance")
+    output = output.resolve()
+    if (output.is_relative_to(evidence["point"].parent)
+            or output.is_relative_to(Path(__file__).resolve().parents[1])):
+        raise ValueError("AI advice output must be outside the evidence batch and artifact package")
+    if output.exists():
+        raise ValueError("AI advice output already exists")
+    prompt = make_prompt(evidence, lines)
+    answer = call_ai(prompt, config)
+    suggestion = parse_suggestion(answer, lines)
+    record = {"schema_version": 1, "purpose": "optional_log_assistance",
+              "model": MODEL_NAME, "point": str(evidence["point"]),
+              "point_manifest_sha256": sha256(evidence["point"] / "manifest.json"),
+              "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+              "model_output_sha256": hashlib.sha256(answer.encode("utf-8")).hexdigest(),
+              "published_outcome": evidence["published_outcome"],
+              "suggestion": suggestion,
+              "consistency": check_consistency(suggestion, evidence)}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(record, stream, indent=2, ensure_ascii=False, sort_keys=True)
+        stream.write("\n")
+    return record
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--point", required=True, type=Path,
@@ -240,27 +276,8 @@ def main() -> None:
         return
     if args.output is None:
         parser.error("--output is required with --call-ai")
-    if not lines:
-        parser.error("no usable log lines are available for AI assistance")
-    output = args.output.resolve()
-    if output.is_relative_to(evidence["point"].parent):
-        parser.error("--output must be outside the evidence batch")
-    if output.exists():
-        parser.error("--output already exists")
-    prompt = make_prompt(evidence, lines)
-    answer = call_ai(prompt, args.aiapi_config)
-    suggestion = parse_suggestion(answer, lines)
-    record = {"schema_version": 1, "purpose": "optional_log_assistance",
-              "model": MODEL_NAME, "point": str(evidence["point"]),
-              "point_manifest_sha256": sha256(evidence["point"] / "manifest.json"),
-              "published_outcome": evidence["published_outcome"],
-              "suggestion": suggestion,
-              "consistency": check_consistency(suggestion, evidence)}
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("x", encoding="utf-8") as stream:
-        json.dump(record, stream, indent=2, ensure_ascii=False, sort_keys=True)
-        stream.write("\n")
-    print(json.dumps({"output": str(output), "consistency": record["consistency"]},
+    record = analyze_point(args.point, args.aiapi_config, args.output)
+    print(json.dumps({"output": str(args.output.resolve()), "consistency": record["consistency"]},
                      ensure_ascii=False))
 
 

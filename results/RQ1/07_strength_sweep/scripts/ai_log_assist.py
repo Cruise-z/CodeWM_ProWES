@@ -49,7 +49,9 @@ def only_row(path: Path, field: str, value: str) -> dict[str, str]:
     return rows[0]
 
 
-def load_evidence(log: Path, *, sweep: Path = SWEEP) -> dict[str, Any]:
+def load_evidence(
+    log: Path, *, sweep: Path = SWEEP, master_path: Path | None = None,
+) -> dict[str, Any]:
     """Bind a retained log to its manifest, frozen outcome, and audit evidence."""
     sweep = sweep.resolve(strict=True)
     root = (sweep / "per_strength_evidence").resolve(strict=True)
@@ -70,7 +72,10 @@ def load_evidence(log: Path, *, sweep: Path = SWEEP) -> dict[str, Any]:
             or source_path.with_name("evaluation.txt").parts[1:] != PurePosixPath(relative).parts):
         raise ValueError("Manifest source path disagrees with log location")
     source = PurePosixPath(*source_path.parts[1:]).as_posix()
-    master = only_row(sweep / "data" / "watermark_points.csv", "evaluation_log", source)
+    master = only_row(
+        master_path or sweep / "data" / "watermark_points.csv",
+        "evaluation_log", source,
+    )
     audit = only_row(sweep / "audit" / "classification_audit.csv", "evaluation_log", source)
     data = log.read_bytes()
     digest = sha256(data)
@@ -245,39 +250,33 @@ def check_consistency(suggestion: dict[str, Any], evidence: dict[str, Any]) -> d
             "frozen_terminal_stage": terminal}
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log", required=True, type=Path,
-                        help="one retained per_strength_evidence/**/evaluation.txt")
-    parser.add_argument("--aiapi-config", type=Path, default=DEFAULT_CONFIG,
-                        help="aiAPI INI, read only with --call-ai")
-    parser.add_argument("--output", type=Path,
-                        help="new JSON suggestion file outside the sweep package")
-    parser.add_argument("--call-ai", action="store_true",
-                        help="send bounded Docker log evidence to paid GPT-4o")
-    args = parser.parse_args()
-    evidence = load_evidence(args.log)
+def review_one(
+    log: Path, *, output: Path | None = None, call_model: bool = False,
+    config: Path = DEFAULT_CONFIG, sweep: Path = SWEEP,
+    master_path: Path | None = None,
+) -> dict[str, Any]:
+    """Review one verified point during a rebuild, without changing its label."""
+    evidence = load_evidence(log, sweep=sweep, master_path=master_path)
     lines = excerpt_log(evidence["log_text"])
-    if not args.call_ai:
-        print(json.dumps({"log": str(evidence["log"]),
-                          "frozen_category": evidence["master"]["category"],
-                          "terminal_stage": evidence["audit_evidence"]["terminal_stage"],
-                          "wrapper_exit_code": evidence["audit_evidence"].get("wrapper_exit_code"),
-                          "selected_log_lines": len(lines),
-                          "selected_log_characters": sum(len(r["text"]) for r in lines),
-                          "network_request": False}, ensure_ascii=False, indent=2))
-        return
-    if args.output is None:
-        parser.error("--output is required with --call-ai")
+    if not call_model:
+        return {"log": str(evidence["log"]),
+                "frozen_category": evidence["master"]["category"],
+                "terminal_stage": evidence["audit_evidence"]["terminal_stage"],
+                "wrapper_exit_code": evidence["audit_evidence"].get("wrapper_exit_code"),
+                "selected_log_lines": len(lines),
+                "selected_log_characters": sum(len(r["text"]) for r in lines),
+                "network_request": False}
+    if output is None:
+        raise ValueError("An output path is required for an AI request")
     if not lines:
-        parser.error("no usable log lines are available for AI assistance")
-    output = args.output.resolve()
-    if output.is_relative_to(SWEEP.resolve()):
-        parser.error("--output must be outside the strength-sweep package")
+        raise ValueError("No usable log lines are available for AI assistance")
+    output = output.resolve()
+    if output.is_relative_to(sweep.resolve()):
+        raise ValueError("AI review output must be outside the strength-sweep package")
     if output.exists():
-        parser.error("--output already exists")
+        raise FileExistsError(f"AI review output already exists: {output}")
     prompt = make_prompt(evidence, lines)
-    answer = call_ai(prompt, args.aiapi_config)
+    answer = call_ai(prompt, config)
     suggestion = parse_suggestion(answer, lines)
     record = {"schema_version": 1, "purpose": "optional_log_assistance",
               "model": MODEL_NAME, "log": evidence["relative_log"],
@@ -290,8 +289,25 @@ def main() -> None:
     with output.open("x", encoding="utf-8") as stream:
         json.dump(record, stream, indent=2, ensure_ascii=False, sort_keys=True)
         stream.write("\n")
-    print(json.dumps({"output": str(output), "consistency": record["consistency"]},
-                     ensure_ascii=False))
+    return {"output": str(output), "consistency": record["consistency"]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log", required=True, type=Path,
+                        help="one retained per_strength_evidence/**/evaluation.txt")
+    parser.add_argument("--aiapi-config", type=Path, default=DEFAULT_CONFIG,
+                        help="aiAPI INI, read only with --call-ai")
+    parser.add_argument("--output", type=Path,
+                        help="new JSON suggestion file outside the sweep package")
+    parser.add_argument("--call-ai", action="store_true",
+                        help="send bounded Docker log evidence to paid GPT-4o")
+    args = parser.parse_args()
+    if args.call_ai and args.output is None:
+        parser.error("--output is required with --call-ai")
+    result = review_one(args.log, output=args.output, call_model=args.call_ai,
+                        config=args.aiapi_config)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

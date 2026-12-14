@@ -6,8 +6,11 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import json
 from collections import Counter
 from pathlib import Path
+
+from ai_log_assist import DEFAULT_CONFIG, review_one
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -38,7 +41,18 @@ def main() -> None:
     parser.add_argument("--direct-table", type=Path, default=PACKAGE / "audit/direct_log_points.csv",
                         help="CSV with directly parsed categories from selected logs")
     parser.add_argument("--output", type=Path, default=PACKAGE / "data/watermark_points.csv")
+    parser.add_argument("--ai-review-log", type=Path,
+                        help="one verified evaluation.txt to review during this rebuild")
+    parser.add_argument("--call-ai", action="store_true",
+                        help="explicitly send that one log's bounded evidence to paid GPT-4o")
+    parser.add_argument("--ai-output", type=Path,
+                        help="new AI review JSON outside the strength-sweep package")
+    parser.add_argument("--aiapi-config", type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args()
+    if args.call_ai and (args.ai_review_log is None or args.ai_output is None):
+        parser.error("--call-ai requires --ai-review-log and --ai-output")
+    if args.ai_output is not None and not args.call_ai:
+        parser.error("--ai-output requires --call-ai")
 
     columns, direct = read_table(args.direct_table)
     direct_keys = [key(row) for row in direct]
@@ -54,6 +68,15 @@ def main() -> None:
             raise ValueError(f"Direct input has non-embedded point: {key(row)}")
         if row["classification_source"] != "direct_log":
             raise ValueError(f"Direct input has non-log provenance: {key(row)}")
+
+    # The optional advice is checked against the same direct-log input used by
+    # this rebuild. It cannot change a category, and a failed review leaves the
+    # master table untouched. Only an explicitly selected point can reach aiAPI.
+    if args.ai_review_log is not None:
+        review = review_one(args.ai_review_log, output=args.ai_output,
+                            call_model=args.call_ai, config=args.aiapi_config,
+                            master_path=args.direct_table)
+        print("AI log review: " + json.dumps(review, ensure_ascii=False))
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix(".csv.tmp")

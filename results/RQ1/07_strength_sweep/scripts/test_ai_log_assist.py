@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import csv
 import io
 import json
@@ -17,6 +17,7 @@ from unittest.mock import patch
 
 from ai_log_assist import (SWEEP, call_ai, check_consistency, excerpt_log,
                            load_evidence, parse_suggestion)
+import build_log_based_master
 
 
 class MediumAILogAssistTest(unittest.TestCase):
@@ -109,6 +110,41 @@ class MediumAILogAssistTest(unittest.TestCase):
                       "log_lines": []}
         result = check_consistency(suggestion, evidence)
         self.assertEqual(result["status"], "consistent")
+
+    def test_ai_review_is_wired_into_master_rebuild_without_relabeling(self) -> None:
+        answer = json.dumps({"suggested_outcome": "unclassified",
+                             "terminal_stage": "unknown", "reason": "Insufficient evidence.",
+                             "log_lines": []})
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary)
+            argv = ["build_log_based_master.py", "--output", str(out / "master.csv"),
+                    "--ai-review-log", str(self.log), "--call-ai",
+                    "--ai-output", str(out / "review.json")]
+            printed = io.StringIO()
+            with (patch.object(sys, "argv", argv),
+                  patch("ai_log_assist.call_ai", return_value=answer) as ai_call):
+                with redirect_stdout(printed):
+                    build_log_based_master.main()
+            self.assertEqual(ai_call.call_count, 1)
+            self.assertEqual((out / "master.csv").read_bytes(),
+                             (SWEEP / "data/watermark_points.csv").read_bytes())
+            review = json.loads((out / "review.json").read_text(encoding="utf-8"))
+            self.assertEqual(review["frozen_category"], self.first["category"])
+            self.assertEqual(review["consistency"]["status"], "review_required")
+            self.assertIn("AI log review:", printed.getvalue())
+
+    def test_master_rebuild_needs_explicit_log_and_output_for_paid_ai(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary)
+            argv = ["build_log_based_master.py", "--output", str(out / "master.csv"),
+                    "--call-ai"]
+            with (patch.object(sys, "argv", argv),
+                  patch("ai_log_assist.call_ai") as ai_call,
+                  redirect_stderr(io.StringIO())):
+                with self.assertRaises(SystemExit):
+                    build_log_based_master.main()
+            ai_call.assert_not_called()
+            self.assertFalse((out / "master.csv").exists())
 
 
 if __name__ == "__main__":
