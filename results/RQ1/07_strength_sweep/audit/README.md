@@ -25,7 +25,7 @@ The standalone `.txt` logs and their path/hash manifest are under
 The generated repositories are in per-configuration ZIPs under
 `../per_strength_evidence/snapshot_archives/`, indexed by
 `../per_strength_evidence/snapshot_archive_index.csv`.
-For all 9,777 rows, the analysis `category` equals the directly classified
+For all 9,777 rows, the analysis `category` equals the Docker-log-supported
 `log_category`. Every classifiable Docker log enters the outcome denominator.
 
 From `results/RQ1/07_strength_sweep/`, reproduce the point table and batch

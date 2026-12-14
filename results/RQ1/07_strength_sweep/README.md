@@ -85,12 +85,21 @@ response under this definition. The 20 strength-0.0 baselines are
 separate. Two additional tables and one figure report these fixed-grid counts;
 the Docker-tested denominator for Caro/Python is 1,331.
 
-Use `category` for reported statistics and figures. It equals the outcome
-classified from the Docker log, retained in `log_category`, for every point.
+Use `category` for reported statistics and figures. It equals the Docker-log-
+supported outcome retained in `log_category` for every point.
 A changed generated response does not by itself establish successful or
 detectable watermark embedding.
 
 ## Outcome definitions
+
+Docker execution logs are the primary evidence for runtime outcome
+classification. The historical batch workflow also invoked GPT-4o to assist
+interpretation of available Docker logs. The released outcomes are supported
+by retained Docker logs and stage-specific classifier evidence.
+
+The `classification_source=direct_log` field identifies the underlying
+evidence source (the original Docker evaluation log); it does not indicate
+whether supplementary AI assistance was used during interpretation.
 
 - `Pass`: the project follows the interface protocol, completes the required
   build and tests, and starts normally in the short post-build check. The
@@ -118,9 +127,9 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 | `seed_group` | Optional numeric grouping directory below `results`; blank when absent. |
 | `method_config` | Parameter-run directory name, including `rngS`. |
 | `strength` | Watermark strength for this point. |
-| `log_category` | Outcome classified directly from the selected `evaluation.log`. |
+| `log_category` | Outcome supported by the selected `evaluation.log` and stage-specific evidence. |
 | `category` | Outcome used in analysis; equals `log_category`. |
-| `classification_source` | `direct_log` for every point. |
+| `classification_source` | `direct_log` identifies the underlying Docker-log evidence source; it does not encode AI assistance. |
 | `embedded` | Table marker for a point with `DTResults`; not detector evidence. |
 | `evaluation_log` | Original path to the selected Docker log, relative to `project_level`. |
 
@@ -161,7 +170,14 @@ records the Docker build/configuration subtype of actual Docker `BE` outcomes.
 Python 3.10 or later is required for validation and statistics. Plotting also
 requires the packages in `requirements.txt`.
 
-For optional review of one point, select its retained `evaluation.txt`:
+The released point-level records do not separately preserve AI-assistance
+flags or historical per-call model responses. Therefore, the exact number of
+GPT-4o-assisted cases and its standalone classification accuracy cannot be
+independently reconstructed from the current artifact.
+
+The optional `ai_log_assist.py` script provides a separate post-hoc diagnostic
+capability and does not modify the frozen classification labels. To review one
+point, select its retained `evaluation.txt`:
 
 ```bash
 python3 scripts/ai_log_assist.py --log 'per_strength_evidence/.../evaluation.txt'

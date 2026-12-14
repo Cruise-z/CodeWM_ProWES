@@ -76,7 +76,7 @@ entry points.
   18 figures for the 302-configuration strength grid, plus two fixed-grid
   tables for Caro/Python. Each configuration uses 150 positive-strength
   positions. Of the 45,300 positions, 9,777 have a recorded complete, changed
-  source response and a directly classified Docker log; 35,523 are the
+  source response and a Docker-log-supported outcome; 35,523 are the
   complementary positions without a recorded effective response. Only actual
   Docker logs receive `Pass`, `BE`, `TE`, or `RE` labels. For Caro/Python, the
   corresponding counts are 3,000 grid positions, 1,331 effective responses,
