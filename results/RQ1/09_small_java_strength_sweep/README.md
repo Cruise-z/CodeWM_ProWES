@@ -75,6 +75,29 @@ evidence cannot establish one of those outcomes. The
 specific terminal stage and reason remain in `classification.json`; all
 published positive-strength points have one of the four classified outcomes.
 
+For a separate, optional examination of one extracted Docker result,
+`scripts/ai_log_assist.py` can submit bounded, numbered excerpts from its
+`evaluation.log` and `stage_logs/*.log` to GPT-4o through the historical
+`aiAPI` wheel. It verifies the point manifest, source hashes, phase record,
+and published classification before preparing the request. Without
+`--call-ai` it only reports the selected excerpt size and makes no API call.
+The API mode requires an explicit `--output` outside the evidence batch and
+writes a standalone JSON suggestion with exact log-line citations and phase
+consistency checks. It does not change `classification.json` or the
+recomputed tables. The selected log text leaves this machine only when
+`--call-ai` is supplied; this mode uses the paid API configuration and a
+Python environment with the historical `aiAPI` wheel installed.
+
+```bash
+unzip '<batch archive>.zip' -d /tmp/rq1-small-java-inspect
+python3 results/RQ1/09_small_java_strength_sweep/scripts/ai_log_assist.py \
+  --point '/tmp/rq1-small-java-inspect/<project>/<project>_java/results/<batch>/<task>_<strength>'
+python3 results/RQ1/09_small_java_strength_sweep/scripts/ai_log_assist.py \
+  --point '/tmp/rq1-small-java-inspect/<project>/<project>_java/results/<batch>/<task>_<strength>' \
+  --call-ai --aiapi-config "$HOME/.config/Personal_config/config_aiAPI.ini" \
+  --output /tmp/rq1-small-java-ai-suggestion.json
+```
+
 The score record contains the detector's per-file values or a recorded detector
 error. A changed source snapshot and a Docker outcome do not by themselves
 establish detector success. CodeIP random-mode sidecars provide per-file
