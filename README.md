@@ -82,7 +82,7 @@ entry points.
   corresponding counts are 3,000 grid positions, 1,331 effective responses,
   and 1,669 positions without a recorded effective response.
   Completed generations with no effective source change skip Docker testing.
-  Incomplete generations and strengths not executed after a batch stop have
+  Incomplete generations and strengths not executed have
   no observed Docker outcome.
   These cases are counted only as positions without a recorded effective
   response, not as observed `Pass`, `BE`, `TE`, or `RE` outcomes.

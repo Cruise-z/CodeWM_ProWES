@@ -18,6 +18,14 @@ planned strengths were not generated. Only retained complete, changed points
 have point-level source, detector, and Docker evidence; omitted grid positions
 are not individually labeled as unchanged or as Docker errors.
 
+This adaptive stop limits the cost of repeated positions without a new,
+complete Java source response: incomplete generations can consume the full
+per-file generation budget. It does not establish that unexecuted higher
+strengths would also lack an effective response. The released point archives
+do not include a full status record or stop-decision log for every planned
+strength position, so the exact per-batch trigger history cannot be recovered
+from this package alone.
+
 `final_architectures/` contains replay inputs for the 14 selected Java
 architectures, their qualified baselines, seeds, and saved Docker Pass evidence.
 Run

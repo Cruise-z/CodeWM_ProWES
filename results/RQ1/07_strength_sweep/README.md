@@ -26,7 +26,7 @@ per_strength_evidence/snapshot_archives/
                                    One repository-snapshot ZIP per configuration
 audit/                         Direct-log input, classifier evidence,
                                fixed-grid summaries and Caro source-state ledger
-scripts/build_log_based_master.py  Rebuild the master from all log labels
+scripts/build_log_based_master.py  Validate and copy the released direct-log point table
 scripts/rebuild_batch_summaries.py Rebuild 302 summaries from the master
 scripts/audit_paper_outcomes.py    Inspect paper-defined terminal-stage evidence
 scripts/ai_log_assist.py            Optional GPT-4o review of one Docker log
@@ -51,7 +51,7 @@ package's point table and derived project summaries.
 ## Dataset scope and denominator
 
 The table has 9,777 positive-strength Docker evaluations from 302 parameter
-runs. Each run uses a fixed 150-position protocol grid (`δ=0.1,…,15.0`), for
+runs. Each run has a planned 150-position protocol grid (`δ=0.1,…,15.0`), for
 45,300 positions overall. The 9,777 table rows are recorded effective source
 responses: their generated repositories completed, their source snapshots
 changed under the runner's comparison, and they have a classified Docker log.
@@ -65,15 +65,31 @@ positive-strength grid. For completed generated outputs, the batch runner
 compares its language-specific source snapshot with the previous completed
 one; equal snapshots skip the Docker test and have no Docker outcome. The
 baseline snapshots provide the comparison input for the first positive-strength
-transition.
+transition. The historical runner may copy unchanged completed outputs into
+its raw working directory, but the released snapshot archives do not duplicate
+them: an unchanged source snapshot supplies no new Docker-evaluated response.
 
-Other attempted strengths may not finish a complete repository and therefore
-cannot receive a Docker result. Their partial repositories are not included
-in the snapshot archives. A planned strength
-not executed by a batch likewise has no observed result. Thus an omitted
-position is not, by itself, evidence that a complete generated source snapshot
-matched the previous one; the fixed-grid complement groups all positions
-without a recorded complete, changed, Docker-tested response.
+The four relevant strength-position states are:
+
+| State | Docker outcome and released positive-strength snapshot |
+| --- | --- |
+| Complete generation with changed source | A classified Docker evaluation and repository snapshot are retained. |
+| Complete generation with unchanged source | Docker is skipped; no duplicate snapshot is released. |
+| Incomplete generation | No complete repository exists for Docker evaluation; no Docker category is assigned. |
+| Planned position not executed | Neither a generated repository nor a Docker outcome was observed. |
+
+The 9,777 rows are the recorded effective responses under the release's
+inclusion rule, each paired with a classifiable Docker log; they are not a
+subset selected by its Pass/BE/TE/RE result. The 35,523-position fixed-grid
+complement is an accounting quantity, not an observed count of unchanged
+repositories, generation failures, or unsuccessful watermark embeddings.
+The Caro/Python source-state ledger distinguishes completed changed and
+unchanged outputs for those 20 configurations. An equally complete
+per-position state ledger is unavailable for the other 282 configurations,
+so their omitted positions cannot be partitioned by reason from this package.
+The archived medium-size runner advances to the next configured strength after
+an incomplete generation; it does not implement a ten-position adaptive stop.
+An unexecuted higher strength may have produced a new effective response.
 
 The 20 Caro/Python configurations each use 150 positive strengths
 (`δ=0.1,…,15.0`), giving 3,000 fixed-grid positions. An effective source
@@ -92,10 +108,13 @@ detectable watermark embedding.
 
 ## Outcome definitions
 
-Docker execution logs are the primary evidence for runtime outcome
-classification. The historical batch workflow also invoked GPT-4o to assist
-interpretation of available Docker logs. The released outcomes are supported
-by retained Docker logs and stage-specific classifier evidence.
+Docker execution logs and their terminal-stage evidence are the basis for the
+released four-class runtime outcomes. The archived batch runner invoked GPT-4o
+through aiAPI on Docker logs and used the returned labels for its original
+batch counts. The released point table was subsequently reconciled to the
+four paper-defined Docker-log outcomes, with retained logs and stage evidence
+available for point-level review. Historical model responses are not used by
+the current table-rebuilding and statistical scripts.
 
 The `classification_source=direct_log` field identifies the underlying
 evidence source (the original Docker evaluation log); it does not indicate
@@ -170,10 +189,13 @@ records the Docker build/configuration subtype of actual Docker `BE` outcomes.
 Python 3.10 or later is required for validation and statistics. Plotting also
 requires the packages in `requirements.txt`.
 
-The released point-level records do not separately preserve AI-assistance
-flags or historical per-call model responses. Therefore, the exact number of
-GPT-4o-assisted cases and its standalone classification accuracy cannot be
-independently reconstructed from the current artifact.
+The released point-level records do not separately preserve historical
+per-call model responses or usage flags. Their case-level effect on the
+original batch labels and any standalone AI classification accuracy cannot be
+independently reconstructed from this release. No standalone AI accuracy
+evaluation is reported. The historical source names the model alias
+`Model.gpt4o_240513`; the service-side model snapshot used in every call is
+not independently established by the retained records.
 
 The optional `ai_log_assist.py` script provides a separate post-hoc diagnostic
 capability and does not modify the frozen classification labels. To review one
@@ -212,7 +234,9 @@ space reserved for sparse intervals; the tables retain the full 150-position
 grid.
 
 The `audit/direct_log_points.csv` input is included in this package, so the
-master table can be reconstructed locally:
+master table can be reproduced locally from the released point labels. This
+script verifies and copies those labels; it does not infer all 9,777 categories
+afresh from raw log text:
 
 ```bash
 python3 scripts/build_log_based_master.py --output /tmp/watermark_points.csv

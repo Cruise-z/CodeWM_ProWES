@@ -1,6 +1,6 @@
 # RQ1 point-level audit
 
-This directory holds inputs and evidence for 9,777 selected positive-strength
+This directory holds inputs and evidence for 9,777 retained positive-strength
 Docker evaluations on the 302-configuration, 150-strength protocol grid and a
 separate fixed-grid Caro/Python breakdown.
 The Docker-log outcome is determined by the stage
@@ -13,7 +13,7 @@ evaluator's documented timeout-success policy.
 
 | File | Purpose |
 | --- | --- |
-| `direct_log_points.csv` | 9,777 point keys and outcomes read from the selected logs. |
+| `direct_log_points.csv` | 9,777 released point keys and Docker-log-supported outcomes. |
 | `classification_audit.csv` | Per-log category, classifier evidence, size, and SHA-256. |
 | `caro_python_strength_states.csv` | Retained complete generated outputs and hashes for Caro/Python, including 20 strength-0.0 baselines. |
 | `caro_python_attempt_summary.csv` | Fixed-grid effective-response counts and Docker outcomes by watermark method. |
@@ -27,6 +27,10 @@ The generated repositories are in per-configuration ZIPs under
 `../per_strength_evidence/snapshot_archive_index.csv`.
 For all 9,777 rows, the analysis `category` equals the Docker-log-supported
 `log_category`. Every classifiable Docker log enters the outcome denominator.
+`scripts/build_log_based_master.py` validates and copies the released
+`direct_log_points.csv`; it does not automatically assign all labels anew from
+raw log text. `classification_audit.csv` and the retained logs allow point-level
+inspection of the evidence behind those labels.
 
 From `results/RQ1/07_strength_sweep/`, reproduce the point table and batch
 summaries with:

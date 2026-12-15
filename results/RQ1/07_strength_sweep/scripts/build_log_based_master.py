@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the final point table from every classified Docker execution log."""
+"""Validate and copy the released direct-log point table into the master table."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def digest(path: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--direct-table", type=Path, default=PACKAGE / "audit/direct_log_points.csv",
-                        help="CSV with directly parsed categories from selected logs")
+                        help="released CSV with Docker-log-supported point categories")
     parser.add_argument("--output", type=Path, default=PACKAGE / "data/watermark_points.csv")
     parser.add_argument("--ai-review-log", type=Path,
                         help="one verified evaluation.txt to review during this rebuild")
