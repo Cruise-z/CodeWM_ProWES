@@ -2,10 +2,10 @@
 """Import or verify generated repositories paired with retained RQ1 Docker logs.
 
 Only strength points in ``data/watermark_points.csv`` are selected. The source
-archive's nested repository is copied beside each point's existing DTResults
-log, excluding its redundant nested DTResults directory. Import never replaces
-an existing file with different bytes. Verification needs only the artifact;
-the source ZIP can additionally be checked when available.
+archive's nested repository is selected alongside the corresponding Docker log
+in its batch ZIP, excluding its redundant nested DTResults directory. Import
+never replaces an existing file with different bytes. Verification needs only
+the artifact; the source ZIP can additionally be checked when available.
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ def safe_path(raw: str) -> PurePosixPath:
     return path
 
 
-def load_points(master: Path, root: Path) -> dict[str, dict[str, str]]:
+def load_points(master: Path, root: Path, *, verify_logs: bool = True) -> dict[str, dict[str, str]]:
     points: dict[str, dict[str, str]] = {}
     with master.open(newline="", encoding="utf-8") as source:
         rows = list(csv.DictReader(source))
@@ -72,8 +72,6 @@ def load_points(master: Path, root: Path) -> dict[str, dict[str, str]]:
         if source_prefix in points:
             raise ValueError(f"two Docker logs selected for one repository: {source_prefix}")
         evaluation_txt = evaluation_log.with_name("evaluation.txt").as_posix()
-        if not root.joinpath(*safe_path(evaluation_txt).parts).is_file():
-            raise FileNotFoundError(f"selected Docker text log is missing: {evaluation_txt}")
         points[source_prefix] = {
             "point_id": sha256(PurePosixPath(*strength_parts).as_posix().encode())[:20],
             "project": row["project"],
@@ -83,6 +81,11 @@ def load_points(master: Path, root: Path) -> dict[str, dict[str, str]]:
             "evaluation_txt": evaluation_txt,
             "repository_root": repository_root,
         }
+    if verify_logs:
+        # Archive log reads validate each payload against the point-log manifest.
+        with SnapshotStore(root) as store:
+            for point in points.values():
+                store.read_log_bytes(point["evaluation_txt"])
     return points
 
 
@@ -251,7 +254,7 @@ def main() -> None:
     if args.mode == "import" and args.source_archive is None:
         parser.error("import requires --source-archive")
     manifest = args.manifest or args.root / MANIFEST_NAME
-    points = load_points(args.master, args.root)
+    points = load_points(args.master, args.root, verify_logs=args.mode == "verify")
     if args.mode == "import":
         import_files(args.source_archive, args.root, manifest, points)
     else:

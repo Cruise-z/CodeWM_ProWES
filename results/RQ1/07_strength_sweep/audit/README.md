@@ -20,11 +20,12 @@ evaluator's documented timeout-success policy.
 | `caro_python_strength_band_summary.csv` | The same counts and outcomes by strength band. |
 | `RECOMPUTED_RESULTS.md` | Outcome counts and locations of derived tables and figures. |
 
-The standalone `.txt` logs and their path/hash manifest are under
-`../per_strength_evidence/`. The analysis table is `../data/watermark_points.csv`.
-The generated repositories are in per-configuration ZIPs under
+The Docker `evaluation.txt` logs and generated repositories are packaged together
+in per-configuration ZIPs under
 `../per_strength_evidence/snapshot_archives/`, indexed by
-`../per_strength_evidence/snapshot_archive_index.csv`.
+`../per_strength_evidence/snapshot_archive_index.csv`. The separate log path/hash
+manifest is `../per_strength_evidence/manifest.csv`; the analysis table is
+`../data/watermark_points.csv`.
 For all 9,777 rows, the analysis `category` equals the Docker-log-supported
 `log_category`. Every classifiable Docker log enters the outcome denominator.
 `scripts/build_log_based_master.py` validates and copies the released

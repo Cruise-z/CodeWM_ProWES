@@ -17,6 +17,8 @@ from pathlib import Path, PurePosixPath
 import re
 from typing import Any
 
+from snapshot_archives import SnapshotStore
+
 
 SWEEP = Path(__file__).resolve().parents[1]
 LOG_ROOT = SWEEP / "per_strength_evidence"
@@ -52,12 +54,12 @@ def only_row(path: Path, field: str, value: str) -> dict[str, str]:
 def load_evidence(
     log: Path, *, sweep: Path = SWEEP, master_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Bind a retained log to its manifest, frozen outcome, and audit evidence."""
+    """Bind an archived log to its manifest, frozen outcome, and audit evidence."""
     sweep = sweep.resolve(strict=True)
     root = (sweep / "per_strength_evidence").resolve(strict=True)
-    if log.is_symlink() or not log.is_file() or log.name != "evaluation.txt":
-        raise ValueError("--log must name a regular evaluation.txt")
-    log = log.resolve(strict=True)
+    if log.name != "evaluation.txt" or ".." in log.parts or log.is_symlink():
+        raise ValueError("--log must name a logical evaluation.txt path")
+    log = log.resolve(strict=False)
     if not log.is_relative_to(root):
         raise ValueError("--log is outside the medium point evidence")
     relative = log.relative_to(root).as_posix()
@@ -77,7 +79,8 @@ def load_evidence(
         "evaluation_log", source,
     )
     audit = only_row(sweep / "audit" / "classification_audit.csv", "evaluation_log", source)
-    data = log.read_bytes()
+    with SnapshotStore(root) as store:
+        data = store.read_log_bytes(relative)
     digest = sha256(data)
     if digest != manifest["sha256"] or len(data) != int(manifest["bytes"]):
         raise ValueError("Docker log hash or size differs from manifest")
@@ -295,7 +298,7 @@ def review_one(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log", required=True, type=Path,
-                        help="one retained per_strength_evidence/**/evaluation.txt")
+                        help="logical per_strength_evidence/**/evaluation.txt path (stored in its batch ZIP)")
     parser.add_argument("--aiapi-config", type=Path, default=DEFAULT_CONFIG,
                         help="aiAPI INI, read only with --call-ai")
     parser.add_argument("--output", type=Path,

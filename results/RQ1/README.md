@@ -28,9 +28,9 @@ qualification is part of the experimental protocol.
 ## Strength sweep
 
 `07_strength_sweep/` contains 9,777 point rows, 302 batch summaries, and
-9,777 selected per-point Docker execution logs as `evaluation.txt`, with the
-corresponding generated repositories grouped into 302 parameter-named ZIP
-archives and separate log and repository file/hash manifests. It also contains
+9,777 selected per-point Docker execution logs as `evaluation.txt`, packed with
+their corresponding generated repositories into 302 parameter-named ZIP
+archives with separate log and repository file/hash manifests. It also contains
 one `δ=0.0` generated repository per
 configuration: 302 repositories and 5,240 files with their own index and
 file-hash manifest. The batch runner skips Docker when a completed generated

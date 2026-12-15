@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Extract or verify selected RQ1 evaluation logs as standalone text files.
+"""Extract selected RQ1 Docker logs or verify logs in the batch ZIPs.
 
 The point CSV is the selection ledger. Every output file retains the selected
 log's directory hierarchy and byte content; only its extension changes to .txt.
+After the logs are packed and loose copies pruned, --refresh-manifest verifies
+the archived payloads and updates only the log inventory and report.
 """
 
 from __future__ import annotations
@@ -18,6 +20,8 @@ from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
 import zipfile
+
+from snapshot_archives import SnapshotStore
 
 
 SWEEP = Path(__file__).resolve().parents[1]
@@ -77,15 +81,6 @@ def copy_and_hash(source, target: Path) -> tuple[int, str]:
     return size, digest.hexdigest()
 
 
-def hash_stream(source) -> tuple[int, str]:
-    digest = hashlib.sha256()
-    size = 0
-    while chunk := source.read(1024 * 1024):
-        digest.update(chunk)
-        size += len(chunk)
-    return size, digest.hexdigest()
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--master", type=Path, default=DEFAULT_MASTER)
@@ -99,7 +94,7 @@ def main() -> None:
                         help="Optional check for the expected number of classified Docker logs")
     parser.add_argument(
         "--refresh-manifest", action="store_true",
-        help="Verify existing evaluation.txt files and update metadata without copying logs",
+        help="Verify archived evaluation.txt payloads and update metadata without extracting logs",
     )
     args = parser.parse_args()
     if not args.refresh_manifest and args.source_archive is None:
@@ -126,6 +121,7 @@ def main() -> None:
     try:
         with ExitStack() as stack:
             archive = None if args.refresh_manifest else stack.enter_context(zipfile.ZipFile(args.source_archive))
+            store = stack.enter_context(SnapshotStore(args.output)) if args.refresh_manifest else None
             names = set() if archive is None else set(archive.namelist())
             for row, relative in zip(master, paths, strict=True):
                 audit_row = audit_by_path[str(relative)]
@@ -137,14 +133,14 @@ def main() -> None:
 
                 member = f"project_level/{relative}"
                 output_relative = relative.with_name("evaluation.txt")
-                target_root = args.output if args.refresh_manifest else stage
-                target = target_root.joinpath(*output_relative.parts)
                 if args.refresh_manifest:
-                    with target.open("rb") as source:
-                        size, digest = hash_stream(source)
+                    assert store is not None
+                    data = store.read_log_bytes(output_relative.as_posix())
+                    size, digest = len(data), hashlib.sha256(data).hexdigest()
                 else:
                     if member not in names:
                         raise FileNotFoundError(f"Source ZIP has no selected log: {member}")
+                    target = stage.joinpath(*output_relative.parts)
                     with archive.open(member) as source:
                         size, digest = copy_and_hash(source, target)
                 if size != expected_size or digest != expected_hash:
@@ -165,18 +161,6 @@ def main() -> None:
                     "sha256": digest,
                 })
 
-        if args.refresh_manifest:
-            actual = {
-                path.relative_to(args.output).as_posix()
-                for path in args.output.rglob("evaluation.txt")
-            }
-            selected = {str(path.with_name("evaluation.txt")) for path in paths}
-            if actual != selected:
-                raise ValueError(
-                    f"Existing folder does not match the selected logs: "
-                    f"missing={len(selected - actual)}, extra={len(actual - selected)}"
-                )
-
         with (stage / "manifest.csv").open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=MANIFEST_COLUMNS)
             writer.writeheader()
@@ -195,18 +179,12 @@ def main() -> None:
             json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         readme = (
-            "# RQ1 per-strength evidence: Docker logs\n\n"
-            "This folder contains the `evaluation.log` for every point with an execution log "
-            "listed in `data/watermark_points.csv`, saved byte for byte as `evaluation.txt`. "
-            "Its directory path identifies the project, language, method configuration, "
-            "strength, and evaluation run. `manifest.csv` maps every text file to its "
-            "source log, point labels, byte count, and SHA-256 hash. `log_category` is the "
-            "direct outcome from the execution log; `category` is the analysis label. "
-            "Every classified Docker log is included in the aggregates.\n\n"
-            "The `evaluation.txt` files are execution logs, not watermark detector "
-            "scores. Only strengths with a selected Docker execution log have an "
-            "`evaluation.txt`; repository snapshots and generation-status records "
-            "use separate manifests in this evidence folder.\n"
+            "# RQ1 per-strength evidence\n\n"
+            "Batch ZIPs under `snapshot_archives/` contain the generated repository "
+            "snapshots and selected Docker `evaluation.txt` logs. `manifest.csv` maps "
+            "each logical log path to its source, label, byte count, and SHA-256 hash. "
+            "`snapshot_archive_index.csv` identifies the ZIP for each batch. "
+            "The original `evaluation.log` bytes are preserved under the `.txt` name.\n"
         )
         if not args.refresh_manifest:
             (stage / "README.md").write_text(readme, encoding="utf-8")

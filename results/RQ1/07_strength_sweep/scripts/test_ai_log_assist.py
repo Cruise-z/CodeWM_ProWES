@@ -18,6 +18,7 @@ from unittest.mock import patch
 from ai_log_assist import (SWEEP, call_ai, check_consistency, excerpt_log,
                            load_evidence, parse_suggestion)
 import build_log_based_master
+from snapshot_archives import SnapshotStore
 
 
 class MediumAILogAssistTest(unittest.TestCase):
@@ -41,16 +42,20 @@ class MediumAILogAssistTest(unittest.TestCase):
         self.assertFalse(json.loads(completed.stdout)["network_request"])
 
     def test_changed_log_is_rejected_before_ai(self) -> None:
-        original = Path.read_bytes
-        target = self.log.resolve()
+        original = SnapshotStore.read_log_bytes
 
-        def changed(path: Path) -> bytes:
-            data = original(path)
+        def changed(store: SnapshotStore, output_txt: str) -> bytes:
+            data = original(store, output_txt)
             return data + b"\nforged"
 
-        with patch.object(Path, "read_bytes", changed):
+        with patch.object(SnapshotStore, "read_log_bytes", changed):
             with self.assertRaisesRegex(ValueError, "hash or size"):
-                load_evidence(target)
+                load_evidence(self.log)
+
+    def test_unlisted_log_path_is_rejected_before_ai(self) -> None:
+        wrong = self.log.parent / ".." / "evaluation.txt"
+        with self.assertRaisesRegex(ValueError, "logical evaluation.txt path"):
+            load_evidence(wrong)
 
     def test_citation_and_category_conflict_are_checked(self) -> None:
         evidence = load_evidence(self.log)

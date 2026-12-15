@@ -67,8 +67,8 @@ entry points.
 - RQ1 contains all 88 formal baseline attempts, 42 accepted repository
   snapshots, 42 verified replays, and 9,777 generated repositories whose source
   snapshots changed under the batch runner's language-specific hash comparison
-  and were then Docker-tested. Their 9,777 classifiable Docker logs, generated
-  repository snapshots (grouped into 302 batch ZIP archives), and point-level
+  and were then Docker-tested. Their 9,777 classifiable Docker logs and generated
+  repository snapshots (grouped together in 302 batch ZIP archives), and point-level
   applicability rows are released with 302 strength-0.0 generated repositories
   in the same evidence directory.
   RQ1 also contains 302 batch summaries for the fixed strength grid. The
@@ -150,16 +150,16 @@ entry points.
 ## Large files
 
 Eight `models_best.pt` files are tracked with Git LFS. Together they are about
-4.3 GB and are the exact checkpoints used for final RQ2 detection. Eight large
-RQ1 point evaluation logs also use Git LFS; the other 9,769 point logs are
-ordinary Git files. The global artifact manifest and SHA-256 ledger also use
-Git LFS because they index every released point file. The three-file AUROC
+4.3 GB and are the exact checkpoints used for final RQ2 detection. Medium-size
+RQ1 point evaluation logs and repository snapshots are stored together in
+302 batch ZIP archives. The global artifact manifest and SHA-256 ledger also use
+Git LFS because they index the released package. The three-file AUROC
 archive (`results/RQ1/08_detectability/auroc_three_file.zip`) also uses Git
 LFS. Reviewers can read the released tables without downloading
 these objects. Verifying AUROC from per-sample evidence requires the AUROC
-archive; complete integrity verification, checkpoint inspection, detector
-execution, and complete medium-size point-log inspection require the relevant
-LFS objects.
+archive; complete integrity verification, checkpoint inspection, and detector
+execution require the relevant LFS objects. Complete medium-size point-log
+inspection requires the corresponding batch ZIP archives.
 
 ## Source revisions
 

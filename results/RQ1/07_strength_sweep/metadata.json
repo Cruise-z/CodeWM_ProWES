@@ -73,7 +73,7 @@
     "manifest": "per_strength_evidence/manifest.csv",
     "manifest_sha256": "a4039efe2c6cb8a6ce8311ce8f37e073aa9a4a090410b38f9daddb7eff794c7f",
     "file_count": 9777,
-    "content": "9,777 selected Docker evaluation logs; the shared directory also holds their complete generated repository snapshots. Docker logs are not detector scores."
+    "content": "9,777 selected Docker evaluation logs stored with generated repository snapshots as batch ZIP members. Docker logs are not detector scores."
   },
   "caro_python_strength_states": {
     "table": "audit/caro_python_strength_states.csv",
@@ -117,7 +117,7 @@
     "repository_file_count": 171036,
     "source_archive_name": "project_level_completed.zip",
     "source_archive_sha256": "0518941a51597c54dff697774f80180017a00c16e774932147e970f9cefee725",
-    "scope": "Only Docker-evaluated positive-strength points in the master; duplicate nested DTResults trees are omitted because selected evaluation.txt logs are packaged separately."
+    "scope": "Only Docker-evaluated positive-strength points in the master; duplicate nested DTResults trees are omitted because selected evaluation.txt logs are stored as distinct members of the same batch ZIP."
   },
   "baseline_snapshots": {
     "directory": "per_strength_evidence",
@@ -133,10 +133,11 @@
   },
   "snapshot_archives": {
     "index": "per_strength_evidence/snapshot_archive_index.csv",
-    "index_sha256": "761c43d8c6838b0b3dbfc2d4e0da0ab0581f4666a128ec28aa74a74a0ec574fb",
+    "index_sha256": "c7da574f70b175e5ed761a061bda15dab77a7f6ea5b6e367b0a5690f8d984838",
     "archive_count": 302,
     "repository_file_count": 176276,
     "format": "ZIP_DEFLATED",
-    "member_path": "<strength>/<repository>/<file>"
+    "member_path": "<strength>/<repository>/<file> or <strength>/DTResults/<run>/evaluation.txt",
+    "docker_log_count": 9777
   }
 }

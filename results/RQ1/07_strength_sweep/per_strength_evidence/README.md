@@ -1,18 +1,29 @@
 # RQ1 per-strength evidence
 
-This folder contains the `evaluation.log` for every point with an execution log listed in `../data/watermark_points.csv`, saved byte for byte as `evaluation.txt`. Its directory path identifies the project, language, method configuration, strength, and evaluation run. `manifest.csv` maps every text file to its source log, point labels, byte count, and SHA-256 hash. `log_category` is the direct outcome from the execution log; `category` is the analysis label. Every classified Docker log is included in the aggregates.
+This folder contains 302 ZIP archives, one per method configuration. Each ZIP
+holds the retained generated repositories and the original Docker execution
+logs for that configuration. The selected `evaluation.log` for every point in
+`../data/watermark_points.csv` is stored byte for byte as a ZIP member named
+`<strength>/DTResults/<run>/evaluation.txt`. The same ZIP contains the
+`<strength>/<repository>/...` source snapshot and the `0.0` baseline. No
+duplicate loose point directories are required.
 
-Generated repository snapshots are packed into one ZIP per method configuration.
+`manifest.csv` maps every selected log to its logical path, labels, byte count,
+and SHA-256 hash. `log_category` is the outcome supported by the Docker log;
+`category` is the analysis label. The manifest path remains relative to this
+folder, while the log bytes reside in the corresponding batch ZIP. Every
+classified Docker log is included in the aggregates.
+
 For example,
 `snapshot_archives/<project>/<project_language>/results/<configuration>.zip`
 contains `<strength>/<repository>/...` members with the source, build and test
-files, and original `*_wm_detRes.txt` payloads. Some Python configurations have
-an additional seed-group directory before the configuration. The duplicate
-`DTResults` copy inside each source repository was omitted; the selected
-`<project>/<project_language>/results/<configuration>/<strength>/DTResults/.../evaluation.txt`
-remains the execution-log evidence. `snapshot_archive_index.csv` maps all 302
-batch ZIPs to their hashes and member counts. `repository_manifest.csv` records
-the SHA-256, byte count, and point identity for every retained repository file.
+files and original `*_wm_detRes.txt` payloads, alongside
+`<strength>/DTResults/.../evaluation.txt` members. Some Python configurations
+have an additional seed-group directory before the configuration. The duplicate
+`DTResults` copy inside each source repository was omitted; the selected log
+member is the execution-log evidence. `snapshot_archive_index.csv` maps all 302
+batch ZIPs to their hashes and combined member counts. `repository_manifest.csv`
+records the SHA-256, byte count, and point identity for every retained repository file.
 Its source archive member is `project_level/` plus the relative file path.
 The import is
 restricted to the points in `../data/watermark_points.csv`.
@@ -37,15 +48,16 @@ python results/RQ1/07_strength_sweep/scripts/snapshot_archives.py verify --requi
 
 If the original project-level ZIP is available, add `--source-archive PATH`
 to also compare every published file with the archive member. The same script's
-`import --source-archive PATH` mode recreates the snapshot files and manifest
-beside existing point logs.
+`import --source-archive PATH` mode stages snapshot files and their manifest
+for repacking alongside the archived logs.
 For the `0.0` repositories, use
 `import_baseline_snapshots.py import --archive PATH`; its `verify --archive PATH`
 mode additionally compares the packaged files with the source ZIP.
-After importing loose files from that ZIP, `snapshot_archives.py pack` builds
-the 302 batch ZIPs, and `snapshot_archives.py prune` removes the already
-verified loose copies. To inspect a batch, extract its ZIP into a separate
-directory; the resulting paths start with the strength folder.
+`snapshot_archives.py pack` builds the 302 batch ZIPs from verified repository
+files and selected logs; `snapshot_archives.py prune` removes only verified loose
+copies if any were staged during reconstruction. To inspect one batch, extract
+its ZIP into a separate directory; both repositories and logs start with the
+strength folder.
 
 The Docker outcomes and repository files do not by themselves establish that
 a watermark was successfully embedded or detected. Detector scores are

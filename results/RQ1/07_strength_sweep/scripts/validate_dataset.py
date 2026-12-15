@@ -72,7 +72,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=package_root / "per_strength_evidence" / "manifest.csv")
     parser.add_argument("--audit", type=Path, default=package_root / "audit" / "classification_audit.csv")
     parser.add_argument("--verify-log-sha256", action="store_true",
-                        help="Hash every standalone execution log (about 1.27 GB)")
+                        help="Also rehash archived execution logs (archive reads already verify the manifest)")
     args = parser.parse_args()
 
     input_path = args.input.resolve()
@@ -142,34 +142,40 @@ def main():
         if source not in VALID_SOURCES:
             errors.append(f"invalid classification source at CSV line {line_number}: {source}")
 
+    archive_root = package_root / "per_strength_evidence"
     by_log = {entry["source_log"].removeprefix("project_level/"): entry for entry in manifest}
     if len(by_log) != len(manifest):
-        errors.append("duplicate source log in standalone manifest")
+        errors.append("duplicate source log in point-log manifest")
     by_audit = {entry["evaluation_log"]: entry for entry in audit}
     if len(by_audit) != len(audit):
         errors.append("duplicate selected log in classification audit")
-    for line_number, row in enumerate(rows, start=2):
-        entry = by_log.get(row["evaluation_log"])
-        if entry is None:
-            errors.append(f"point missing from standalone manifest at line {line_number}")
-            continue
-        for column in (*REQUIRED_COLUMNS[:9],):
-            if entry.get(column) != row[column]:
-                errors.append(f"manifest {column} mismatch at CSV line {line_number}")
-        expected = PurePosixPath(row["evaluation_log"]).with_name("evaluation.txt").as_posix()
-        if entry["output_txt"] != expected:
-            errors.append(f"standalone log path mismatch at CSV line {line_number}")
-            continue
-        classified = by_audit.get(row["evaluation_log"])
-        if classified is None or classified["category"] != row["log_category"]:
-            errors.append(f"classification audit mismatch at CSV line {line_number}")
-        elif json.loads(classified["evidence_json"])["log_sha256"] != entry["sha256"]:
-            errors.append(f"classification audit hash mismatch at CSV line {line_number}")
-        path = package_root / "per_strength_evidence" / expected
-        if not path.is_file():
-            errors.append(f"standalone log missing at CSV line {line_number}")
-        elif args.verify_log_sha256 and sha256(path) != entry["sha256"]:
-            errors.append(f"standalone log hash differs at CSV line {line_number}")
+    with SnapshotStore(archive_root) as log_store:
+        for line_number, row in enumerate(rows, start=2):
+            entry = by_log.get(row["evaluation_log"])
+            if entry is None:
+                errors.append(f"point missing from log manifest at line {line_number}")
+                continue
+            for column in (*REQUIRED_COLUMNS[:9],):
+                if entry.get(column) != row[column]:
+                    errors.append(f"manifest {column} mismatch at CSV line {line_number}")
+            expected = PurePosixPath(row["evaluation_log"]).with_name("evaluation.txt").as_posix()
+            if entry["output_txt"] != expected:
+                errors.append(f"archived log path mismatch at CSV line {line_number}")
+                continue
+            classified = by_audit.get(row["evaluation_log"])
+            if classified is None or classified["category"] != row["log_category"]:
+                errors.append(f"classification audit mismatch at CSV line {line_number}")
+            elif json.loads(classified["evidence_json"])["log_sha256"] != entry["sha256"]:
+                errors.append(f"classification audit hash mismatch at CSV line {line_number}")
+            try:
+                data = log_store.read_log_bytes(expected)
+            except (OSError, ValueError, KeyError) as exc:
+                errors.append(f"archived log missing or invalid at CSV line {line_number}: {exc}")
+                continue
+            if len(data) != int(entry["bytes"]):
+                errors.append(f"archived log length differs at CSV line {line_number}")
+            if args.verify_log_sha256 and hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                errors.append(f"archived log hash differs at CSV line {line_number}")
 
     snapshot_meta = metadata["repository_snapshots"]
     snapshot_manifest_path = package_root / snapshot_meta["manifest"]
@@ -201,7 +207,6 @@ def main():
         digest = snapshot["sha256"]
         if len(digest) != 64 or any(character not in "0123456789abcdef" for character in digest):
             errors.append(f"Invalid repository snapshot digest: {relative}")
-    archive_root = package_root / "per_strength_evidence"
     archive_meta = metadata.get("snapshot_archives", {})
     archive_index = archive_root / "snapshot_archive_index.csv"
     if (archive_meta.get("index") != "per_strength_evidence/snapshot_archive_index.csv"

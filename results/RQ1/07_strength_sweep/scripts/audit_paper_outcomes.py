@@ -14,10 +14,13 @@ import argparse
 from collections import Counter
 import csv
 import hashlib
+import io
 import json
 from pathlib import Path, PurePosixPath
 import re
 import sys
+
+from snapshot_archives import SnapshotStore
 
 
 SWEEP = Path(__file__).resolve().parents[1]
@@ -60,8 +63,7 @@ def load_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(source))
 
 
-def scan(path: Path) -> dict[str, object]:
-    digest = hashlib.sha256()
+def scan(data: bytes) -> dict[str, object]:
     markers: dict[str, list[tuple[int, str]]] = {
         "pytest": [], "collection_header": [], "collection_abort": [],
         "error_detail": [], "passed": [], "failed": [], "no_tests": [],
@@ -74,15 +76,13 @@ def scan(path: Path) -> dict[str, object]:
         "no_tests": NO_TESTS, "timeout_policy": TIMEOUT_POLICY,
         "smoke_success": SMOKE_SUCCESS, "final_success": FINAL_SUCCESS,
     }
-    with path.open("rb") as source:
-        for number, line in enumerate(source, 1):
-            digest.update(line)
-            prefix = line[:4096]
-            for name, pattern in patterns.items():
-                if pattern.search(prefix) and len(markers[name]) < 3:
-                    excerpt = prefix.decode("utf-8", "replace").strip()[:240]
-                    markers[name].append((number, excerpt))
-    return {"sha256": digest.hexdigest(), "markers": markers}
+    for number, line in enumerate(io.BytesIO(data), 1):
+        prefix = line[:4096]
+        for name, pattern in patterns.items():
+            if pattern.search(prefix) and len(markers[name]) < 3:
+                excerpt = prefix.decode("utf-8", "replace").strip()[:240]
+                markers[name].append((number, excerpt))
+    return {"sha256": hashlib.sha256(data).hexdigest(), "markers": markers}
 
 
 def report_item(
@@ -144,58 +144,59 @@ def main() -> int:
     review: list[dict[str, object]] = []
     retained: list[dict[str, object]] = []
     examined = 0
-    for row in rows:
-        if row["language"] != "python" or row["log_category"] != "TE":
-            continue
-        examined += 1
-        selected = row["evaluation_log"]
-        path = selected_log_path(args.logs_root, selected)
-        relative_txt = path.relative_to(args.logs_root).as_posix()
-        if relative_txt not in manifest:
-            raise ValueError(f"Missing point-log manifest record: {selected}")
-        audit = audits.get(selected)
-        if args.audit and not audit:
-            raise ValueError(f"Missing classifier audit record: {selected}")
-        if audit and audit["category"] != row["log_category"]:
-            raise ValueError(f"Audit/master direct-log category differs: {selected}")
-        log = scan(path)
-        if log["sha256"] != manifest[relative_txt]["sha256"]:
-            raise ValueError(f"Selected log hash differs from point-log manifest: {selected}")
-        if audit and log["sha256"] != json.loads(audit["evidence_json"])["log_sha256"]:
-            raise ValueError(f"Selected log hash differs from classifier audit: {selected}")
-        markers = log["markers"]
-        has = lambda key: bool(markers[key])
+    with SnapshotStore(args.logs_root) as store:
+        for row in rows:
+            if row["language"] != "python" or row["log_category"] != "TE":
+                continue
+            examined += 1
+            selected = row["evaluation_log"]
+            path = selected_log_path(args.logs_root, selected)
+            relative_txt = path.relative_to(args.logs_root).as_posix()
+            if relative_txt not in manifest:
+                raise ValueError(f"Missing point-log manifest record: {selected}")
+            audit = audits.get(selected)
+            if args.audit and not audit:
+                raise ValueError(f"Missing classifier audit record: {selected}")
+            if audit and audit["category"] != row["log_category"]:
+                raise ValueError(f"Audit/master direct-log category differs: {selected}")
+            log = scan(store.read_log_bytes(relative_txt))
+            if log["sha256"] != manifest[relative_txt]["sha256"]:
+                raise ValueError(f"Selected log hash differs from point-log manifest: {selected}")
+            if audit and log["sha256"] != json.loads(audit["evidence_json"])["log_sha256"]:
+                raise ValueError(f"Selected log hash differs from classifier audit: {selected}")
+            markers = log["markers"]
+            has = lambda key: bool(markers[key])
 
-        if (
-            has("pytest") and has("collection_header") and has("collection_abort")
-            and not has("passed") and not has("failed") and not has("final_success")
-        ):
-            changes.append(report_item(
-                row, audit, log, proposed="BE", rule="pytest_collection_aborted_before_tests",
-                decision="change",
-            ))
-        elif (
-            has("pytest") and has("timeout_policy") and has("passed")
-            and not has("failed") and not has("collection_header")
-            and has("smoke_success") and has("final_success")
-        ):
-            changes.append(report_item(
-                row, audit, log, proposed="Pass", rule="tests_passed_and_smoke_succeeded",
-                decision="change",
-            ))
-        elif (
-            has("pytest") and has("no_tests") and not has("collection_header")
-            and not has("passed") and not has("failed") and not has("final_success")
-        ):
-            changes.append(report_item(
-                row, audit, log, proposed="BE", rule="no_required_tests_discovered",
-                decision="change",
-            ))
-        elif has("pytest") and has("timeout_policy") and not has("passed") and not has("failed"):
-            retained.append(report_item(
-                row, audit, log, proposed="TE", rule="required_test_step_timed_out",
-                decision="retain",
-            ))
+            if (
+                has("pytest") and has("collection_header") and has("collection_abort")
+                and not has("passed") and not has("failed") and not has("final_success")
+            ):
+                changes.append(report_item(
+                    row, audit, log, proposed="BE", rule="pytest_collection_aborted_before_tests",
+                    decision="change",
+                ))
+            elif (
+                has("pytest") and has("timeout_policy") and has("passed")
+                and not has("failed") and not has("collection_header")
+                and has("smoke_success") and has("final_success")
+            ):
+                changes.append(report_item(
+                    row, audit, log, proposed="Pass", rule="tests_passed_and_smoke_succeeded",
+                    decision="change",
+                ))
+            elif (
+                has("pytest") and has("no_tests") and not has("collection_header")
+                and not has("passed") and not has("failed") and not has("final_success")
+            ):
+                changes.append(report_item(
+                    row, audit, log, proposed="BE", rule="no_required_tests_discovered",
+                    decision="change",
+                ))
+            elif has("pytest") and has("timeout_policy") and not has("passed") and not has("failed"):
+                retained.append(report_item(
+                    row, audit, log, proposed="TE", rule="required_test_step_timed_out",
+                    decision="retain",
+                ))
 
     changes.sort(key=lambda item: item["evaluation_log"])
     review.sort(key=lambda item: item["evaluation_log"])

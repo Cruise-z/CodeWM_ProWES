@@ -12,7 +12,7 @@ should be interpreted within this exploratory, game-domain sample.
 ```text
 data/watermark_points.csv          Point table used for analysis
 data/<project>/<language>/         Log-derived per-configuration batch summaries
-per_strength_evidence/            Point-level Docker logs and batch ZIP archives of generated repositories
+per_strength_evidence/            Batch ZIP archives with generated repositories and Docker logs
 per_strength_evidence/manifest.csv        Point-to-log paths, provenance, sizes, hashes
 per_strength_evidence/repository_manifest.csv
                                    Point-to-repository-file paths and hashes
@@ -23,7 +23,7 @@ per_strength_evidence/baseline_repository_manifest.csv
 per_strength_evidence/snapshot_archive_index.csv
                                    Batch ZIP paths, hashes, member counts, and byte counts
 per_strength_evidence/snapshot_archives/
-                                   One repository-snapshot ZIP per configuration
+                                   One repository-and-log ZIP per configuration
 audit/                         Direct-log input, classifier evidence,
                                fixed-grid summaries and Caro source-state ledger
 scripts/build_log_based_master.py  Validate and copy the released direct-log point table
@@ -38,7 +38,7 @@ scripts/import_repository_snapshots.py
                                    Import or verify paired repository snapshots
 scripts/import_baseline_snapshots.py
                                    Import or verify strength-0.0 snapshots
-scripts/snapshot_archives.py       Pack and verify per-configuration repository ZIPs
+scripts/snapshot_archives.py       Pack and verify per-configuration repository-and-log ZIPs
 metadata.json                      Counts, schema, and provenance
 SHA256SUMS                         File-integrity checksums
 ```
@@ -152,21 +152,22 @@ The outcome order in tables and plots is `Pass`, `BE`, `TE`, `RE`.
 | `embedded` | Table marker for a point with `DTResults`; not detector evidence. |
 | `evaluation_log` | Original path to the selected Docker log, relative to `project_level`. |
 
-`per_strength_evidence/` mirrors each selected log's directory hierarchy, changing
-only `evaluation.log` to `evaluation.txt`. Its manifest records the selected
-log path, byte count, and SHA-256 for all 9,777 files. These are **Docker execution
-logs**, not per-sample watermark detector scores. Each method configuration
-has a ZIP under `snapshot_archives/` containing its generated repositories;
-`repository_manifest.csv` maps
+Each method configuration has a ZIP under `snapshot_archives/` containing its
+generated repositories and selected Docker logs. Within that ZIP, each log
+retains the original strength and `DTResults` hierarchy, changing only
+`evaluation.log` to `evaluation.txt`. `manifest.csv` records the logical log
+path, byte count, and SHA-256 for all 9,777 files. These are **Docker execution
+logs**, not per-sample watermark detector scores. The manifest paths identify
+ZIP members rather than additional loose files. `repository_manifest.csv` maps
 all 171,036 retained repository files to the 9,777 Docker-evaluated points.
 The 302 `δ=0.0` repositories contain 5,240 files, listed in
 `baseline_repository_manifest.csv`; `baseline_strength_index.csv` gives each
 configuration's baseline directory and repository digest. The baseline file
 manifest also records each source ZIP member and file hash.
-`snapshot_archive_index.csv` maps the 302 ZIPs to their SHA-256 hashes. ZIP
-members start with `<strength>/<repository>/`, preserving the point-to-source
-mapping from the file manifests. Eight large `evaluation.txt` files use Git LFS; a complete log checkout requires
-their LFS objects.
+`snapshot_archive_index.csv` maps the 302 ZIPs to their SHA-256 hashes and
+combined member counts. Source members start with `<strength>/<repository>/`;
+log members start with `<strength>/DTResults/`. The two manifests preserve the
+point-to-source and point-to-log mappings.
 
 ## Batch summaries
 
@@ -199,7 +200,7 @@ not independently established by the retained records.
 
 The optional `ai_log_assist.py` script provides a separate post-hoc diagnostic
 capability and does not modify the frozen classification labels. To review one
-point, select its retained `evaluation.txt`:
+point, select its logical `evaluation.txt` path from `manifest.csv`:
 
 ```bash
 python3 scripts/ai_log_assist.py --log 'per_strength_evidence/.../evaluation.txt'
@@ -244,8 +245,8 @@ cmp /tmp/watermark_points.csv data/watermark_points.csv
 ```
 
 The master-table rebuild can also request an optional GPT-4o review of one
-selected Docker log. Set `LOG` to an existing
-`per_strength_evidence/**/evaluation.txt`, then run:
+selected Docker log. Set `LOG` to a logical
+`per_strength_evidence/**/evaluation.txt` path listed in `manifest.csv`, then run:
 
 ```bash
 python3 scripts/build_log_based_master.py --output /tmp/watermark_points.csv \
@@ -269,7 +270,7 @@ Caro/Python outputs and their source hashes, including 20 baselines. The
 with the 1,331 recorded effective responses. A position without a recorded
 effective response has no Docker label.
 `scripts/extract_docker_logs.py --refresh-manifest` checks
-already extracted logs against the packaged classification audit.
+archived logs against the packaged classification audit.
 `scripts/import_repository_snapshots.py verify` checks the repository files,
 their hashes, and point coverage. The Caro/Python source hashes for all 1,331
 Docker-evaluated strengths are also checked against the state ledger by
