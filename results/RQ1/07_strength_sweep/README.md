@@ -65,9 +65,8 @@ positive-strength grid. For completed generated outputs, the batch runner
 compares its language-specific source snapshot with the previous completed
 one; equal snapshots skip the Docker test and have no Docker outcome. The
 baseline snapshots provide the comparison input for the first positive-strength
-transition. The historical runner may copy unchanged completed outputs into
-its raw working directory, but the released snapshot archives do not duplicate
-them: an unchanged source snapshot supplies no new Docker-evaluated response.
+transition. The released snapshot archives do not duplicate unchanged source
+snapshots: an unchanged snapshot supplies no new Docker-evaluated response.
 
 The four relevant strength-position states are:
 
@@ -83,13 +82,6 @@ inclusion rule, each paired with a classifiable Docker log; they are not a
 subset selected by its Pass/BE/TE/RE result. The 35,523-position fixed-grid
 complement is an accounting quantity, not an observed count of unchanged
 repositories, generation failures, or unsuccessful watermark embeddings.
-The Caro/Python source-state ledger distinguishes completed changed and
-unchanged outputs for those 20 configurations. An equally complete
-per-position state ledger is unavailable for the other 282 configurations,
-so their omitted positions cannot be partitioned by reason from this package.
-The archived medium-size runner advances to the next configured strength after
-an incomplete generation; it does not implement a ten-position adaptive stop.
-An unexecuted higher strength may have produced a new effective response.
 
 The 20 Caro/Python configurations each use 150 positive strengths
 (`δ=0.1,…,15.0`), giving 3,000 fixed-grid positions. An effective source
